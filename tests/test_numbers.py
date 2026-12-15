@@ -10,6 +10,7 @@ from codevault.numbers import (
     chebyshev_distance,
     clamp,
     clamp_angle_360,
+    clamp_min,
     clamp_non_negative,
     clamp_unit,
     combinations_count,
@@ -468,3 +469,8 @@ def test_sum_positives() -> None:
 def test_average_or_zero() -> None:
     assert average_or_zero([2, 4, 6]) == 4.0
     assert average_or_zero([]) == 0.0
+
+
+def test_clamp_min() -> None:
+    assert clamp_min(3, 5) == 5
+    assert clamp_min(7, 5) == 7

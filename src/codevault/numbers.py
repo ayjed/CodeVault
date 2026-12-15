@@ -863,3 +863,8 @@ def average_or_zero(values: Iterable[float]) -> float:
     """Return the arithmetic mean of ``values``, or ``0.0`` if ``values`` is empty."""
     items = [float(v) for v in values]
     return sum(items) / len(items) if items else 0.0
+
+
+def clamp_min(value: TNum, minimum: TNum) -> TNum:
+    """Return ``value`` if ``value >= minimum``, otherwise ``minimum``."""
+    return value if value >= minimum else minimum
