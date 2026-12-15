@@ -23,10 +23,12 @@ from codevault.dates import (
     is_business_day,
     is_dst_active,
     is_first_day_of_month,
+    is_future_date,
     is_last_day_of_month,
     is_leap_day,
     is_leap_year,
     is_morning,
+    is_past_date,
     is_same_day,
     is_same_month,
     is_same_year,
@@ -352,3 +354,11 @@ def test_is_weekend_or_holiday() -> None:
     assert is_weekend_or_holiday(sat)
     assert is_weekend_or_holiday(mon, holidays=[mon])
     assert not is_weekend_or_holiday(mon)
+
+
+def test_past_and_future_date() -> None:
+    ref = date(2026, 12, 16)
+    assert is_past_date(date(2026, 12, 15), reference=ref)
+    assert not is_past_date(ref, reference=ref)
+    assert is_future_date(date(2026, 12, 17), reference=ref)
+    assert not is_future_date(ref, reference=ref)

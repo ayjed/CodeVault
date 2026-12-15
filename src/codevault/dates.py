@@ -569,3 +569,15 @@ def is_weekend_or_holiday(
 ) -> bool:
     """Return ``True`` if ``day`` is a weekend or appears in ``holidays``."""
     return not is_business_day(day, holidays=holidays)
+
+
+def is_past_date(day: date, *, reference: date | None = None) -> bool:
+    """Return ``True`` if ``day`` is strictly before ``reference`` (default today UTC)."""
+    ref = reference if reference is not None else utc_now().date()
+    return day < ref
+
+
+def is_future_date(day: date, *, reference: date | None = None) -> bool:
+    """Return ``True`` if ``day`` is strictly after ``reference`` (default today UTC)."""
+    ref = reference if reference is not None else utc_now().date()
+    return day > ref
