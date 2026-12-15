@@ -39,6 +39,7 @@ from codevault.numbers import (
     median,
     midrange,
     moving_average,
+    moving_median,
     next_power_of_two,
     normalize_range,
     parse_human_number,
@@ -406,3 +407,9 @@ def test_clamp_angle_360() -> None:
     assert clamp_angle_360(450.0) == 90.0
     assert clamp_angle_360(-90.0) == 270.0
     assert clamp_angle_360(360.0) == 0.0
+
+
+def test_moving_median() -> None:
+    assert moving_median([1, 10, 2, 8, 3], 3) == [2.0, 8.0, 3.0]
+    with pytest.raises(ValueError, match="between 1"):
+        moving_median([1, 2], 3)

@@ -796,3 +796,17 @@ def clamp_angle_360(degrees: float) -> float:
     """Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``."""
     result = float(degrees) % 360.0
     return 0.0 if result == 360.0 else result
+
+
+def moving_median(values: Sequence[float], window: int) -> list[float]:
+    """Return sliding-window medians of size ``window`` over ``values``.
+
+    Raises:
+        ValueError: If ``window < 1`` or ``window > len(values)``.
+    """
+    if window < 1 or window > len(values):
+        raise ValueError(f"window must be between 1 and {len(values)}, got {window}")
+    return [
+        float(statistics.median(values[i : i + window]))
+        for i in range(len(values) - window + 1)
+    ]
