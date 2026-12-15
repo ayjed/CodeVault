@@ -512,3 +512,9 @@ def env_list(
     if raw is None:
         return list(default) if default is not None else []
     return [part.strip() for part in raw.split(sep) if part.strip()]
+
+
+def env_or_default(name: str, default: str = "") -> str:
+    """Return environment variable ``name`` if set and non-empty, else ``default``."""
+    val = os.environ.get(name)
+    return val if val else default

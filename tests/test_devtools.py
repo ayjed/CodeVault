@@ -21,6 +21,7 @@ from codevault.devtools import (
     env_float,
     env_int,
     env_list,
+    env_or_default,
     format_exception_short,
     get_env,
     get_env_prefix,
@@ -333,3 +334,10 @@ def test_env_list(monkeypatch: pytest.MonkeyPatch) -> None:
     assert env_list("CV_LIST", default=["a"]) == ["a"]
     monkeypatch.setenv("CV_LIST", " x, , y , z ")
     assert env_list("CV_LIST") == ["x", "y", "z"]
+
+
+def test_env_or_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_NAME", "prod")
+    assert env_or_default("CV_NAME", "dev") == "prod"
+    monkeypatch.setenv("CV_NAME", "")
+    assert env_or_default("CV_NAME", "dev") == "dev"
