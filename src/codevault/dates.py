@@ -602,3 +602,11 @@ def is_valid_date_parts(year: int, month: int, day: int) -> bool:
         return True
     except ValueError:
         return False
+
+
+def next_month_start(day: date | datetime) -> date:
+    """Return the first day of the calendar month following ``day``."""
+    base = _to_date(day)
+    if base.month == 12:
+        return date(base.year + 1, 1, 1)
+    return date(base.year, base.month + 1, 1)
