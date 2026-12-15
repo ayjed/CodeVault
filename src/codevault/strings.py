@@ -811,3 +811,8 @@ def filter_lines(
             continue
         out.append(line)
     return "\n".join(out)
+
+
+def is_ascii_alnum(text: str) -> bool:
+    """Return ``True`` if ``text`` is non-empty and contains only ASCII letters/digits."""
+    return bool(text) and text.isascii() and text.isalnum()

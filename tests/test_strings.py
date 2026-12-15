@@ -23,6 +23,7 @@ from codevault.strings import (
     extract_numbers,
     extract_urls,
     filter_lines,
+    is_ascii_alnum,
     is_blank,
     is_lowercase_ascii,
     is_palindrome,
@@ -399,3 +400,9 @@ def test_filter_lines() -> None:
     raw = "INFO ok\n\nERROR fail\nINFO done"
     assert filter_lines(raw, contains="INFO") == "INFO ok\nINFO done"
     assert filter_lines(raw, exclude_empty=True) == "INFO ok\nERROR fail\nINFO done"
+
+
+def test_is_ascii_alnum() -> None:
+    assert is_ascii_alnum("abc123")
+    assert not is_ascii_alnum("abc_123")
+    assert not is_ascii_alnum("")
