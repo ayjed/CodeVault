@@ -32,6 +32,7 @@ from codevault.numbers import (
     human_int,
     iqr,
     is_between_exclusive,
+    is_close_zero,
     is_coprime,
     is_divisible,
     is_even,
@@ -553,3 +554,10 @@ def test_geometric_series_sum() -> None:
     assert geometric_series_sum(2.0, 0.5, 0) == 0.0
     with pytest.raises(ValueError, match="non-negative"):
         geometric_series_sum(1.0, 2.0, -1)
+
+
+def test_is_close_zero() -> None:
+    assert is_close_zero(1e-12)
+    assert not is_close_zero(1e-3)
+    with pytest.raises(ValueError, match="non-negative"):
+        is_close_zero(0.0, abs_tol=-1.0)

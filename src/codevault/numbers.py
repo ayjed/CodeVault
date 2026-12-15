@@ -974,3 +974,14 @@ def geometric_series_sum(first: float, ratio: float, terms: int) -> float:
     if ratio == 1.0:
         return float(first * terms)
     return float(first * (1.0 - ratio**terms) / (1.0 - ratio))
+
+
+def is_close_zero(value: float, *, abs_tol: float = 1e-9) -> bool:
+    """Return ``True`` if ``abs(value) <= abs_tol``.
+
+    Raises:
+        ValueError: If ``abs_tol < 0``.
+    """
+    if abs_tol < 0:
+        raise ValueError("abs_tol must be non-negative")
+    return abs(value) <= abs_tol
