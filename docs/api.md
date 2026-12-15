@@ -401,6 +401,19 @@ Example:
     >>> most_common(["x", "y", "x", "z", "x", "y"], 2)
     [('x', 3), ('y', 2)]
 
+### `def move_item(items: 'Sequence[T]', src_index: 'int', dst_index: 'int') -> 'list[T]'`
+
+Return a copy of ``items`` with the item at ``src_index`` moved to ``dst_index``.
+
+Supports negative indices matching Python sequences.
+
+Raises:
+    IndexError: If ``src_index`` or ``dst_index`` is out of bounds.
+
+Example:
+    >>> move_item(["a", "b", "c", "d"], 0, 2)
+    ['b', 'c', 'a', 'd']
+
 ### `def partition(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'tuple[list[T], list[T]]'`
 
 Split ``items`` into ``(matching, non_matching)`` based on ``predicate``.
@@ -412,6 +425,14 @@ Example:
 ### `def pluck_field(records: 'Iterable[Mapping[str, Any]]', field: 'str', *, default: 'Any' = None, skip_missing: 'bool' = False) -> 'list[Any]'`
 
 Extract ``field`` from each mapping in ``records``.
+
+### `def rotate_list(items: 'Sequence[T]', steps: 'int' = 1) -> 'list[T]'`
+
+Return a copy of ``items`` rotated by ``steps`` (right if positive, left if negative).
+
+Example:
+    >>> rotate_list([1, 2, 3, 4], 1)
+    [4, 1, 2, 3]
 
 ### `def sliding_window(items: 'Iterable[T]', size: 'int') -> 'list[tuple[T, ...]]'`
 

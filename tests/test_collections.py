@@ -12,8 +12,10 @@ from codevault.collections import (
     group_by,
     index_where,
     most_common,
+    move_item,
     partition,
     pluck_field,
+    rotate_list,
     sliding_window,
     sort_by_keys,
     symmetric_diff,
@@ -136,3 +138,18 @@ def test_sort_by_keys() -> None:
         {"g": "b", "n": 1},
     ]
     assert sort_by_keys([], ["g"]) == []
+
+
+def test_rotate_list_and_move_item() -> None:
+    assert rotate_list([1, 2, 3, 4], 1) == [4, 1, 2, 3]
+    assert rotate_list([1, 2, 3, 4], -1) == [2, 3, 4, 1]
+    assert rotate_list([1, 2, 3], 3) == [1, 2, 3]
+    assert rotate_list([], 2) == []
+
+    assert move_item(["a", "b", "c", "d"], 0, 2) == ["b", "c", "a", "d"]
+    assert move_item(["a", "b", "c"], -1, 0) == ["c", "a", "b"]
+    assert move_item([1, 2, 3], 1, 1) == [1, 2, 3]
+    with pytest.raises(IndexError):
+        move_item([1, 2], 5, 0)
+    with pytest.raises(IndexError):
+        move_item([1, 2], 0, -5)

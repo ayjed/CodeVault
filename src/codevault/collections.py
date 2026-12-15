@@ -329,3 +329,44 @@ def sort_by_keys(
         field, reverse = (spec, False) if isinstance(spec, str) else spec
         result.sort(key=itemgetter(field), reverse=reverse)
     return result
+
+
+def rotate_list(items: Sequence[T], steps: int = 1) -> list[T]:
+    """Return a copy of ``items`` rotated by ``steps`` (right if positive, left if negative).
+
+    Example:
+        >>> rotate_list([1, 2, 3, 4], 1)
+        [4, 1, 2, 3]
+    """
+    n = len(items)
+    if n == 0:
+        return []
+    shift = steps % n
+    if shift == 0:
+        return list(items)
+    return [*items[-shift:], *items[:-shift]]
+
+
+def move_item(items: Sequence[T], src_index: int, dst_index: int) -> list[T]:
+    """Return a copy of ``items`` with the item at ``src_index`` moved to ``dst_index``.
+
+    Supports negative indices matching Python sequences.
+
+    Raises:
+        IndexError: If ``src_index`` or ``dst_index`` is out of bounds.
+
+    Example:
+        >>> move_item(["a", "b", "c", "d"], 0, 2)
+        ['b', 'c', 'a', 'd']
+    """
+    n = len(items)
+    if not (-n <= src_index < n):
+        raise IndexError(f"src_index {src_index} out of range for length {n}")
+    if not (-n <= dst_index < n):
+        raise IndexError(f"dst_index {dst_index} out of range for length {n}")
+    src = src_index % n
+    dst = dst_index % n
+    result = list(items)
+    item = result.pop(src)
+    result.insert(dst, item)
+    return result
