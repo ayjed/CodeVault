@@ -63,6 +63,7 @@ from codevault.devtools import (
 )
 from codevault.dicts import (
     deep_delete,
+    deep_diff,
     deep_get,
     deep_merge,
     deep_set,
@@ -293,6 +294,7 @@ __all__ = [
     "dedent_strip",
     "deduplicate_iter",
     "deep_delete",
+    "deep_diff",
     "deep_get",
     "deep_merge",
     "deep_set",

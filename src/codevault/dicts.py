@@ -282,3 +282,42 @@ def filter_dict(
         {'b': 10, 'c': 3}
     """
     return {k: v for k, v in mapping.items() if predicate(k, v)}
+
+
+def deep_diff(
+    before: Mapping[str, Any],
+    after: Mapping[str, Any],
+    *,
+    sep: str = ".",
+) -> dict[str, Any]:
+    """Recursively diff two nested mappings into ``added``, ``removed``, and ``changed`` paths.
+
+    Example:
+        >>> deep_diff({"a": {"x": 1}}, {"a": {"x": 2, "y": 3}})
+        {'added': {'a.y': 3}, 'removed': {}, 'changed': {'a.x': (1, 2)}}
+    """
+    if not sep:
+        raise ValueError("sep must not be empty")
+    added: dict[str, Any] = {}
+    removed: dict[str, Any] = {}
+    changed: dict[str, tuple[Any, Any]] = {}
+
+    def _walk(left: Mapping[str, Any], right: Mapping[str, Any], prefix: str) -> None:
+        left_keys = set(left.keys())
+        right_keys = set(right.keys())
+        for k in sorted(right_keys - left_keys):
+            path = f"{prefix}{sep}{k}" if prefix else k
+            added[path] = deepcopy(right[k])
+        for k in sorted(left_keys - right_keys):
+            path = f"{prefix}{sep}{k}" if prefix else k
+            removed[path] = deepcopy(left[k])
+        for k in sorted(left_keys & right_keys):
+            path = f"{prefix}{sep}{k}" if prefix else k
+            lv, rv = left[k], right[k]
+            if isinstance(lv, Mapping) and isinstance(rv, Mapping):
+                _walk(lv, rv, path)
+            elif lv != rv:
+                changed[path] = (deepcopy(lv), deepcopy(rv))
+
+    _walk(before, after, "")
+    return {"added": added, "removed": removed, "changed": changed}

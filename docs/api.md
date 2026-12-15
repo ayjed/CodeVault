@@ -537,6 +537,14 @@ Example:
     >>> deep_delete({"a": {"b": 1, "c": 2}}, "a.b")
     {'a': {'c': 2}}
 
+### `def deep_diff(before: 'Mapping[str, Any]', after: 'Mapping[str, Any]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Recursively diff two nested mappings into ``added``, ``removed``, and ``changed`` paths.
+
+Example:
+    >>> deep_diff({"a": {"x": 1}}, {"a": {"x": 2, "y": 3}})
+    {'added': {'a.y': 3}, 'removed': {}, 'changed': {'a.x': (1, 2)}}
+
 ### `def deep_get(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', default: 'Any' = None, *, sep: 'str' = '.') -> 'Any'`
 
 Retrieve a nested value from ``mapping`` via a delimited path or key sequence.

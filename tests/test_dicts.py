@@ -4,6 +4,7 @@ import pytest
 
 from codevault.dicts import (
     deep_delete,
+    deep_diff,
     deep_get,
     deep_merge,
     deep_set,
@@ -103,3 +104,20 @@ def test_map_keys_and_filter_dict() -> None:
         map_keys({"a": 1, "A": 2}, str.lower)
 
     assert filter_dict({"a": 1, "b": 10, "c": 3}, lambda k, v: v >= 3 and k != "c") == {"b": 10}
+
+
+def test_deep_diff() -> None:
+    before = {"a": {"x": 1, "keep": 0}, "old": True}
+    after = {"a": {"x": 2, "y": 3, "keep": 0}}
+    assert deep_diff(before, after) == {
+        "added": {"a.y": 3},
+        "removed": {"old": True},
+        "changed": {"a.x": (1, 2)},
+    }
+    assert deep_diff({"a": 1}, {"a": {"nested": 1}}) == {
+        "added": {},
+        "removed": {},
+        "changed": {"a": (1, {"nested": 1})},
+    }
+    with pytest.raises(ValueError, match="sep"):
+        deep_diff({}, {}, sep="")
