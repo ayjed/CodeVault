@@ -391,3 +391,13 @@ def is_loopback_ip(value: str) -> bool:
     """
     addr = _parse_ip(value)
     return addr is not None and addr.is_loopback
+
+
+def is_ascii(value: str) -> bool:
+    """Return ``True`` if all characters in ``value`` are ASCII (U+0000..U+007F)."""
+    return value.isascii()
+
+
+def is_printable_ascii(value: str) -> bool:
+    """Return ``True`` if all characters in ``value`` are printable ASCII (0x20..0x7E)."""
+    return value.isascii() and value.isprintable()

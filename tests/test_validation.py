@@ -4,6 +4,7 @@ import pytest
 
 from codevault.validation import (
     in_closed_range,
+    is_ascii,
     is_base64,
     is_cidr,
     is_cron_expr,
@@ -20,6 +21,7 @@ from codevault.validation import (
     is_mac_address,
     is_non_empty_str,
     is_port,
+    is_printable_ascii,
     is_private_ip,
     is_semver,
     is_slug,
@@ -203,3 +205,13 @@ def test_is_private_and_loopback_ip() -> None:
     assert is_loopback_ip("::1")
     assert not is_loopback_ip("10.0.0.1")
     assert not is_loopback_ip("invalid")
+
+
+def test_is_ascii_and_printable_ascii() -> None:
+    assert is_ascii("hello!\n")
+    assert is_ascii("")
+    assert not is_ascii("café")
+
+    assert is_printable_ascii("hello 123!")
+    assert not is_printable_ascii("hello\n")
+    assert not is_printable_ascii("café")
