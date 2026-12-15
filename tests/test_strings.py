@@ -64,6 +64,7 @@ from codevault.strings import (
     strip_non_ascii,
     strip_prefix_ci,
     strip_suffix_ci,
+    strip_suffixes,
     surround,
     template_render,
     title_words,
@@ -511,3 +512,8 @@ def test_indent_nonempty() -> None:
     assert indent_nonempty("a\n\nb", spaces=2) == "  a\n\n  b"
     with pytest.raises(ValueError, match="non-negative"):
         indent_nonempty("a", spaces=-1)
+
+
+def test_strip_suffixes() -> None:
+    assert strip_suffixes("archive.tar.gz", [".zip", ".tar.gz"]) == "archive"
+    assert strip_suffixes("readme.md", [".txt"]) == "readme.md"

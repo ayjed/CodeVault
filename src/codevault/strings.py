@@ -940,3 +940,11 @@ def indent_nonempty(text: str, spaces: int = 4) -> str:
         raise ValueError("spaces must be non-negative")
     pad = " " * spaces
     return "\n".join(f"{pad}{line}" if line.strip() else "" for line in text.splitlines())
+
+
+def strip_suffixes(text: str, suffixes: Iterable[str]) -> str:
+    """Strip the first matching suffix from ``suffixes`` off the end of ``text``."""
+    for suffix in suffixes:
+        if suffix and text.endswith(suffix):
+            return text[: -len(suffix)]
+    return text
