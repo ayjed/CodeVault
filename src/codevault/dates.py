@@ -512,3 +512,8 @@ def days_until(target: date, *, reference: date | None = None) -> int:
     """Return signed day count from ``reference`` (default today UTC) to ``target``."""
     ref = reference if reference is not None else utc_now().date()
     return (target - ref).days
+
+
+def is_same_year(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall in the same calendar year."""
+    return _to_date(a).year == _to_date(b).year

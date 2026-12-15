@@ -23,6 +23,7 @@ from codevault.dates import (
     is_leap_year,
     is_same_day,
     is_same_month,
+    is_same_year,
     is_weekday,
     is_weekend,
     iter_months,
@@ -296,3 +297,8 @@ def test_is_weekday_and_weekday_name() -> None:
 def test_days_until() -> None:
     assert days_until(date(2026, 12, 20), reference=date(2026, 12, 15)) == 5
     assert days_until(date(2026, 12, 10), reference=date(2026, 12, 15)) == -5
+
+
+def test_is_same_year() -> None:
+    assert is_same_year(date(2026, 1, 1), datetime(2026, 12, 31, 23, 59))
+    assert not is_same_year(date(2025, 12, 31), date(2026, 1, 1))
