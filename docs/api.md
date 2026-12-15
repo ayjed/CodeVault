@@ -1,0 +1,954 @@
+# CodeVault API Reference
+
+Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
+
+## Modules
+
+- [`codevault.collections`](#codevaultcollections): List and collection manipulation utilities.
+- [`codevault.dates`](#codevaultdates): Date, time, and duration helper utilities.
+- [`codevault.devtools`](#codevaultdevtools): Developer productivity, timing, configuration, and diagnostic utilities.
+- [`codevault.dicts`](#codevaultdicts): Dictionary inspection and transformation utilities.
+- [`codevault.encoding`](#codevaultencoding): Encoding, decoding, hashing, and escaping utilities.
+- [`codevault.formatting`](#codevaultformatting): Human-friendly display formatting utilities.
+- [`codevault.functional`](#codevaultfunctional): Functional programming and higher-order control-flow utilities.
+- [`codevault.iterators`](#codevaultiterators): Lazy iterator and stream processing utilities.
+- [`codevault.numbers`](#codevaultnumbers): Numeric and mathematical helper utilities.
+- [`codevault.paths`](#codevaultpaths): Filesystem and path manipulation utilities.
+- [`codevault.serialization`](#codevaultserialization): JSON and CSV serialization helpers.
+- [`codevault.strings`](#codevaultstrings): String and text manipulation utilities.
+- [`codevault.transforms`](#codevaulttransforms): Data transformation and normalization utilities.
+- [`codevault.urls`](#codevaulturls): URL construction, inspection, and query-parameter utilities.
+- [`codevault.validation`](#codevaultvalidation): Input and data validation utilities.
+
+## `codevault.collections`
+
+List and collection manipulation utilities.
+
+### `def chunk(items: 'Iterable[T]', size: 'int') -> 'list[list[T]]'`
+
+Split ``items`` into consecutive lists of up to ``size`` elements.
+
+Raises:
+    ValueError: If ``size <= 0``.
+
+Example:
+    >>> chunk([1, 2, 3, 4, 5], 2)
+    [[1, 2], [3, 4], [5]]
+
+### `def flatten(items: 'Iterable[Any]', *, depth: 'int | None' = None) -> 'list[Any]'`
+
+Flatten nested iterables up to ``depth`` levels (strings/bytes are treated as atoms).
+
+Args:
+    items: Nested iterable to flatten.
+    depth: Maximum depth to flatten. ``None`` flattens arbitrarily deep.
+
+Raises:
+    ValueError: If ``depth`` is negative.
+
+Example:
+    >>> flatten([1, [2, [3, 4]], 5])
+    [1, 2, 3, 4, 5]
+
+### `def group_by(items: 'Iterable[T]', key: 'Callable[[T], K]') -> 'dict[K, list[T]]'`
+
+Group elements of ``items`` into a dictionary keyed by ``key(item)``.
+
+Example:
+    >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
+    {'a': ['apple', 'apricot'], 'b': ['banana']}
+
+### `def partition(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'tuple[list[T], list[T]]'`
+
+Split ``items`` into ``(matching, non_matching)`` based on ``predicate``.
+
+Example:
+    >>> partition([1, 2, 3, 4], lambda x: x % 2 == 0)
+    ([2, 4], [1, 3])
+
+### `def sliding_window(items: 'Iterable[T]', size: 'int') -> 'list[tuple[T, ...]]'`
+
+Generate overlapping fixed-size tuples across ``items``.
+
+Raises:
+    ValueError: If ``size <= 0``.
+
+Example:
+    >>> sliding_window([1, 2, 3, 4], 3)
+    [(1, 2, 3), (2, 3, 4)]
+
+### `def unique_ordered(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
+
+Deduplicate ``items`` while preserving first-seen order.
+
+Example:
+    >>> unique_ordered(["a", "b", "a", "c", "b"])
+    ['a', 'b', 'c']
+
+## `codevault.dates`
+
+Date, time, and duration helper utilities.
+
+### `def add_business_days(start: 'date', days: 'int') -> 'date'`
+
+Add (or subtract if negative) ``days`` Monday-through-Friday business days to ``start``.
+
+Example:
+    >>> add_business_days(date(2026, 12, 18), 1)
+    datetime.date(2026, 12, 21)
+
+### `def date_range(start: 'date', end: 'date', *, step_days: 'int' = 1, inclusive: 'bool' = True) -> 'list[date]'`
+
+Generate a list of ``date`` objects from ``start`` to ``end``.
+
+Raises:
+    ValueError: If ``step_days == 0`` or direction mismatches ``start`` and ``end``.
+
+Example:
+    >>> date_range(date(2026, 1, 1), date(2026, 1, 3))
+    [datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), datetime.date(2026, 1, 3)]
+
+### `def format_duration(seconds: 'float', *, compact: 'bool' = True) -> 'str'`
+
+Format a duration in seconds into a human-readable string.
+
+Args:
+    seconds: Non-negative duration in seconds.
+    compact: Use compact labels (``1h 2m 3s``) vs verbose labels (``1 hour 2 minutes``).
+
+Raises:
+    ValueError: If ``seconds`` is negative.
+
+Example:
+    >>> format_duration(3665)
+    '1h 1m 5s'
+
+### `def humanize_timedelta(delta: 'timedelta') -> 'str'`
+
+Convert a ``timedelta`` into a relative phrase (e.g. ``'5 minutes ago'``).
+
+Positive deltas represent future intervals; negative deltas represent past intervals.
+
+Example:
+    >>> humanize_timedelta(timedelta(minutes=-5))
+    '5 minutes ago'
+
+### `def is_weekend(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` falls on Saturday or Sunday.
+
+Example:
+    >>> is_weekend(date(2026, 12, 19))
+    True
+
+### `def parse_iso_datetime(value: 'str', *, assume_utc: 'bool' = False) -> 'datetime'`
+
+Parse an ISO-8601 datetime string, including trailing ``Z`` UTC markers.
+
+Args:
+    value: ISO-8601 formatted datetime string.
+    assume_utc: Attach ``timezone.utc`` if the parsed datetime is naive.
+
+Raises:
+    ValueError: If ``value`` is not a valid ISO-8601 datetime string.
+
+Example:
+    >>> parse_iso_datetime("2026-03-01T12:30:00Z").tzinfo
+    datetime.timezone.utc
+
+### `def utc_now() -> 'datetime'`
+
+Return the current timezone-aware UTC ``datetime``.
+
+Example:
+    >>> dt = utc_now()
+    >>> dt.tzinfo is timezone.utc
+    True
+
+## `codevault.devtools`
+
+Developer productivity, timing, configuration, and diagnostic utilities.
+
+### `class RateLimiter(max_calls: 'int', period: 'float', *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
+
+Token-bucket rate limiter supporting deterministic clock injection.
+
+Args:
+    max_calls: Maximum calls allowed per ``period`` seconds.
+    period: Time window in seconds.
+    clock: Monotonic clock callable returning seconds.
+
+- **`allow(self) -> 'bool'`**: Record a call if capacity remains and return ``True``, else ``False``.
+- **`remaining(self) -> 'int'`**: Return remaining calls available in the current window.
+
+### `class Stopwatch(*, clock: 'Callable[[], float]' = <built-in function perf_counter>) -> 'None'`
+
+High-resolution stopwatch usable manually or as a context manager.
+
+Example:
+    >>> with Stopwatch() as sw:
+    ...     _ = sum(range(100))
+    >>> sw.elapsed >= 0
+    True
+
+- **property `elapsed`**: Return elapsed seconds (live if still running, final if stopped).
+- **`start(self) -> 'Stopwatch'`**: Start or restart the stopwatch.
+- **`stop(self) -> 'float'`**: Stop the stopwatch and return elapsed seconds.
+
+### `def deprecated(reason: 'str' = '', *, replacement: 'str | None' = None) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
+
+Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call.
+
+### `def get_env(name: 'str', default: 'Any' = None, *, cast: 'type[Any]' = <class 'str'>, required: 'bool' = False) -> 'Any'`
+
+Read an env var and cast it to ``str``, ``int``, ``float``, ``bool``, or ``list``.
+
+Raises:
+    KeyError: If ``required`` is ``True`` and ``name`` is missing or empty.
+    ValueError: If casting fails.
+
+### `def suppress_and_log(*exceptions: 'type[BaseException]', logger: 'logging.Logger | None' = None, message: 'str' = 'Suppressed exception') -> 'Iterator[list[BaseException]]'`
+
+Suppress matching exceptions while logging and capturing them into a returned list.
+
+### `def timed(reporter: 'Callable[[str, float], None] | None' = None) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
+
+Measure execution duration and pass ``(func_name, elapsed_sec)`` to ``reporter``.
+
+## `codevault.dicts`
+
+Dictionary inspection and transformation utilities.
+
+### `def deep_get(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', default: 'Any' = None, *, sep: 'str' = '.') -> 'Any'`
+
+Retrieve a nested value from ``mapping`` via a delimited path or key sequence.
+
+Example:
+    >>> deep_get({"a": {"b": {"c": 42}}}, "a.b.c")
+    42
+
+### `def deep_merge(*mappings: 'Mapping[str, Any]') -> 'dict[str, Any]'`
+
+Recursively merge multiple mappings from left to right without mutating inputs.
+
+Later mappings take precedence. Nested mappings are merged recursively;
+non-mapping values are deep-copied and overwritten.
+
+Example:
+    >>> deep_merge({"a": {"x": 1}}, {"a": {"y": 2}, "b": 3})
+    {'a': {'x': 1, 'y': 2}, 'b': 3}
+
+### `def deep_set(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', value: 'Any', *, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Return a deep copy of ``mapping`` with ``value`` set at ``path``.
+
+Intermediate dictionaries are created as needed. Existing non-mapping values
+along the path are replaced with dictionaries.
+
+Example:
+    >>> deep_set({"a": {"b": 1}}, "a.c", 2)
+    {'a': {'b': 1, 'c': 2}}
+
+### `def flatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.', prefix: 'str' = '') -> 'dict[str, Any]'`
+
+Flatten a nested mapping into a single-level dict with delimited keys.
+
+Empty nested mappings are preserved as ``{}`` under their prefix key.
+
+Example:
+    >>> flatten_dict({"user": {"name": "Ada", "age": 30}})
+    {'user.name': 'Ada', 'user.age': 30}
+
+### `def invert_dict(mapping: 'Mapping[K, VHash]', *, allow_overwrite: 'bool' = False) -> 'dict[VHash, K]'`
+
+Invert keys and values of ``mapping``.
+
+Raises:
+    ValueError: If duplicate values exist and ``allow_overwrite`` is ``False``.
+
+Example:
+    >>> invert_dict({"a": 1, "b": 2})
+    {1: 'a', 2: 'b'}
+
+### `def omit(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Return a new dict excluding the specified ``keys``.
+
+Example:
+    >>> omit({"a": 1, "b": 2, "c": 3}, ["b"])
+    {'a': 1, 'c': 3}
+
+### `def pick(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Return a new dict containing only the specified ``keys`` present in ``mapping``.
+
+Example:
+    >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
+    {'a': 1, 'c': 3}
+
+### `def unflatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Reconstruct a nested dictionary from a flattened key-value mapping.
+
+Raises:
+    ValueError: If ``sep`` is empty or conflicting nested/scalar paths collide.
+
+Example:
+    >>> unflatten_dict({"user.name": "Ada", "user.age": 30})
+    {'user': {'name': 'Ada', 'age': 30}}
+
+## `codevault.encoding`
+
+Encoding, decoding, hashing, and escaping utilities.
+
+### `def b64_decode(token: 'str | bytes', *, urlsafe: 'bool' = False, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
+
+Decode Base64 data into a UTF-8 string or raw ``bytes``.
+
+Example:
+    >>> b64_decode("aGVsbG8=")
+    'hello'
+
+### `def b64_encode(data: 'str | bytes', *, urlsafe: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str'`
+
+Encode string or bytes to Base64 ASCII text.
+
+Example:
+    >>> b64_encode("hello")
+    'aGVsbG8='
+
+### `def constant_time_compare(a: 'str | bytes', b: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'bool'`
+
+Compare two secrets in constant time to mitigate timing attacks.
+
+### `def hex_decode(hex_str: 'str', *, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
+
+Decode a hexadecimal string into ``str`` or ``bytes``.
+
+### `def hex_encode(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Encode string or bytes into lowercase hexadecimal characters.
+
+### `def hmac_sign(key: 'str | bytes', message: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Compute a lowercase hexadecimal HMAC-SHA256 signature.
+
+### `def html_escape(text: 'str', *, quote: 'bool' = True) -> 'str'`
+
+Escape HTML special characters (``&``, ``<``, ``>``, quotes).
+
+### `def html_unescape(text: 'str') -> 'str'`
+
+Unescape HTML character references back into Unicode text.
+
+### `def sha256_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Compute the lowercase hexadecimal SHA-256 digest of ``data``.
+
+## `codevault.formatting`
+
+Human-friendly display formatting utilities.
+
+### `def format_bytes(size: 'int', *, binary: 'bool' = False, decimals: 'int' = 2) -> 'str'`
+
+Format a byte count into human-readable units (SI ``KB/MB`` or IEC ``KiB/MiB``).
+
+Raises:
+    ValueError: If ``size < 0`` or ``decimals < 0``.
+
+Example:
+    >>> format_bytes(1536, binary=True)
+    '1.50 KiB'
+
+### `def format_currency(amount: 'float', *, symbol: 'str' = '$', decimals: 'int' = 2, thousands_sep: 'str' = ',') -> 'str'`
+
+Format a numeric monetary amount with sign before currency symbol.
+
+Example:
+    >>> format_currency(-1234.5)
+    '-$1,234.50'
+
+### `def format_number(value: 'int | float', *, decimals: 'int | None' = None, thousands_sep: 'str' = ',') -> 'str'`
+
+Format a number with a custom thousands separator and optional decimal places.
+
+Example:
+    >>> format_number(1234567.891, decimals=2)
+    '1,234,567.89'
+
+### `def format_table(rows: 'Iterable[Sequence[Any]]', *, headers: 'Sequence[str] | None' = None, markdown: 'bool' = False) -> 'str'`
+
+Render tabular data as a clean aligned text or Markdown table.
+
+Example:
+    >>> print(format_table([["Ada", 36]], headers=["Name", "Age"], markdown=True))
+    | Name | Age |
+    | ---- | --- |
+    | Ada  | 36  |
+
+### `def indent_lines(text: 'str', prefix: 'str' = '    ', *, skip_empty: 'bool' = True) -> 'str'`
+
+Indent lines of ``text`` with ``prefix``.
+
+Example:
+    >>> indent_lines("a\n\nb", prefix="> ")
+    '> a\n\n> b'
+
+### `def pluralize(count: 'int', singular: 'str', plural: 'str | None' = None, *, include_count: 'bool' = True) -> 'str'`
+
+Return singular or plural word form based on ``count``.
+
+Example:
+    >>> pluralize(3, "item")
+    '3 items'
+    >>> pluralize(1, "child", "children")
+    '1 child'
+
+## `codevault.functional`
+
+Functional programming and higher-order control-flow utilities.
+
+### `def compose(*functions: 'Callable[[Any], Any]') -> 'Callable[[Any], Any]'`
+
+Compose ``functions`` from right to left: ``compose(f, g)(x) == f(g(x))``.
+
+Example:
+    >>> compose(str.upper, str.strip)("  hello ")
+    'HELLO'
+
+### `def identity(value: 'T') -> 'T'`
+
+Return ``value`` unchanged.
+
+### `def memoize(maxsize: 'int | None' = 128) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
+
+Typed LRU memoization decorator wrapping ``functools.lru_cache``.
+
+Example:
+    >>> @memoize(maxsize=64)
+    ... def fib(n: int) -> int:
+    ...     return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+### `def once(func: 'Callable[P, R]') -> 'Callable[P, R]'`
+
+Ensure ``func`` runs at most once, caching and returning its first result.
+
+### `def pipe(value: 'Any', *functions: 'Callable[[Any], Any]') -> 'Any'`
+
+Pass ``value`` sequentially through ``functions`` from left to right.
+
+Example:
+    >>> pipe("  hello ", str.strip, str.upper)
+    'HELLO'
+
+### `def retry(*, max_attempts: 'int' = 3, delay: 'float' = 0.1, backoff: 'float' = 2.0, jitter: 'float' = 0.0, exceptions: 'type[BaseException] | tuple[type[BaseException], ...]' = <class 'Exception'>, sleep_fn: 'Callable[[float], None]' = <built-in function sleep>) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
+
+Retry a callable on specified exceptions with exponential backoff and optional jitter.
+
+Raises:
+    ValueError: If ``max_attempts < 1``, ``delay < 0``, ``backoff < 1``, or ``jitter < 0``.
+
+### `def tap(value: 'T', side_effect: 'Callable[[T], Any]') -> 'T'`
+
+Invoke ``side_effect(value)`` and return ``value`` for fluent pipelines.
+
+## `codevault.iterators`
+
+Lazy iterator and stream processing utilities.
+
+### `def batched(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[tuple[T, ...]]'`
+
+Yield successive ``n``-sized tuples from ``iterable`` (Python 3.10+ compatible).
+
+Raises:
+    ValueError: If ``n < 1``.
+
+Example:
+    >>> list(batched(range(5), 2))
+    [(0, 1), (2, 3), (4,)]
+
+### `def consume(iterable: 'Iterable[T]', n: 'int | None' = None) -> 'None'`
+
+Advance ``iterable`` by ``n`` items, or exhaust it completely if ``n is None``.
+
+### `def first(iterable: 'Iterable[T]', *, predicate: 'Callable[[T], bool] | None' = None, default: 'T | None' = None) -> 'T | None'`
+
+Return the first element of ``iterable`` matching ``predicate``, or ``default``.
+
+### `def interleave(*iterables: 'Iterable[T]') -> 'Iterator[T]'`
+
+Yield elements from ``iterables`` in round-robin order until all are exhausted.
+
+Example:
+    >>> list(interleave([1, 2, 3], [10, 20]))
+    [1, 10, 2, 20, 3]
+
+### `class peekable(iterable: 'Iterable[T]') -> 'None'`
+
+Iterator wrapper allowing single-step or multi-step lookahead without advancing.
+
+Example:
+    >>> it = peekable([1, 2, 3])
+    >>> it.peek()
+    1
+    >>> list(it)
+    [1, 2, 3]
+
+- **`peek(self, default: 'object' = <object object at 0x000002CF18D607C0>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
+
+### `def take(iterable: 'Iterable[T]', n: 'int') -> 'list[T]'`
+
+Return the first ``n`` items from ``iterable`` as a list.
+
+Raises:
+    ValueError: If ``n < 0``.
+
+## `codevault.numbers`
+
+Numeric and mathematical helper utilities.
+
+### `def clamp(value: 'TNum', min_value: 'TNum', max_value: 'TNum') -> 'TNum'`
+
+Clamp ``value`` to the inclusive interval ``[min_value, max_value]``.
+
+Raises:
+    ValueError: If ``min_value > max_value``.
+
+Example:
+    >>> clamp(15, 0, 10)
+    10
+
+### `def is_prime(n: 'int') -> 'bool'`
+
+Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
+
+Example:
+    >>> is_prime(17)
+    True
+
+### `def lerp(start: 'float', end: 'float', t: 'float', *, clamp_t: 'bool' = False) -> 'float'`
+
+Linearly interpolate between ``start`` and ``end`` at factor ``t``.
+
+Example:
+    >>> lerp(10.0, 20.0, 0.25)
+    12.5
+
+### `def moving_average(values: 'Sequence[float]', window: 'int') -> 'list[float]'`
+
+Compute the simple moving average over ``values`` with window size ``window``.
+
+Raises:
+    ValueError: If ``window <= 0`` or ``window > len(values)`` (when ``values`` is non-empty).
+
+Example:
+    >>> moving_average([1, 2, 3, 4, 5], 3)
+    [2.0, 3.0, 4.0]
+
+### `def percentage(part: 'float', whole: 'float', *, decimals: 'int' = 2, default: 'float' = 0.0) -> 'float'`
+
+Calculate ``(part / whole) * 100`` rounded to ``decimals`` places.
+
+Returns ``default`` when ``whole`` is zero.
+
+Example:
+    >>> percentage(3, 8)
+    37.5
+
+### `def percentile(values: 'Sequence[float]', q: 'float') -> 'float'`
+
+Compute the ``q``-th percentile (0 <= q <= 100) using linear interpolation.
+
+Raises:
+    ValueError: If ``values`` is empty or ``q`` is outside ``[0, 100]``.
+
+Example:
+    >>> percentile([10, 20, 30, 40], 50)
+    25.0
+
+### `def round_half_up(value: 'int | float | Decimal', decimals: 'int' = 0) -> 'Decimal'`
+
+Round a number using standard half-up rounding via ``Decimal``.
+
+Args:
+    value: Numeric value to round.
+    decimals: Number of decimal places (can be negative for tens, hundreds, etc.).
+
+Example:
+    >>> round_half_up(2.345, 2)
+    Decimal('2.35')
+
+### `def safe_divide(numerator: 'float', denominator: 'float', *, default: 'float' = 0.0) -> 'float'`
+
+Divide ``numerator`` by ``denominator``, returning ``default`` if denominator is zero.
+
+Example:
+    >>> safe_divide(10, 0, default=-1.0)
+    -1.0
+
+## `codevault.paths`
+
+Filesystem and path manipulation utilities.
+
+### `def atomic_write_bytes(path: 'str | Path', data: 'bytes') -> 'Path'`
+
+Write ``data`` atomically via a same-directory temp file and ``os.replace``.
+
+### `def atomic_write_text(path: 'str | Path', text: 'str', *, encoding: 'str' = 'utf-8') -> 'Path'`
+
+Write ``text`` atomically to ``path`` using UTF-8 (or specified encoding).
+
+### `def ensure_dir(path: 'str | Path') -> 'Path'`
+
+Create directory ``path`` and any missing parents idempotently, returning a ``Path``.
+
+### `def file_sha256(path: 'str | Path', *, chunk_size: 'int' = 65536) -> 'str'`
+
+Compute the hexadecimal SHA-256 digest of a file using streaming reads.
+
+### `def find_files(root: 'str | Path', *, pattern: 'str' = '*', extensions: 'Iterable[str] | None' = None, recursive: 'bool' = True) -> 'list[Path]'`
+
+Find files under ``root`` matching ``pattern`` and optional ``extensions`` sorted by path.
+
+Args:
+    root: Directory to search.
+    pattern: Glob pattern (e.g. ``"*"``, ``"test_*.py"``).
+    extensions: Optional case-insensitive extensions (with or without leading dot).
+    recursive: Whether to search subdirectories recursively.
+
+### `def safe_join(base_dir: 'str | Path', *parts: 'str | Path') -> 'Path'`
+
+Join ``parts`` onto ``base_dir`` and ensure the resolved path stays inside ``base_dir``.
+
+Raises:
+    ValueError: If any component attempts path traversal outside ``base_dir``.
+
+Example:
+    >>> safe_join("/var/data", "uploads", "report.csv").name
+    'report.csv'
+
+### `def sanitize_filename(filename: 'str', *, replacement: 'str' = '_', max_length: 'int' = 255) -> 'str'`
+
+Sanitize a filename by replacing unsafe characters and avoiding Windows reserved names.
+
+Raises:
+    ValueError: If ``max_length <= 0``.
+
+## `codevault.serialization`
+
+JSON and CSV serialization helpers.
+
+### `def csv_to_dicts(text: 'str', *, delimiter: 'str' = ',', strip_whitespace: 'bool' = False) -> 'list[dict[str, str]]'`
+
+Parse CSV text with a header row into a list of dictionaries.
+
+Example:
+    >>> csv_to_dicts("name,age\nAda,36\n")
+    [{'name': 'Ada', 'age': '36'}]
+
+### `def dicts_to_csv(rows: 'Sequence[Mapping[str, Any]]', *, fieldnames: 'Sequence[str] | None' = None, delimiter: 'str' = ',', lineterminator: 'str' = '\n') -> 'str'`
+
+Serialize a sequence of mappings into a CSV string.
+
+If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
+
+### `def pretty_json(data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True) -> 'str'`
+
+Serialize ``data`` to formatted JSON (supports ``datetime``, ``Path``, ``UUID``, etc.).
+
+Example:
+    >>> pretty_json({"b": 1, "a": 2}, indent=2)
+    '{\n  "a": 2,\n  "b": 1\n}'
+
+### `def read_csv(path: 'str | Path', *, delimiter: 'str' = ',', strip_whitespace: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[dict[str, str]]'`
+
+Read a CSV file from ``path`` into a list of dictionaries.
+
+### `def read_json(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Any'`
+
+Read and parse a JSON file from ``path``.
+
+### `def safe_json_loads(raw: 'str', *, default: 'Any' = None, expected_type: 'type[Any] | tuple[type[Any], ...] | None' = None) -> 'Any'`
+
+Parse JSON safely, returning ``default`` on decode or type mismatch errors.
+
+Example:
+    >>> safe_json_loads('{"ok": true}', expected_type=dict)
+    {'ok': True}
+    >>> safe_json_loads("not json", default={})
+    {}
+
+### `def write_csv(path: 'str | Path', rows: 'Sequence[Mapping[str, Any]]', *, fieldnames: 'Sequence[str] | None' = None, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Path'`
+
+Atomically write ``rows`` to ``path`` as a CSV file.
+
+### `def write_json(path: 'str | Path', data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
+
+Atomically write ``data`` as pretty JSON to ``path``.
+
+## `codevault.strings`
+
+String and text manipulation utilities.
+
+### `def dedent_strip(text: 'str') -> 'str'`
+
+Remove common leading indentation and strip outer whitespace/blank lines.
+
+Example:
+    >>> dedent_strip("""
+    ...     line one
+    ...     line two
+    ... """)
+    'line one\nline two'
+
+### `def mask_sensitive(text: 'str', *, visible_start: 'int' = 2, visible_end: 'int' = 2, mask_char: 'str' = '*') -> 'str'`
+
+Mask sensitive characters while optionally keeping prefix/suffix characters visible.
+
+If ``len(text) <= visible_start + visible_end``, all characters are masked to avoid
+leaking the entire secret.
+
+Raises:
+    ValueError: If ``visible_start`` or ``visible_end`` is negative, or
+        ``len(mask_char) != 1``.
+
+Example:
+    >>> mask_sensitive("sk-1234567890", visible_start=3, visible_end=4)
+    'sk-******7890'
+
+### `def slugify(text: 'str', *, separator: 'str' = '-', lowercase: 'bool' = True, max_length: 'int | None' = None) -> 'str'`
+
+Convert text into a URL-friendly slug.
+
+Normalizes Unicode characters to ASCII equivalents, replaces runs of
+non-alphanumeric characters with ``separator``, and strips leading or
+trailing separators.
+
+Args:
+    text: Input string to slugify.
+    separator: Word separator character or string. Defaults to ``"-"``.
+    lowercase: Whether to lowercase the output. Defaults to ``True``.
+    max_length: Optional maximum length of the resulting slug. Must be >= 0.
+
+Returns:
+    A clean slug string.
+
+Raises:
+    ValueError: If ``separator`` is empty or ``max_length`` is negative.
+
+Example:
+    >>> slugify("Hello, Café World! 2026")
+    'hello-cafe-world-2026'
+
+### `def strip_ansi(text: 'str') -> 'str'`
+
+Remove ANSI escape sequences (colors, cursor codes) from ``text``.
+
+Example:
+    >>> strip_ansi("\x1b[31mError\x1b[0m")
+    'Error'
+
+### `def to_camel_case(text: 'str', *, pascal: 'bool' = False) -> 'str'`
+
+Convert a string to camelCase or PascalCase.
+
+Args:
+    text: Input string.
+    pascal: If ``True``, capitalize the first word as well (PascalCase).
+
+Example:
+    >>> to_camel_case("hello_world_api")
+    'helloWorldApi'
+    >>> to_camel_case("hello_world_api", pascal=True)
+    'HelloWorldApi'
+
+### `def to_kebab_case(text: 'str') -> 'str'`
+
+Convert a string to kebab-case.
+
+Example:
+    >>> to_kebab_case("userProfileID")
+    'user-profile-id'
+
+### `def to_snake_case(text: 'str') -> 'str'`
+
+Convert a string from camelCase, PascalCase, kebab-case, or prose to snake_case.
+
+Example:
+    >>> to_snake_case("HTTPResponseCode")
+    'http_response_code'
+
+### `def truncate(text: 'str', max_length: 'int', *, suffix: 'str' = '...', preserve_words: 'bool' = False) -> 'str'`
+
+Truncate ``text`` to at most ``max_length`` characters.
+
+Args:
+    text: String to truncate.
+    max_length: Maximum allowed length including ``suffix``.
+    suffix: Ellipsis or trailing marker appended when truncated.
+    preserve_words: Avoid cutting in the middle of a word when possible.
+
+Returns:
+    The original text if it fits, otherwise a truncated string ending with ``suffix``.
+
+Raises:
+    ValueError: If ``max_length`` is negative or smaller than ``len(suffix)`` when
+        truncation is required.
+
+Example:
+    >>> truncate("The quick brown fox", 12, preserve_words=True)
+    'The quick...'
+
+## `codevault.transforms`
+
+Data transformation and normalization utilities.
+
+### `class DictDiff(added: 'dict[str, Any]', removed: 'dict[str, Any]', changed: 'dict[str, tuple[Any, Any]]') -> None`
+
+Structured difference between two mappings.
+
+
+### `def coerce_bool(value: 'object', *, default: 'bool | None' = None) -> 'bool'`
+
+Strictly parse common boolean representations (bool, int 0/1, yes/no, true/false, on/off).
+
+Raises:
+    ValueError: If ``value`` cannot be interpreted as a boolean and ``default is None``.
+
+### `def diff_dicts(before: 'Mapping[str, Any]', after: 'Mapping[str, Any]') -> 'DictDiff'`
+
+Compute added, removed, and changed keys between ``before`` and ``after``.
+
+### `def map_values(mapping: 'Mapping[K, V]', transform: 'Callable[[V], Any]') -> 'dict[K, Any]'`
+
+Return a new dict with ``transform`` applied to every value in ``mapping``.
+
+### `def normalize_whitespace(text: 'str') -> 'str'`
+
+Trim outer whitespace and collapse internal runs of whitespace to a single space.
+
+### `def pivot_records(records: 'Iterable[Mapping[str, Any]]', *, index_key: 'str', column_key: 'str', value_key: 'str', aggregator: 'Callable[[list[Any]], Any] | None' = None) -> 'dict[Any, dict[Any, Any]]'`
+
+Pivot tabular records into ``{row_key: {col_key: value}}``.
+
+When multiple records share ``(row_key, col_key)``, ``aggregator`` combines
+the collected values (defaulting to keeping the last value).
+
+### `def records_to_index(records: 'Iterable[Mapping[str, Any]]', key_field: 'str', *, allow_overwrite: 'bool' = False) -> 'dict[Any, dict[str, Any]]'`
+
+Index a sequence of record mappings by ``key_field``.
+
+Raises:
+    KeyError: If a record is missing ``key_field``.
+    ValueError: If duplicate key values exist and ``allow_overwrite`` is ``False``.
+
+Example:
+    >>> records_to_index([{"id": 1, "name": "Ada"}], "id")
+    {1: {'id': 1, 'name': 'Ada'}}
+
+### `def rename_keys(mapping: 'Mapping[str, V]', key_map: 'Mapping[str, str]') -> 'dict[str, V]'`
+
+Return a copy of ``mapping`` with keys renamed according to ``key_map``.
+
+Raises:
+    ValueError: If renaming creates a collision with an existing key.
+
+### `def select_fields(records: 'Sequence[Mapping[str, Any]]', fields: 'Iterable[str]') -> 'list[dict[str, Any]]'`
+
+Project each mapping in ``records`` to only the specified ``fields``.
+
+## `codevault.urls`
+
+URL construction, inspection, and query-parameter utilities.
+
+### `def build_url(base_url: 'str', *path_segments: 'str', params: 'Mapping[str, Any] | None' = None, fragment: 'str | None' = None) -> 'str'`
+
+Construct a full URL from ``base_url``, optional path segments, and query parameters.
+
+Parameters with ``None`` values are omitted; sequence values are expanded via ``doseq=True``.
+
+Example:
+    >>> build_url("https://api.example.com/v1/", "/items", params={"page": 2, "tag": "a"})
+    'https://api.example.com/v1/items?page=2&tag=a'
+
+### `def extract_domain(url: 'str', *, strip_www: 'bool' = False) -> 'str'`
+
+Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``.
+
+### `def join_url_paths(*segments: 'str') -> 'str'`
+
+Join URL path segments without creating duplicate or missing slashes.
+
+Example:
+    >>> join_url_paths("/api/", "/v1/", "users/42/")
+    '/api/v1/users/42/'
+
+### `def parse_query_params(url_or_query: 'str', *, multi: 'bool' = False) -> 'dict[str, str] | dict[str, list[str]]'`
+
+Parse query parameters from a full URL or raw query string.
+
+Args:
+    url_or_query: Full URL (e.g. ``https://x.com?a=1``) or query string (``a=1&b=2``).
+    multi: If ``True``, return ``dict[str, list[str]]``; otherwise return last value per key.
+
+### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
+
+Remove specified query parameters (or all query parameters if ``keys is None``).
+
+### `def update_query_params(url: 'str', updates: 'Mapping[str, Any]', *, remove: 'Iterable[str]' = ()) -> 'str'`
+
+Return ``url`` with query parameters updated, added, or removed.
+
+Keys mapped to ``None`` in ``updates`` or listed in ``remove`` are deleted.
+
+## `codevault.validation`
+
+Input and data validation utilities.
+
+### `def is_email(value: 'str') -> 'bool'`
+
+Validate whether ``value`` looks like a well-formed email address.
+
+Example:
+    >>> is_email("ada@example.com")
+    True
+
+### `def is_ipv4(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid IPv4 address.
+
+### `def is_ipv6(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid IPv6 address.
+
+### `def is_json(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` parses cleanly as JSON.
+
+### `def is_non_empty_str(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
+
+### `def is_url(value: 'str', *, schemes: 'Iterable[str]' = ('http', 'https')) -> 'bool'`
+
+Validate whether ``value`` is a well-formed URL with an allowed scheme and host.
+
+Example:
+    >>> is_url("https://github.com/ayjed/CodeVault")
+    True
+
+### `def is_uuid(value: 'str', *, version: 'int | None' = None) -> 'bool'`
+
+Validate whether ``value`` is a valid UUID string, optionally checking version.
+
+Example:
+    >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
+    True
+
+### `def require(value: 'T | None', message: 'str' = 'Value must not be None') -> 'T'`
+
+Ensure ``value`` is not ``None``, raising ``ValueError`` otherwise.
+
+Example:
+    >>> require("token", "API token is required")
+    'token'
