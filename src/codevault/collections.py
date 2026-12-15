@@ -899,3 +899,8 @@ def last_where(
 def is_strict_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
     """Return ``True`` if unique elements of ``subset`` form a strict subset of ``superset``."""
     return set(subset) < set(superset)
+
+
+def is_superset_list(superset: Iterable[K], subset: Iterable[K]) -> bool:
+    """Return ``True`` if ``superset`` contains every unique element of ``subset``."""
+    return set(superset).issuperset(subset)

@@ -45,6 +45,7 @@ from codevault.collections import (
     is_sorted,
     is_strict_subset_list,
     is_subset_list,
+    is_superset_list,
     last_index_of,
     last_or_default,
     last_where,
@@ -500,3 +501,8 @@ def test_last_where() -> None:
 def test_is_strict_subset_list() -> None:
     assert is_strict_subset_list([1, 2], [1, 2, 3])
     assert not is_strict_subset_list([1, 2], [1, 2])
+
+
+def test_is_superset_list() -> None:
+    assert is_superset_list([1, 2, 3], [2, 3])
+    assert not is_superset_list([1, 2], [2, 3])
