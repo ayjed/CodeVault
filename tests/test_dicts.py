@@ -39,6 +39,7 @@ from codevault.dicts import (
     swap_dict_keys,
     unflatten_dict,
     update_if_present,
+    values_sorted_by_key,
 )
 
 
@@ -279,3 +280,8 @@ def test_has_any_key() -> None:
 def test_merge_all_shallow() -> None:
     assert merge_all_shallow([{"a": 1, "b": 2}, {"b": 3, "c": 4}]) == {"a": 1, "b": 3, "c": 4}
     assert merge_all_shallow([]) == {}
+
+
+def test_values_sorted_by_key() -> None:
+    assert values_sorted_by_key({"b": 2, "a": 1, "c": 3}) == [1, 2, 3]
+    assert values_sorted_by_key({"b": 2, "a": 1}, reverse=True) == [2, 1]

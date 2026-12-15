@@ -196,6 +196,7 @@ from codevault.dicts import (
     swap_dict_keys,
     unflatten_dict,
     update_if_present,
+    values_sorted_by_key,
 )
 from codevault.encoding import (
     b64_decode,
@@ -1107,6 +1108,7 @@ __all__ = [
     "url_encode",
     "utc_now",
     "validate_keys",
+    "values_sorted_by_key",
     "variance",
     "verify_hmac_signature",
     "warn_once",

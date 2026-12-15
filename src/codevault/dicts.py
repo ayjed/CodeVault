@@ -586,3 +586,8 @@ def merge_all_shallow(mappings: Iterable[Mapping[K, V]]) -> dict[K, V]:
     for mapping in mappings:
         out.update(mapping)
     return out
+
+
+def values_sorted_by_key(mapping: Mapping[Any, V], *, reverse: bool = False) -> list[V]:
+    """Return values from ``mapping`` ordered by their keys."""
+    return [mapping[k] for k in sorted(mapping.keys(), reverse=reverse)]
