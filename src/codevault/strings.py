@@ -832,3 +832,13 @@ def repeat_str(text: str, times: int, *, sep: str = "") -> str:
 def is_single_line(text: str) -> bool:
     """Return ``True`` if ``text`` contains no line breaks (``\n`` or ``\r``)."""
     return "\n" not in text and "\r" not in text
+
+
+def count_uppercase(text: str) -> int:
+    """Count uppercase characters in ``text``."""
+    return sum(1 for ch in text if ch.isupper())
+
+
+def count_lowercase(text: str) -> int:
+    """Count lowercase characters in ``text``."""
+    return sum(1 for ch in text if ch.islower())

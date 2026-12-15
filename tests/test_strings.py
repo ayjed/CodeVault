@@ -9,7 +9,9 @@ from codevault.strings import (
     common_prefix,
     common_suffix,
     count_consonants,
+    count_lowercase,
     count_substring,
+    count_uppercase,
     count_vowels,
     dedent_strip,
     diff_text,
@@ -422,3 +424,8 @@ def test_is_single_line() -> None:
     assert is_single_line("hello world")
     assert not is_single_line("a\nb")
     assert not is_single_line("a\rb")
+
+
+def test_count_case_chars() -> None:
+    assert count_uppercase("CodeVault123") == 2
+    assert count_lowercase("CodeVault123") == 7
