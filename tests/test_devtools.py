@@ -17,6 +17,7 @@ from codevault.devtools import (
     Stopwatch,
     capture_output,
     deprecated,
+    env_bool_or_none,
     env_flag,
     env_float,
     env_int,
@@ -406,3 +407,10 @@ def test_env_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
     assert env_or_none("CV_OPT") is None
     monkeypatch.delenv("CV_OPT", raising=False)
     assert env_or_none("CV_OPT") is None
+
+
+def test_env_bool_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CV_OPT_BOOL", raising=False)
+    assert env_bool_or_none("CV_OPT_BOOL") is None
+    monkeypatch.setenv("CV_OPT_BOOL", "true")
+    assert env_bool_or_none("CV_OPT_BOOL") is True

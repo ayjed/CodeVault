@@ -580,3 +580,10 @@ def env_or_none(name: str) -> str | None:
     if raw is None or not raw.strip():
         return None
     return raw.strip()
+
+
+def env_bool_or_none(name: str) -> bool | None:
+    """Parse boolean environment variable ``name``, returning ``None`` if unset."""
+    if name not in os.environ:
+        return None
+    return env_flag(name)
