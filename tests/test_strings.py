@@ -43,6 +43,7 @@ from codevault.strings import (
     mask_sensitive,
     normalize_newlines,
     pad_center,
+    pad_left,
     remove_affixes,
     remove_digits,
     repeat_str,
@@ -523,3 +524,9 @@ def test_strip_suffixes() -> None:
 def test_strip_prefixes() -> None:
     assert strip_prefixes("https://example.com", ["http://", "https://"]) == "example.com"
     assert strip_prefixes("example.com", ["https://"]) == "example.com"
+
+
+def test_pad_left() -> None:
+    assert pad_left("42", 5, fillchar="0") == "00042"
+    with pytest.raises(ValueError, match="single character"):
+        pad_left("42", 5, fillchar="00")

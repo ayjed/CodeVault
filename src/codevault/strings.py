@@ -956,3 +956,14 @@ def strip_prefixes(text: str, prefixes: Iterable[str]) -> str:
         if prefix and text.startswith(prefix):
             return text[len(prefix) :]
     return text
+
+
+def pad_left(text: str, width: int, *, fillchar: str = " ") -> str:
+    """Right-align ``text`` within ``width`` characters using ``fillchar``.
+
+    Raises:
+        ValueError: If ``len(fillchar) != 1``.
+    """
+    if len(fillchar) != 1:
+        raise ValueError("fillchar must be a single character")
+    return text.rjust(width, fillchar)
