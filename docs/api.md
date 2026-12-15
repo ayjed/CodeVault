@@ -1255,6 +1255,10 @@ Example:
     ... """)
     'line one\nline two'
 
+### `def ensure_trailing_newline(text: 'str', *, newline: 'str' = '\n') -> 'str'`
+
+Ensure non-empty ``text`` ends with ``newline`` without duplicating it.
+
 ### `def extract_emails(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
 Extract email-like tokens from ``text``, preserving first-seen order.
@@ -1291,6 +1295,10 @@ Raises:
 Example:
     >>> mask_sensitive("sk-1234567890", visible_start=3, visible_end=4)
     'sk-******7890'
+
+### `def normalize_newlines(text: 'str', *, newline: 'str' = '\n') -> 'str'`
+
+Normalize CRLF (``\r\n``) and CR (``\r``) line endings to ``newline``.
 
 ### `def remove_affixes(text: 'str', *, prefix: 'str | None' = None, suffix: 'str | None' = None) -> 'str'`
 

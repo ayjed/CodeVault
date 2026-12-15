@@ -334,3 +334,15 @@ def extract_urls(text: str, *, unique: bool = True) -> list[str]:
     """Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation."""
     raw = [m.rstrip(".,;:!?") for m in _URL_EXTRACT_RE.findall(text)]
     return list(dict.fromkeys(raw)) if unique else raw
+
+
+def normalize_newlines(text: str, *, newline: str = "\n") -> str:
+    """Normalize CRLF (``\\r\\n``) and CR (``\\r``) line endings to ``newline``."""
+    return text.replace("\r\n", "\n").replace("\r", "\n").replace("\n", newline)
+
+
+def ensure_trailing_newline(text: str, *, newline: str = "\n") -> str:
+    """Ensure non-empty ``text`` ends with ``newline`` without duplicating it."""
+    if not text:
+        return ""
+    return text if text.endswith(newline) else f"{text}{newline}"

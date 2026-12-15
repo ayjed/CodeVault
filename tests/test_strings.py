@@ -4,11 +4,13 @@ import pytest
 
 from codevault.strings import (
     dedent_strip,
+    ensure_trailing_newline,
     extract_emails,
     extract_urls,
     levenshtein_distance,
     line_count,
     mask_sensitive,
+    normalize_newlines,
     remove_affixes,
     slugify,
     strip_accents,
@@ -154,3 +156,11 @@ def test_extract_emails_and_urls() -> None:
         "http://example.org/docs?v=1",
     ]
     assert extract_urls("no links here") == []
+
+
+def test_newline_helpers() -> None:
+    assert normalize_newlines("a\r\nb\rc\n") == "a\nb\nc\n"
+    assert normalize_newlines("a\nb", newline="\r\n") == "a\r\nb"
+    assert ensure_trailing_newline("abc") == "abc\n"
+    assert ensure_trailing_newline("abc\n") == "abc\n"
+    assert ensure_trailing_newline("") == ""
