@@ -12,6 +12,7 @@ from codevault.collections import (
     compact_truthy,
     count_by,
     count_falsy,
+    count_occurrences,
     count_truthy,
     dedupe_adjacent,
     drop_while_inclusive,
@@ -330,3 +331,8 @@ def test_group_consecutive() -> None:
 def test_dedupe_adjacent() -> None:
     assert dedupe_adjacent([1, 1, 2, 3, 3, 3, 1]) == [1, 2, 3, 1]
     assert dedupe_adjacent([]) == []
+
+
+def test_count_occurrences() -> None:
+    assert count_occurrences([{"a": 1}, {"a": 2}, {"a": 1}], {"a": 1}) == 2
+    assert count_occurrences([], 1) == 0

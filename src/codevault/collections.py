@@ -688,3 +688,8 @@ def dedupe_adjacent(items: Iterable[T]) -> list[T]:
         if not result or result[-1] != item:
             result.append(item)
     return result
+
+
+def count_occurrences(items: Iterable[T], target: T) -> int:
+    """Count how many elements in ``items`` equal ``target`` (works on unhashable items)."""
+    return sum(1 for item in items if item == target)
