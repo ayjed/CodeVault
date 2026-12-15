@@ -36,6 +36,7 @@ from codevault.collections import (
     head,
     index_where,
     intersperse,
+    is_disjoint_lists,
     is_sorted,
     is_subset_list,
     last_index_of,
@@ -440,3 +441,8 @@ def test_frequencies_top_n() -> None:
     assert frequencies_top_n(["a"], 0) == []
     with pytest.raises(ValueError, match="non-negative"):
         frequencies_top_n(["a"], -1)
+
+
+def test_is_disjoint_lists() -> None:
+    assert is_disjoint_lists([1, 2], [3, 4])
+    assert not is_disjoint_lists([1, 2], [2, 3])

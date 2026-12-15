@@ -838,3 +838,8 @@ def frequencies_top_n(items: Iterable[K], n: int) -> list[tuple[K, int]]:
     if n == 0:
         return []
     return Counter(items).most_common(n)
+
+
+def is_disjoint_lists(a: Iterable[K], b: Iterable[K]) -> bool:
+    """Return ``True`` if ``a`` and ``b`` share no common elements."""
+    return set(a).isdisjoint(b)
