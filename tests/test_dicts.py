@@ -20,6 +20,7 @@ from codevault.dicts import (
     flatten_keys_list,
     get_first_present,
     get_nested_or,
+    has_all_keys,
     has_path,
     invert_dict,
     invert_multi_dict,
@@ -261,3 +262,8 @@ def test_keys_sorted_by_value() -> None:
 def test_get_nested_or() -> None:
     assert get_nested_or({"a": {"b": 42}}, "a.b") == 42
     assert get_nested_or({"a": 1}, "a.b", default="fallback") == "fallback"
+
+
+def test_has_all_keys() -> None:
+    assert has_all_keys({"a": 1, "b": 2}, ["a", "b"])
+    assert not has_all_keys({"a": 1}, ["a", "b"])

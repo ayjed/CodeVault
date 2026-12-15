@@ -568,3 +568,8 @@ def get_nested_or(
 ) -> Any:
     """Safely look up dotted ``path`` in ``mapping``, returning ``default`` if missing."""
     return deep_get(mapping, path, default=default, sep=sep)
+
+
+def has_all_keys(mapping: Mapping[K, Any], keys: Iterable[K]) -> bool:
+    """Return ``True`` if every key in ``keys`` is present in ``mapping``."""
+    return all(key in mapping for key in keys)
