@@ -455,3 +455,42 @@ def diff_text(
         n=context_lines,
     )
     return "".join(diff_lines)
+
+
+_SOUNDEX_MAP = {
+    **dict.fromkeys("BFPV", "1"),
+    **dict.fromkeys("CGJKQSXZ", "2"),
+    **dict.fromkeys("DT", "3"),
+    "L": "4",
+    **dict.fromkeys("MN", "5"),
+    "R": "6",
+}
+
+
+def soundex(text: str) -> str:
+    """Compute the 4-character American Soundex code for an ASCII alphabetic word.
+
+    Returns an empty string if ``text`` contains no ASCII letters.
+
+    Example:
+        >>> soundex("Robert"), soundex("Rupert")
+        ('R163', 'R163')
+    """
+    letters = [ch for ch in strip_accents(text).upper() if "A" <= ch <= "Z"]
+    if not letters:
+        return ""
+
+    first = letters[0]
+    prev_code = _SOUNDEX_MAP.get(first, "")
+    digits: list[str] = []
+    for ch in letters[1:]:
+        if ch in {"H", "W"}:
+            continue
+        code = _SOUNDEX_MAP.get(ch, "")
+        if code and code != prev_code:
+            digits.append(code)
+            if len(digits) == 3:
+                break
+        prev_code = code
+
+    return (first + "".join(digits)).ljust(4, "0")

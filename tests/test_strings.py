@@ -18,6 +18,7 @@ from codevault.strings import (
     remove_affixes,
     similarity_ratio,
     slugify,
+    soundex,
     strip_accents,
     strip_ansi,
     strip_html_tags,
@@ -206,3 +207,13 @@ def test_diff_text() -> None:
     assert "+gamma" in diff
     with pytest.raises(ValueError, match="non-negative"):
         diff_text("a", "b", context_lines=-1)
+
+
+def test_soundex() -> None:
+    assert soundex("Robert") == "R163"
+    assert soundex("Rupert") == "R163"
+    assert soundex("Rubin") == "R150"
+    assert soundex("Ashcraft") == "A261"
+    assert soundex("Tymczak") == "T522"
+    assert soundex("Pfister") == "P236"
+    assert soundex("123-!") == ""

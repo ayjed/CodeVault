@@ -1856,6 +1856,16 @@ Example:
     >>> slugify("Hello, Café World! 2026")
     'hello-cafe-world-2026'
 
+### `def soundex(text: 'str') -> 'str'`
+
+Compute the 4-character American Soundex code for an ASCII alphabetic word.
+
+Returns an empty string if ``text`` contains no ASCII letters.
+
+Example:
+    >>> soundex("Robert"), soundex("Rupert")
+    ('R163', 'R163')
+
 ### `def strip_accents(text: 'str') -> 'str'`
 
 Remove Unicode diacritical marks while preserving base characters.
