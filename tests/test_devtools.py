@@ -20,6 +20,7 @@ from codevault.devtools import (
     env_flag,
     env_float,
     env_int,
+    env_list,
     format_exception_short,
     get_env,
     get_env_prefix,
@@ -324,3 +325,11 @@ def test_env_float(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CV_RATE", "bad")
     with pytest.raises(ValueError):
         env_float("CV_RATE")
+
+
+def test_env_list(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CV_LIST", raising=False)
+    assert env_list("CV_LIST") == []
+    assert env_list("CV_LIST", default=["a"]) == ["a"]
+    monkeypatch.setenv("CV_LIST", " x, , y , z ")
+    assert env_list("CV_LIST") == ["x", "y", "z"]

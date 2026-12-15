@@ -499,3 +499,16 @@ def env_float(name: str, *, default: float | None = None) -> float:
             return default
         raise RuntimeError(f"Required environment variable {name!r} is missing")
     return float(raw.strip())
+
+
+def env_list(
+    name: str,
+    *,
+    sep: str = ",",
+    default: list[str] | None = None,
+) -> list[str]:
+    """Parse delimited environment variable ``name`` into stripped non-empty strings."""
+    raw = os.environ.get(name)
+    if raw is None:
+        return list(default) if default is not None else []
+    return [part.strip() for part in raw.split(sep) if part.strip()]
