@@ -18,6 +18,7 @@ from codevault.iterators import (
     pairwise_iter,
     peekable,
     repeat_each,
+    skip_none,
     split_after,
     split_before,
     take,
@@ -166,3 +167,8 @@ def test_chunked_by_predicate() -> None:
         [3, 4, 5],
     ]
     assert list(chunked_by_predicate([0, 0], lambda x: x > 0)) == []
+
+
+def test_skip_none() -> None:
+    assert list(skip_none([1, None, 0, None, 2])) == [1, 0, 2]
+    assert list(skip_none([None])) == []

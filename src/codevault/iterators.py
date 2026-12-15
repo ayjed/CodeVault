@@ -390,3 +390,10 @@ def chunked_by_predicate(
             group = []
     if group:
         yield group
+
+
+def skip_none(iterable: Iterable[T | None]) -> Iterator[T]:
+    """Lazily yield items from ``iterable`` that are not ``None``."""
+    for item in iterable:
+        if item is not None:
+            yield item
