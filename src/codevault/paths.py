@@ -377,3 +377,8 @@ def has_extension(path: str | Path, *extensions: str) -> bool:
 def parent_dir_name(path: str | Path) -> str:
     """Return the name of the immediate parent directory of ``path``."""
     return Path(path).parent.name
+
+
+def is_symlink_path(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` exists as a symbolic link."""
+    return Path(path).is_symlink()

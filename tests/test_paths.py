@@ -21,6 +21,7 @@ from codevault.paths import (
     is_empty_dir,
     is_hidden_path,
     is_subpath,
+    is_symlink_path,
     list_subdirs,
     parent_dir_name,
     read_bytes_range,
@@ -238,3 +239,9 @@ def test_has_extension() -> None:
 def test_parent_dir_name() -> None:
     assert parent_dir_name("a/b/c.txt") == "b"
     assert parent_dir_name("file.txt") == ""
+
+
+def test_is_symlink_path(tmp_path: Path) -> None:
+    target = touch_file(tmp_path / "real.txt")
+    assert not is_symlink_path(target)
+    assert not is_symlink_path(tmp_path / "missing")
