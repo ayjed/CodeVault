@@ -172,6 +172,7 @@ from codevault.iterators import (
 )
 from codevault.numbers import (
     clamp,
+    clamp_unit,
     delta_series,
     fibonacci,
     gcd,
@@ -189,6 +190,7 @@ from codevault.numbers import (
     percentage,
     percentile,
     prime_factors,
+    remap_range,
     round_half_up,
     running_total,
     safe_divide,
@@ -358,6 +360,7 @@ __all__ = [
     "capture_output",
     "chunk",
     "clamp",
+    "clamp_unit",
     "coerce_bool",
     "coerce_float",
     "coerce_int",
@@ -534,6 +537,7 @@ __all__ = [
     "read_ndjson",
     "read_text_lines",
     "records_to_index",
+    "remap_range",
     "remove_affixes",
     "remove_empty_dirs",
     "rename_keys",

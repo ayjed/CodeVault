@@ -439,3 +439,41 @@ def delta_series(values: Sequence[float]) -> list[float]:
     if len(values) < 2:
         return []
     return [float(values[i] - values[i - 1]) for i in range(1, len(values))]
+
+
+def clamp_unit(value: float) -> float:
+    """Clamp ``value`` to the closed unit interval ``[0.0, 1.0]``.
+
+    Example:
+        >>> clamp_unit(1.25), clamp_unit(-0.5)
+        (1.0, 0.0)
+    """
+    return clamp(float(value), 0.0, 1.0)
+
+
+def remap_range(
+    value: float,
+    in_min: float,
+    in_max: float,
+    out_min: float,
+    out_max: float,
+    *,
+    clamped: bool = False,
+) -> float:
+    """Linearly map ``value`` from ``[in_min, in_max]`` to ``[out_min, out_max]``.
+
+    Set ``clamped=True`` to clamp the interpolation factor to ``[0.0, 1.0]``.
+
+    Raises:
+        ValueError: If ``in_min == in_max``.
+
+    Example:
+        >>> remap_range(5.0, 0.0, 10.0, 100.0, 200.0)
+        150.0
+    """
+    if in_min == in_max:
+        raise ValueError("Input range must be non-zero (in_min != in_max)")
+    t = (value - in_min) / (in_max - in_min)
+    if clamped:
+        t = clamp_unit(t)
+    return out_min + t * (out_max - out_min)

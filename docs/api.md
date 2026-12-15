@@ -1326,6 +1326,14 @@ Example:
     >>> clamp(15, 0, 10)
     10
 
+### `def clamp_unit(value: 'float') -> 'float'`
+
+Clamp ``value`` to the closed unit interval ``[0.0, 1.0]``.
+
+Example:
+    >>> clamp_unit(1.25), clamp_unit(-0.5)
+    (1.0, 0.0)
+
 ### `def delta_series(values: 'Sequence[float]') -> 'list[float]'`
 
 Return consecutive differences ``[values[i] - values[i - 1]]`` for ``i >= 1``.
@@ -1486,6 +1494,19 @@ Raises:
 Example:
     >>> prime_factors(360)
     [2, 2, 2, 3, 3, 5]
+
+### `def remap_range(value: 'float', in_min: 'float', in_max: 'float', out_min: 'float', out_max: 'float', *, clamped: 'bool' = False) -> 'float'`
+
+Linearly map ``value`` from ``[in_min, in_max]`` to ``[out_min, out_max]``.
+
+Set ``clamped=True`` to clamp the interpolation factor to ``[0.0, 1.0]``.
+
+Raises:
+    ValueError: If ``in_min == in_max``.
+
+Example:
+    >>> remap_range(5.0, 0.0, 10.0, 100.0, 200.0)
+    150.0
 
 ### `def round_half_up(value: 'int | float | Decimal', decimals: 'int' = 0) -> 'Decimal'`
 

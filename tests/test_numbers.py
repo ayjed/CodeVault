@@ -6,6 +6,7 @@ import pytest
 
 from codevault.numbers import (
     clamp,
+    clamp_unit,
     delta_series,
     fibonacci,
     gcd,
@@ -23,6 +24,7 @@ from codevault.numbers import (
     percentage,
     percentile,
     prime_factors,
+    remap_range,
     round_half_up,
     running_total,
     safe_divide,
@@ -196,3 +198,15 @@ def test_running_total_and_delta_series() -> None:
     assert delta_series([10, 15, 12, 20]) == [5.0, -3.0, 8.0]
     assert delta_series([42]) == []
     assert delta_series([]) == []
+
+
+def test_clamp_unit_and_remap_range() -> None:
+    assert clamp_unit(-0.2) == 0.0
+    assert clamp_unit(0.4) == 0.4
+    assert clamp_unit(2.5) == 1.0
+
+    assert remap_range(5, 0, 10, 0, 100) == 50.0
+    assert remap_range(15, 0, 10, 0, 100) == 150.0
+    assert remap_range(15, 0, 10, 100, 0, clamped=True) == 0.0
+    with pytest.raises(ValueError, match="non-zero"):
+        remap_range(1, 5, 5, 0, 10)
