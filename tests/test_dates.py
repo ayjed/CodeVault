@@ -41,6 +41,7 @@ from codevault.dates import (
     is_weekend,
     is_weekend_or_holiday,
     iter_months,
+    iter_weekdays,
     month_bounds,
     next_month_start,
     next_weekday,
@@ -411,3 +412,10 @@ def test_year_bounds() -> None:
 def test_days_left_in_month() -> None:
     assert days_left_in_month(date(2024, 2, 20)) == 9
     assert days_left_in_month(date(2026, 12, 31)) == 0
+
+
+def test_iter_weekdays() -> None:
+    days = list(iter_weekdays(date(2026, 12, 18), date(2026, 12, 21)))
+    assert days == [date(2026, 12, 18), date(2026, 12, 21)]
+    with pytest.raises(ValueError, match="after"):
+        list(iter_weekdays(date(2026, 12, 21), date(2026, 12, 18)))

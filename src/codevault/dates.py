@@ -640,3 +640,18 @@ def days_left_in_month(day: date | datetime) -> int:
     """Return the number of days remaining in ``day``'s month after ``day``."""
     base = _to_date(day)
     return days_in_month(base.year, base.month) - base.day
+
+
+def iter_weekdays(start: date, end: date) -> Iterator[date]:
+    """Yield inclusive Monday-through-Friday dates from ``start`` to ``end``.
+
+    Raises:
+        ValueError: If ``start > end``.
+    """
+    if start > end:
+        raise ValueError("start must not be after end")
+    curr = start
+    while curr <= end:
+        if curr.weekday() < 5:
+            yield curr
+        curr += timedelta(days=1)
