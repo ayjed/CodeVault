@@ -17,6 +17,7 @@ from codevault.urls import (
     has_url_credentials,
     has_url_fragment,
     is_absolute_url,
+    is_ftp_url,
     is_http_url,
     is_https_url,
     is_localhost_url,
@@ -254,3 +255,8 @@ def test_is_mailto_url() -> None:
     assert is_mailto_url("mailto:user@example.com")
     assert not is_mailto_url("https://example.com")
     assert not is_mailto_url("mailto:")
+
+
+def test_is_ftp_url() -> None:
+    assert is_ftp_url("ftp://files.example.com/pub")
+    assert not is_ftp_url("https://example.com")

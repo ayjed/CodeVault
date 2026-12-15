@@ -506,3 +506,9 @@ def is_mailto_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses the ``mailto:`` scheme with a recipient."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() == "mailto" and "@" in parsed.path
+
+
+def is_ftp_url(url: str) -> bool:
+    """Return ``True`` if ``url`` uses ``ftp`` or ``ftps`` and has a host."""
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() in {"ftp", "ftps"} and bool(parsed.netloc)
