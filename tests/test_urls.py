@@ -25,6 +25,7 @@ from codevault.urls import (
     is_mailto_url,
     is_relative_url,
     is_same_origin,
+    is_tel_url,
     is_urn,
     is_ws_url,
     join_url_paths,
@@ -278,3 +279,8 @@ def test_is_data_url() -> None:
 def test_is_urn() -> None:
     assert is_urn("urn:isbn:0451450523")
     assert not is_urn("https://example.com")
+
+
+def test_is_tel_url() -> None:
+    assert is_tel_url("tel:+1-555-0199")
+    assert not is_tel_url("https://example.com")
