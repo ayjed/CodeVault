@@ -1046,3 +1046,16 @@ def mean_absolute_deviation(values: Iterable[float]) -> float:
 def is_non_positive(value: object) -> bool:
     """Return ``True`` if ``value`` is a finite ``int`` or ``float`` <= 0 (excluding ``bool``)."""
     return is_finite_number(value) and float(value) <= 0.0  # type: ignore[arg-type]
+
+
+def clamp_non_zero(value: float, *, epsilon: float = 1e-12) -> float:
+    """Return ``value`` if ``abs(value) >= epsilon``, else ``copysign(epsilon, value)``.
+
+    Raises:
+        ValueError: If ``epsilon <= 0``.
+    """
+    if epsilon <= 0:
+        raise ValueError("epsilon must be positive")
+    if abs(value) >= epsilon:
+        return float(value)
+    return math.copysign(epsilon, value)

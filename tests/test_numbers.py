@@ -13,6 +13,7 @@ from codevault.numbers import (
     clamp_max,
     clamp_min,
     clamp_non_negative,
+    clamp_non_zero,
     clamp_unit,
     clamp_unit_signed,
     combinations_count,
@@ -614,3 +615,11 @@ def test_is_non_positive() -> None:
     assert is_non_positive(-3.5)
     assert not is_non_positive(0.1)
     assert not is_non_positive(False)
+
+
+def test_clamp_non_zero() -> None:
+    assert clamp_non_zero(0.0, epsilon=1e-6) == 1e-6
+    assert clamp_non_zero(-1e-9, epsilon=1e-6) == -1e-6
+    assert clamp_non_zero(2.5, epsilon=1e-6) == 2.5
+    with pytest.raises(ValueError, match="positive"):
+        clamp_non_zero(1.0, epsilon=0.0)
