@@ -12,6 +12,7 @@ from codevault.collections import (
     group_by,
     index_where,
     intersperse,
+    is_sorted,
     min_max_by,
     most_common,
     move_item,
@@ -190,3 +191,13 @@ def test_split_at_indices() -> None:
     assert split_at_indices([], []) == [[]]
     with pytest.raises(ValueError, match="non-negative"):
         split_at_indices([1, 2], [-1])
+
+
+def test_is_sorted() -> None:
+    assert is_sorted([])
+    assert is_sorted([42])
+    assert is_sorted([1, 2, 2, 3])
+    assert not is_sorted([1, 2, 2, 3], strict=True)
+    assert is_sorted([3, 2, 1], reverse=True, strict=True)
+    assert not is_sorted([3, 3, 1], reverse=True, strict=True)
+    assert not is_sorted([1, 3, 2])

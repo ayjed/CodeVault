@@ -461,3 +461,31 @@ def split_at_indices(items: Sequence[T], indices: Iterable[int]) -> list[list[T]
         prev = cut
     result.append(list(items[prev:]))
     return result
+
+
+def is_sorted(
+    items: Iterable[Any],
+    *,
+    reverse: bool = False,
+    strict: bool = False,
+) -> bool:
+    """Return ``True`` if ``items`` are sorted (optionally descending or strictly).
+
+    Example:
+        >>> is_sorted([1, 2, 2, 3]), is_sorted([1, 2, 2, 3], strict=True)
+        (True, False)
+    """
+    iterator = iter(items)
+    try:
+        prev = next(iterator)
+    except StopIteration:
+        return True
+    for curr in iterator:
+        if reverse:
+            bad = curr >= prev if strict else curr > prev
+        else:
+            bad = curr <= prev if strict else curr < prev
+        if bad:
+            return False
+        prev = curr
+    return True
