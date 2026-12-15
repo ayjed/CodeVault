@@ -23,6 +23,7 @@ from codevault.encoding import (
     rot13,
     rot47,
     sha1_hash,
+    sha224_hash,
     sha256_hash,
     sha384_hash,
     sha512_hash,
@@ -151,3 +152,9 @@ def test_sha384_hash() -> None:
     digest = sha384_hash("codevault")
     assert len(digest) == 96
     assert digest == sha384_hash(b"codevault")
+
+
+def test_sha224_hash() -> None:
+    digest = sha224_hash("codevault")
+    assert len(digest) == 56
+    assert digest == sha224_hash(b"codevault")
