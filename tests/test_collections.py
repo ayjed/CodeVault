@@ -4,6 +4,7 @@ import pytest
 
 from codevault.collections import (
     all_equal,
+    all_matching,
     all_same_type,
     all_truthy,
     all_unique,
@@ -464,3 +465,8 @@ def test_count_matching() -> None:
 def test_any_matching() -> None:
     assert any_matching([1, 2, 3], lambda x: x > 2)
     assert not any_matching([1, 2], lambda x: x > 5)
+
+
+def test_all_matching() -> None:
+    assert all_matching([2, 4, 6], lambda x: x % 2 == 0)
+    assert not all_matching([2, 3, 6], lambda x: x % 2 == 0)

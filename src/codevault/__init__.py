@@ -33,6 +33,7 @@ from codevault.algorithms import (
 )
 from codevault.collections import (
     all_equal,
+    all_matching,
     all_same_type,
     all_truthy,
     all_unique,
@@ -694,6 +695,7 @@ __all__ = [
     "age_in_years",
     "align_columns",
     "all_equal",
+    "all_matching",
     "all_same_type",
     "all_truthy",
     "all_unique",

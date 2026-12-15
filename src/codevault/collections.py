@@ -858,3 +858,8 @@ def count_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> int:
 def any_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
     """Return ``True`` if at least one element in ``items`` satisfies ``predicate``."""
     return any(predicate(item) for item in items)
+
+
+def all_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
+    """Return ``True`` if every element in ``items`` satisfies ``predicate``."""
+    return all(predicate(item) for item in items)
