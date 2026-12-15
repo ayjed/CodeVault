@@ -11,6 +11,8 @@ from codevault.numbers import (
     factorial,
     fibonacci,
     gcd,
+    geometric_mean,
+    harmonic_mean,
     human_int,
     is_even,
     is_odd,
@@ -227,3 +229,17 @@ def test_parity_and_factorial() -> None:
     assert factorial(6) == 720
     with pytest.raises(ValueError, match="non-negative"):
         factorial(-1)
+
+
+def test_geometric_and_harmonic_mean() -> None:
+    assert geometric_mean([4, 9]) == pytest.approx(6.0)
+    assert harmonic_mean([2, 6]) == pytest.approx(3.0)
+    assert harmonic_mean([0, 4]) == 0.0
+    with pytest.raises(ValueError):
+        geometric_mean([])
+    with pytest.raises(ValueError):
+        geometric_mean([1, 0])
+    with pytest.raises(ValueError):
+        harmonic_mean([])
+    with pytest.raises(ValueError):
+        harmonic_mean([-1, 2])

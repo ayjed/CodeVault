@@ -1371,6 +1371,28 @@ Example:
     >>> gcd(24, 36, 60)
     12
 
+### `def geometric_mean(values: 'Iterable[float]') -> 'float'`
+
+Return the geometric mean of positive numbers in ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty or contains non-positive numbers.
+
+Example:
+    >>> geometric_mean([4.0, 9.0])
+    6.0
+
+### `def harmonic_mean(values: 'Iterable[float]') -> 'float'`
+
+Return the harmonic mean of non-negative numbers in ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty or contains negative numbers.
+
+Example:
+    >>> harmonic_mean([2.0, 6.0])
+    3.0
+
 ### `def human_int(value: 'int', *, decimals: 'int' = 1) -> 'str'`
 
 Format an integer in compact notation (e.g. ``1500 -> '1.5K'``).

@@ -502,3 +502,37 @@ def factorial(n: int) -> int:
     if n < 0:
         raise ValueError(f"factorial requires a non-negative integer, got {n}")
     return math.factorial(n)
+
+
+def geometric_mean(values: Iterable[float]) -> float:
+    """Return the geometric mean of positive numbers in ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty or contains non-positive numbers.
+
+    Example:
+        >>> geometric_mean([4.0, 9.0])
+        6.0
+    """
+    items = [float(v) for v in values]
+    if not items or any(v <= 0 for v in items):
+        raise ValueError("geometric_mean requires a non-empty sequence of positive numbers")
+    return float(statistics.geometric_mean(items))
+
+
+def harmonic_mean(values: Iterable[float]) -> float:
+    """Return the harmonic mean of non-negative numbers in ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty or contains negative numbers.
+
+    Example:
+        >>> harmonic_mean([2.0, 6.0])
+        3.0
+    """
+    items = [float(v) for v in values]
+    if not items or any(v < 0 for v in items):
+        raise ValueError("harmonic_mean requires a non-empty sequence of non-negative numbers")
+    if 0.0 in items:
+        return 0.0
+    return float(statistics.harmonic_mean(items))
