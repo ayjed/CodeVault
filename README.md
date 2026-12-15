@@ -34,22 +34,22 @@ pip install -e ".[dev]"
 
 | Module | Purpose | Key Utilities |
 | --- | --- | --- |
-| `codevault.strings` | Text normalization & formatting | `slugify`, `truncate`, `to_snake_case`, `to_camel_case`, `to_kebab_case`, `strip_ansi`, `mask_sensitive`, `dedent_strip`, `levenshtein_distance`, `strip_accents`, `remove_affixes`, `template_render` |
-| `codevault.numbers` | Numeric & math helpers | `clamp`, `safe_divide`, `round_half_up`, `percentage`, `moving_average`, `lerp`, `percentile`, `is_prime`, `gcd`, `lcm`, `prime_factors`, `mean`, `median`, `stddev`, `human_int`, `parse_human_number` |
-| `codevault.algorithms` | Search, ordering & graph traversal | `lower_bound`, `binary_search`, `topological_sort`, `bfs_shortest_path`, `connected_components` |
-| `codevault.collections` | List & collection transforms | `chunk`, `unique_ordered`, `flatten`, `group_by`, `partition`, `sliding_window`, `frequency_map`, `most_common`, `transpose_matrix`, `zip_dict`, `index_where`, `symmetric_diff` |
-| `codevault.dicts` | Nested dictionary operations | `deep_get`, `deep_set`, `deep_merge`, `flatten_dict`, `unflatten_dict`, `pick`, `omit`, `invert_dict`, `has_path`, `deep_delete`, `map_keys`, `filter_dict` |
-| `codevault.dates` | Dates, durations & business days | `utc_now`, `parse_iso_datetime`, `format_duration`, `parse_duration`, `humanize_timedelta`, `is_weekend`, `add_business_days`, `business_days_between`, `date_range`, `start_of_day`, `end_of_day`, `month_bounds` |
-| `codevault.validation` | Input & format validation | `is_email`, `is_url`, `is_uuid`, `is_ipv4`, `is_ipv6`, `is_json`, `is_non_empty_str`, `is_semver`, `is_hex_color`, `is_slug`, `is_port`, `in_closed_range`, `require` |
-| `codevault.formatting` | Display & CLI formatting | `format_bytes`, `format_number`, `format_currency`, `format_percentage`, `pluralize`, `format_table`, `indent_lines`, `wrap_text`, `progress_bar` |
-| `codevault.serialization` | JSON, NDJSON & CSV helpers | `safe_json_loads`, `pretty_json`, `read_json`, `write_json`, `ndjson_loads`, `ndjson_dumps`, `read_ndjson`, `write_ndjson`, `csv_to_dicts`, `dicts_to_csv`, `read_csv`, `write_csv` |
-| `codevault.encoding` | Encoding, hashing & escaping | `b64_encode`, `b64_decode`, `base32_encode`, `base32_decode`, `hex_encode`, `hex_decode`, `sha256_hash`, `blake2b_hash`, `crc32_checksum`, `hmac_sign`, `constant_time_compare`, `html_escape`, `html_unescape`, `url_encode`, `url_decode`, `rot13` |
-| `codevault.urls` | URL & query string manipulation | `build_url`, `parse_query_params`, `update_query_params`, `join_url_paths`, `strip_url_params`, `extract_domain`, `is_same_origin`, `normalize_url` |
-| `codevault.paths` | Safe filesystem operations | `ensure_dir`, `safe_join`, `atomic_write_text`, `atomic_write_bytes`, `find_files`, `sanitize_filename`, `file_sha256`, `read_text_lines`, `write_text_lines`, `dir_size_bytes`, `backup_file` |
-| `codevault.iterators` | Lazy stream & iterator tools | `batched`, `take`, `first`, `interleave`, `peekable`, `consume`, `pairwise_iter`, `window_iter`, `cycle_n`, `deduplicate_iter` |
-| `codevault.transforms` | Tabular & record transforms | `records_to_index`, `pivot_records`, `group_aggregate`, `rename_keys`, `coerce_bool`, `coerce_int`, `coerce_float`, `normalize_whitespace`, `diff_dicts`, `map_values`, `select_fields` |
-| `codevault.functional` | Composition, caching & retries | `compose`, `pipe`, `memoize`, `retry`, `once`, `identity`, `tap`, `negate`, `partial_right` |
-| `codevault.devtools` | Timing, resilience & diagnostics | `Stopwatch`, `timed`, `RateLimiter`, `CircuitBreaker`, `CircuitOpenError`, `capture_output`, `get_env`, `suppress_and_log`, `deprecated` |
+| `codevault.strings` | Text normalization & formatting | `slugify`, `truncate`, `to_snake_case`, `to_camel_case`, `to_kebab_case`, `strip_ansi`, `mask_sensitive`, `dedent_strip`, `levenshtein_distance`, `strip_accents`, `remove_affixes`, `template_render`, `word_count`, `line_count`, `extract_emails`, `extract_urls`, `normalize_newlines`, `ensure_trailing_newline`, `similarity_ratio`, `escape_markdown`, `strip_html_tags`, `common_prefix`, `common_suffix` |
+| `codevault.numbers` | Numeric & math helpers | `clamp`, `safe_divide`, `round_half_up`, `percentage`, `moving_average`, `lerp`, `percentile`, `is_prime`, `gcd`, `lcm`, `prime_factors`, `mean`, `median`, `stddev`, `variance`, `weighted_average`, `normalize_range`, `human_int`, `parse_human_number`, `fibonacci`, `is_power_of_two`, `next_power_of_two`, `running_total`, `delta_series` |
+| `codevault.algorithms` | Search, caching & graph traversal | `lower_bound`, `upper_bound`, `equal_range`, `binary_search`, `topological_sort`, `bfs_shortest_path`, `dijkstra_shortest_path`, `connected_components`, `merge_intervals`, `PrefixTrie`, `LRUCache`, `TTLCache`, `rle_encode`, `rle_decode`, `reservoir_sample` |
+| `codevault.collections` | List & collection transforms | `chunk`, `unique_ordered`, `flatten`, `group_by`, `partition`, `sliding_window`, `frequency_map`, `most_common`, `transpose_matrix`, `zip_dict`, `index_where`, `symmetric_diff`, `find_duplicates`, `count_by`, `compact_truthy`, `pluck_field`, `sort_by_keys` |
+| `codevault.dicts` | Nested dictionary operations | `deep_get`, `deep_set`, `deep_merge`, `deep_delete`, `deep_diff`, `has_path`, `flatten_dict`, `unflatten_dict`, `pick`, `omit`, `invert_dict`, `map_keys`, `filter_dict`, `strip_none_values`, `ensure_defaults` |
+| `codevault.dates` | Dates, durations & business days | `utc_now`, `parse_iso_datetime`, `format_duration`, `parse_duration`, `humanize_timedelta`, `is_weekend`, `is_business_day`, `add_business_days`, `business_days_between`, `date_range`, `start_of_day`, `end_of_day`, `start_of_week`, `end_of_week`, `quarter_of_date`, `month_bounds`, `is_leap_year`, `days_in_month`, `to_unix_timestamp`, `from_unix_timestamp`, `age_in_years` |
+| `codevault.validation` | Input & format validation | `is_email`, `is_url`, `is_uuid`, `is_ipv4`, `is_ipv6`, `is_cidr`, `is_mac_address`, `is_cron_expr`, `is_iso_date`, `is_iso_datetime`, `is_json`, `is_base64`, `is_identifier`, `is_non_empty_str`, `is_semver`, `is_hex_color`, `is_slug`, `is_port`, `in_closed_range`, `validate_keys`, `require` |
+| `codevault.formatting` | Display & CLI formatting | `format_bytes`, `format_number`, `format_currency`, `format_percentage`, `format_ordinal`, `format_list_oxford`, `format_kv_list`, `format_table`, `format_tree`, `pluralize`, `indent_lines`, `wrap_text`, `truncate_middle`, `progress_bar` |
+| `codevault.serialization` | JSON, NDJSON, CSV, INI & `.env` | `safe_json_loads`, `pretty_json`, `read_json`, `write_json`, `ndjson_loads`, `ndjson_dumps`, `read_ndjson`, `write_ndjson`, `csv_to_dicts`, `dicts_to_csv`, `read_csv`, `write_csv`, `parse_dotenv`, `dump_dotenv`, `parse_ini_str`, `dump_ini_str` |
+| `codevault.encoding` | Encoding, hashing & escaping | `b64_encode`, `b64_decode`, `base32_encode`, `base32_decode`, `base85_encode`, `base85_decode`, `hex_encode`, `hex_decode`, `sha256_hash`, `blake2b_hash`, `crc32_checksum`, `hmac_sign`, `verify_hmac_signature`, `constant_time_compare`, `html_escape`, `html_unescape`, `url_encode`, `url_decode`, `rot13` |
+| `codevault.urls` | URL & query string manipulation | `build_url`, `parse_query_params`, `update_query_params`, `join_url_paths`, `replace_url_path`, `strip_url_params`, `extract_domain`, `is_absolute_url`, `is_same_origin`, `normalize_url`, `ensure_url_scheme`, `mask_url_credentials` |
+| `codevault.paths` | Safe filesystem operations | `ensure_dir`, `ensure_parent_dir`, `safe_join`, `atomic_write_text`, `atomic_write_bytes`, `find_files`, `sanitize_filename`, `file_sha256`, `read_text_lines`, `write_text_lines`, `dir_size_bytes`, `backup_file`, `temp_directory`, `remove_empty_dirs`, `split_all_extensions` |
+| `codevault.iterators` | Lazy stream & iterator tools | `batched`, `take`, `first`, `nth_item`, `interleave`, `peekable`, `consume`, `pairwise_iter`, `window_iter`, `cycle_n`, `deduplicate_iter`, `split_before`, `zip_longest_fill`, `drop_until` |
+| `codevault.transforms` | Tabular & record transforms | `records_to_index`, `pivot_records`, `group_aggregate`, `rename_keys`, `coerce_bool`, `coerce_int`, `coerce_float`, `normalize_whitespace`, `diff_dicts`, `map_values`, `select_fields`, `deduplicate_records`, `sanitize_record_strings`, `flatten_records`, `unflatten_records` |
+| `codevault.functional` | Composition, caching & retries | `compose`, `pipe`, `fan_out`, `memoize`, `retry`, `once`, `throttle`, `safe_call`, `identity`, `tap`, `negate`, `partial_right` |
+| `codevault.devtools` | Timing, resilience & diagnostics | `Stopwatch`, `timed`, `RateLimiter`, `CircuitBreaker`, `CircuitOpenError`, `JsonLogFormatter`, `CapturedOutput`, `capture_output`, `get_env`, `get_env_prefix`, `memory_size_bytes`, `suppress_and_log`, `deprecated` |
 
 ## Usage Examples
 
@@ -104,7 +104,7 @@ port = get_env("PORT", default=8080, cast=int)
 ## Documentation
 
 - Full auto-generated API reference: [docs/api.md](docs/api.md)
-- Runnable usage examples: [examples/quickstart.py](examples/quickstart.py), [examples/data_pipeline.py](examples/data_pipeline.py)
+- Runnable usage examples: [examples/quickstart.py](examples/quickstart.py), [examples/data_pipeline.py](examples/data_pipeline.py), [examples/graph_and_cache_demo.py](examples/graph_and_cache_demo.py), [examples/config_and_logging_demo.py](examples/config_and_logging_demo.py)
 - Regenerate API docs from source docstrings:
 
 ```bash
@@ -115,8 +115,8 @@ python scripts/generate_docs.py
 
 ```bash
 pytest --doctest-modules src tests
-ruff check src tests scripts
-mypy src tests scripts
+ruff check src tests scripts examples
+mypy src tests scripts examples
 python -m build
 twine check dist/*
 ```
