@@ -10,7 +10,12 @@ from typing import Generic, TypeVar, overload
 T = TypeVar("T")
 U = TypeVar("U")
 
-_SENTINEL = object()
+class _SentinelType:
+    def __repr__(self) -> str:
+        return "<UNSET>"
+
+
+_SENTINEL = _SentinelType()
 
 
 def batched(iterable: Iterable[T], n: int) -> Iterator[tuple[T, ...]]:

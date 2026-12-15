@@ -96,7 +96,8 @@ def generate_api_docs() -> str:
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(generate_api_docs(), encoding="utf-8")
+    with OUTPUT.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(generate_api_docs())
     print(f"Generated {OUTPUT}")
 
 

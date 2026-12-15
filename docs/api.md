@@ -494,7 +494,7 @@ Example:
     >>> list(it)
     [1, 2, 3]
 
-- **`peek(self, default: 'object' = <object object at 0x000002CF18D607C0>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
+- **`peek(self, default: 'object' = <UNSET>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
 
 ### `def take(iterable: 'Iterable[T]', n: 'int') -> 'list[T]'`
 
