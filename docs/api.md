@@ -395,6 +395,10 @@ Example:
 
 Count elements in ``items`` that evaluate to ``False``.
 
+### `def count_occurrences(items: 'Iterable[T]', target: 'T') -> 'int'`
+
+Count how many elements in ``items`` equal ``target`` (works on unhashable items).
+
 ### `def count_truthy(items: 'Iterable[Any]') -> 'int'`
 
 Count elements in ``items`` that evaluate to ``True``.
@@ -533,6 +537,13 @@ Raises:
 Example:
     >>> move_item(["a", "b", "c", "d"], 0, 2)
     ['b', 'c', 'a', 'd']
+
+### `def pad_list(items: 'Sequence[T]', length: 'int', *, fillvalue: 'V | None' = None) -> 'list[T | V | None]'`
+
+Return a copy of ``items`` padded with ``fillvalue`` to at least ``length``.
+
+Raises:
+    ValueError: If ``length < 0``.
 
 ### `def partition(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'tuple[list[T], list[T]]'`
 
@@ -827,6 +838,10 @@ Example:
     >>> is_weekend(date(2026, 12, 19))
     True
 
+### `def is_weekend_or_holiday(day: 'date | datetime', *, holidays: 'Iterable[date]' = ()) -> 'bool'`
+
+Return ``True`` if ``day`` is a weekend or appears in ``holidays``.
+
 ### `def iter_months(start: 'date', end: 'date') -> 'Iterator[tuple[int, int]]'`
 
 Yield inclusive ``(year, month)`` pairs from ``start``'s month through ``end``'s month.
@@ -1058,6 +1073,14 @@ Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call.
 
 Parse boolean environment variable ``name``, returning ``default`` if unset.
 
+### `def env_int(name: 'str', *, default: 'int | None' = None) -> 'int'`
+
+Parse integer environment variable ``name``, or return ``default`` if unset.
+
+Raises:
+    RuntimeError: If ``name`` is unset and ``default is None``.
+    ValueError: If the environment value is not a valid base-10 integer.
+
 ### `def format_exception_short(exc: 'BaseException') -> 'str'`
 
 Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name).
@@ -1247,6 +1270,10 @@ Invert ``mapping`` into ``{value: [keys...]}``, preserving insertion order.
 Example:
     >>> invert_multi_dict({"a": 1, "b": 2, "c": 1})
     {1: ['a', 'c'], 2: ['b']}
+
+### `def keys_sorted_by_value(mapping: 'Mapping[K, Any]', *, reverse: 'bool' = False) -> 'list[K]'`
+
+Return keys from ``mapping`` sorted by their corresponding values.
 
 ### `def map_keys(mapping: 'Mapping[K, V]', transform: 'Callable[[K], K2]') -> 'dict[K2, V]'`
 
@@ -2123,6 +2150,13 @@ Example:
     >>> harmonic_mean([2.0, 6.0])
     3.0
 
+### `def harmonic_series(n: 'int') -> 'float'`
+
+Return the ``n``-th harmonic number ``sum(1 / k for k in 1..n)``.
+
+Raises:
+    ValueError: If ``n < 0``.
+
 ### `def human_int(value: 'int', *, decimals: 'int' = 1) -> 'str'`
 
 Format an integer in compact notation (e.g. ``1500 -> '1.5K'``).
@@ -2156,6 +2190,10 @@ Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
 ### `def is_even(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is divisible by 2.
+
+### `def is_finite_number(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is a finite ``int`` or ``float`` (excluding ``bool``).
 
 ### `def is_odd(n: 'int') -> 'bool'`
 
@@ -2527,6 +2565,10 @@ Example:
     >>> is_subpath("/var/log/app/out.log", "/var/log")
     True
 
+### `def is_symlink_path(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` exists as a symbolic link.
+
 ### `def list_subdirs(root: 'str | Path', *, recursive: 'bool' = False) -> 'list[Path]'`
 
 Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir).
@@ -2833,6 +2875,10 @@ Example:
 ### `def extract_urls(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
 Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
+
+### `def filter_lines(text: 'str', *, contains: 'str | None' = None, exclude_empty: 'bool' = False) -> 'str'`
+
+Filter lines of ``text`` by substring containment and/or non-emptiness.
 
 ### `def is_blank(text: 'str') -> 'bool'`
 
@@ -3299,6 +3345,10 @@ Return the lowercase URL scheme of ``url`` (or ``''`` if absent).
 
 Return ``True`` if query parameter ``name`` is present in ``url``.
 
+### `def has_url_fragment(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` contains a non-empty ``#fragment``.
+
 ### `def is_absolute_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` has both a scheme and network location.
@@ -3622,6 +3672,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_json_object(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is valid JSON decoding to a JSON object (``dict``).
 
 ### `def is_valid_port_range(start: 'int', end: 'int') -> 'bool'`
 
