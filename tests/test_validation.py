@@ -47,6 +47,7 @@ from codevault.validation import (
     is_url,
     is_uuid,
     is_valid_ipv4_cidr,
+    is_valid_ipv6_cidr,
     is_valid_json_object,
     is_valid_port_or_zero,
     is_valid_port_range,
@@ -372,3 +373,9 @@ def test_is_valid_ipv4_cidr() -> None:
     assert is_valid_ipv4_cidr("192.168.1.0/24")
     assert not is_valid_ipv4_cidr("fe80::/64")
     assert not is_valid_ipv4_cidr("invalid")
+
+
+def test_is_valid_ipv6_cidr() -> None:
+    assert is_valid_ipv6_cidr("fe80::/64")
+    assert not is_valid_ipv6_cidr("192.168.1.0/24")
+    assert not is_valid_ipv6_cidr("invalid")

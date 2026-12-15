@@ -543,3 +543,12 @@ def is_valid_ipv4_cidr(value: str) -> bool:
         return isinstance(net, ipaddress.IPv4Network)
     except ValueError:
         return False
+
+
+def is_valid_ipv6_cidr(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid IPv6 CIDR network (e.g. ``fe80::/64``)."""
+    try:
+        net = ipaddress.ip_network(value, strict=False)
+        return isinstance(net, ipaddress.IPv6Network)
+    except ValueError:
+        return False
