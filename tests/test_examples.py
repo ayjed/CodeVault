@@ -77,3 +77,15 @@ def test_search_and_similarity_demo_example() -> None:
         mod.main()  # type: ignore[attr-defined]
     assert "[CodeVault]" in out.stdout
     assert "kmp_hits" in out.stdout
+
+
+def test_streaming_and_env_demo_example(tmp_path: Path) -> None:
+    mod = _load_module(EXAMPLES_DIR / "streaming_and_env_demo.py")
+    res = mod.run_demo(tmp_path)  # type: ignore[attr-defined]
+    assert res["active_env"] == "staging"
+    assert res["counts"] == {"auth": {200: 2}, "billing": {502: 1}}
+    assert res["canonical_query"] == "a=1&env=staging&z=9"
+
+    with capture_output() as out:
+        mod.main()  # type: ignore[attr-defined]
+    assert "env=staging" in out.stdout
