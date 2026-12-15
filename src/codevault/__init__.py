@@ -213,6 +213,8 @@ from codevault.serialization import (
     write_ndjson,
 )
 from codevault.strings import (
+    common_prefix,
+    common_suffix,
     dedent_strip,
     ensure_trailing_newline,
     escape_markdown,
@@ -325,6 +327,8 @@ __all__ = [
     "coerce_bool",
     "coerce_float",
     "coerce_int",
+    "common_prefix",
+    "common_suffix",
     "compact_truthy",
     "compose",
     "connected_components",

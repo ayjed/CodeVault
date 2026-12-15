@@ -1540,6 +1540,22 @@ Atomically write ``items`` to ``path`` in newline-delimited JSON format.
 
 String and text manipulation utilities.
 
+### `def common_prefix(strings: 'Iterable[str]') -> 'str'`
+
+Return the longest common leading substring across ``strings``.
+
+Example:
+    >>> common_prefix(["prefix_a", "prefix_b", "pre_c"])
+    'pre'
+
+### `def common_suffix(strings: 'Iterable[str]') -> 'str'`
+
+Return the longest common trailing substring across ``strings``.
+
+Example:
+    >>> common_suffix(["test_alpha.py", "run_alpha.py"])
+    '_alpha.py'
+
 ### `def dedent_strip(text: 'str') -> 'str'`
 
 Remove common leading indentation and strip outer whitespace/blank lines.

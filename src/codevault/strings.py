@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import textwrap
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from html.parser import HTMLParser
 from typing import Any
 
@@ -390,3 +390,38 @@ def strip_html_tags(html_text: str) -> str:
     parser.feed(html_text)
     parser.close()
     return "".join(parser.parts)
+
+
+def common_prefix(strings: Iterable[str]) -> str:
+    """Return the longest common leading substring across ``strings``.
+
+    Example:
+        >>> common_prefix(["prefix_a", "prefix_b", "pre_c"])
+        'pre'
+    """
+    items = list(strings)
+    if not items:
+        return ""
+    shortest = min(items, key=len)
+    for idx, ch in enumerate(shortest):
+        if any(s[idx] != ch for s in items):
+            return shortest[:idx]
+    return shortest
+
+
+def common_suffix(strings: Iterable[str]) -> str:
+    """Return the longest common trailing substring across ``strings``.
+
+    Example:
+        >>> common_suffix(["test_alpha.py", "run_alpha.py"])
+        '_alpha.py'
+    """
+    items = list(strings)
+    if not items:
+        return ""
+    shortest = min(items, key=len)
+    for offset in range(1, len(shortest) + 1):
+        ch = shortest[-offset]
+        if any(s[-offset] != ch for s in items):
+            return shortest[len(shortest) - offset + 1 :]
+    return shortest

@@ -3,6 +3,8 @@ from __future__ import annotations
 import pytest
 
 from codevault.strings import (
+    common_prefix,
+    common_suffix,
     dedent_strip,
     ensure_trailing_newline,
     escape_markdown,
@@ -180,3 +182,15 @@ def test_escape_markdown_and_strip_html_tags() -> None:
     assert escape_markdown("*bold* [link](url) #1") == r"\*bold\* \[link\]\(url\) \#1"
     assert strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>") == "Hello World & Co."
     assert strip_html_tags("plain text") == "plain text"
+
+
+def test_common_prefix_and_suffix() -> None:
+    assert common_prefix(["prefix_a", "prefix_b", "pre_c"]) == "pre"
+    assert common_prefix(["same", "same"]) == "same"
+    assert common_prefix([]) == ""
+    assert common_prefix(["abc", "xyz"]) == ""
+
+    assert common_suffix(["test_alpha.py", "run_alpha.py"]) == "_alpha.py"
+    assert common_suffix(["same", "same"]) == "same"
+    assert common_suffix([]) == ""
+    assert common_suffix(["abc", "xyz"]) == ""
