@@ -214,6 +214,7 @@ from codevault.functional import (
 from codevault.iterators import (
     accumulate_iter,
     batched,
+    chunked_by_predicate,
     consume,
     count_iter,
     cycle_n,
@@ -494,6 +495,7 @@ __all__ = [
     "canonicalize_query",
     "capture_output",
     "chunk",
+    "chunked_by_predicate",
     "circular_pairs",
     "clamp",
     "clamp_unit",

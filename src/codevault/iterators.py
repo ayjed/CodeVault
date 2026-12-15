@@ -374,3 +374,19 @@ def repeat_each(iterable: Iterable[T], times: int) -> Iterator[T]:
     for item in iterable:
         for _ in range(times):
             yield item
+
+
+def chunked_by_predicate(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool],
+) -> Iterator[list[T]]:
+    """Yield consecutive non-empty lists of items where ``predicate(item)`` is true."""
+    group: list[T] = []
+    for item in iterable:
+        if predicate(item):
+            group.append(item)
+        elif group:
+            yield group
+            group = []
+    if group:
+        yield group

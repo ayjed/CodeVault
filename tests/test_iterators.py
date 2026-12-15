@@ -5,6 +5,7 @@ import pytest
 from codevault.iterators import (
     accumulate_iter,
     batched,
+    chunked_by_predicate,
     consume,
     count_iter,
     cycle_n,
@@ -157,3 +158,11 @@ def test_repeat_each() -> None:
     assert list(repeat_each(["a", "b"], 0)) == []
     with pytest.raises(ValueError, match="non-negative"):
         list(repeat_each([1], -1))
+
+
+def test_chunked_by_predicate() -> None:
+    assert list(chunked_by_predicate([1, 2, 0, 3, 4, 5, 0], lambda x: x > 0)) == [
+        [1, 2],
+        [3, 4, 5],
+    ]
+    assert list(chunked_by_predicate([0, 0], lambda x: x > 0)) == []
