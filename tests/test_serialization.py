@@ -15,9 +15,11 @@ from codevault.serialization import (
     pretty_json,
     read_csv,
     read_json,
+    read_ndjson,
     safe_json_loads,
     write_csv,
     write_json,
+    write_ndjson,
 )
 
 
@@ -78,3 +80,10 @@ def test_ndjson_loads_and_dumps() -> None:
     assert ndjson_loads(dumped + "\n") == items
     assert ndjson_dumps([]) == ""
     assert ndjson_loads("  \n\n ") == []
+
+
+def test_read_and_write_ndjson(tmp_path: Path) -> None:
+    target = tmp_path / "events.ndjson"
+    records = [{"event": "start", "seq": 1}, {"event": "stop", "seq": 2}]
+    write_ndjson(target, records)
+    assert read_ndjson(target) == records

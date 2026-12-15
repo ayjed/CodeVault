@@ -1063,6 +1063,10 @@ Read a CSV file from ``path`` into a list of dictionaries.
 
 Read and parse a JSON file from ``path``.
 
+### `def read_ndjson(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'list[Any]'`
+
+Read and parse a newline-delimited JSON (NDJSON) file from ``path``.
+
 ### `def safe_json_loads(raw: 'str', *, default: 'Any' = None, expected_type: 'type[Any] | tuple[type[Any], ...] | None' = None) -> 'Any'`
 
 Parse JSON safely, returning ``default`` on decode or type mismatch errors.
@@ -1080,6 +1084,10 @@ Atomically write ``rows`` to ``path`` as a CSV file.
 ### `def write_json(path: 'str | Path', data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
 
 Atomically write ``data`` as pretty JSON to ``path``.
+
+### `def write_ndjson(path: 'str | Path', items: 'Iterable[Any]', *, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
+
+Atomically write ``items`` to ``path`` in newline-delimited JSON format.
 
 ## `codevault.strings`
 

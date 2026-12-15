@@ -196,3 +196,20 @@ def ndjson_dumps(items: Iterable[Any], *, sort_keys: bool = True) -> str:
         for item in items
     ]
     return "\n".join(lines) + ("\n" if lines else "")
+
+
+def read_ndjson(path: str | Path, *, encoding: str = "utf-8") -> list[Any]:
+    """Read and parse a newline-delimited JSON (NDJSON) file from ``path``."""
+    return ndjson_loads(Path(path).read_text(encoding=encoding))
+
+
+def write_ndjson(
+    path: str | Path,
+    items: Iterable[Any],
+    *,
+    sort_keys: bool = True,
+    encoding: str = "utf-8",
+) -> Path:
+    """Atomically write ``items`` to ``path`` in newline-delimited JSON format."""
+    content = ndjson_dumps(items, sort_keys=sort_keys)
+    return atomic_write_text(path, content, encoding=encoding)

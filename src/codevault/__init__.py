@@ -144,9 +144,11 @@ from codevault.serialization import (
     pretty_json,
     read_csv,
     read_json,
+    read_ndjson,
     safe_json_loads,
     write_csv,
     write_json,
+    write_ndjson,
 )
 from codevault.strings import (
     dedent_strip,
@@ -326,6 +328,7 @@ __all__ = [
     "progress_bar",
     "read_csv",
     "read_json",
+    "read_ndjson",
     "records_to_index",
     "remove_affixes",
     "rename_keys",
@@ -368,5 +371,6 @@ __all__ = [
     "wrap_text",
     "write_csv",
     "write_json",
+    "write_ndjson",
     "zip_dict",
 ]
