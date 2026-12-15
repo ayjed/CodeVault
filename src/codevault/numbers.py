@@ -845,3 +845,10 @@ def is_within_tolerance(actual: float, expected: float, tolerance: float) -> boo
     if tolerance < 0:
         raise ValueError("tolerance must be non-negative")
     return abs(actual - expected) <= tolerance
+
+
+def reciprocal(value: float) -> float:
+    """Return ``1.0 / value``, raising ``ValueError`` if ``value == 0``."""
+    if value == 0:
+        raise ValueError("reciprocal is undefined for zero")
+    return 1.0 / float(value)

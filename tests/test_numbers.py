@@ -53,6 +53,7 @@ from codevault.numbers import (
     prime_factors,
     product,
     radians_to_degrees,
+    reciprocal,
     remap_range,
     rms,
     round_half_up,
@@ -448,3 +449,10 @@ def test_is_within_tolerance() -> None:
     assert not is_within_tolerance(10.2, 10.0, 0.1)
     with pytest.raises(ValueError, match="non-negative"):
         is_within_tolerance(1.0, 1.0, -0.1)
+
+
+def test_reciprocal() -> None:
+    assert reciprocal(4.0) == 0.25
+    assert reciprocal(-2) == -0.5
+    with pytest.raises(ValueError, match="zero"):
+        reciprocal(0)
