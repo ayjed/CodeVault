@@ -35,6 +35,7 @@ from codevault.paths import (
     is_within_size_limit,
     list_subdirs,
     parent_dir_name,
+    parent_path,
     path_depth,
     path_name,
     read_bytes_range,
@@ -333,3 +334,7 @@ def test_is_empty_file(tmp_path: Path) -> None:
 def test_change_extension() -> None:
     assert change_extension("report.txt", "md") == Path("report.md")
     assert change_extension("report.txt", "") == Path("report")
+
+
+def test_parent_path() -> None:
+    assert parent_path("a/b/c.txt") == Path("a/b")

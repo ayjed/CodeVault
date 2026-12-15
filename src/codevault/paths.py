@@ -471,3 +471,8 @@ def change_extension(path: str | Path, new_extension: str) -> Path:
         else f".{new_extension}"
     )
     return Path(path).with_suffix(ext)
+
+
+def parent_path(path: str | Path) -> Path:
+    """Return the parent directory ``Path`` of ``path``."""
+    return Path(path).parent
