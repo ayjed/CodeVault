@@ -592,3 +592,8 @@ def env_bool_or_none(name: str) -> bool | None:
 def is_interactive_tty() -> bool:
     """Return ``True`` if both ``sys.stdin`` and ``sys.stdout`` are attached to a TTY."""
     return sys.stdin.isatty() and sys.stdout.isatty()
+
+
+def is_debugger_attached() -> bool:
+    """Return True if a Python trace function (debugger) is currently active."""
+    return sys.gettrace() is not None

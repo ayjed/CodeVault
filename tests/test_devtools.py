@@ -30,6 +30,7 @@ from codevault.devtools import (
     get_env_prefix,
     is_ci_env,
     is_debug_env,
+    is_debugger_attached,
     is_env_set,
     is_interactive_tty,
     is_linux_os,
@@ -419,3 +420,7 @@ def test_env_bool_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_is_interactive_tty() -> None:
     assert isinstance(is_interactive_tty(), bool)
+
+
+def test_is_debugger_attached() -> None:
+    assert isinstance(is_debugger_attached(), bool)
