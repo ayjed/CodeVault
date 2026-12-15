@@ -358,3 +358,8 @@ def is_hidden_path(path: str | Path) -> bool:
     """Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``..``)."""
     name = Path(path).name
     return name.startswith(".") and name not in {".", ".."}
+
+
+def file_stem(path: str | Path) -> str:
+    """Return the final path component without its last suffix."""
+    return Path(path).stem

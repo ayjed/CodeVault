@@ -15,6 +15,7 @@ from codevault.paths import (
     ensure_parent_dir,
     file_extension,
     file_sha256,
+    file_stem,
     find_files,
     is_empty_dir,
     is_hidden_path,
@@ -219,3 +220,8 @@ def test_is_hidden_path() -> None:
     assert not is_hidden_path("notes.txt")
     assert not is_hidden_path(".")
     assert not is_hidden_path("..")
+
+
+def test_file_stem() -> None:
+    assert file_stem("dir/archive.tar.gz") == "archive.tar"
+    assert file_stem("README") == "README"
