@@ -9,6 +9,7 @@ from codevault.transforms import (
     coerce_bool,
     coerce_float,
     coerce_int,
+    count_missing_fields,
     deduplicate_records,
     diff_dicts,
     drop_null_fields,
@@ -185,3 +186,8 @@ def test_drop_null_fields() -> None:
     rows = [{"a": 1, "b": None}, {"a": 0, "b": ""}]
     assert drop_null_fields(rows) == [{"a": 1}, {"a": 0, "b": ""}]
     assert drop_null_fields([]) == []
+
+
+def test_count_missing_fields() -> None:
+    rows = [{"a": 1, "b": None}, {"a": 2}, {"a": 3, "b": "ok"}]
+    assert count_missing_fields(rows, ["a", "b", "c"]) == {"a": 0, "b": 2, "c": 3}

@@ -359,3 +359,17 @@ def normalize_record_keys(
 def drop_null_fields(records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Return copies of each mapping in ``records`` with ``None`` values removed."""
     return [{k: v for k, v in record.items() if v is not None} for record in records]
+
+
+def count_missing_fields(
+    records: Iterable[Mapping[str, Any]],
+    fields: Iterable[str],
+) -> dict[str, int]:
+    """Count how many records in ``records`` are missing or have ``None`` for each field."""
+    field_list = list(fields)
+    counts = dict.fromkeys(field_list, 0)
+    for record in records:
+        for field in field_list:
+            if record.get(field) is None:
+                counts[field] += 1
+    return counts
