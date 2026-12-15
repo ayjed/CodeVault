@@ -5,7 +5,7 @@ from __future__ import annotations
 import calendar
 import math
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from datetime import date, datetime, time, timedelta, timezone
 
 _DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -411,3 +411,47 @@ def previous_weekday(day: date | datetime, weekday: int, *, inclusive: bool = Fa
         datetime.date(2026, 12, 14)
     """
     return _step_weekday(day, weekday, forward=False, inclusive=inclusive)
+
+
+def iter_months(start: date, end: date) -> Iterator[tuple[int, int]]:
+    """Yield inclusive ``(year, month)`` pairs from ``start``'s month through ``end``'s month.
+
+    Raises:
+        ValueError: If ``(start.year, start.month) > (end.year, end.month)``.
+
+    Example:
+        >>> list(iter_months(date(2025, 11, 15), date(2026, 2, 1)))
+        [(2025, 11), (2025, 12), (2026, 1), (2026, 2)]
+    """
+    start_ym = (start.year, start.month)
+    end_ym = (end.year, end.month)
+    if start_ym > end_ym:
+        raise ValueError("start month must not be after end month")
+    year, month = start_ym
+    while (year, month) <= end_ym:
+        yield (year, month)
+        if month == 12:
+            year += 1
+            month = 1
+        else:
+            month += 1
+
+
+def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
+    """Return inclusive ``(start_date, end_date)`` for ``quarter`` (1-4) in ``year``.
+
+    Raises:
+        ValueError: If ``quarter`` is not between 1 and 4.
+
+    Example:
+        >>> quarter_bounds(2026, 2)
+        (datetime.date(2026, 4, 1), datetime.date(2026, 6, 30))
+    """
+    if not 1 <= quarter <= 4:
+        raise ValueError(f"quarter must be in 1..4, got {quarter}")
+    start_month = (quarter - 1) * 3 + 1
+    end_month = start_month + 2
+    return (
+        date(year, start_month, 1),
+        date(year, end_month, days_in_month(year, end_month)),
+    )

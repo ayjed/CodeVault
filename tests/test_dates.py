@@ -18,11 +18,13 @@ from codevault.dates import (
     is_business_day,
     is_leap_year,
     is_weekend,
+    iter_months,
     month_bounds,
     next_weekday,
     parse_duration,
     parse_iso_datetime,
     previous_weekday,
+    quarter_bounds,
     quarter_of_date,
     start_of_day,
     start_of_week,
@@ -229,3 +231,20 @@ def test_next_and_previous_weekday() -> None:
         next_weekday(monday, 7)
     with pytest.raises(ValueError, match="0\\.\\.6"):
         previous_weekday(monday, -1)
+
+
+def test_iter_months_and_quarter_bounds() -> None:
+    assert list(iter_months(date(2025, 11, 20), date(2026, 2, 1))) == [
+        (2025, 11),
+        (2025, 12),
+        (2026, 1),
+        (2026, 2),
+    ]
+    assert list(iter_months(date(2026, 5, 1), date(2026, 5, 31))) == [(2026, 5)]
+    with pytest.raises(ValueError, match="after"):
+        list(iter_months(date(2026, 4, 1), date(2026, 3, 1)))
+
+    assert quarter_bounds(2024, 1) == (date(2024, 1, 1), date(2024, 3, 31))
+    assert quarter_bounds(2026, 4) == (date(2026, 10, 1), date(2026, 12, 31))
+    with pytest.raises(ValueError, match="1\\.\\.4"):
+        quarter_bounds(2026, 5)

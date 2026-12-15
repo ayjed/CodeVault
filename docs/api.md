@@ -616,6 +616,17 @@ Example:
     >>> is_weekend(date(2026, 12, 19))
     True
 
+### `def iter_months(start: 'date', end: 'date') -> 'Iterator[tuple[int, int]]'`
+
+Yield inclusive ``(year, month)`` pairs from ``start``'s month through ``end``'s month.
+
+Raises:
+    ValueError: If ``(start.year, start.month) > (end.year, end.month)``.
+
+Example:
+    >>> list(iter_months(date(2025, 11, 15), date(2026, 2, 1)))
+    [(2025, 11), (2025, 12), (2026, 1), (2026, 2)]
+
 ### `def month_bounds(year: 'int', month: 'int') -> 'tuple[date, date]'`
 
 Return ``(first_day, last_day)`` dates for the given ``year`` and ``month``.
@@ -673,6 +684,17 @@ Raises:
 Example:
     >>> previous_weekday(date(2026, 12, 18), 0)
     datetime.date(2026, 12, 14)
+
+### `def quarter_bounds(year: 'int', quarter: 'int') -> 'tuple[date, date]'`
+
+Return inclusive ``(start_date, end_date)`` for ``quarter`` (1-4) in ``year``.
+
+Raises:
+    ValueError: If ``quarter`` is not between 1 and 4.
+
+Example:
+    >>> quarter_bounds(2026, 2)
+    (datetime.date(2026, 4, 1), datetime.date(2026, 6, 30))
 
 ### `def quarter_of_date(day: 'date | datetime') -> 'int'`
 
