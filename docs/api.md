@@ -514,9 +514,20 @@ Example:
     >>> b64_encode("hello")
     'aGVsbG8='
 
+### `def blake2b_hash(data: 'str | bytes', *, digest_size: 'int' = 32, encoding: 'str' = 'utf-8') -> 'str'`
+
+Compute a lowercase hexadecimal BLAKE2b digest with ``digest_size`` bytes (1-64).
+
+Raises:
+    ValueError: If ``digest_size`` is outside ``1..64``.
+
 ### `def constant_time_compare(a: 'str | bytes', b: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'bool'`
 
 Compare two secrets in constant time to mitigate timing attacks.
+
+### `def crc32_checksum(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Compute the 8-character lowercase hexadecimal CRC32 checksum of ``data``.
 
 ### `def hex_decode(hex_str: 'str', *, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
 

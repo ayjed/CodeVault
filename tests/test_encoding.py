@@ -7,7 +7,9 @@ import pytest
 from codevault.encoding import (
     b64_decode,
     b64_encode,
+    blake2b_hash,
     constant_time_compare,
+    crc32_checksum,
     hex_decode,
     hex_encode,
     hmac_sign,
@@ -69,3 +71,14 @@ def test_url_encode_decode_and_rot13() -> None:
 
     assert rot13("Hello, World! 123") == "Uryyb, Jbeyq! 123"
     assert rot13(rot13("CodeVault")) == "CodeVault"
+
+
+def test_crc32_and_blake2b() -> None:
+    assert crc32_checksum("123456789") == "cbf43926"
+    assert crc32_checksum(b"123456789") == "cbf43926"
+
+    digest = blake2b_hash("codevault", digest_size=16)
+    assert len(digest) == 32
+    assert digest == blake2b_hash(b"codevault", digest_size=16)
+    with pytest.raises(ValueError, match="between 1 and 64"):
+        blake2b_hash("abc", digest_size=0)

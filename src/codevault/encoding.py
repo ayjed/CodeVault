@@ -7,6 +7,7 @@ import codecs
 import hashlib
 import hmac
 import html
+import zlib
 from urllib.parse import quote, quote_plus, unquote, unquote_plus
 
 
@@ -104,3 +105,26 @@ def url_decode(text: str, *, plus_spaces: bool = False) -> str:
 def rot13(text: str) -> str:
     """Apply symmetric ROT13 letter substitution to ASCII alphabetic characters."""
     return codecs.encode(text, "rot_13")
+
+
+def crc32_checksum(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Compute the 8-character lowercase hexadecimal CRC32 checksum of ``data``."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return f"{zlib.crc32(raw) & 0xFFFFFFFF:08x}"
+
+
+def blake2b_hash(
+    data: str | bytes,
+    *,
+    digest_size: int = 32,
+    encoding: str = "utf-8",
+) -> str:
+    """Compute a lowercase hexadecimal BLAKE2b digest with ``digest_size`` bytes (1-64).
+
+    Raises:
+        ValueError: If ``digest_size`` is outside ``1..64``.
+    """
+    if not 1 <= digest_size <= 64:
+        raise ValueError("digest_size must be between 1 and 64")
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.blake2b(raw, digest_size=digest_size).hexdigest()
