@@ -11,6 +11,7 @@ from codevault.collections import (
     frequency_map,
     group_by,
     index_where,
+    intersperse,
     min_max_by,
     most_common,
     move_item,
@@ -162,3 +163,10 @@ def test_min_max_by() -> None:
     assert min_max_by([42]) == (42, 42)
     with pytest.raises(ValueError, match="empty"):
         min_max_by([])
+
+
+def test_intersperse() -> None:
+    assert intersperse([1, 2, 3], 0) == [1, 0, 2, 0, 3]
+    assert intersperse(["only"], "-") == ["only"]
+    assert intersperse([], "-") == []
+    assert intersperse(("a", "b"), 0) == ["a", 0, "b"]

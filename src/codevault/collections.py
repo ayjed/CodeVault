@@ -405,3 +405,18 @@ def min_max_by(
             max_key = curr_key
             max_item = item
     return min_item, max_item
+
+
+def intersperse(items: Iterable[T], separator: V) -> list[T | V]:
+    """Insert ``separator`` between adjacent elements of ``items``.
+
+    Example:
+        >>> intersperse([1, 2, 3], 0)
+        [1, 0, 2, 0, 3]
+    """
+    result: list[T | V] = []
+    for idx, item in enumerate(items):
+        if idx > 0:
+            result.append(separator)
+        result.append(item)
+    return result

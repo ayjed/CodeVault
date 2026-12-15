@@ -390,6 +390,14 @@ Example:
     >>> index_where([10, 25, 30], lambda x: x > 20)
     1
 
+### `def intersperse(items: 'Iterable[T]', separator: 'V') -> 'list[T | V]'`
+
+Insert ``separator`` between adjacent elements of ``items``.
+
+Example:
+    >>> intersperse([1, 2, 3], 0)
+    [1, 0, 2, 0, 3]
+
 ### `def min_max_by(items: 'Iterable[T]', key: 'Callable[[T], Any] | None' = None) -> 'tuple[T, T]'`
 
 Return ``(minimum, maximum)`` from ``items`` in a single pass.
