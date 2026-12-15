@@ -20,6 +20,7 @@ from codevault.collections import (
     rotate_list,
     sliding_window,
     sort_by_keys,
+    split_at_indices,
     symmetric_diff,
     take_every,
     transpose_matrix,
@@ -181,3 +182,11 @@ def test_take_every() -> None:
         take_every([1, 2], 0)
     with pytest.raises(ValueError, match="non-negative"):
         take_every([1, 2], 2, offset=-1)
+
+
+def test_split_at_indices() -> None:
+    assert split_at_indices([1, 2, 3, 4, 5], [2, 4]) == [[1, 2], [3, 4], [5]]
+    assert split_at_indices([1, 2, 3], [0, 10]) == [[], [1, 2, 3], []]
+    assert split_at_indices([], []) == [[]]
+    with pytest.raises(ValueError, match="non-negative"):
+        split_at_indices([1, 2], [-1])

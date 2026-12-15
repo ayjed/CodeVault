@@ -437,3 +437,27 @@ def take_every(items: Iterable[T], step: int, *, offset: int = 0) -> list[T]:
     if offset < 0:
         raise ValueError(f"offset must be non-negative, got {offset}")
     return [item for idx, item in enumerate(items) if idx >= offset and (idx - offset) % step == 0]
+
+
+def split_at_indices(items: Sequence[T], indices: Iterable[int]) -> list[list[T]]:
+    """Split ``items`` into slices at the sorted 0-based ``indices``.
+
+    Raises:
+        ValueError: If any index is negative.
+
+    Example:
+        >>> split_at_indices([1, 2, 3, 4, 5], [2, 4])
+        [[1, 2], [3, 4], [5]]
+    """
+    cuts: list[int] = []
+    for idx in indices:
+        if idx < 0:
+            raise ValueError(f"Split index must be non-negative, got {idx}")
+        cuts.append(min(idx, len(items)))
+    result: list[list[T]] = []
+    prev = 0
+    for cut in sorted(set(cuts)):
+        result.append(list(items[prev:cut]))
+        prev = cut
+    result.append(list(items[prev:]))
+    return result
