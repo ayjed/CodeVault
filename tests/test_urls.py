@@ -7,12 +7,14 @@ from codevault.urls import (
     ensure_url_scheme,
     extract_domain,
     is_absolute_url,
+    is_relative_url,
     is_same_origin,
     join_url_paths,
     mask_url_credentials,
     normalize_url,
     parse_query_params,
     replace_url_path,
+    resolve_url_join,
     strip_url_params,
     update_query_params,
 )
@@ -110,3 +112,19 @@ def test_is_absolute_url_and_replace_path() -> None:
         "https://example.com/v2/users?x=1#top"
     )
     assert replace_url_path("https://example.com/old", "") == "https://example.com"
+
+
+def test_is_relative_url_and_resolve_url_join() -> None:
+    assert is_relative_url("/v1/items")
+    assert is_relative_url("../next.html")
+    assert is_relative_url("//cdn.example.com/lib.js")
+    assert not is_relative_url("https://example.com")
+    assert not is_relative_url("mailto:hi@example.com")
+    assert not is_relative_url("   ")
+
+    assert resolve_url_join("https://example.com/a/b/c", "../d?x=1") == (
+        "https://example.com/a/d?x=1"
+    )
+    assert resolve_url_join("https://example.com/a", "https://other.org/b") == (
+        "https://other.org/b"
+    )

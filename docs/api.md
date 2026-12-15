@@ -2421,6 +2421,14 @@ Extract the lowercase hostname from ``url``, optionally stripping a leading ``ww
 
 Return ``True`` if ``url`` has both a scheme and network location.
 
+### `def is_relative_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` is non-empty and has no URL scheme.
+
+Example:
+    >>> is_relative_url("/docs/guide"), is_relative_url("https://example.com")
+    (True, False)
+
 ### `def is_same_origin(url_a: 'str', url_b: 'str') -> 'bool'`
 
 Return ``True`` if ``url_a`` and ``url_b`` share scheme, host, and effective port.
@@ -2464,6 +2472,14 @@ Args:
 ### `def replace_url_path(url: 'str', *segments: 'str') -> 'str'`
 
 Replace the path component of ``url`` with joined ``segments``.
+
+### `def resolve_url_join(base_url: 'str', relative_url: 'str') -> 'str'`
+
+Resolve ``relative_url`` against ``base_url`` using RFC 3986 resolution rules.
+
+Example:
+    >>> resolve_url_join("https://example.com/docs/intro/", "../api/ref")
+    'https://example.com/docs/api/ref'
 
 ### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
-from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
 
 
 def join_url_paths(*segments: str) -> str:
@@ -278,3 +278,26 @@ def replace_url_path(url: str, *segments: str) -> str:
     return urlunparse(
         (parsed.scheme, parsed.netloc, joined, parsed.params, parsed.query, parsed.fragment)
     )
+
+
+def is_relative_url(url: str) -> bool:
+    """Return ``True`` if ``url`` is non-empty and has no URL scheme.
+
+    Example:
+        >>> is_relative_url("/docs/guide"), is_relative_url("https://example.com")
+        (True, False)
+    """
+    stripped = url.strip()
+    if not stripped:
+        return False
+    return not urlparse(stripped).scheme
+
+
+def resolve_url_join(base_url: str, relative_url: str) -> str:
+    """Resolve ``relative_url`` against ``base_url`` using RFC 3986 resolution rules.
+
+    Example:
+        >>> resolve_url_join("https://example.com/docs/intro/", "../api/ref")
+        'https://example.com/docs/api/ref'
+    """
+    return urljoin(base_url, relative_url)
