@@ -755,3 +755,14 @@ def all_truthy(items: Iterable[Any]) -> bool:
 def any_truthy(items: Iterable[Any]) -> bool:
     """Return ``True`` if at least one item in ``items`` is truthy."""
     return any(items)
+
+
+def slice_window(items: Sequence[T], start: int, count: int) -> list[T]:
+    """Return up to ``count`` elements from ``items`` starting at index ``start``.
+
+    Raises:
+        ValueError: If ``start < 0`` or ``count < 0``.
+    """
+    if start < 0 or count < 0:
+        raise ValueError("start and count must be non-negative")
+    return list(items[start : start + count])

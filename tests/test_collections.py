@@ -45,6 +45,7 @@ from codevault.collections import (
     replace_where,
     rotate_left,
     rotate_list,
+    slice_window,
     sliding_window,
     sort_by_keys,
     split_at_indices,
@@ -389,3 +390,9 @@ def test_all_and_any_truthy() -> None:
     assert not all_truthy([1, 0])
     assert any_truthy([0, "", 1])
     assert not any_truthy([0, ""])
+
+
+def test_slice_window() -> None:
+    assert slice_window([10, 20, 30, 40], 1, 2) == [20, 30]
+    with pytest.raises(ValueError, match="non-negative"):
+        slice_window([1], -1, 1)
