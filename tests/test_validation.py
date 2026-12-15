@@ -4,10 +4,12 @@ import pytest
 
 from codevault.validation import (
     is_email,
+    is_hex_color,
     is_ipv4,
     is_ipv6,
     is_json,
     is_non_empty_str,
+    is_semver,
     is_url,
     is_uuid,
     require,
@@ -67,3 +69,18 @@ def test_require() -> None:
     assert require("ok") == "ok"
     with pytest.raises(ValueError, match="missing token"):
         require(None, "missing token")
+
+
+def test_is_semver_and_hex_color() -> None:
+    assert is_semver("0.1.0")
+    assert is_semver("1.2.3-alpha.1+build.42")
+    assert not is_semver("v1.0.0")
+    assert not is_semver("01.0.0")
+    assert not is_semver("1.2")
+
+    assert is_hex_color("#fff")
+    assert is_hex_color("#123456")
+    assert is_hex_color("#12345678")
+    assert not is_hex_color("#12345678", allow_alpha=False)
+    assert not is_hex_color("123456")
+    assert not is_hex_color("#12345")

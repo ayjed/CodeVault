@@ -15,6 +15,13 @@ T = TypeVar("T")
 _EMAIL_RE = re.compile(
     r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$"
 )
+_SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)"
+    r"(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
+    r"(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$"
+)
+_HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 
 
 def is_email(value: str) -> bool:
@@ -110,3 +117,25 @@ def require(value: T | None, message: str = "Value must not be None") -> T:
     if value is None:
         raise ValueError(message)
     return value
+
+
+def is_semver(value: str) -> bool:
+    """Return ``True`` if ``value`` conforms to Semantic Versioning 2.0.0.
+
+    Example:
+        >>> is_semver("1.2.3-alpha.1+build.42")
+        True
+    """
+    return isinstance(value, str) and bool(_SEMVER_RE.match(value))
+
+
+def is_hex_color(value: str, *, allow_alpha: bool = True) -> bool:
+    """Return ``True`` if ``value`` is a valid CSS hex color (``#RGB``, ``#RRGGBB``, etc.).
+
+    Example:
+        >>> is_hex_color("#ff8800")
+        True
+    """
+    if not isinstance(value, str) or not _HEX_COLOR_RE.match(value):
+        return False
+    return allow_alpha or len(value) not in (5, 9)

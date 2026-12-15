@@ -1307,6 +1307,14 @@ Example:
     >>> is_email("ada@example.com")
     True
 
+### `def is_hex_color(value: 'str', *, allow_alpha: 'bool' = True) -> 'bool'`
+
+Return ``True`` if ``value`` is a valid CSS hex color (``#RGB``, ``#RRGGBB``, etc.).
+
+Example:
+    >>> is_hex_color("#ff8800")
+    True
+
 ### `def is_ipv4(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a valid IPv4 address.
@@ -1322,6 +1330,14 @@ Return ``True`` if ``value`` parses cleanly as JSON.
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
+
+### `def is_semver(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` conforms to Semantic Versioning 2.0.0.
+
+Example:
+    >>> is_semver("1.2.3-alpha.1+build.42")
+    True
 
 ### `def is_url(value: 'str', *, schemes: 'Iterable[str]' = ('http', 'https')) -> 'bool'`
 
