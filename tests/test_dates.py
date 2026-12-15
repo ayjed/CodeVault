@@ -1,0 +1,94 @@
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+
+import pytest
+
+from codevault.dates import (
+    add_business_days,
+    date_range,
+    format_duration,
+    humanize_timedelta,
+    is_weekend,
+    parse_iso_datetime,
+    utc_now,
+)
+
+
+def test_utc_now() -> None:
+    now = utc_now()
+    assert now.tzinfo is timezone.utc
+
+
+def test_parse_iso_datetime() -> None:
+    dt_z = parse_iso_datetime("2026-03-01T12:30:00Z")
+    assert dt_z == datetime(2026, 3, 1, 12, 30, 0, tzinfo=timezone.utc)
+
+    dt_naive = parse_iso_datetime("2026-03-01T12:30:00")
+    assert dt_naive.tzinfo is None
+
+    dt_assumed = parse_iso_datetime("2026-03-01T12:30:00", assume_utc=True)
+    assert dt_assumed.tzinfo is timezone.utc
+
+    with pytest.raises(ValueError, match="empty"):
+        parse_iso_datetime("   ")
+
+
+def test_format_duration() -> None:
+    assert format_duration(0) == "0s"
+    assert format_duration(0, compact=False) == "0 seconds"
+    assert format_duration(0.25) == "250ms"
+    assert format_duration(0.001, compact=False) == "1 millisecond"
+    assert format_duration(3665) == "1h 1m 5s"
+    assert format_duration(3665, compact=False) == "1 hour 1 minute 5 seconds"
+    assert format_duration(90061) == "1d 1h 1m 1s"
+    assert format_duration(1.5) == "1s 500ms"
+    with pytest.raises(ValueError, match="non-negative"):
+        format_duration(-1)
+
+
+def test_humanize_timedelta() -> None:
+    assert humanize_timedelta(timedelta(seconds=2)) == "just now"
+    assert humanize_timedelta(timedelta(seconds=-4)) == "just now"
+    assert humanize_timedelta(timedelta(minutes=-5)) == "5 minutes ago"
+    assert humanize_timedelta(timedelta(hours=1)) == "in 1 hour"
+    assert humanize_timedelta(timedelta(days=2)) == "in 2 days"
+    assert humanize_timedelta(timedelta(days=-400)) == "1 year ago"
+
+
+def test_is_weekend_and_add_business_days() -> None:
+    friday = date(2026, 12, 18)
+    saturday = date(2026, 12, 19)
+    sunday = date(2026, 12, 20)
+    monday = date(2026, 12, 21)
+
+    assert not is_weekend(friday)
+    assert is_weekend(saturday)
+    assert is_weekend(sunday)
+    assert add_business_days(friday, 0) == friday
+    assert add_business_days(friday, 1) == monday
+    assert add_business_days(monday, -1) == friday
+    assert add_business_days(saturday, 1) == monday
+
+
+def test_date_range() -> None:
+    assert date_range(date(2026, 1, 1), date(2026, 1, 3)) == [
+        date(2026, 1, 1),
+        date(2026, 1, 2),
+        date(2026, 1, 3),
+    ]
+    assert date_range(date(2026, 1, 1), date(2026, 1, 3), inclusive=False) == [
+        date(2026, 1, 1),
+        date(2026, 1, 2),
+    ]
+    assert date_range(date(2026, 1, 5), date(2026, 1, 1), step_days=-2) == [
+        date(2026, 1, 5),
+        date(2026, 1, 3),
+        date(2026, 1, 1),
+    ]
+    with pytest.raises(ValueError, match="non-zero"):
+        date_range(date(2026, 1, 1), date(2026, 1, 2), step_days=0)
+    with pytest.raises(ValueError, match="after"):
+        date_range(date(2026, 1, 5), date(2026, 1, 1), step_days=1)
+    with pytest.raises(ValueError, match="before"):
+        date_range(date(2026, 1, 1), date(2026, 1, 5), step_days=-1)

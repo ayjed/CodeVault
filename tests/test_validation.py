@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+import pytest
+
+from codevault.validation import (
+    is_email,
+    is_ipv4,
+    is_ipv6,
+    is_json,
+    is_non_empty_str,
+    is_url,
+    is_uuid,
+    require,
+)
+
+
+def test_is_email() -> None:
+    assert is_email("ada.lovelace+dev@example.co.uk")
+    assert not is_email("")
+    assert not is_email("plainaddress")
+    assert not is_email(".ada@example.com")
+    assert not is_email("ada..bob@example.com")
+    assert not is_email("ada@-example.com")
+    assert not is_email("ada@localhost")
+
+
+def test_is_url() -> None:
+    assert is_url("https://github.com/ayjed/CodeVault")
+    assert is_url("http://localhost:8080/health")
+    assert is_url("ftp://files.example.com/archive.tar.gz", schemes=("ftp",))
+    assert not is_url("ftp://files.example.com/archive.tar.gz")
+    assert not is_url("not a url")
+    assert not is_url("https://example.com/with space")
+
+
+def test_is_uuid() -> None:
+    v4 = "550e8400-e29b-41d4-a716-446655440000"
+    assert is_uuid(v4)
+    assert is_uuid(v4, version=4)
+    assert not is_uuid(v4, version=1)
+    assert not is_uuid("not-a-uuid")
+
+
+def test_is_ip() -> None:
+    assert is_ipv4("192.168.1.1")
+    assert not is_ipv4("999.0.0.1")
+    assert not is_ipv4("::1")
+    assert is_ipv6("2001:db8::1")
+    assert is_ipv6("::1")
+    assert not is_ipv6("192.168.1.1")
+
+
+def test_is_json() -> None:
+    assert is_json('{"a": 1}')
+    assert is_json("[1, 2, 3]")
+    assert not is_json("")
+    assert not is_json("{invalid}")
+
+
+def test_is_non_empty_str() -> None:
+    assert is_non_empty_str("hello")
+    assert not is_non_empty_str("   \n\t")
+    assert not is_non_empty_str(123)
+
+
+def test_require() -> None:
+    assert require("ok") == "ok"
+    with pytest.raises(ValueError, match="missing token"):
+        require(None, "missing token")

@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+from datetime import date, datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+from uuid import UUID
+
+import pytest
+
+from codevault.serialization import (
+    csv_to_dicts,
+    dicts_to_csv,
+    pretty_json,
+    read_csv,
+    read_json,
+    safe_json_loads,
+    write_csv,
+    write_json,
+)
+
+
+def test_safe_json_loads() -> None:
+    assert safe_json_loads('{"ok": true}', expected_type=dict) == {"ok": True}
+    assert safe_json_loads("[1, 2]", expected_type=dict, default={}) == {}
+    assert safe_json_loads("{bad", default={"fallback": 1}) == {"fallback": 1}
+
+
+def test_pretty_json_handles_extended_types() -> None:
+    uid = UUID("550e8400-e29b-41d4-a716-446655440000")
+    payload = {
+        "b": 1,
+        "a": Decimal("2.5"),
+        "when": datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc),
+        "day": date(2026, 1, 1),
+        "path": Path("folder/file.txt"),
+        "id": uid,
+        "tags": {"b", "a"},
+    }
+    text = pretty_json(payload)
+    assert '"a": 2.5' in text
+    assert '"tags": [\n    "a",\n    "b"\n  ]' in text
+    assert '"id": "550e8400-e29b-41d4-a716-446655440000"' in text
+
+    with pytest.raises(TypeError, match="not JSON serializable"):
+        pretty_json({"bad": object()})
+
+
+def test_read_and_write_json(tmp_path: Path) -> None:
+    target = tmp_path / "nested" / "config.json"
+    write_json(target, {"env": "prod", "retries": 3})
+    assert read_json(target) == {"env": "prod", "retries": 3}
+
+
+def test_csv_helpers(tmp_path: Path) -> None:
+    raw = "name, role \n Ada , engineer \nGrace, admiral\n"
+    parsed = csv_to_dicts(raw, strip_whitespace=True)
+    assert parsed == [
+        {"name": "Ada", "role": "engineer"},
+        {"name": "Grace", "role": "admiral"},
+    ]
+    assert csv_to_dicts("   ") == []
+    assert dicts_to_csv([]) == ""
+
+    csv_text = dicts_to_csv([{"a": 1, "b": 2}, {"a": 3, "c": 4}])
+    assert csv_text == "a,b,c\n1,2,\n3,,4\n"
+
+    csv_path = tmp_path / "users.csv"
+    write_csv(csv_path, parsed, fieldnames=["name", "role"])
+    assert read_csv(csv_path) == parsed
