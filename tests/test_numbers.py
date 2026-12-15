@@ -44,6 +44,7 @@ from codevault.numbers import (
     percentile,
     permutations_count,
     prime_factors,
+    product,
     radians_to_degrees,
     remap_range,
     rms,
@@ -386,3 +387,8 @@ def test_is_perfect_cube() -> None:
     assert is_perfect_cube(27)
     assert is_perfect_cube(-8)
     assert not is_perfect_cube(28)
+
+
+def test_product() -> None:
+    assert product([2, 3, 4]) == 24.0
+    assert product([]) == 1.0

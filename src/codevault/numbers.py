@@ -770,3 +770,11 @@ def is_perfect_cube(n: int) -> bool:
     if n < 0:
         root = -root
     return root * root * root == n
+
+
+def product(values: Iterable[float]) -> float:
+    """Return the product of all numbers in ``values`` (``1.0`` for empty)."""
+    result = 1.0
+    for val in values:
+        result *= float(val)
+    return result
