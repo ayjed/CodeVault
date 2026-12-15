@@ -47,6 +47,7 @@ from codevault.numbers import (
     sign,
     sign_changes,
     stddev,
+    sum_of_squares,
     triangular_number,
     variance,
     weighted_average,
@@ -334,3 +335,8 @@ def test_digital_root() -> None:
     assert digital_root(9875) == 2
     with pytest.raises(ValueError, match="non-negative"):
         digital_root(-5)
+
+
+def test_sum_of_squares() -> None:
+    assert sum_of_squares([3, 4]) == 25.0
+    assert sum_of_squares([]) == 0.0

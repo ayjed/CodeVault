@@ -713,3 +713,8 @@ def digital_root(n: int) -> int:
     if n == 0:
         return 0
     return 1 + (n - 1) % 9
+
+
+def sum_of_squares(values: Iterable[float]) -> float:
+    """Return the sum of squares of all numbers in ``values``."""
+    return float(sum(float(v) ** 2 for v in values))
