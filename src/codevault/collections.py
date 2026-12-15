@@ -594,3 +594,13 @@ def remove_at_indices(items: Sequence[T], indices: Iterable[int]) -> list[T]:
     n = len(items)
     drop = {idx if idx >= 0 else n + idx for idx in indices}
     return [item for idx, item in enumerate(items) if idx not in drop]
+
+
+def take_while_inclusive(items: Iterable[T], predicate: Callable[[T], bool]) -> list[T]:
+    """Collect items while ``predicate(item)`` holds, including the first failing item."""
+    result: list[T] = []
+    for item in items:
+        result.append(item)
+        if not predicate(item):
+            break
+    return result

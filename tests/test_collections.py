@@ -35,6 +35,7 @@ from codevault.collections import (
     swap_elements,
     symmetric_diff,
     take_every,
+    take_while_inclusive,
     transpose_matrix,
     unique_ordered,
     zip_dict,
@@ -268,3 +269,9 @@ def test_count_truthy_and_falsy() -> None:
 def test_remove_at_indices() -> None:
     assert remove_at_indices(["a", "b", "c", "d"], [1, -1]) == ["a", "c"]
     assert remove_at_indices([1, 2], [99]) == [1, 2]
+
+
+def test_take_while_inclusive() -> None:
+    assert take_while_inclusive([1, 2, 5, 3], lambda x: x < 4) == [1, 2, 5]
+    assert take_while_inclusive([1, 2], lambda x: x < 10) == [1, 2]
+    assert take_while_inclusive([], lambda _: True) == []
