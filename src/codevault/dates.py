@@ -655,3 +655,10 @@ def iter_weekdays(start: date, end: date) -> Iterator[date]:
         if curr.weekday() < 5:
             yield curr
         curr += timedelta(days=1)
+
+
+def is_end_of_quarter(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` is the final calendar day of its quarter."""
+    base = _to_date(day)
+    _, q_end = quarter_bounds(base.year, quarter_of_date(base))
+    return base == q_end

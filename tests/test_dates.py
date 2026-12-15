@@ -24,6 +24,7 @@ from codevault.dates import (
     is_afternoon,
     is_business_day,
     is_dst_active,
+    is_end_of_quarter,
     is_first_day_of_month,
     is_future_date,
     is_last_day_of_month,
@@ -419,3 +420,8 @@ def test_iter_weekdays() -> None:
     assert days == [date(2026, 12, 18), date(2026, 12, 21)]
     with pytest.raises(ValueError, match="after"):
         list(iter_weekdays(date(2026, 12, 21), date(2026, 12, 18)))
+
+
+def test_is_end_of_quarter() -> None:
+    assert is_end_of_quarter(date(2026, 3, 31))
+    assert not is_end_of_quarter(date(2026, 3, 30))
