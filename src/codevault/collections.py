@@ -661,3 +661,21 @@ def drop_while_inclusive(items: Iterable[T], predicate: Callable[[T], bool]) -> 
         if not predicate(item):
             return list(iterator)
     return []
+
+
+def group_consecutive(
+    items: Iterable[T],
+    *,
+    key: Callable[[T], Any] | None = None,
+) -> list[list[T]]:
+    """Group consecutive elements of ``items`` that share the same key."""
+    groups: list[list[T]] = []
+    prev_key: Any = object()
+    for item in items:
+        curr_key: Any = key(item) if key is not None else item
+        if not groups or curr_key != prev_key:
+            groups.append([item])
+            prev_key = curr_key
+        else:
+            groups[-1].append(item)
+    return groups

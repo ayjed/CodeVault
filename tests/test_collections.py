@@ -20,6 +20,7 @@ from codevault.collections import (
     frequencies_percent,
     frequency_map,
     group_by,
+    group_consecutive,
     has_duplicates,
     head,
     index_where,
@@ -314,3 +315,12 @@ def test_zip_strict() -> None:
 def test_drop_while_inclusive() -> None:
     assert drop_while_inclusive([1, 2, 0, 3, 4], lambda x: x > 0) == [3, 4]
     assert drop_while_inclusive([1, 2], lambda x: x > 0) == []
+
+
+def test_group_consecutive() -> None:
+    assert group_consecutive([1, 1, 2, 2, 2, 1]) == [[1, 1], [2, 2, 2], [1]]
+    assert group_consecutive(["aa", "ab", "ba"], key=lambda s: s[0]) == [
+        ["aa", "ab"],
+        ["ba"],
+    ]
+    assert group_consecutive([]) == []
