@@ -631,3 +631,55 @@ class DisjointSet(Generic[K]):
         for item in self._parent:
             buckets.setdefault(self.find(item), set()).add(item)
         return list(buckets.values())
+
+
+class PriorityQueue(Generic[T]):
+    """Stable min-heap priority queue ordering items by ascending priority.
+
+    Example:
+        >>> pq: PriorityQueue[str] = PriorityQueue()
+        >>> pq.push("low", priority=5)
+        >>> pq.push("high", priority=1)
+        >>> pq.pop()
+        'high'
+    """
+
+    def __init__(self) -> None:
+        self._heap: list[tuple[float, int, T]] = []
+        self._counter = 0
+
+    def push(self, item: T, priority: float = 0.0) -> None:
+        """Push an item with a numeric priority (smaller pops first)."""
+        heapq.heappush(self._heap, (priority, self._counter, item))
+        self._counter += 1
+
+    def pop(self) -> T:
+        """Remove and return the lowest-priority item.
+
+        Raises:
+            IndexError: If the priority queue is empty.
+        """
+        if not self._heap:
+            raise IndexError("pop from an empty PriorityQueue")
+        _, _, item = heapq.heappop(self._heap)
+        return item
+
+    def peek(self) -> T:
+        """Return the lowest-priority item without removing it.
+
+        Raises:
+            IndexError: If the priority queue is empty.
+        """
+        if not self._heap:
+            raise IndexError("peek from an empty PriorityQueue")
+        return self._heap[0][2]
+
+    def clear(self) -> None:
+        """Remove all items from the priority queue."""
+        self._heap.clear()
+
+    def __len__(self) -> int:
+        return len(self._heap)
+
+    def __bool__(self) -> bool:
+        return bool(self._heap)

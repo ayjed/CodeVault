@@ -8,6 +8,7 @@ from codevault.algorithms import (
     DisjointSet,
     LRUCache,
     PrefixTrie,
+    PriorityQueue,
     TTLCache,
     bfs_shortest_path,
     binary_search,
@@ -207,3 +208,23 @@ def test_disjoint_set() -> None:
     assert ds.groups() == [{"a", "b", "c", "d"}]
     with pytest.raises(KeyError):
         ds.find("missing")
+
+
+def test_priority_queue() -> None:
+    pq: PriorityQueue[str] = PriorityQueue()
+    assert not pq
+    assert len(pq) == 0
+    pq.push("later", priority=2)
+    pq.push("first", priority=1)
+    pq.push("tie-2", priority=1)
+    assert bool(pq)
+    assert len(pq) == 3
+    assert pq.peek() == "first"
+    assert pq.pop() == "first"
+    assert pq.pop() == "tie-2"
+    pq.clear()
+    assert not pq
+    with pytest.raises(IndexError):
+        pq.pop()
+    with pytest.raises(IndexError):
+        pq.peek()

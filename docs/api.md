@@ -75,6 +75,28 @@ Example:
 - **`insert(self, word: 'str') -> 'None'`**: Insert ``word`` into the trie.
 - **`starts_with(self, prefix: 'str') -> 'bool'`**: Return ``True`` if at least one stored word starts with ``prefix``.
 
+### `class PriorityQueue() -> 'None'`
+
+Stable min-heap priority queue ordering items by ascending priority.
+
+Example:
+    >>> pq: PriorityQueue[str] = PriorityQueue()
+    >>> pq.push("low", priority=5)
+    >>> pq.push("high", priority=1)
+    >>> pq.pop()
+    'high'
+
+- **`clear(self) -> 'None'`**: Remove all items from the priority queue.
+- **`peek(self) -> 'T'`**: Return the lowest-priority item without removing it.
+
+Raises:
+    IndexError: If the priority queue is empty.
+- **`pop(self) -> 'T'`**: Remove and return the lowest-priority item.
+
+Raises:
+    IndexError: If the priority queue is empty.
+- **`push(self, item: 'T', priority: 'float' = 0.0) -> 'None'`**: Push an item with a numeric priority (smaller pops first).
+
 ### `class TTLCache(default_ttl: 'float', *, max_size: 'int | None' = None, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
 
 In-memory key-value cache with per-entry time-to-live (TTL) expiration.
