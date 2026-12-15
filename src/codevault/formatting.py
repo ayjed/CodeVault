@@ -269,3 +269,29 @@ def truncate_middle(text: str, max_length: int, *, placeholder: str = "...") -> 
     right = keep - left
     end = text[-right:] if right > 0 else ""
     return f"{text[:left]}{placeholder}{end}"
+
+
+def format_tree(tree: Mapping[str, Any], *, root_label: str | None = None) -> str:
+    """Render a nested mapping into an ASCII/Unicode directory-style tree.
+
+    Leaf nodes use ``None`` or empty mappings as values; any non-mapping value
+    is displayed inline as ``key: value``.
+    """
+    lines: list[str] = [root_label] if root_label is not None else []
+
+    def _walk(node: Mapping[str, Any], prefix: str) -> None:
+        entries = list(node.items())
+        for idx, (label, child) in enumerate(entries):
+            is_last = idx == len(entries) - 1
+            connector = "└── " if is_last else "├── "
+            if isinstance(child, Mapping):
+                lines.append(f"{prefix}{connector}{label}")
+                extension = "    " if is_last else "│   "
+                _walk(child, prefix + extension)
+            elif child is None:
+                lines.append(f"{prefix}{connector}{label}")
+            else:
+                lines.append(f"{prefix}{connector}{label}: {child}")
+
+    _walk(tree, "")
+    return "\n".join(lines)

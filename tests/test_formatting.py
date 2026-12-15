@@ -9,6 +9,7 @@ from codevault.formatting import (
     format_number,
     format_percentage,
     format_table,
+    format_tree,
     indent_lines,
     pluralize,
     progress_bar,
@@ -104,3 +105,18 @@ def test_format_kv_list_and_truncate_middle() -> None:
         truncate_middle("abc", -1)
     with pytest.raises(ValueError, match="at least len"):
         truncate_middle("abcdef", 2, placeholder="...")
+
+
+def test_format_tree() -> None:
+    rendered = format_tree(
+        {"src": {"app.py": None, "ver": "1.0"}, "README.md": None},
+        root_label="project",
+    )
+    assert rendered == (
+        "project\n"
+        "├── src\n"
+        "│   ├── app.py\n"
+        "│   └── ver: 1.0\n"
+        "└── README.md"
+    )
+    assert format_tree({}) == ""

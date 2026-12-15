@@ -825,6 +825,13 @@ Example:
     | ---- | --- |
     | Ada  | 36  |
 
+### `def format_tree(tree: 'Mapping[str, Any]', *, root_label: 'str | None' = None) -> 'str'`
+
+Render a nested mapping into an ASCII/Unicode directory-style tree.
+
+Leaf nodes use ``None`` or empty mappings as values; any non-mapping value
+is displayed inline as ``key: value``.
+
 ### `def indent_lines(text: 'str', prefix: 'str' = '    ', *, skip_empty: 'bool' = True) -> 'str'`
 
 Indent lines of ``text`` with ``prefix``.
