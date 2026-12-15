@@ -1948,6 +1948,10 @@ Example:
 
 Read a CSV file from ``path`` into a list of dictionaries.
 
+### `def read_dotenv(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'dict[str, str]'`
+
+Read and parse a ``.env`` file from ``path`` into a dictionary.
+
 ### `def read_json(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Any'`
 
 Read and parse a JSON file from ``path``.
@@ -1969,6 +1973,10 @@ Example:
 ### `def write_csv(path: 'str | Path', rows: 'Sequence[Mapping[str, Any]]', *, fieldnames: 'Sequence[str] | None' = None, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Path'`
 
 Atomically write ``rows`` to ``path`` as a CSV file.
+
+### `def write_dotenv(path: 'str | Path', values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
+
+Atomically write ``values`` in ``.env`` format to ``path``.
 
 ### `def write_json(path: 'str | Path', data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
 

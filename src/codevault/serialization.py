@@ -304,3 +304,19 @@ def iter_csv_dicts(
         reader = csv.DictReader(handle, delimiter=delimiter)
         for row in reader:
             yield dict(row)
+
+
+def read_dotenv(path: str | Path, *, encoding: str = "utf-8") -> dict[str, str]:
+    """Read and parse a ``.env`` file from ``path`` into a dictionary."""
+    return parse_dotenv(Path(path).read_text(encoding=encoding))
+
+
+def write_dotenv(
+    path: str | Path,
+    values: Mapping[str, Any],
+    *,
+    sort_keys: bool = True,
+    encoding: str = "utf-8",
+) -> Path:
+    """Atomically write ``values`` in ``.env`` format to ``path``."""
+    return atomic_write_text(path, dump_dotenv(values, sort_keys=sort_keys), encoding=encoding)

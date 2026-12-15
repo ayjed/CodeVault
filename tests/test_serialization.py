@@ -20,10 +20,12 @@ from codevault.serialization import (
     parse_ini_str,
     pretty_json,
     read_csv,
+    read_dotenv,
     read_json,
     read_ndjson,
     safe_json_loads,
     write_csv,
+    write_dotenv,
     write_json,
     write_ndjson,
 )
@@ -134,3 +136,11 @@ def test_iter_ndjson_and_iter_csv_dicts(tmp_path: Path) -> None:
         {"name": "Ada", "role": "admin"},
         {"name": "Grace", "role": "eng"},
     ]
+
+
+def test_read_and_write_dotenv(tmp_path: Path) -> None:
+    env_path = tmp_path / ".env"
+    write_dotenv(env_path, {"PORT": 8000, "APP_NAME": "Code Vault"})
+    assert read_dotenv(env_path) == {"APP_NAME": "Code Vault", "PORT": "8000"}
+    with pytest.raises(FileNotFoundError):
+        read_dotenv(tmp_path / "missing.env")
