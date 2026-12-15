@@ -14,7 +14,9 @@ from codevault.transforms import (
     flatten_records,
     group_aggregate,
     map_values,
+    normalize_record_keys,
     normalize_whitespace,
+    pivot_counts,
     pivot_records,
     records_to_index,
     rename_keys,
@@ -151,3 +153,28 @@ def test_flatten_and_unflatten_records() -> None:
     flat = flatten_records(nested)
     assert flat == [{"user.name": "Ada", "id": 1}, {"user.name": "Grace", "id": 2}]
     assert unflatten_records(flat) == nested
+
+
+def test_pivot_counts_and_normalize_record_keys() -> None:
+    events = [
+        {"service": "auth", "status": 200},
+        {"service": "auth", "status": 200},
+        {"service": "auth", "status": 401},
+        {"service": "billing", "status": 500},
+    ]
+    assert pivot_counts(events, "service", "status") == {
+        "auth": {200: 2, 401: 1},
+        "billing": {500: 1},
+    }
+    assert pivot_counts([], "service", "status") == {}
+
+    rows = [{"userId": 1, "MetaData": {"FirstName": "Ada"}}]
+    assert normalize_record_keys(rows) == [{"user_id": 1, "meta_data": {"FirstName": "Ada"}}]
+    assert normalize_record_keys(rows, case="lower", recursive=True) == [
+        {"userid": 1, "metadata": {"firstname": "Ada"}}
+    ]
+    assert normalize_record_keys([{" a ": 1}], case="upper") == [{"A": 1}]
+    with pytest.raises(ValueError, match="Unsupported case"):
+        normalize_record_keys(rows, case="camel")  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="collision"):
+        normalize_record_keys([{"userId": 1, "user_id": 2}])

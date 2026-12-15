@@ -2227,9 +2227,29 @@ Example:
 
 Return a new dict with ``transform`` applied to every value in ``mapping``.
 
+### `def normalize_record_keys(records: 'Iterable[Mapping[str, Any]]', *, case: "Literal['snake', 'lower', 'upper']" = 'snake', recursive: 'bool' = False) -> 'list[dict[str, Any]]'`
+
+Normalize string keys in each record mapping according to ``case``.
+
+Raises:
+    ValueError: If ``case`` is unsupported or normalization causes a key collision.
+
+Example:
+    >>> normalize_record_keys([{"First Name": "Ada", "userId": 1}])
+    [{'first_name': 'Ada', 'user_id': 1}]
+
 ### `def normalize_whitespace(text: 'str') -> 'str'`
 
 Trim outer whitespace and collapse internal runs of whitespace to a single space.
+
+### `def pivot_counts(records: 'Iterable[Mapping[str, Any]]', row_field: 'str', col_field: 'str') -> 'dict[Any, dict[Any, int]]'`
+
+Count occurrences of ``(row_field, col_field)`` pairs as a nested table.
+
+Example:
+    >>> rows = [{"env": "prod", "ok": True}, {"env": "prod", "ok": True}]
+    >>> pivot_counts(rows, "env", "ok")
+    {'prod': {True: 2}}
 
 ### `def pivot_records(records: 'Iterable[Mapping[str, Any]]', *, index_key: 'str', column_key: 'str', value_key: 'str', aggregator: 'Callable[[list[Any]], Any] | None' = None) -> 'dict[Any, dict[Any, Any]]'`
 

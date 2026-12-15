@@ -6,9 +6,10 @@ import math
 import re
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, TypeVar
+from typing import Any, Literal, TypeVar
 
 from codevault.dicts import flatten_dict, unflatten_dict
+from codevault.strings import to_snake_case
 
 K = TypeVar("K", bound=Hashable)
 V = TypeVar("V")
@@ -293,3 +294,63 @@ def unflatten_records(
 ) -> list[dict[str, Any]]:
     """Expand every flattened mapping in ``records`` back into nested dictionaries."""
     return [unflatten_dict(record, sep=sep) for record in records]
+
+
+def pivot_counts(
+    records: Iterable[Mapping[str, Any]],
+    row_field: str,
+    col_field: str,
+) -> dict[Any, dict[Any, int]]:
+    """Count occurrences of ``(row_field, col_field)`` pairs as a nested table.
+
+    Example:
+        >>> rows = [{"env": "prod", "ok": True}, {"env": "prod", "ok": True}]
+        >>> pivot_counts(rows, "env", "ok")
+        {'prod': {True: 2}}
+    """
+    counts: dict[Any, dict[Any, int]] = {}
+    for record in records:
+        row_val = record[row_field]
+        col_val = record[col_field]
+        row_bucket = counts.setdefault(row_val, {})
+        row_bucket[col_val] = row_bucket.get(col_val, 0) + 1
+    return counts
+
+
+_KEY_CASE_TRANSFORMS: dict[str, Callable[[str], str]] = {
+    "snake": to_snake_case,
+    "lower": lambda s: s.strip().lower(),
+    "upper": lambda s: s.strip().upper(),
+}
+
+
+def normalize_record_keys(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    case: Literal["snake", "lower", "upper"] = "snake",
+    recursive: bool = False,
+) -> list[dict[str, Any]]:
+    """Normalize string keys in each record mapping according to ``case``.
+
+    Raises:
+        ValueError: If ``case`` is unsupported or normalization causes a key collision.
+
+    Example:
+        >>> normalize_record_keys([{"First Name": "Ada", "userId": 1}])
+        [{'first_name': 'Ada', 'user_id': 1}]
+    """
+    transform = _KEY_CASE_TRANSFORMS.get(case)
+    if transform is None:
+        valid = tuple(_KEY_CASE_TRANSFORMS)
+        raise ValueError(f"Unsupported case mode {case!r}; expected one of {valid}")
+
+    def _norm(mapping: Mapping[str, Any]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for key, value in mapping.items():
+            new_key = transform(key)
+            if new_key in out:
+                raise ValueError(f"Key collision after normalizing {key!r} -> {new_key!r}")
+            out[new_key] = _norm(value) if recursive and isinstance(value, Mapping) else value
+        return out
+
+    return [_norm(record) for record in records]
