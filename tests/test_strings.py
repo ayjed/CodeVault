@@ -40,6 +40,7 @@ from codevault.strings import (
     split_nonempty_lines,
     strip_accents,
     strip_ansi,
+    strip_bom,
     strip_comments,
     strip_html_tags,
     strip_prefix_ci,
@@ -377,3 +378,8 @@ def test_remove_and_keep_digits() -> None:
 def test_title_words() -> None:
     assert title_words("don't stop BELIEVING") == "Don't Stop Believing"
     assert title_words("   ") == ""
+
+
+def test_strip_bom() -> None:
+    assert strip_bom("\ufeffhello") == "hello"
+    assert strip_bom("hello") == "hello"

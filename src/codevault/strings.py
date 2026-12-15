@@ -772,3 +772,8 @@ def keep_digits(text: str) -> str:
 def title_words(text: str) -> str:
     """Capitalize the first character of each whitespace-separated word."""
     return " ".join(word[:1].upper() + word[1:].lower() for word in text.split())
+
+
+def strip_bom(text: str) -> str:
+    """Remove a leading UTF-8 BOM (``\ufeff``) from ``text`` if present."""
+    return text.removeprefix("\ufeff")
