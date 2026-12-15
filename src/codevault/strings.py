@@ -847,3 +847,13 @@ def count_lowercase(text: str) -> int:
 def strip_non_ascii(text: str) -> str:
     """Remove all non-ASCII characters from ``text``."""
     return "".join(ch for ch in text if ch.isascii())
+
+
+def split_first_word(text: str) -> tuple[str, str]:
+    """Split ``text`` into ``(first_word, rest)`` stripped of leading/trailing spaces."""
+    parts = text.strip().split(None, 1)
+    if not parts:
+        return ("", "")
+    if len(parts) == 1:
+        return (parts[0], "")
+    return (parts[0], parts[1])

@@ -44,6 +44,7 @@ from codevault.strings import (
     similarity_ratio,
     slugify,
     soundex,
+    split_first_word,
     split_nonempty_lines,
     strip_accents,
     strip_ansi,
@@ -435,3 +436,9 @@ def test_count_case_chars() -> None:
 def test_strip_non_ascii() -> None:
     assert strip_non_ascii("café 2026!") == "caf 2026!"
     assert strip_non_ascii("abc") == "abc"
+
+
+def test_split_first_word() -> None:
+    assert split_first_word("  hello   world again ") == ("hello", "world again")
+    assert split_first_word("single") == ("single", "")
+    assert split_first_word("   ") == ("", "")
