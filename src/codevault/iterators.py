@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Callable, Hashable, Iterable, Iterator
-from itertools import islice, pairwise, zip_longest
+from itertools import accumulate, islice, pairwise, zip_longest
 from typing import Any, Generic, TypeVar, overload
 
 T = TypeVar("T")
@@ -321,3 +321,39 @@ def split_after(
             group = []
     if group:
         yield group
+
+
+def accumulate_iter(
+    iterable: Iterable[T],
+    func: Callable[[Any, T], Any] | None = None,
+    *,
+    initial: Any = _SENTINEL,
+) -> Iterator[Any]:
+    """Yield accumulated results over ``iterable`` using ``func`` (defaulting to addition).
+
+    Example:
+        >>> list(accumulate_iter([1, 2, 3, 4]))
+        [1, 3, 6, 10]
+    """
+    if initial is _SENTINEL:
+        if func is None:
+            return accumulate(iterable)
+        return accumulate(iterable, func)
+    if func is None:
+        return accumulate(iterable, initial=initial)
+    return accumulate(iterable, func, initial=initial)
+
+
+def count_iter(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool] | None = None,
+) -> int:
+    """Count items in ``iterable`` (or items matching ``predicate``) in constant memory.
+
+    Example:
+        >>> count_iter(range(10), lambda x: x % 2 == 0)
+        5
+    """
+    if predicate is None:
+        return sum(1 for _ in iterable)
+    return sum(1 for item in iterable if predicate(item))

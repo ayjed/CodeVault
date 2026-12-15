@@ -162,8 +162,10 @@ from codevault.functional import (
     throttle,
 )
 from codevault.iterators import (
+    accumulate_iter,
     batched,
     consume,
+    count_iter,
     cycle_n,
     deduplicate_iter,
     drop_until,
@@ -353,6 +355,7 @@ __all__ = [
     "TTLCache",
     "__version__",
     "a_star_search",
+    "accumulate_iter",
     "add_business_days",
     "age_in_years",
     "atomic_write_bytes",
@@ -387,6 +390,7 @@ __all__ = [
     "consume",
     "cosine_similarity",
     "count_by",
+    "count_iter",
     "count_substring",
     "crc32_checksum",
     "csv_to_dicts",

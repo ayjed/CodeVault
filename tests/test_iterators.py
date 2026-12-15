@@ -3,8 +3,10 @@ from __future__ import annotations
 import pytest
 
 from codevault.iterators import (
+    accumulate_iter,
     batched,
     consume,
+    count_iter,
     cycle_n,
     deduplicate_iter,
     drop_until,
@@ -136,3 +138,14 @@ def test_pad_iter_and_split_after() -> None:
     ]
     assert list(split_after([1, 0], lambda x: x == 0)) == [[1, 0]]
     assert list(split_after([], lambda _: True)) == []
+
+
+def test_accumulate_iter_and_count_iter() -> None:
+    assert list(accumulate_iter([1, 2, 3, 4])) == [1, 3, 6, 10]
+    assert list(accumulate_iter([1, 2, 3], lambda a, b: a * b)) == [1, 2, 6]
+    assert list(accumulate_iter([2, 3], initial=10)) == [10, 12, 15]
+    assert list(accumulate_iter([2, 3], lambda a, b: a * b, initial=10)) == [10, 20, 60]
+
+    assert count_iter(x for x in range(5)) == 5
+    assert count_iter([1, 2, 3, 4, 5], lambda x: x > 3) == 2
+    assert count_iter([]) == 0

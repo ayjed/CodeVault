@@ -1272,6 +1272,14 @@ Raises:
 
 Lazy iterator and stream processing utilities.
 
+### `def accumulate_iter(iterable: 'Iterable[T]', func: 'Callable[[Any, T], Any] | None' = None, *, initial: 'Any' = <UNSET>) -> 'Iterator[Any]'`
+
+Yield accumulated results over ``iterable`` using ``func`` (defaulting to addition).
+
+Example:
+    >>> list(accumulate_iter([1, 2, 3, 4]))
+    [1, 3, 6, 10]
+
 ### `def batched(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[tuple[T, ...]]'`
 
 Yield successive ``n``-sized tuples from ``iterable`` (Python 3.10+ compatible).
@@ -1286,6 +1294,14 @@ Example:
 ### `def consume(iterable: 'Iterable[T]', n: 'int | None' = None) -> 'None'`
 
 Advance ``iterable`` by ``n`` items, or exhaust it completely if ``n is None``.
+
+### `def count_iter(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool] | None' = None) -> 'int'`
+
+Count items in ``iterable`` (or items matching ``predicate``) in constant memory.
+
+Example:
+    >>> count_iter(range(10), lambda x: x % 2 == 0)
+    5
 
 ### `def cycle_n(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[T]'`
 
