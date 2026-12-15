@@ -9,6 +9,7 @@ from codevault.urls import (
     extract_domain,
     get_url_extension,
     get_url_port,
+    get_url_scheme,
     has_query_param,
     is_absolute_url,
     is_http_url,
@@ -181,3 +182,8 @@ def test_is_http_url() -> None:
     assert is_http_url("http://example.com")
     assert is_http_url("HTTPS://example.com/a")
     assert not is_http_url("ftp://example.com/a")
+
+
+def test_get_url_scheme() -> None:
+    assert get_url_scheme("HTTPS://example.com") == "https"
+    assert get_url_scheme("/relative/path") == ""

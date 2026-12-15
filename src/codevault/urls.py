@@ -413,3 +413,8 @@ def is_http_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses ``http`` or ``https`` and has a host."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc)
+
+
+def get_url_scheme(url: str) -> str:
+    """Return the lowercase URL scheme of ``url`` (or ``''`` if absent)."""
+    return urlparse(url.strip()).scheme.lower()
