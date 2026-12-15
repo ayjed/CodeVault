@@ -17,6 +17,7 @@ from codevault.urls import (
     has_url_credentials,
     has_url_fragment,
     is_absolute_url,
+    is_data_url,
     is_ftp_url,
     is_http_url,
     is_https_url,
@@ -266,3 +267,8 @@ def test_is_ftp_url() -> None:
 def test_is_ws_url() -> None:
     assert is_ws_url("wss://socket.example.com/stream")
     assert not is_ws_url("https://example.com")
+
+
+def test_is_data_url() -> None:
+    assert is_data_url("data:text/plain;base64,SGVsbG8=")
+    assert not is_data_url("https://example.com")

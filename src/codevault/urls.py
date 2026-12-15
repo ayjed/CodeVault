@@ -518,3 +518,8 @@ def is_ws_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses ``ws`` or ``wss`` and has a host."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() in {"ws", "wss"} and bool(parsed.netloc)
+
+
+def is_data_url(url: str) -> bool:
+    """Return ``True`` if ``url`` uses the ``data:`` URI scheme."""
+    return urlparse(url.strip()).scheme.lower() == "data"
