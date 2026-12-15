@@ -1611,6 +1611,10 @@ Raises:
 
 Compute added, removed, and changed keys between ``before`` and ``after``.
 
+### `def flatten_records(records: 'Iterable[Mapping[str, Any]]', *, sep: 'str' = '.') -> 'list[dict[str, Any]]'`
+
+Flatten every nested mapping in ``records`` using ``sep``.
+
 ### `def group_aggregate(records: 'Iterable[Mapping[str, Any]]', *, group_key: 'str', value_key: 'str', aggregator: 'Callable[[list[Any]], Any]' = <built-in function sum>) -> 'dict[Any, Any]'`
 
 Group records by ``group_key`` and aggregate ``value_key`` values per group.
@@ -1661,6 +1665,10 @@ Normalize whitespace on every string value in ``mapping``, leaving other types i
 ### `def select_fields(records: 'Sequence[Mapping[str, Any]]', fields: 'Iterable[str]') -> 'list[dict[str, Any]]'`
 
 Project each mapping in ``records`` to only the specified ``fields``.
+
+### `def unflatten_records(records: 'Iterable[Mapping[str, Any]]', *, sep: 'str' = '.') -> 'list[dict[str, Any]]'`
+
+Expand every flattened mapping in ``records`` back into nested dictionaries.
 
 ## `codevault.urls`
 

@@ -11,6 +11,7 @@ from codevault.transforms import (
     coerce_int,
     deduplicate_records,
     diff_dicts,
+    flatten_records,
     group_aggregate,
     map_values,
     normalize_whitespace,
@@ -19,6 +20,7 @@ from codevault.transforms import (
     rename_keys,
     sanitize_record_strings,
     select_fields,
+    unflatten_records,
 )
 
 
@@ -142,3 +144,10 @@ def test_deduplicate_records_and_sanitize_strings() -> None:
 
     cleaned = sanitize_record_strings({"name": "  Ada   Lovelace \n", "age": 36})
     assert cleaned == {"name": "Ada Lovelace", "age": 36}
+
+
+def test_flatten_and_unflatten_records() -> None:
+    nested = [{"user": {"name": "Ada"}, "id": 1}, {"user": {"name": "Grace"}, "id": 2}]
+    flat = flatten_records(nested)
+    assert flat == [{"user.name": "Ada", "id": 1}, {"user.name": "Grace", "id": 2}]
+    assert unflatten_records(flat) == nested

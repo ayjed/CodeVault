@@ -8,6 +8,8 @@ from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
+from codevault.dicts import flatten_dict, unflatten_dict
+
 K = TypeVar("K", bound=Hashable)
 V = TypeVar("V")
 
@@ -273,3 +275,21 @@ def sanitize_record_strings(mapping: Mapping[str, Any]) -> dict[str, Any]:
         k: normalize_whitespace(v) if isinstance(v, str) else v
         for k, v in mapping.items()
     }
+
+
+def flatten_records(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    sep: str = ".",
+) -> list[dict[str, Any]]:
+    """Flatten every nested mapping in ``records`` using ``sep``."""
+    return [flatten_dict(record, sep=sep) for record in records]
+
+
+def unflatten_records(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    sep: str = ".",
+) -> list[dict[str, Any]]:
+    """Expand every flattened mapping in ``records`` back into nested dictionaries."""
+    return [unflatten_dict(record, sep=sep) for record in records]

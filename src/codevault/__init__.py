@@ -215,6 +215,7 @@ from codevault.transforms import (
     coerce_int,
     deduplicate_records,
     diff_dicts,
+    flatten_records,
     group_aggregate,
     map_values,
     normalize_whitespace,
@@ -223,6 +224,7 @@ from codevault.transforms import (
     rename_keys,
     sanitize_record_strings,
     select_fields,
+    unflatten_records,
 )
 from codevault.urls import (
     build_url,
@@ -330,6 +332,7 @@ __all__ = [
     "first",
     "flatten",
     "flatten_dict",
+    "flatten_records",
     "format_bytes",
     "format_currency",
     "format_duration",
@@ -463,6 +466,7 @@ __all__ = [
     "transpose_matrix",
     "truncate",
     "unflatten_dict",
+    "unflatten_records",
     "unique_ordered",
     "update_query_params",
     "upper_bound",
