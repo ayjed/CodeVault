@@ -776,3 +776,10 @@ def filter_not_none(items: Iterable[T | None]) -> list[T]:
 def count_none(items: Iterable[Any]) -> int:
     """Count how many elements in ``items`` are ``None``."""
     return sum(1 for item in items if item is None)
+
+
+def second(items: Iterable[T], *, default: T | None = None) -> T | None:
+    """Return the second element of ``items``, or ``default`` if fewer than 2 items."""
+    iterator = iter(items)
+    next(iterator, None)
+    return next(iterator, default)

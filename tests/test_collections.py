@@ -47,6 +47,7 @@ from codevault.collections import (
     replace_where,
     rotate_left,
     rotate_list,
+    second,
     slice_window,
     sliding_window,
     sort_by_keys,
@@ -408,3 +409,9 @@ def test_filter_not_none() -> None:
 def test_count_none() -> None:
     assert count_none([None, 0, False, None, ""]) == 2
     assert count_none([]) == 0
+
+
+def test_second() -> None:
+    assert second([10, 20, 30]) == 20
+    assert second([10], default=-1) == -1
+    assert second([]) is None
