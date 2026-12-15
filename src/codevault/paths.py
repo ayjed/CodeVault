@@ -346,3 +346,9 @@ def read_bytes_range(path: str | Path, start: int, length: int) -> bytes:
     with Path(path).open("rb") as handle:
         handle.seek(start)
         return handle.read(length)
+
+
+def file_extension(path: str | Path, *, lowercase: bool = True) -> str:
+    """Return the final file extension (including leading dot) for ``path``."""
+    suffix = Path(path).suffix
+    return suffix.lower() if lowercase else suffix

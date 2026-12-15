@@ -13,6 +13,7 @@ from codevault.paths import (
     dir_size_bytes,
     ensure_dir,
     ensure_parent_dir,
+    file_extension,
     file_sha256,
     find_files,
     is_empty_dir,
@@ -203,3 +204,9 @@ def test_read_bytes_range(tmp_path: Path) -> None:
         read_bytes_range(target, -1, 4)
     with pytest.raises(ValueError, match="non-negative"):
         read_bytes_range(target, 0, -1)
+
+
+def test_file_extension() -> None:
+    assert file_extension("archive/Report.PDF") == ".pdf"
+    assert file_extension("archive/Report.PDF", lowercase=False) == ".PDF"
+    assert file_extension("README") == ""
