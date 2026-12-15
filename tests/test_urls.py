@@ -8,6 +8,7 @@ from codevault.urls import (
     ensure_url_scheme,
     extract_domain,
     get_url_extension,
+    get_url_port,
     has_query_param,
     is_absolute_url,
     is_relative_url,
@@ -160,3 +161,9 @@ def test_has_query_param() -> None:
     assert has_query_param("https://example.com?a=1&flag=", "a")
     assert has_query_param("https://example.com?a=1&flag=", "flag")
     assert not has_query_param("https://example.com?a=1", "b")
+
+
+def test_get_url_port() -> None:
+    assert get_url_port("https://example.com:8443/api") == 8443
+    assert get_url_port("https://example.com/api") is None
+    assert get_url_port("https://example.com:99999/api") is None

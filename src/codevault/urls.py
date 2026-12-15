@@ -393,3 +393,11 @@ def strip_url_fragment(url: str) -> str:
 def has_query_param(url: str, name: str) -> bool:
     """Return ``True`` if query parameter ``name`` is present in ``url``."""
     return name in parse_qs(urlparse(url).query, keep_blank_values=True)
+
+
+def get_url_port(url: str) -> int | None:
+    """Return the explicit port number from ``url``, or ``None`` if absent or invalid."""
+    try:
+        return urlparse(url).port
+    except ValueError:
+        return None
