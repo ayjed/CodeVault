@@ -774,6 +774,20 @@ Example:
     >>> strip_ansi("\x1b[31mError\x1b[0m")
     'Error'
 
+### `def template_render(template: 'str', context: 'Mapping[str, Any]', *, strict: 'bool' = True, default: 'str' = '') -> 'str'`
+
+Safely render ``{{ key }}`` placeholders using ``context`` without code execution.
+
+Args:
+    template: Template text containing ``{{ key }}`` placeholders.
+    context: Mapping of placeholder names to replacement values.
+    strict: Raise ``KeyError`` if a placeholder key is missing from ``context``.
+    default: Fallback replacement used when ``strict`` is ``False``.
+
+Example:
+    >>> template_render("Hello, {{ name }}!", {"name": "Ada"})
+    'Hello, Ada!'
+
 ### `def to_camel_case(text: 'str', *, pascal: 'bool' = False) -> 'str'`
 
 Convert a string to camelCase or PascalCase.

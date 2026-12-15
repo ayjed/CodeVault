@@ -5,10 +5,13 @@ from __future__ import annotations
 import re
 import textwrap
 import unicodedata
+from collections.abc import Mapping
+from typing import Any
 
 _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07]*\x07")
 _WORD_BOUNDARY_RE = re.compile(r"([A-Z]+)([A-Z][a-z])|([a-z\d])([A-Z])")
 _NON_ALNUM_TOKEN_RE = re.compile(r"[^a-zA-Z0-9]+")
+_PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\}\}")
 
 
 def _split_words(text: str) -> list[str]:
@@ -264,3 +267,34 @@ def remove_affixes(
     """
     result = text.removeprefix(prefix) if prefix else text
     return result.removesuffix(suffix) if suffix else result
+
+
+def template_render(
+    template: str,
+    context: Mapping[str, Any],
+    *,
+    strict: bool = True,
+    default: str = "",
+) -> str:
+    """Safely render ``{{ key }}`` placeholders using ``context`` without code execution.
+
+    Args:
+        template: Template text containing ``{{ key }}`` placeholders.
+        context: Mapping of placeholder names to replacement values.
+        strict: Raise ``KeyError`` if a placeholder key is missing from ``context``.
+        default: Fallback replacement used when ``strict`` is ``False``.
+
+    Example:
+        >>> template_render("Hello, {{ name }}!", {"name": "Ada"})
+        'Hello, Ada!'
+    """
+
+    def _replace(match: re.Match[str]) -> str:
+        key = match.group(1)
+        if key in context:
+            return str(context[key])
+        if strict:
+            raise KeyError(f"Missing template placeholder {key!r}")
+        return default
+
+    return _PLACEHOLDER_RE.sub(_replace, template)

@@ -10,6 +10,7 @@ from codevault.strings import (
     slugify,
     strip_accents,
     strip_ansi,
+    template_render,
     to_camel_case,
     to_kebab_case,
     to_snake_case,
@@ -114,3 +115,14 @@ def test_remove_affixes() -> None:
     assert remove_affixes("hello.py", suffix=".py") == "hello"
     assert remove_affixes("hello.py", prefix="missing", suffix=".txt") == "hello.py"
     assert remove_affixes("abc", prefix="a", suffix="bc") == ""
+
+
+def test_template_render() -> None:
+    assert template_render("Hi {{name}}, count={{ count }}", {"name": "Ada", "count": 3}) == (
+        "Hi Ada, count=3"
+    )
+    assert template_render("Hi {{ missing }}!", {}, strict=False, default="friend") == (
+        "Hi friend!"
+    )
+    with pytest.raises(KeyError, match="missing"):
+        template_render("Hi {{ missing }}!", {})
