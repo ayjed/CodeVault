@@ -363,3 +363,28 @@ def canonicalize_query(query: str, *, keep_blank_values: bool = False) -> str:
     raw = query.lstrip("?")
     pairs = sorted(parse_qsl(raw, keep_blank_values=keep_blank_values))
     return urlencode(pairs)
+
+
+def get_url_extension(url: str) -> str:
+    """Return the lowercase file extension from ``url``'s path, or ``''`` if none.
+
+    Example:
+        >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
+        '.csv'
+    """
+    path = urlparse(url).path.rstrip("/")
+    last = path.rsplit("/", 1)[-1]
+    if "." not in last or (last.startswith(".") and last.count(".") == 1):
+        return ""
+    return f".{last.rsplit('.', 1)[-1].lower()}"
+
+
+def strip_url_fragment(url: str) -> str:
+    """Return ``url`` without its ``#fragment`` component.
+
+    Example:
+        >>> strip_url_fragment("https://example.com/docs?q=1#top")
+        'https://example.com/docs?q=1'
+    """
+    parsed = urlparse(url)
+    return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))

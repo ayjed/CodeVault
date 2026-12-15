@@ -7,6 +7,7 @@ from codevault.urls import (
     canonicalize_query,
     ensure_url_scheme,
     extract_domain,
+    get_url_extension,
     is_absolute_url,
     is_relative_url,
     is_same_origin,
@@ -17,6 +18,7 @@ from codevault.urls import (
     replace_url_path,
     resolve_url_join,
     split_host_port,
+    strip_url_fragment,
     strip_url_params,
     update_query_params,
 )
@@ -143,3 +145,11 @@ def test_split_host_port_and_canonicalize_query() -> None:
 
     assert canonicalize_query("?z=1&a=3&a=1&empty=") == "a=1&a=3&z=1"
     assert canonicalize_query("a=1&flag=", keep_blank_values=True) == "a=1&flag="
+
+
+def test_get_url_extension_and_strip_fragment() -> None:
+    assert get_url_extension("https://example.com/a/b.JSON?x=1") == ".json"
+    assert get_url_extension("https://example.com/a/b/") == ""
+    assert get_url_extension("https://example.com/.gitignore") == ""
+    assert strip_url_fragment("https://example.com/docs?q=1#sec") == "https://example.com/docs?q=1"
+    assert strip_url_fragment("https://example.com/docs") == "https://example.com/docs"
