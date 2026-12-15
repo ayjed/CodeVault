@@ -92,6 +92,7 @@ from codevault.devtools import (
     get_env_prefix,
     memory_size_bytes,
     suppress_and_log,
+    temp_env,
     timed,
 )
 from codevault.dicts import (
@@ -658,6 +659,7 @@ __all__ = [
     "take",
     "tap",
     "temp_directory",
+    "temp_env",
     "template_render",
     "throttle",
     "timed",

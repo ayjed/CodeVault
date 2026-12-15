@@ -851,6 +851,12 @@ Recursively estimate the in-memory footprint in bytes for containers and objects
 
 Suppress matching exceptions while logging and capturing them into a returned list.
 
+### `def temp_env(updates: 'Mapping[str, str | None]') -> 'Iterator[None]'`
+
+Temporarily apply environment variable ``updates`` inside a ``with`` block.
+
+Keys mapped to ``None`` are temporarily unset; original values are restored on exit.
+
 ### `def timed(reporter: 'Callable[[str, float], None] | None' = None) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
 
 Measure execution duration and pass ``(func_name, elapsed_sec)`` to ``reporter``.

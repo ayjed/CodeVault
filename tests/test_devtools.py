@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 import warnings
 
@@ -20,6 +21,7 @@ from codevault.devtools import (
     get_env_prefix,
     memory_size_bytes,
     suppress_and_log,
+    temp_env,
     timed,
 )
 
@@ -219,3 +221,18 @@ def test_stopwatch_lap_and_memory_size_bytes() -> None:
     nested: list[object] = [1, {"a": "hello"}]
     nested.append(nested)  # cycle safe
     assert memory_size_bytes(nested) > sys.getsizeof(nested)
+
+
+def test_temp_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_KEEP", "orig")
+    monkeypatch.delenv("CV_NEW", raising=False)
+    with temp_env({"CV_KEEP": None, "CV_NEW": "123"}):
+        assert "CV_KEEP" not in os.environ
+        assert os.environ["CV_NEW"] == "123"
+    assert os.environ["CV_KEEP"] == "orig"
+    assert "CV_NEW" not in os.environ
+
+    with pytest.raises(RuntimeError, match="boom"), temp_env({"CV_KEEP": "override"}):
+        assert os.environ["CV_KEEP"] == "override"
+        raise RuntimeError("boom")
+    assert os.environ["CV_KEEP"] == "orig"

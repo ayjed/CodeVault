@@ -10,7 +10,7 @@ import os
 import sys
 import time
 import warnings
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -387,3 +387,25 @@ def memory_size_bytes(obj: object) -> int:
         elif isinstance(current, (list, tuple, set, frozenset)):
             stack.extend(current)
     return total
+
+
+@contextmanager
+def temp_env(updates: Mapping[str, str | None]) -> Iterator[None]:
+    """Temporarily apply environment variable ``updates`` inside a ``with`` block.
+
+    Keys mapped to ``None`` are temporarily unset; original values are restored on exit.
+    """
+    previous = {key: os.environ.get(key) for key in updates}
+    for key, value in updates.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
+    try:
+        yield
+    finally:
+        for key, old_val in previous.items():
+            if old_val is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = old_val
