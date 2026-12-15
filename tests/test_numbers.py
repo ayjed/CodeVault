@@ -11,6 +11,7 @@ from codevault.numbers import (
     combinations_count,
     degrees_to_radians,
     delta_series,
+    digital_root,
     dot_product,
     euclidean_distance,
     factorial,
@@ -325,3 +326,11 @@ def test_triangular_number() -> None:
     assert [triangular_number(i) for i in range(5)] == [0, 1, 3, 6, 10]
     with pytest.raises(ValueError, match="non-negative"):
         triangular_number(-1)
+
+
+def test_digital_root() -> None:
+    assert digital_root(0) == 0
+    assert digital_root(9) == 9
+    assert digital_root(9875) == 2
+    with pytest.raises(ValueError, match="non-negative"):
+        digital_root(-5)

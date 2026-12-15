@@ -700,3 +700,16 @@ def triangular_number(n: int) -> int:
     if n < 0:
         raise ValueError("n must be non-negative")
     return n * (n + 1) // 2
+
+
+def digital_root(n: int) -> int:
+    """Return the single-digit digital root of non-negative integer ``n``.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
+        return 0
+    return 1 + (n - 1) % 9
