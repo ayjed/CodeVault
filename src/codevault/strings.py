@@ -922,3 +922,9 @@ def common_lines(a: str, b: str) -> list[str]:
 def strip_empty_lines(text: str) -> str:
     """Remove empty or whitespace-only lines from ``text``."""
     return "\n".join(line for line in text.splitlines() if line.strip())
+
+
+def wrap_quotes(text: str, *, single: bool = False) -> str:
+    """Wrap ``text`` in double quotes (or single quotes when ``single=True``)."""
+    q = "'" if single else '"'
+    return f"{q}{text}{q}"

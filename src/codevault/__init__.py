@@ -535,6 +535,7 @@ from codevault.strings import (
     word_count,
     words_alnum,
     wrap_code_block,
+    wrap_quotes,
 )
 from codevault.transforms import (
     DictDiff,
@@ -1248,6 +1249,7 @@ __all__ = [
     "wrap_brackets",
     "wrap_code_block",
     "wrap_parens",
+    "wrap_quotes",
     "wrap_text",
     "write_csv",
     "write_dotenv",

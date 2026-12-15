@@ -74,6 +74,7 @@ from codevault.strings import (
     word_count,
     words_alnum,
     wrap_code_block,
+    wrap_quotes,
 )
 
 
@@ -498,3 +499,8 @@ def test_common_lines() -> None:
 def test_strip_empty_lines() -> None:
     assert strip_empty_lines("a\n\n  \nb") == "a\nb"
     assert strip_empty_lines("   ") == ""
+
+
+def test_wrap_quotes() -> None:
+    assert wrap_quotes("hello") == '"hello"'
+    assert wrap_quotes("hello", single=True) == "'hello'"
