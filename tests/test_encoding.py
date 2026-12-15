@@ -9,6 +9,8 @@ from codevault.encoding import (
     b64_encode,
     base32_decode,
     base32_encode,
+    base85_decode,
+    base85_encode,
     blake2b_hash,
     constant_time_compare,
     crc32_checksum,
@@ -21,6 +23,7 @@ from codevault.encoding import (
     sha256_hash,
     url_decode,
     url_encode,
+    verify_hmac_signature,
 )
 
 
@@ -93,3 +96,14 @@ def test_base32_roundtrip() -> None:
     assert base32_decode(encoded, as_bytes=True) == b"hello"
     with pytest.raises(binascii.Error):
         base32_decode("INVALID!")
+
+
+def test_base85_and_verify_hmac() -> None:
+    encoded = base85_encode("CodeVault!")
+    assert base85_decode(encoded) == "CodeVault!"
+    assert base85_decode(encoded, as_bytes=True) == b"CodeVault!"
+
+    sig = hmac_sign("k", "msg")
+    assert verify_hmac_signature("k", "msg", sig)
+    assert verify_hmac_signature("k", "msg", sig.upper())
+    assert not verify_hmac_signature("k", "tampered", sig)

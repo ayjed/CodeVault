@@ -90,6 +90,8 @@ from codevault.encoding import (
     b64_encode,
     base32_decode,
     base32_encode,
+    base85_decode,
+    base85_encode,
     blake2b_hash,
     constant_time_compare,
     crc32_checksum,
@@ -102,6 +104,7 @@ from codevault.encoding import (
     sha256_hash,
     url_decode,
     url_encode,
+    verify_hmac_signature,
 )
 from codevault.formatting import (
     format_bytes,
@@ -293,6 +296,8 @@ __all__ = [
     "backup_file",
     "base32_decode",
     "base32_encode",
+    "base85_decode",
+    "base85_encode",
     "batched",
     "bfs_shortest_path",
     "binary_search",
@@ -503,6 +508,7 @@ __all__ = [
     "utc_now",
     "validate_keys",
     "variance",
+    "verify_hmac_signature",
     "weighted_average",
     "window_iter",
     "word_count",

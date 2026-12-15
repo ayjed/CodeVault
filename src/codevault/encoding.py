@@ -146,3 +146,33 @@ def base32_decode(
     raw = token.encode("ascii") if isinstance(token, str) else token
     decoded = base64.b32decode(raw)
     return decoded if as_bytes else decoded.decode(encoding)
+
+
+def base85_encode(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Encode string or bytes using RFC 1924 / Python Base85 encoding."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return base64.b85encode(raw).decode("ascii")
+
+
+def base85_decode(
+    token: str | bytes,
+    *,
+    as_bytes: bool = False,
+    encoding: str = "utf-8",
+) -> str | bytes:
+    """Decode Base85 ASCII data into a UTF-8 string or raw ``bytes``."""
+    raw = token.encode("ascii") if isinstance(token, str) else token
+    decoded = base64.b85decode(raw)
+    return decoded if as_bytes else decoded.decode(encoding)
+
+
+def verify_hmac_signature(
+    key: str | bytes,
+    message: str | bytes,
+    signature: str,
+    *,
+    encoding: str = "utf-8",
+) -> bool:
+    """Verify an HMAC-SHA256 hex ``signature`` in constant time."""
+    expected = hmac_sign(key, message, encoding=encoding)
+    return constant_time_compare(expected, signature.lower())

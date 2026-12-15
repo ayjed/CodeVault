@@ -718,6 +718,14 @@ Decode Base32 data into a UTF-8 string or raw ``bytes``.
 
 Encode string or bytes to uppercase Base32 ASCII text.
 
+### `def base85_decode(token: 'str | bytes', *, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
+
+Decode Base85 ASCII data into a UTF-8 string or raw ``bytes``.
+
+### `def base85_encode(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Encode string or bytes using RFC 1924 / Python Base85 encoding.
+
 ### `def blake2b_hash(data: 'str | bytes', *, digest_size: 'int' = 32, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute a lowercase hexadecimal BLAKE2b digest with ``digest_size`` bytes (1-64).
@@ -768,6 +776,10 @@ Decode percent-encoded URL text (or ``+`` as space when ``plus_spaces=True``).
 ### `def url_encode(text: 'str', *, plus_spaces: 'bool' = False, safe: 'str' = '') -> 'str'`
 
 Percent-encode ``text`` for URLs (or form query strings when ``plus_spaces=True``).
+
+### `def verify_hmac_signature(key: 'str | bytes', message: 'str | bytes', signature: 'str', *, encoding: 'str' = 'utf-8') -> 'bool'`
+
+Verify an HMAC-SHA256 hex ``signature`` in constant time.
 
 ## `codevault.formatting`
 
