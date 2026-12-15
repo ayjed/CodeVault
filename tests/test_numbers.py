@@ -30,6 +30,7 @@ from codevault.numbers import (
     is_prime,
     lcm,
     lerp,
+    manhattan_distance,
     mean,
     median,
     moving_average,
@@ -355,3 +356,10 @@ def test_cube_root() -> None:
     assert cube_root(27.0) == pytest.approx(3.0)
     assert cube_root(-8.0) == pytest.approx(-2.0)
     assert cube_root(0.0) == 0.0
+
+
+def test_manhattan_distance() -> None:
+    assert manhattan_distance([1, 2, 3], [4, 0, 3]) == 5.0
+    assert manhattan_distance([], []) == 0.0
+    with pytest.raises(ValueError, match="lengths must match"):
+        manhattan_distance([1], [1, 2])

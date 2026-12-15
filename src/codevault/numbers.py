@@ -735,3 +735,13 @@ def rms(values: Iterable[float]) -> float:
 def cube_root(value: float) -> float:
     """Return the real cube root of ``value``, preserving negative signs."""
     return math.copysign(abs(value) ** (1.0 / 3.0), value)
+
+
+def manhattan_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute the L1 (Manhattan) distance between two equal-length numeric sequences.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths.
+    """
+    _validate_same_length(a, b)
+    return float(sum(abs(x - y) for x, y in zip(a, b, strict=True)))
