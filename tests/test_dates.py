@@ -34,6 +34,7 @@ from codevault.dates import (
     is_same_month,
     is_same_quarter,
     is_same_year,
+    is_valid_date_parts,
     is_weekday,
     is_weekend,
     is_weekend_or_holiday,
@@ -374,3 +375,9 @@ def test_is_same_quarter() -> None:
 def test_days_since() -> None:
     assert days_since(date(2026, 12, 10), reference=date(2026, 12, 15)) == 5
     assert days_since(date(2026, 12, 20), reference=date(2026, 12, 15)) == -5
+
+
+def test_is_valid_date_parts() -> None:
+    assert is_valid_date_parts(2024, 2, 29)
+    assert not is_valid_date_parts(2026, 2, 29)
+    assert not is_valid_date_parts(2026, 13, 1)

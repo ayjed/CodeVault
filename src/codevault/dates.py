@@ -593,3 +593,12 @@ def days_since(past: date, *, reference: date | None = None) -> int:
     """Return signed day count from ``past`` to ``reference`` (default today UTC)."""
     ref = reference if reference is not None else utc_now().date()
     return (ref - past).days
+
+
+def is_valid_date_parts(year: int, month: int, day: int) -> bool:
+    """Return ``True`` if ``(year, month, day)`` forms a valid Gregorian calendar date."""
+    try:
+        date(year, month, day)
+        return True
+    except ValueError:
+        return False
