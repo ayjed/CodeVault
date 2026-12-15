@@ -726,6 +726,14 @@ Example:
     >>> mask_sensitive("sk-1234567890", visible_start=3, visible_end=4)
     'sk-******7890'
 
+### `def remove_affixes(text: 'str', *, prefix: 'str | None' = None, suffix: 'str | None' = None) -> 'str'`
+
+Remove an optional leading ``prefix`` and/or trailing ``suffix`` if present.
+
+Example:
+    >>> remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha")
+    '0.1.0'
+
 ### `def slugify(text: 'str', *, separator: 'str' = '-', lowercase: 'bool' = True, max_length: 'int | None' = None) -> 'str'`
 
 Convert text into a URL-friendly slug.
@@ -749,6 +757,14 @@ Raises:
 Example:
     >>> slugify("Hello, Café World! 2026")
     'hello-cafe-world-2026'
+
+### `def strip_accents(text: 'str') -> 'str'`
+
+Remove Unicode diacritical marks while preserving base characters.
+
+Example:
+    >>> strip_accents("Café naïve résumé")
+    'Cafe naive resume'
 
 ### `def strip_ansi(text: 'str') -> 'str'`
 

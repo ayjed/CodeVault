@@ -237,3 +237,30 @@ def levenshtein_distance(source: str, target: str) -> int:
             current_row.append(min(insert_cost, delete_cost, replace_cost))
         previous_row = current_row
     return previous_row[-1]
+
+
+def strip_accents(text: str) -> str:
+    """Remove Unicode diacritical marks while preserving base characters.
+
+    Example:
+        >>> strip_accents("Café naïve résumé")
+        'Cafe naive resume'
+    """
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
+
+
+def remove_affixes(
+    text: str,
+    *,
+    prefix: str | None = None,
+    suffix: str | None = None,
+) -> str:
+    """Remove an optional leading ``prefix`` and/or trailing ``suffix`` if present.
+
+    Example:
+        >>> remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha")
+        '0.1.0'
+    """
+    result = text.removeprefix(prefix) if prefix else text
+    return result.removesuffix(suffix) if suffix else result

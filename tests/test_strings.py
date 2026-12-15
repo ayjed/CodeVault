@@ -6,7 +6,9 @@ from codevault.strings import (
     dedent_strip,
     levenshtein_distance,
     mask_sensitive,
+    remove_affixes,
     slugify,
+    strip_accents,
     strip_ansi,
     to_camel_case,
     to_kebab_case,
@@ -99,3 +101,16 @@ def test_levenshtein_distance() -> None:
     assert levenshtein_distance("same", "same") == 0
     assert levenshtein_distance("kitten", "sitting") == 3
     assert levenshtein_distance("flaw", "lawn") == 2
+
+
+def test_strip_accents() -> None:
+    assert strip_accents("Café naïve résumé") == "Cafe naive resume"
+    assert strip_accents("plain ascii") == "plain ascii"
+    assert strip_accents("") == ""
+
+
+def test_remove_affixes() -> None:
+    assert remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha") == "0.1.0"
+    assert remove_affixes("hello.py", suffix=".py") == "hello"
+    assert remove_affixes("hello.py", prefix="missing", suffix=".txt") == "hello.py"
+    assert remove_affixes("abc", prefix="a", suffix="bc") == ""
