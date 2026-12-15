@@ -848,3 +848,8 @@ def is_disjoint_lists(a: Iterable[K], b: Iterable[K]) -> bool:
 def symmetric_diff_count(a: Iterable[K], b: Iterable[K]) -> int:
     """Return the number of unique elements present in either ``a`` or ``b`` but not both."""
     return len(set(a) ^ set(b))
+
+
+def count_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> int:
+    """Count elements in ``items`` for which ``predicate(item)`` is true."""
+    return sum(1 for item in items if predicate(item))

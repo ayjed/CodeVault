@@ -16,6 +16,7 @@ from codevault.collections import (
     compact_truthy,
     count_by,
     count_falsy,
+    count_matching,
     count_none,
     count_occurrences,
     count_truthy,
@@ -452,3 +453,8 @@ def test_is_disjoint_lists() -> None:
 def test_symmetric_diff_count() -> None:
     assert symmetric_diff_count([1, 2, 3], [2, 3, 4]) == 2
     assert symmetric_diff_count([1], [1]) == 0
+
+
+def test_count_matching() -> None:
+    assert count_matching([1, 2, 3, 4], lambda x: x % 2 == 0) == 2
+    assert count_matching([], lambda _: True) == 0
