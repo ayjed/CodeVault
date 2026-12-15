@@ -14,6 +14,7 @@ from codevault.algorithms import (
     bfs_shortest_path,
     binary_search,
     connected_components,
+    cosine_similarity,
     dijkstra_shortest_path,
     equal_range,
     jaccard_similarity,
@@ -274,3 +275,14 @@ def test_set_similarities() -> None:
     assert overlap_coefficient([1, 2], [2, 3, 4]) == 0.5
     assert overlap_coefficient([], []) == 1.0
     assert overlap_coefficient([1], []) == 0.0
+
+
+def test_cosine_similarity() -> None:
+    assert cosine_similarity([1.0, 0.0], [1.0, 0.0]) == pytest.approx(1.0)
+    assert cosine_similarity([1.0, 0.0], [0.0, 1.0]) == pytest.approx(0.0)
+    assert cosine_similarity([1.0, 0.0], [-1.0, 0.0]) == pytest.approx(-1.0)
+    assert cosine_similarity([0.0, 0.0], [1.0, 2.0]) == 0.0
+    with pytest.raises(ValueError, match="lengths must match"):
+        cosine_similarity([1.0], [1.0, 2.0])
+    with pytest.raises(ValueError, match="must not be empty"):
+        cosine_similarity([], [])

@@ -152,6 +152,19 @@ Example:
     >>> sorted(len(c) for c in connected_components({"a": ["b"], "b": [], "c": []}))
     [1, 2]
 
+### `def cosine_similarity(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Compute the cosine similarity between two numeric vectors.
+
+Returns ``0.0`` if either vector has zero magnitude.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths or are empty.
+
+Example:
+    >>> cosine_similarity([1.0, 0.0], [1.0, 1.0])  # doctest: +ELLIPSIS
+    0.707106...
+
 ### `def dijkstra_shortest_path(graph: 'Mapping[K, Iterable[tuple[K, float]]]', start: 'K', goal: 'K') -> 'tuple[float, list[K]] | None'`
 
 Find a minimum-cost path from ``start`` to ``goal`` using Dijkstra's algorithm.

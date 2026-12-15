@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 import random
 import time
 from collections import OrderedDict, deque
@@ -812,3 +813,28 @@ def overlap_coefficient(a: Iterable[K], b: Iterable[K]) -> float:
     if min_len == 0:
         return 0.0
     return len(set_a & set_b) / min_len
+
+
+def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute the cosine similarity between two numeric vectors.
+
+    Returns ``0.0`` if either vector has zero magnitude.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths or are empty.
+
+    Example:
+        >>> cosine_similarity([1.0, 0.0], [1.0, 1.0])  # doctest: +ELLIPSIS
+        0.707106...
+    """
+    if len(a) != len(b):
+        raise ValueError(f"Vector lengths must match, got {len(a)} and {len(b)}")
+    if not a:
+        raise ValueError("Vectors must not be empty")
+
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+    return dot / (norm_a * norm_b)
