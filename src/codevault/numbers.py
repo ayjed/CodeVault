@@ -566,3 +566,38 @@ def permutations_count(n: int, k: int) -> int:
     if n < 0 or k < 0:
         raise ValueError("n and k must be non-negative")
     return math.perm(n, k)
+
+
+def iqr(values: Iterable[float]) -> float:
+    """Return the interquartile range (Q3 - Q1) of ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+
+    Example:
+        >>> iqr([1, 2, 3, 4, 5])
+        2.0
+    """
+    items = list(values)
+    if not items:
+        raise ValueError("iqr requires a non-empty sequence of numbers")
+    return percentile(items, 75.0) - percentile(items, 25.0)
+
+
+def sign(value: float) -> int:
+    """Return ``-1`` if ``value < 0``, ``1`` if ``value > 0``, or ``0`` if ``value == 0``.
+
+    Raises:
+        ValueError: If ``value`` is NaN.
+
+    Example:
+        >>> sign(-3.5), sign(0.0), sign(42)
+        (-1, 0, 1)
+    """
+    if math.isnan(value):
+        raise ValueError("sign is undefined for NaN")
+    if value > 0:
+        return 1
+    if value < 0:
+        return -1
+    return 0

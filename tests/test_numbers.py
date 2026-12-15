@@ -15,6 +15,7 @@ from codevault.numbers import (
     geometric_mean,
     harmonic_mean,
     human_int,
+    iqr,
     is_even,
     is_odd,
     is_power_of_two,
@@ -35,6 +36,7 @@ from codevault.numbers import (
     round_half_up,
     running_total,
     safe_divide,
+    sign,
     stddev,
     variance,
     weighted_average,
@@ -256,3 +258,17 @@ def test_combinations_and_permutations_count() -> None:
         combinations_count(-1, 2)
     with pytest.raises(ValueError, match="non-negative"):
         permutations_count(5, -1)
+
+
+def test_iqr_and_sign() -> None:
+    assert iqr([1, 2, 3, 4, 5]) == pytest.approx(2.0)
+    assert iqr([7]) == 0.0
+    with pytest.raises(ValueError, match="non-empty"):
+        iqr([])
+
+    assert sign(-10) == -1
+    assert sign(0) == 0
+    assert sign(-0.0) == 0
+    assert sign(3.14) == 1
+    with pytest.raises(ValueError, match="NaN"):
+        sign(float("nan"))
