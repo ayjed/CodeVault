@@ -32,6 +32,7 @@ from codevault.urls import (
     strip_url_fragment,
     strip_url_params,
     strip_url_port,
+    strip_url_query,
     update_query_params,
 )
 
@@ -233,3 +234,8 @@ def test_has_url_credentials() -> None:
     assert has_url_credentials("https://user:pass@example.com")
     assert has_url_credentials("https://user@example.com")
     assert not has_url_credentials("https://example.com")
+
+
+def test_strip_url_query() -> None:
+    assert strip_url_query("https://example.com/a?x=1#top") == "https://example.com/a#top"
+    assert strip_url_query("https://example.com/a") == "https://example.com/a"

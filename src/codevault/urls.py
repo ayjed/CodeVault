@@ -469,3 +469,11 @@ def has_url_credentials(url: str) -> bool:
     """Return ``True`` if ``url`` contains a username or password."""
     parsed = urlparse(url)
     return parsed.username is not None or parsed.password is not None
+
+
+def strip_url_query(url: str) -> str:
+    """Return ``url`` with its ``?query`` component removed."""
+    parsed = urlparse(url)
+    return urlunparse(
+        (parsed.scheme, parsed.netloc, parsed.path, parsed.params, "", parsed.fragment)
+    )
