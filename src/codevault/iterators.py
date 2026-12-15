@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Hashable, Iterable, Iterator
 from itertools import islice, pairwise
 from typing import Generic, TypeVar, overload
 
@@ -182,3 +182,45 @@ def window_iter(
             else:
                 for _ in range(step):
                     window.popleft()
+
+
+def cycle_n(iterable: Iterable[T], n: int) -> Iterator[T]:
+    """Lazily repeat ``iterable`` ``n`` times (works safely on single-use generators).
+
+    Raises:
+        ValueError: If ``n < 0``.
+
+    Example:
+        >>> list(cycle_n((x for x in [1, 2]), 3))
+        [1, 2, 1, 2, 1, 2]
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
+        return
+    saved: list[T] = []
+    for item in iterable:
+        yield item
+        if n > 1:
+            saved.append(item)
+    for _ in range(n - 1):
+        yield from saved
+
+
+def deduplicate_iter(
+    iterable: Iterable[T],
+    *,
+    key: Callable[[T], Hashable] | None = None,
+) -> Iterator[T]:
+    """Lazily yield items from ``iterable``, skipping previously seen keys.
+
+    Example:
+        >>> list(deduplicate_iter([1, 2, 1, 3, 2]))
+        [1, 2, 3]
+    """
+    seen: set[Hashable] = set()
+    for item in iterable:
+        marker: Hashable = key(item) if key is not None else item
+        if marker not in seen:
+            seen.add(marker)
+            yield item

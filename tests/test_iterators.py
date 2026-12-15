@@ -5,6 +5,8 @@ import pytest
 from codevault.iterators import (
     batched,
     consume,
+    cycle_n,
+    deduplicate_iter,
     first,
     interleave,
     pairwise_iter,
@@ -80,3 +82,14 @@ def test_pairwise_iter_and_window_iter() -> None:
         list(window_iter([1, 2], 0))
     with pytest.raises(ValueError, match="step"):
         list(window_iter([1, 2], 2, step=0))
+
+
+def test_cycle_n_and_deduplicate_iter() -> None:
+    assert list(cycle_n((x for x in [1, 2]), 3)) == [1, 2, 1, 2, 1, 2]
+    assert list(cycle_n([1, 2], 1)) == [1, 2]
+    assert list(cycle_n([1, 2], 0)) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        list(cycle_n([1], -1))
+
+    assert list(deduplicate_iter([1, 2, 1, 3, 2])) == [1, 2, 3]
+    assert list(deduplicate_iter(["A", "a", "B", "b"], key=str.lower)) == ["A", "B"]

@@ -627,6 +627,25 @@ Example:
 
 Advance ``iterable`` by ``n`` items, or exhaust it completely if ``n is None``.
 
+### `def cycle_n(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[T]'`
+
+Lazily repeat ``iterable`` ``n`` times (works safely on single-use generators).
+
+Raises:
+    ValueError: If ``n < 0``.
+
+Example:
+    >>> list(cycle_n((x for x in [1, 2]), 3))
+    [1, 2, 1, 2, 1, 2]
+
+### `def deduplicate_iter(iterable: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'Iterator[T]'`
+
+Lazily yield items from ``iterable``, skipping previously seen keys.
+
+Example:
+    >>> list(deduplicate_iter([1, 2, 1, 3, 2]))
+    [1, 2, 3]
+
 ### `def first(iterable: 'Iterable[T]', *, predicate: 'Callable[[T], bool] | None' = None, default: 'T | None' = None) -> 'T | None'`
 
 Return the first element of ``iterable`` matching ``predicate``, or ``default``.
