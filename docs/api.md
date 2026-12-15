@@ -218,6 +218,18 @@ Example:
     >>> add_business_days(date(2026, 12, 18), 1)
     datetime.date(2026, 12, 21)
 
+### `def business_days_between(start: 'date', end: 'date', *, inclusive: 'bool' = False) -> 'int'`
+
+Count Monday-through-Friday business days between ``start`` and ``end`` in O(1) time.
+
+Returns a negative count if ``start > end`` (with ``inclusive=False``). When ``inclusive=True``,
+counts the number of weekdays in the closed interval ``[min(start, end), max(start, end)]``
+(signed negatively if ``start > end``).
+
+Example:
+    >>> business_days_between(date(2026, 12, 18), date(2026, 12, 21))
+    1
+
 ### `def date_range(start: 'date', end: 'date', *, step_days: 'int' = 1, inclusive: 'bool' = True) -> 'list[date]'`
 
 Generate a list of ``date`` objects from ``start`` to ``end``.

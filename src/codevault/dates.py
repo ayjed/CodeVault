@@ -277,3 +277,29 @@ def parse_duration(text: str) -> timedelta:
     if trailing.strip() or pos == 0:
         raise ValueError(f"Invalid duration format: {text!r}")
     return timedelta(seconds=total_seconds)
+
+
+def business_days_between(start: date, end: date, *, inclusive: bool = False) -> int:
+    """Count Monday-through-Friday business days between ``start`` and ``end`` in O(1) time.
+
+    Returns a negative count if ``start > end`` (with ``inclusive=False``). When ``inclusive=True``,
+    counts the number of weekdays in the closed interval ``[min(start, end), max(start, end)]``
+    (signed negatively if ``start > end``).
+
+    Example:
+        >>> business_days_between(date(2026, 12, 18), date(2026, 12, 21))
+        1
+    """
+    if start == end:
+        return 1 if (inclusive and not is_weekend(start)) else 0
+
+    sign = 1 if end >= start else -1
+    lo, hi = (start, end) if start <= end else (end, start)
+    span_days = (hi - lo).days + (1 if inclusive else 0)
+    full_weeks, extra_days = divmod(span_days, 7)
+    weekdays = full_weeks * 5
+    start_wd = lo.weekday()
+    for offset in range(extra_days):
+        if (start_wd + offset) % 7 < 5:
+            weekdays += 1
+    return sign * weekdays

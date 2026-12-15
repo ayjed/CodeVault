@@ -25,6 +25,7 @@ from codevault.collections import (
 )
 from codevault.dates import (
     add_business_days,
+    business_days_between,
     date_range,
     end_of_day,
     format_duration,
@@ -198,6 +199,7 @@ __all__ = [
     "bfs_shortest_path",
     "binary_search",
     "build_url",
+    "business_days_between",
     "chunk",
     "clamp",
     "coerce_bool",

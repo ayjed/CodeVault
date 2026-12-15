@@ -6,6 +6,7 @@ import pytest
 
 from codevault.dates import (
     add_business_days,
+    business_days_between,
     date_range,
     end_of_day,
     format_duration,
@@ -139,3 +140,18 @@ def test_parse_duration() -> None:
         parse_duration("abc")
     with pytest.raises(ValueError, match="Invalid"):
         parse_duration("10m extra")
+
+
+def test_business_days_between() -> None:
+    friday = date(2026, 12, 18)
+    saturday = date(2026, 12, 19)
+    monday = date(2026, 12, 21)
+    next_friday = date(2026, 12, 25)
+
+    assert business_days_between(friday, monday) == 1
+    assert business_days_between(friday, monday, inclusive=True) == 2
+    assert business_days_between(monday, friday) == -1
+    assert business_days_between(friday, next_friday) == 5
+    assert business_days_between(friday, friday) == 0
+    assert business_days_between(friday, friday, inclusive=True) == 1
+    assert business_days_between(saturday, saturday, inclusive=True) == 0
