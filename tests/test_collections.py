@@ -7,6 +7,7 @@ from codevault.collections import (
     all_same_type,
     all_truthy,
     all_unique,
+    any_matching,
     any_truthy,
     argmax,
     argmin,
@@ -458,3 +459,8 @@ def test_symmetric_diff_count() -> None:
 def test_count_matching() -> None:
     assert count_matching([1, 2, 3, 4], lambda x: x % 2 == 0) == 2
     assert count_matching([], lambda _: True) == 0
+
+
+def test_any_matching() -> None:
+    assert any_matching([1, 2, 3], lambda x: x > 2)
+    assert not any_matching([1, 2], lambda x: x > 5)

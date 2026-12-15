@@ -853,3 +853,8 @@ def symmetric_diff_count(a: Iterable[K], b: Iterable[K]) -> int:
 def count_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> int:
     """Count elements in ``items`` for which ``predicate(item)`` is true."""
     return sum(1 for item in items if predicate(item))
+
+
+def any_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
+    """Return ``True`` if at least one element in ``items`` satisfies ``predicate``."""
+    return any(predicate(item) for item in items)
