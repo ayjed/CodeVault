@@ -455,3 +455,18 @@ def quarter_bounds(year: int, quarter: int) -> tuple[date, date]:
         date(year, start_month, 1),
         date(year, end_month, days_in_month(year, end_month)),
     )
+
+
+def _to_date(value: date | datetime) -> date:
+    return value.date() if isinstance(value, datetime) else value
+
+
+def is_same_day(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall on the same calendar date."""
+    return _to_date(a) == _to_date(b)
+
+
+def is_same_month(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``."""
+    da, db = _to_date(a), _to_date(b)
+    return da.year == db.year and da.month == db.month

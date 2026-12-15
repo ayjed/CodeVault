@@ -17,6 +17,8 @@ from codevault.dates import (
     humanize_timedelta,
     is_business_day,
     is_leap_year,
+    is_same_day,
+    is_same_month,
     is_weekend,
     iter_months,
     month_bounds,
@@ -248,3 +250,14 @@ def test_iter_months_and_quarter_bounds() -> None:
     assert quarter_bounds(2026, 4) == (date(2026, 10, 1), date(2026, 12, 31))
     with pytest.raises(ValueError, match="1\\.\\.4"):
         quarter_bounds(2026, 5)
+
+
+def test_is_same_day_and_month() -> None:
+    d1 = date(2026, 5, 10)
+    dt1 = datetime(2026, 5, 10, 23, 59)
+    d2 = date(2026, 5, 20)
+    d3 = date(2025, 5, 10)
+    assert is_same_day(d1, dt1)
+    assert not is_same_day(d1, d2)
+    assert is_same_month(d1, d2)
+    assert not is_same_month(d1, d3)
