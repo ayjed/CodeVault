@@ -514,6 +514,14 @@ Example:
     >>> b64_encode("hello")
     'aGVsbG8='
 
+### `def base32_decode(token: 'str | bytes', *, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
+
+Decode Base32 data into a UTF-8 string or raw ``bytes``.
+
+### `def base32_encode(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Encode string or bytes to uppercase Base32 ASCII text.
+
 ### `def blake2b_hash(data: 'str | bytes', *, digest_size: 'int' = 32, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute a lowercase hexadecimal BLAKE2b digest with ``digest_size`` bytes (1-64).

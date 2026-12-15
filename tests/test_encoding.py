@@ -7,6 +7,8 @@ import pytest
 from codevault.encoding import (
     b64_decode,
     b64_encode,
+    base32_decode,
+    base32_encode,
     blake2b_hash,
     constant_time_compare,
     crc32_checksum,
@@ -82,3 +84,12 @@ def test_crc32_and_blake2b() -> None:
     assert digest == blake2b_hash(b"codevault", digest_size=16)
     with pytest.raises(ValueError, match="between 1 and 64"):
         blake2b_hash("abc", digest_size=0)
+
+
+def test_base32_roundtrip() -> None:
+    encoded = base32_encode("hello")
+    assert encoded == "NBSWY3DP"
+    assert base32_decode(encoded) == "hello"
+    assert base32_decode(encoded, as_bytes=True) == b"hello"
+    with pytest.raises(binascii.Error):
+        base32_decode("INVALID!")

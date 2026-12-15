@@ -62,6 +62,8 @@ from codevault.dicts import (
 from codevault.encoding import (
     b64_decode,
     b64_encode,
+    base32_decode,
+    base32_encode,
     blake2b_hash,
     constant_time_compare,
     crc32_checksum,
@@ -208,6 +210,8 @@ __all__ = [
     "atomic_write_text",
     "b64_decode",
     "b64_encode",
+    "base32_decode",
+    "base32_encode",
     "batched",
     "bfs_shortest_path",
     "binary_search",

@@ -128,3 +128,21 @@ def blake2b_hash(
         raise ValueError("digest_size must be between 1 and 64")
     raw = data.encode(encoding) if isinstance(data, str) else data
     return hashlib.blake2b(raw, digest_size=digest_size).hexdigest()
+
+
+def base32_encode(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Encode string or bytes to uppercase Base32 ASCII text."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return base64.b32encode(raw).decode("ascii")
+
+
+def base32_decode(
+    token: str | bytes,
+    *,
+    as_bytes: bool = False,
+    encoding: str = "utf-8",
+) -> str | bytes:
+    """Decode Base32 data into a UTF-8 string or raw ``bytes``."""
+    raw = token.encode("ascii") if isinstance(token, str) else token
+    decoded = base64.b32decode(raw)
+    return decoded if as_bytes else decoded.decode(encoding)
