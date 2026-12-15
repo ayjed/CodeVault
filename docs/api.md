@@ -45,6 +45,20 @@ Example:
     >>> lower_bound([10, 20, 20, 30], 20)
     1
 
+### `def topological_sort(dependencies: 'Mapping[K, Iterable[K]]') -> 'list[K]'`
+
+Return a topological ordering for ``dependencies`` (node -> prerequisites).
+
+Every prerequisite listed for a node appears before that node in the result.
+Nodes only appearing as prerequisites are automatically included.
+
+Raises:
+    ValueError: If the dependency graph contains a cycle.
+
+Example:
+    >>> topological_sort({"deploy": ["build", "test"], "test": ["build"], "build": []})
+    ['build', 'test', 'deploy']
+
 ## `codevault.collections`
 
 List and collection manipulation utilities.

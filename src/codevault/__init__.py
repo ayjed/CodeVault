@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from codevault.algorithms import binary_search, lower_bound
+from codevault.algorithms import binary_search, lower_bound, topological_sort
 from codevault.collections import (
     chunk,
     flatten,
@@ -275,6 +275,7 @@ __all__ = [
     "to_camel_case",
     "to_kebab_case",
     "to_snake_case",
+    "topological_sort",
     "truncate",
     "unflatten_dict",
     "unique_ordered",

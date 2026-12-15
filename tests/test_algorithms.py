@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from codevault.algorithms import binary_search, lower_bound
+import pytest
+
+from codevault.algorithms import binary_search, lower_bound, topological_sort
 
 
 def test_lower_bound() -> None:
@@ -23,3 +25,17 @@ def test_binary_search() -> None:
     records = [{"id": 10}, {"id": 20}, {"id": 30}]
     assert binary_search(records, 20, key=lambda r: r["id"]) == 1
     assert binary_search(records, 25, key=lambda r: r["id"]) == -1
+
+
+def test_topological_sort() -> None:
+    graph = {"deploy": ["build", "test"], "test": ["build"], "build": []}
+    assert topological_sort(graph) == ["build", "test", "deploy"]
+
+    # Implicit node ("init") and duplicate edge handling
+    order = topological_sort({"b": ["a", "a"], "c": ["b", "init"]})
+    assert order.index("a") < order.index("b") < order.index("c")
+    assert order.index("init") < order.index("c")
+    assert topological_sort({}) == []
+
+    with pytest.raises(ValueError, match="cycle"):
+        topological_sort({"a": ["b"], "b": ["a"]})
