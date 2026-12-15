@@ -517,3 +517,15 @@ def days_until(target: date, *, reference: date | None = None) -> int:
 def is_same_year(a: date | datetime, b: date | datetime) -> bool:
     """Return ``True`` if ``a`` and ``b`` fall in the same calendar year."""
     return _to_date(a).year == _to_date(b).year
+
+
+def start_of_month(day: date | datetime) -> date:
+    """Return the first calendar date of ``day``'s month."""
+    base = _to_date(day)
+    return date(base.year, base.month, 1)
+
+
+def end_of_month(day: date | datetime) -> date:
+    """Return the last calendar date of ``day``'s month."""
+    base = _to_date(day)
+    return date(base.year, base.month, days_in_month(base.year, base.month))

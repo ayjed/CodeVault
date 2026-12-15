@@ -13,6 +13,7 @@ from codevault.dates import (
     days_in_month,
     days_until,
     end_of_day,
+    end_of_month,
     end_of_week,
     format_duration,
     from_unix_timestamp,
@@ -35,6 +36,7 @@ from codevault.dates import (
     quarter_bounds,
     quarter_of_date,
     start_of_day,
+    start_of_month,
     start_of_week,
     to_unix_timestamp,
     utc_now,
@@ -302,3 +304,9 @@ def test_days_until() -> None:
 def test_is_same_year() -> None:
     assert is_same_year(date(2026, 1, 1), datetime(2026, 12, 31, 23, 59))
     assert not is_same_year(date(2025, 12, 31), date(2026, 1, 1))
+
+
+def test_start_and_end_of_month() -> None:
+    assert start_of_month(date(2024, 2, 15)) == date(2024, 2, 1)
+    assert end_of_month(date(2024, 2, 15)) == date(2024, 2, 29)
+    assert end_of_month(datetime(2026, 4, 3, 10, 0)) == date(2026, 4, 30)
