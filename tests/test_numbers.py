@@ -30,6 +30,7 @@ from codevault.numbers import (
     harmonic_series,
     human_int,
     iqr,
+    is_between_exclusive,
     is_coprime,
     is_divisible,
     is_even,
@@ -512,3 +513,9 @@ def test_clamp_unit_signed() -> None:
     assert clamp_unit_signed(-2.5) == -1.0
     assert clamp_unit_signed(0.25) == 0.25
     assert clamp_unit_signed(3.0) == 1.0
+
+
+def test_is_between_exclusive() -> None:
+    assert is_between_exclusive(5.0, 1.0, 10.0)
+    assert not is_between_exclusive(1.0, 1.0, 10.0)
+    assert not is_between_exclusive(10.0, 1.0, 10.0)
