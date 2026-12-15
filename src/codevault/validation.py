@@ -24,6 +24,9 @@ _SEMVER_RE = re.compile(
     r"(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$"
 )
 _HEX_COLOR_RE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+_MAC_RE = re.compile(
+    r"^(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$|^(?:[0-9A-Fa-f]{4}\.){2}[0-9A-Fa-f]{4}$"
+)
 
 
 def is_email(value: str) -> bool:
@@ -181,3 +184,29 @@ def in_closed_range(value: TNum, min_value: TNum, max_value: TNum) -> bool:
     if min_value > max_value:
         raise ValueError("min_value must not exceed max_value")
     return min_value <= value <= max_value
+
+
+def is_cidr(value: str, *, strict: bool = True) -> bool:
+    """Return ``True`` if ``value`` is a valid IPv4 or IPv6 CIDR network block.
+
+    Example:
+        >>> is_cidr("192.168.1.0/24")
+        True
+    """
+    if not isinstance(value, str) or "/" not in value:
+        return False
+    try:
+        ipaddress.ip_network(value, strict=strict)
+        return True
+    except ValueError:
+        return False
+
+
+def is_mac_address(value: str) -> bool:
+    """Return ``True`` if ``value`` matches standard colon, hyphen, or dot MAC formats.
+
+    Example:
+        >>> is_mac_address("aa:bb:cc:dd:ee:ff")
+        True
+    """
+    return isinstance(value, str) and bool(_MAC_RE.match(value))

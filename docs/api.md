@@ -1601,6 +1601,14 @@ Return ``True`` if ``min_value <= value <= max_value``.
 Raises:
     ValueError: If ``min_value > max_value``.
 
+### `def is_cidr(value: 'str', *, strict: 'bool' = True) -> 'bool'`
+
+Return ``True`` if ``value`` is a valid IPv4 or IPv6 CIDR network block.
+
+Example:
+    >>> is_cidr("192.168.1.0/24")
+    True
+
 ### `def is_email(value: 'str') -> 'bool'`
 
 Validate whether ``value`` looks like a well-formed email address.
@@ -1628,6 +1636,14 @@ Return ``True`` if ``value`` is a valid IPv6 address.
 ### `def is_json(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` parses cleanly as JSON.
+
+### `def is_mac_address(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` matches standard colon, hyphen, or dot MAC formats.
+
+Example:
+    >>> is_mac_address("aa:bb:cc:dd:ee:ff")
+    True
 
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 

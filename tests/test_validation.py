@@ -4,11 +4,13 @@ import pytest
 
 from codevault.validation import (
     in_closed_range,
+    is_cidr,
     is_email,
     is_hex_color,
     is_ipv4,
     is_ipv6,
     is_json,
+    is_mac_address,
     is_non_empty_str,
     is_port,
     is_semver,
@@ -111,3 +113,17 @@ def test_is_slug_port_and_range() -> None:
     assert not in_closed_range(0, 1, 5)
     with pytest.raises(ValueError, match="min_value"):
         in_closed_range(5, 10, 1)
+
+
+def test_is_cidr_and_mac_address() -> None:
+    assert is_cidr("192.168.1.0/24")
+    assert is_cidr("2001:db8::/32")
+    assert not is_cidr("192.168.1.1")
+    assert not is_cidr("192.168.1.5/24")
+    assert is_cidr("192.168.1.5/24", strict=False)
+
+    assert is_mac_address("aa:bb:cc:dd:ee:ff")
+    assert is_mac_address("AA-BB-CC-DD-EE-FF")
+    assert is_mac_address("aabb.ccdd.eeff")
+    assert not is_mac_address("aa:bb:cc:dd:ee")
+    assert not is_mac_address("zz:bb:cc:dd:ee:ff")
