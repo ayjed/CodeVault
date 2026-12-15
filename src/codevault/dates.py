@@ -581,3 +581,9 @@ def is_future_date(day: date, *, reference: date | None = None) -> bool:
     """Return ``True`` if ``day`` is strictly after ``reference`` (default today UTC)."""
     ref = reference if reference is not None else utc_now().date()
     return day > ref
+
+
+def is_same_quarter(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter."""
+    da, db = _to_date(a), _to_date(b)
+    return da.year == db.year and quarter_of_date(da) == quarter_of_date(db)

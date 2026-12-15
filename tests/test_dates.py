@@ -31,6 +31,7 @@ from codevault.dates import (
     is_past_date,
     is_same_day,
     is_same_month,
+    is_same_quarter,
     is_same_year,
     is_weekday,
     is_weekend,
@@ -362,3 +363,8 @@ def test_past_and_future_date() -> None:
     assert not is_past_date(ref, reference=ref)
     assert is_future_date(date(2026, 12, 17), reference=ref)
     assert not is_future_date(ref, reference=ref)
+
+
+def test_is_same_quarter() -> None:
+    assert is_same_quarter(date(2026, 1, 1), date(2026, 3, 31))
+    assert not is_same_quarter(date(2026, 3, 31), date(2026, 4, 1))
