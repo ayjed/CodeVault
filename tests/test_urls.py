@@ -8,6 +8,7 @@ from codevault.urls import (
     ensure_url_scheme,
     extract_domain,
     get_url_extension,
+    has_query_param,
     is_absolute_url,
     is_relative_url,
     is_same_origin,
@@ -153,3 +154,9 @@ def test_get_url_extension_and_strip_fragment() -> None:
     assert get_url_extension("https://example.com/.gitignore") == ""
     assert strip_url_fragment("https://example.com/docs?q=1#sec") == "https://example.com/docs?q=1"
     assert strip_url_fragment("https://example.com/docs") == "https://example.com/docs"
+
+
+def test_has_query_param() -> None:
+    assert has_query_param("https://example.com?a=1&flag=", "a")
+    assert has_query_param("https://example.com?a=1&flag=", "flag")
+    assert not has_query_param("https://example.com?a=1", "b")

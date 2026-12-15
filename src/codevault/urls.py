@@ -388,3 +388,8 @@ def strip_url_fragment(url: str) -> str:
     """
     parsed = urlparse(url)
     return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, parsed.query, ""))
+
+
+def has_query_param(url: str, name: str) -> bool:
+    """Return ``True`` if query parameter ``name`` is present in ``url``."""
+    return name in parse_qs(urlparse(url).query, keep_blank_values=True)
