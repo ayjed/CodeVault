@@ -6,10 +6,10 @@ import ipaddress
 import json
 import re
 import uuid
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import date
 from decimal import Decimal
-from typing import TypeVar
+from typing import Any, TypeVar
 from urllib.parse import urlparse
 
 from codevault.dates import parse_iso_datetime
@@ -292,3 +292,25 @@ def is_iso_datetime(value: str, *, allow_date_only: bool = False) -> bool:
         return True
     except ValueError:
         return False
+
+
+def validate_keys(
+    mapping: Mapping[str, Any],
+    *,
+    required: Iterable[str] = (),
+    allowed: Iterable[str] | None = None,
+) -> None:
+    """Validate required and allowed keys on ``mapping``, raising ``ValueError`` on mismatch.
+
+    Example:
+        >>> validate_keys({"host": "localhost", "port": 8080}, required=["host"])
+    """
+    present = set(mapping.keys())
+    missing = sorted(set(required) - present)
+    if missing:
+        raise ValueError(f"Missing required keys: {', '.join(missing)}")
+    if allowed is not None:
+        allowed_set = set(allowed) | set(required)
+        unexpected = sorted(present - allowed_set)
+        if unexpected:
+            raise ValueError(f"Unexpected keys: {', '.join(unexpected)}")

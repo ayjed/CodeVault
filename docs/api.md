@@ -1713,3 +1713,10 @@ Ensure ``value`` is not ``None``, raising ``ValueError`` otherwise.
 Example:
     >>> require("token", "API token is required")
     'token'
+
+### `def validate_keys(mapping: 'Mapping[str, Any]', *, required: 'Iterable[str]' = (), allowed: 'Iterable[str] | None' = None) -> 'None'`
+
+Validate required and allowed keys on ``mapping``, raising ``ValueError`` on mismatch.
+
+Example:
+    >>> validate_keys({"host": "localhost", "port": 8080}, required=["host"])

@@ -233,6 +233,7 @@ from codevault.validation import (
     is_url,
     is_uuid,
     require,
+    validate_keys,
 )
 
 __version__ = "0.1.0"
@@ -431,6 +432,7 @@ __all__ = [
     "url_decode",
     "url_encode",
     "utc_now",
+    "validate_keys",
     "window_iter",
     "word_count",
     "wrap_text",

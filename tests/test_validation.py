@@ -21,6 +21,7 @@ from codevault.validation import (
     is_url,
     is_uuid,
     require,
+    validate_keys,
 )
 
 
@@ -154,3 +155,11 @@ def test_is_iso_date_and_datetime() -> None:
     assert not is_iso_datetime("2026-12-15")
     assert is_iso_datetime("2026-12-15", allow_date_only=True)
     assert not is_iso_datetime("not-a-date")
+
+
+def test_validate_keys() -> None:
+    validate_keys({"host": "localhost", "port": 8080}, required=["host"], allowed=["port"])
+    with pytest.raises(ValueError, match="Missing required keys: api_key, host"):
+        validate_keys({}, required=["host", "api_key"])
+    with pytest.raises(ValueError, match="Unexpected keys: extra"):
+        validate_keys({"host": "x", "extra": 1}, required=["host"], allowed=["port"])
