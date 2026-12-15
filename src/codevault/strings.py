@@ -494,3 +494,26 @@ def soundex(text: str) -> str:
         prev_code = code
 
     return (first + "".join(digits)).ljust(4, "0")
+
+
+def wrap_code_block(code: str, *, language: str = "", fence: str = "```") -> str:
+    """Wrap ``code`` in a fenced Markdown code block, extending the fence if needed.
+
+    Raises:
+        ValueError: If ``fence`` is empty.
+
+    Example:
+        >>> wrap_code_block("print(1)", language="python")
+        '```python\\nprint(1)\\n```'
+    """
+    if not fence:
+        raise ValueError("fence must be a non-empty string")
+    body = normalize_newlines(code).rstrip("\n")
+    used_fence = fence
+    fence_char = fence[0]
+    while used_fence in body:
+        used_fence += fence_char
+    header = f"{used_fence}{language}"
+    if not body:
+        return f"{header}\n{used_fence}"
+    return f"{header}\n{body}\n{used_fence}"

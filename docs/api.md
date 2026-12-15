@@ -1963,6 +1963,17 @@ Example:
     >>> word_count("Hello,   world!\nNew line")
     4
 
+### `def wrap_code_block(code: 'str', *, language: 'str' = '', fence: 'str' = '```') -> 'str'`
+
+Wrap ``code`` in a fenced Markdown code block, extending the fence if needed.
+
+Raises:
+    ValueError: If ``fence`` is empty.
+
+Example:
+    >>> wrap_code_block("print(1)", language="python")
+    '```python\nprint(1)\n```'
+
 ## `codevault.transforms`
 
 Data transformation and normalization utilities.

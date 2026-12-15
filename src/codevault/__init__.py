@@ -257,6 +257,7 @@ from codevault.strings import (
     to_snake_case,
     truncate,
     word_count,
+    wrap_code_block,
 )
 from codevault.transforms import (
     DictDiff,
@@ -590,6 +591,7 @@ __all__ = [
     "weighted_average",
     "window_iter",
     "word_count",
+    "wrap_code_block",
     "wrap_text",
     "write_csv",
     "write_json",

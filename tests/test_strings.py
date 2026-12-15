@@ -28,6 +28,7 @@ from codevault.strings import (
     to_snake_case,
     truncate,
     word_count,
+    wrap_code_block,
 )
 
 
@@ -217,3 +218,11 @@ def test_soundex() -> None:
     assert soundex("Tymczak") == "T522"
     assert soundex("Pfister") == "P236"
     assert soundex("123-!") == ""
+
+
+def test_wrap_code_block() -> None:
+    assert wrap_code_block("x = 1\n", language="py") == "```py\nx = 1\n```"
+    assert wrap_code_block("") == "```\n```"
+    assert wrap_code_block("nested ```block```") == "````\nnested ```block```\n````"
+    with pytest.raises(ValueError, match="non-empty"):
+        wrap_code_block("x", fence="")
