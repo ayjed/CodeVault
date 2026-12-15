@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import random
+
 import pytest
 
 from codevault.algorithms import (
@@ -13,6 +15,7 @@ from codevault.algorithms import (
     equal_range,
     lower_bound,
     merge_intervals,
+    reservoir_sample,
     rle_decode,
     rle_encode,
     topological_sort,
@@ -173,3 +176,17 @@ def test_rle_encode_and_decode() -> None:
     assert rle_decode([("x", 0)]) == []
     with pytest.raises(ValueError, match="non-negative"):
         rle_decode([("x", -1)])
+
+
+def test_reservoir_sample() -> None:
+    rng1 = random.Random(42)
+    rng2 = random.Random(42)
+    s1 = reservoir_sample(range(100), 5, rng=rng1)
+    s2 = reservoir_sample(range(100), 5, rng=rng2)
+    assert s1 == s2
+    assert len(s1) == 5
+    assert len(set(s1)) == 5
+    assert reservoir_sample([1, 2], 5) == [1, 2]
+    assert reservoir_sample([1, 2, 3], 0) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        reservoir_sample([1, 2], -1)

@@ -140,6 +140,13 @@ Example:
     >>> merge_intervals([(1, 3), (2, 6), (8, 10), (10, 12)])
     [(1, 6), (8, 12)]
 
+### `def reservoir_sample(items: 'Iterable[T]', k: 'int', *, rng: 'random.Random | None' = None) -> 'list[T]'`
+
+Uniformly sample up to ``k`` items from a stream of unknown length (Algorithm R).
+
+Raises:
+    ValueError: If ``k < 0``.
+
 ### `def rle_decode(runs: 'Iterable[tuple[T, int]]') -> 'list[T]'`
 
 Decode ``(item, count)`` run-length pairs back into a flat list.

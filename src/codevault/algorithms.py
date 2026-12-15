@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import random
 import time
 from collections import OrderedDict, deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
@@ -532,3 +533,31 @@ def rle_decode(runs: Iterable[tuple[T, int]]) -> list[T]:
             raise ValueError("Run count must be non-negative")
         result.extend([item] * count)
     return result
+
+
+def reservoir_sample(
+    items: Iterable[T],
+    k: int,
+    *,
+    rng: random.Random | None = None,
+) -> list[T]:
+    """Uniformly sample up to ``k`` items from a stream of unknown length (Algorithm R).
+
+    Raises:
+        ValueError: If ``k < 0``.
+    """
+    if k < 0:
+        raise ValueError("k must be non-negative")
+    if k == 0:
+        return []
+
+    generator = rng if rng is not None else random
+    reservoir: list[T] = []
+    for idx, item in enumerate(items):
+        if idx < k:
+            reservoir.append(item)
+        else:
+            slot = generator.randint(0, idx)
+            if slot < k:
+                reservoir[slot] = item
+    return reservoir
