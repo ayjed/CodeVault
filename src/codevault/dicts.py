@@ -465,3 +465,18 @@ def rename_dict_keys(
             raise ValueError(f"Key collision after renaming {key!r} -> {new_key!r}")
         result[new_key] = value
     return result
+
+
+def pop_keys(mapping: dict[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Remove any present ``keys`` from ``mapping`` in-place and return them as a dict.
+
+    Example:
+        >>> d = {"a": 1, "b": 2, "c": 3}
+        >>> pop_keys(d, ["a", "c", "missing"])
+        {'a': 1, 'c': 3}
+    """
+    popped: dict[K, V] = {}
+    for key in keys:
+        if key in mapping:
+            popped[key] = mapping.pop(key)
+    return popped

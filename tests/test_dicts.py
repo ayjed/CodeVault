@@ -20,6 +20,7 @@ from codevault.dicts import (
     omit,
     partition_dict,
     pick,
+    pop_keys,
     rename_dict_keys,
     select_by_prefix,
     strip_none_values,
@@ -185,3 +186,10 @@ def test_rename_dict_keys() -> None:
     assert rename_dict_keys({"a": 1, "b": 2}, {"a": "x", "missing": "y"}) == {"x": 1, "b": 2}
     with pytest.raises(ValueError, match="collision"):
         rename_dict_keys({"a": 1, "b": 2}, {"a": "b"})
+
+
+def test_pop_keys() -> None:
+    data = {"a": 1, "b": 2, "c": 3}
+    removed = pop_keys(data, ["a", "c", "z"])
+    assert removed == {"a": 1, "c": 3}
+    assert data == {"b": 2}
