@@ -470,3 +470,17 @@ def is_same_month(a: date | datetime, b: date | datetime) -> bool:
     """Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``."""
     da, db = _to_date(a), _to_date(b)
     return da.year == db.year and da.month == db.month
+
+
+def add_months(day: date, months: int) -> date:
+    """Shift ``day`` by ``months`` calendar months, clamping day-of-month if needed.
+
+    Example:
+        >>> add_months(date(2026, 1, 31), 1)
+        datetime.date(2026, 2, 28)
+    """
+    total_months = (day.year * 12 + (day.month - 1)) + months
+    year, month_zero = divmod(total_months, 12)
+    month = month_zero + 1
+    clamped_day = min(day.day, days_in_month(year, month))
+    return date(year, month, clamped_day)

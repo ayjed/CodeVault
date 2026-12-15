@@ -6,6 +6,7 @@ import pytest
 
 from codevault.dates import (
     add_business_days,
+    add_months,
     age_in_years,
     business_days_between,
     date_range,
@@ -261,3 +262,10 @@ def test_is_same_day_and_month() -> None:
     assert not is_same_day(d1, d2)
     assert is_same_month(d1, d2)
     assert not is_same_month(d1, d3)
+
+
+def test_add_months() -> None:
+    assert add_months(date(2026, 1, 31), 1) == date(2026, 2, 28)
+    assert add_months(date(2024, 1, 31), 1) == date(2024, 2, 29)
+    assert add_months(date(2026, 3, 31), -1) == date(2026, 2, 28)
+    assert add_months(date(2026, 11, 15), 2) == date(2027, 1, 15)

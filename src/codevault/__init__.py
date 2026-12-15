@@ -59,6 +59,7 @@ from codevault.collections import (
 )
 from codevault.dates import (
     add_business_days,
+    add_months,
     age_in_years,
     business_days_between,
     date_range,
@@ -408,6 +409,7 @@ __all__ = [
     "a_star_search",
     "accumulate_iter",
     "add_business_days",
+    "add_months",
     "age_in_years",
     "align_columns",
     "atomic_write_bytes",
