@@ -39,6 +39,7 @@ from codevault.collections import (
     pluck_field,
     remove_at_indices,
     replace_where,
+    rotate_left,
     rotate_list,
     sliding_window,
     sort_by_keys,
@@ -362,3 +363,8 @@ def test_last_or_default() -> None:
 def test_is_subset_list() -> None:
     assert is_subset_list([1, 2], [3, 2, 1])
     assert not is_subset_list([1, 4], [1, 2, 3])
+
+
+def test_rotate_left() -> None:
+    assert rotate_left([1, 2, 3, 4], 1) == [2, 3, 4, 1]
+    assert rotate_left([], 2) == []

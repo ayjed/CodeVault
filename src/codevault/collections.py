@@ -727,3 +727,8 @@ def last_or_default(items: Sequence[T], default: V | None = None) -> T | V | Non
 def is_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
     """Return ``True`` if every unique element in ``subset`` appears in ``superset``."""
     return set(subset).issubset(superset)
+
+
+def rotate_left(items: Sequence[T], steps: int = 1) -> list[T]:
+    """Return a copy of ``items`` rotated left by ``steps`` positions."""
+    return rotate_list(items, -steps)
