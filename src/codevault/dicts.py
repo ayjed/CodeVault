@@ -628,3 +628,13 @@ def deep_count_leaves(mapping: Mapping[str, Any]) -> int:
         else:
             total += 1
     return total
+
+
+def deep_count_keys(mapping: Mapping[str, Any]) -> int:
+    """Count all keys recursively across ``mapping`` and any nested mappings."""
+    total = 0
+    for value in mapping.values():
+        total += 1
+        if isinstance(value, Mapping):
+            total += deep_count_keys(value)
+    return total

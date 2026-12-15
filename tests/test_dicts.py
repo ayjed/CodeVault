@@ -5,6 +5,7 @@ import pytest
 from codevault.dicts import (
     compact_dict,
     count_value_types,
+    deep_count_keys,
     deep_count_leaves,
     deep_delete,
     deep_diff,
@@ -314,3 +315,8 @@ def test_deep_has_all() -> None:
 def test_deep_count_leaves() -> None:
     assert deep_count_leaves({"a": 1, "b": {"c": 2, "d": {"e": 3}}}) == 3
     assert deep_count_leaves({}) == 0
+
+
+def test_deep_count_keys() -> None:
+    assert deep_count_keys({"a": 1, "b": {"c": 2}}) == 3
+    assert deep_count_keys({}) == 0
