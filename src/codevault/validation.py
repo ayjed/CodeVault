@@ -534,3 +534,12 @@ def is_valid_port_or_zero(value: Any) -> bool:
 def is_non_empty_bytes_or_str(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``str`` or ``bytes``."""
     return isinstance(value, (str, bytes)) and len(value) > 0
+
+
+def is_valid_ipv4_cidr(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid IPv4 CIDR network (e.g. ``10.0.0.0/8``)."""
+    try:
+        net = ipaddress.ip_network(value, strict=False)
+        return isinstance(net, ipaddress.IPv4Network)
+    except ValueError:
+        return False
