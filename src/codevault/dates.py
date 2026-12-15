@@ -506,3 +506,9 @@ def weekday_name(day: date | datetime, *, short: bool = False) -> str:
     """Return the English weekday name for ``day`` (full or 3-letter abbreviation)."""
     idx = _to_date(day).weekday()
     return calendar.day_abbr[idx] if short else calendar.day_name[idx]
+
+
+def days_until(target: date, *, reference: date | None = None) -> int:
+    """Return signed day count from ``reference`` (default today UTC) to ``target``."""
+    ref = reference if reference is not None else utc_now().date()
+    return (target - ref).days

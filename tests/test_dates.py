@@ -11,6 +11,7 @@ from codevault.dates import (
     business_days_between,
     date_range,
     days_in_month,
+    days_until,
     end_of_day,
     end_of_week,
     format_duration,
@@ -290,3 +291,8 @@ def test_is_weekday_and_weekday_name() -> None:
     assert not is_weekday(sat)
     assert weekday_name(mon) == "Monday"
     assert weekday_name(sat, short=True) == "Sat"
+
+
+def test_days_until() -> None:
+    assert days_until(date(2026, 12, 20), reference=date(2026, 12, 15)) == 5
+    assert days_until(date(2026, 12, 10), reference=date(2026, 12, 15)) == -5
