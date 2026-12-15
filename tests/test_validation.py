@@ -23,6 +23,7 @@ from codevault.validation import (
     is_mac_address,
     is_md5,
     is_non_empty_bytes,
+    is_non_empty_bytes_or_str,
     is_non_empty_dict,
     is_non_empty_list,
     is_non_empty_mapping,
@@ -356,3 +357,11 @@ def test_is_valid_port_or_zero() -> None:
     assert is_valid_port_or_zero(65535)
     assert not is_valid_port_or_zero(-1)
     assert not is_valid_port_or_zero(True)
+
+
+def test_is_non_empty_bytes_or_str() -> None:
+    assert is_non_empty_bytes_or_str("hi")
+    assert is_non_empty_bytes_or_str(b"hi")
+    assert not is_non_empty_bytes_or_str("")
+    assert not is_non_empty_bytes_or_str(b"")
+    assert not is_non_empty_bytes_or_str(123)

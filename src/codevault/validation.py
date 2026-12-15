@@ -529,3 +529,8 @@ def is_valid_port_str(value: str) -> bool:
 def is_valid_port_or_zero(value: Any) -> bool:
     """Return ``True`` if ``value`` is an ``int`` (non-bool) in ``0..65535``."""
     return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 65535
+
+
+def is_non_empty_bytes_or_str(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``str`` or ``bytes``."""
+    return isinstance(value, (str, bytes)) and len(value) > 0
