@@ -147,3 +147,40 @@ def file_sha256(path: str | Path, *, chunk_size: int = 65_536) -> str:
         while block := handle.read(chunk_size):
             digest.update(block)
     return digest.hexdigest()
+
+
+def read_text_lines(
+    path: str | Path,
+    *,
+    strip_empty: bool = False,
+    encoding: str = "utf-8",
+) -> list[str]:
+    """Read lines from ``path`` without trailing newlines, optionally dropping blank lines."""
+    lines = Path(path).read_text(encoding=encoding).splitlines()
+    if strip_empty:
+        return [line for line in lines if line.strip()]
+    return lines
+
+
+def write_text_lines(
+    path: str | Path,
+    lines: Iterable[str],
+    *,
+    encoding: str = "utf-8",
+) -> Path:
+    """Atomically write ``lines`` separated by newlines (with trailing newline if non-empty)."""
+    line_list = list(lines)
+    content = "\n".join(line_list) + ("\n" if line_list else "")
+    return atomic_write_text(path, content, encoding=encoding)
+
+
+def dir_size_bytes(root: str | Path, *, follow_symlinks: bool = False) -> int:
+    """Compute total byte size of all regular files recursively inside ``root``."""
+    base = Path(root)
+    if not base.exists():
+        raise FileNotFoundError(f"Directory does not exist: {base}")
+    total = 0
+    for entry in base.rglob("*"):
+        if (follow_symlinks or not entry.is_symlink()) and entry.is_file():
+            total += entry.stat().st_size
+    return total

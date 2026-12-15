@@ -7,11 +7,14 @@ import pytest
 from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
+    dir_size_bytes,
     ensure_dir,
     file_sha256,
     find_files,
+    read_text_lines,
     safe_join,
     sanitize_filename,
+    write_text_lines,
 )
 
 
@@ -67,3 +70,18 @@ def test_sanitize_filename() -> None:
     assert len(sanitize_filename("a" * 50, max_length=10)) == 10
     with pytest.raises(ValueError, match="positive"):
         sanitize_filename("abc", max_length=0)
+
+
+def test_text_lines_and_dir_size(tmp_path: Path) -> None:
+    target = tmp_path / "notes" / "lines.txt"
+    write_text_lines(target, ["alpha", "", "beta"])
+    assert read_text_lines(target) == ["alpha", "", "beta"]
+    assert read_text_lines(target, strip_empty=True) == ["alpha", "beta"]
+
+    empty = tmp_path / "empty.txt"
+    write_text_lines(empty, [])
+    assert empty.read_text(encoding="utf-8") == ""
+
+    assert dir_size_bytes(tmp_path) == target.stat().st_size
+    with pytest.raises(FileNotFoundError):
+        dir_size_bytes(tmp_path / "missing")

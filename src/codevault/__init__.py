@@ -130,11 +130,14 @@ from codevault.numbers import (
 from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
+    dir_size_bytes,
     ensure_dir,
     file_sha256,
     find_files,
+    read_text_lines,
     safe_join,
     sanitize_filename,
+    write_text_lines,
 )
 from codevault.serialization import (
     csv_to_dicts,
@@ -246,6 +249,7 @@ __all__ = [
     "deprecated",
     "dicts_to_csv",
     "diff_dicts",
+    "dir_size_bytes",
     "end_of_day",
     "ensure_dir",
     "extract_domain",
@@ -333,6 +337,7 @@ __all__ = [
     "read_csv",
     "read_json",
     "read_ndjson",
+    "read_text_lines",
     "records_to_index",
     "remove_affixes",
     "rename_keys",
@@ -376,5 +381,6 @@ __all__ = [
     "write_csv",
     "write_json",
     "write_ndjson",
+    "write_text_lines",
     "zip_dict",
 ]

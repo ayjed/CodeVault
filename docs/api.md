@@ -981,6 +981,10 @@ Write ``data`` atomically via a same-directory temp file and ``os.replace``.
 
 Write ``text`` atomically to ``path`` using UTF-8 (or specified encoding).
 
+### `def dir_size_bytes(root: 'str | Path', *, follow_symlinks: 'bool' = False) -> 'int'`
+
+Compute total byte size of all regular files recursively inside ``root``.
+
 ### `def ensure_dir(path: 'str | Path') -> 'Path'`
 
 Create directory ``path`` and any missing parents idempotently, returning a ``Path``.
@@ -999,6 +1003,10 @@ Args:
     extensions: Optional case-insensitive extensions (with or without leading dot).
     recursive: Whether to search subdirectories recursively.
 
+### `def read_text_lines(path: 'str | Path', *, strip_empty: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[str]'`
+
+Read lines from ``path`` without trailing newlines, optionally dropping blank lines.
+
 ### `def safe_join(base_dir: 'str | Path', *parts: 'str | Path') -> 'Path'`
 
 Join ``parts`` onto ``base_dir`` and ensure the resolved path stays inside ``base_dir``.
@@ -1016,6 +1024,10 @@ Sanitize a filename by replacing unsafe characters and avoiding Windows reserved
 
 Raises:
     ValueError: If ``max_length <= 0``.
+
+### `def write_text_lines(path: 'str | Path', lines: 'Iterable[str]', *, encoding: 'str' = 'utf-8') -> 'Path'`
+
+Atomically write ``lines`` separated by newlines (with trailing newline if non-empty).
 
 ## `codevault.serialization`
 
