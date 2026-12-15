@@ -216,3 +216,9 @@ def rot47(text: str) -> str:
         else:
             chars.append(ch)
     return "".join(chars)
+
+
+def sha1_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Return the lowercase hexadecimal SHA-1 digest of ``data`` (non-cryptographic)."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.sha1(raw, usedforsecurity=False).hexdigest()
