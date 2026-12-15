@@ -342,6 +342,10 @@ List and collection manipulation utilities.
 
 Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
 
+### `def all_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
+
+Return ``True`` if every element in ``items`` satisfies ``predicate``.
+
 ### `def all_same_type(items: 'Iterable[Any]') -> 'bool'`
 
 Return ``True`` if all elements in ``items`` have the exact same ``type``.
@@ -603,6 +607,10 @@ Raises:
 Example:
     >>> move_item(["a", "b", "c", "d"], 0, 2)
     ['b', 'c', 'a', 'd']
+
+### `def none_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
+
+Return ``True`` if no element in ``items`` satisfies ``predicate``.
 
 ### `def pad_list(items: 'Sequence[T]', length: 'int', *, fillvalue: 'V | None' = None) -> 'list[T | V | None]'`
 
@@ -910,6 +918,10 @@ Return ``True`` if ``day`` is February 29.
 ### `def is_leap_year(year: 'int') -> 'bool'`
 
 Return ``True`` if ``year`` is a Gregorian leap year.
+
+### `def is_leap_year_date(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` falls in a Gregorian leap year.
 
 ### `def is_morning(dt: 'datetime') -> 'bool'`
 
@@ -1272,6 +1284,10 @@ Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``d
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
 
+### `def is_linux_os() -> 'bool'`
+
+Return ``True`` if running on Linux (``sys.platform.startswith('linux')``).
+
 ### `def is_macos_os() -> 'bool'`
 
 Return ``True`` if running on macOS (``sys.platform == 'darwin'``).
@@ -1489,6 +1505,10 @@ Raises:
 Example:
     >>> invert_dict({"a": 1, "b": 2})
     {1: 'a', 2: 'b'}
+
+### `def invert_dict_sets(mapping: 'Mapping[K, VHash]') -> 'dict[VHash, set[K]]'`
+
+Invert ``mapping`` into ``{value: {keys...}}``.
 
 ### `def invert_multi_dict(mapping: 'Mapping[K, VHash]') -> 'dict[VHash, list[K]]'`
 
@@ -2519,6 +2539,13 @@ Example:
     >>> is_prime(17)
     True
 
+### `def is_within_percent(actual: 'float', expected: 'float', percent: 'float') -> 'bool'`
+
+Return ``True`` if ``actual`` is within ``percent``% of ``expected``.
+
+Raises:
+    ValueError: If ``percent < 0``.
+
 ### `def is_within_tolerance(actual: 'float', expected: 'float', tolerance: 'float') -> 'bool'`
 
 Return ``True`` if ``abs(actual - expected) <= tolerance``.
@@ -2820,6 +2847,13 @@ Example:
     >>> weighted_average([80, 90], [0.25, 0.75])
     87.5
 
+### `def wrap_int_range(value: 'int', low: 'int', high: 'int') -> 'int'`
+
+Wrap integer ``value`` modularly into the inclusive interval ``[low, high]``.
+
+Raises:
+    ValueError: If ``low > high``.
+
 ## `codevault.paths`
 
 Filesystem and path manipulation utilities.
@@ -2930,6 +2964,10 @@ Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``
 ### `def is_relative_path(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` is a relative filesystem path.
+
+### `def is_same_path(a: 'str | Path', b: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` resolve to the same filesystem path.
 
 ### `def is_subpath(child: 'str | Path', parent: 'str | Path') -> 'bool'`
 
@@ -3380,6 +3418,13 @@ Center ``text`` within ``width`` characters using ``fillchar``.
 Raises:
     ValueError: If ``len(fillchar) != 1``.
 
+### `def pad_left(text: 'str', width: 'int', *, fillchar: 'str' = ' ') -> 'str'`
+
+Right-align ``text`` within ``width`` characters using ``fillchar``.
+
+Raises:
+    ValueError: If ``len(fillchar) != 1``.
+
 ### `def remove_affixes(text: 'str', *, prefix: 'str | None' = None, suffix: 'str | None' = None) -> 'str'`
 
 Remove an optional leading ``prefix`` and/or trailing ``suffix`` if present.
@@ -3519,6 +3564,10 @@ Remove all non-ASCII characters from ``text``.
 ### `def strip_prefix_ci(text: 'str', prefix: 'str') -> 'str'`
 
 Remove ``prefix`` from ``text`` case-insensitively if present.
+
+### `def strip_prefixes(text: 'str', prefixes: 'Iterable[str]') -> 'str'`
+
+Strip the first matching prefix from ``prefixes`` off the start of ``text``.
 
 ### `def strip_suffix_ci(text: 'str', suffix: 'str') -> 'str'`
 
@@ -3880,6 +3929,10 @@ Example:
     >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
     True
 
+### `def is_ws_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses ``ws`` or ``wss`` and has a host.
+
 ### `def join_url_paths(*segments: 'str') -> 'str'`
 
 Join URL path segments without creating duplicate or missing slashes.
@@ -4203,6 +4256,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_email_list(values: 'Iterable[str]') -> 'bool'`
+
+Return ``True`` if every string in ``values`` is a valid email address.
 
 ### `def is_valid_ipv4_cidr(value: 'str') -> 'bool'`
 
