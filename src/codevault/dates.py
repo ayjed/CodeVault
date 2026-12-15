@@ -618,3 +618,14 @@ def previous_month_start(day: date | datetime) -> date:
     if base.month == 1:
         return date(base.year - 1, 12, 1)
     return date(base.year, base.month - 1, 1)
+
+
+def is_valid_iso_date_str(value: str) -> bool:
+    """Return ``True`` if ``value`` parses as an ISO-8601 ``YYYY-MM-DD`` date."""
+    if not _DATE_ONLY_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False

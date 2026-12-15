@@ -35,6 +35,7 @@ from codevault.dates import (
     is_same_quarter,
     is_same_year,
     is_valid_date_parts,
+    is_valid_iso_date_str,
     is_weekday,
     is_weekend,
     is_weekend_or_holiday,
@@ -393,3 +394,9 @@ def test_next_month_start() -> None:
 def test_previous_month_start() -> None:
     assert previous_month_start(date(2026, 1, 15)) == date(2025, 12, 1)
     assert previous_month_start(date(2026, 5, 20)) == date(2026, 4, 1)
+
+
+def test_is_valid_iso_date_str() -> None:
+    assert is_valid_iso_date_str("2024-02-29")
+    assert not is_valid_iso_date_str("2026-02-29")
+    assert not is_valid_iso_date_str("20261216")
