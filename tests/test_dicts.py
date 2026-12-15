@@ -14,6 +14,7 @@ from codevault.dicts import (
     ensure_defaults,
     filter_dict,
     flatten_dict,
+    get_first_present,
     has_path,
     invert_dict,
     invert_multi_dict,
@@ -207,3 +208,9 @@ def test_dict_subset() -> None:
 def test_compact_dict() -> None:
     assert compact_dict({"a": 1, "b": 0, "c": "", "d": None, "e": "ok"}) == {"a": 1, "e": "ok"}
     assert compact_dict({}) == {}
+
+
+def test_get_first_present() -> None:
+    cfg = {"port": 8080, "host": "localhost"}
+    assert get_first_present(cfg, ["missing", "port", "host"]) == 8080
+    assert get_first_present(cfg, ["x", "y"], default=0) == 0

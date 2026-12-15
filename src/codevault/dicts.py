@@ -490,3 +490,16 @@ def dict_subset(subset: Mapping[Any, Any], superset: Mapping[Any, Any]) -> bool:
 def compact_dict(mapping: Mapping[K, Any]) -> dict[K, Any]:
     """Return a copy of ``mapping`` with falsy values removed."""
     return {key: value for key, value in mapping.items() if value}
+
+
+def get_first_present(
+    mapping: Mapping[K, V],
+    keys: Iterable[K],
+    *,
+    default: V | None = None,
+) -> V | None:
+    """Return the value for the first key in ``keys`` found in ``mapping``, or ``default``."""
+    for key in keys:
+        if key in mapping:
+            return mapping[key]
+    return default
