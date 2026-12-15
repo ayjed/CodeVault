@@ -46,6 +46,7 @@ from codevault.collections import (
     is_subset_list,
     last_index_of,
     last_or_default,
+    last_where,
     min_max_by,
     most_common,
     move_item,
@@ -488,3 +489,8 @@ def test_first_index_of() -> None:
 def test_count_distinct_by() -> None:
     assert count_distinct_by(["A", "a", "B"], str.lower) == 2
     assert count_distinct_by([], str.lower) == 0
+
+
+def test_last_where() -> None:
+    assert last_where([1, 4, 2, 6, 3], lambda x: x % 2 == 0) == 6
+    assert last_where([1, 3], lambda x: x % 2 == 0, default=-1) == -1

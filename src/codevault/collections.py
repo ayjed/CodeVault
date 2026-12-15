@@ -881,3 +881,16 @@ def first_index_of(items: Sequence[T], target: T) -> int:
 def count_distinct_by(items: Iterable[T], key: Callable[[T], Hashable]) -> int:
     """Count distinct elements in ``items`` using projection ``key``."""
     return len({key(item) for item in items})
+
+
+def last_where(
+    items: Sequence[T],
+    predicate: Callable[[T], bool],
+    *,
+    default: T | None = None,
+) -> T | None:
+    """Return the last element in ``items`` matching ``predicate``, or ``default``."""
+    for idx in range(len(items) - 1, -1, -1):
+        if predicate(items[idx]):
+            return items[idx]
+    return default
