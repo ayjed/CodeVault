@@ -19,6 +19,7 @@ from codevault.algorithms import (
     equal_range,
     jaccard_similarity,
     kmp_search,
+    longest_common_subsequence,
     lower_bound,
     merge_intervals,
     overlap_coefficient,
@@ -286,3 +287,10 @@ def test_cosine_similarity() -> None:
         cosine_similarity([1.0], [1.0, 2.0])
     with pytest.raises(ValueError, match="must not be empty"):
         cosine_similarity([], [])
+
+
+def test_longest_common_subsequence() -> None:
+    assert longest_common_subsequence([1, 3, 4, 1, 2], [3, 4, 1, 2, 1]) == [3, 4, 1, 2]
+    assert longest_common_subsequence("ABC", "DEF") == []
+    assert longest_common_subsequence([], [1, 2]) == []
+    assert longest_common_subsequence([1, 2], [1, 2]) == [1, 2]

@@ -207,6 +207,14 @@ Example:
     >>> kmp_search("ababa", "aba")
     [0, 2]
 
+### `def longest_common_subsequence(a: 'Sequence[T]', b: 'Sequence[T]') -> 'list[T]'`
+
+Compute one longest common subsequence of two sequences using dynamic programming.
+
+Example:
+    >>> longest_common_subsequence("ABCBDAB", "BDCABA")
+    ['B', 'D', 'A', 'B']
+
 ### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
 Return the first index in sorted ``items`` whose value is ``>= target``.

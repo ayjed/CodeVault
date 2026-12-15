@@ -838,3 +838,33 @@ def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
     if norm_a == 0.0 or norm_b == 0.0:
         return 0.0
     return dot / (norm_a * norm_b)
+
+
+def longest_common_subsequence(a: Sequence[T], b: Sequence[T]) -> list[T]:
+    """Compute one longest common subsequence of two sequences using dynamic programming.
+
+    Example:
+        >>> longest_common_subsequence("ABCBDAB", "BDCABA")
+        ['B', 'D', 'A', 'B']
+    """
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            if a[i] == b[j]:
+                dp[i][j] = 1 + dp[i + 1][j + 1]
+            else:
+                dp[i][j] = max(dp[i + 1][j], dp[i][j + 1])
+
+    result: list[T] = []
+    i = j = 0
+    while i < m and j < n:
+        if a[i] == b[j]:
+            result.append(a[i])
+            i += 1
+            j += 1
+        elif dp[i + 1][j] >= dp[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return result
