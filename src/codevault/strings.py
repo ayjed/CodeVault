@@ -713,3 +713,14 @@ def count_vowels(text: str) -> int:
 def count_consonants(text: str) -> int:
     """Count ASCII alphabetic consonants in ``text``."""
     return sum(1 for ch in text if ch.isascii() and ch.isalpha() and ch not in _VOWELS)
+
+
+def collapse_char(text: str, char: str) -> str:
+    """Collapse consecutive runs of single character ``char`` in ``text`` into one.
+
+    Raises:
+        ValueError: If ``len(char) != 1``.
+    """
+    if len(char) != 1:
+        raise ValueError("char must be a single character")
+    return re.sub(f"{re.escape(char)}+", char, text)

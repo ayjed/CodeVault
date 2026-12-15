@@ -4,6 +4,7 @@ import pytest
 
 from codevault.strings import (
     collapse_blank_lines,
+    collapse_char,
     common_prefix,
     common_suffix,
     count_consonants,
@@ -324,3 +325,10 @@ def test_count_vowels_and_consonants() -> None:
     assert count_vowels("CodeVault!") == 4
     assert count_consonants("CodeVault!") == 5
     assert count_vowels("") == 0
+
+
+def test_collapse_char() -> None:
+    assert collapse_char("a---b--c", "-") == "a-b-c"
+    assert collapse_char("///a//b/", "/") == "/a/b/"
+    with pytest.raises(ValueError, match="single character"):
+        collapse_char("abc", "--")

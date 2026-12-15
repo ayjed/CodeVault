@@ -337,6 +337,7 @@ from codevault.serialization import (
 )
 from codevault.strings import (
     collapse_blank_lines,
+    collapse_char,
     common_prefix,
     common_suffix,
     count_consonants,
@@ -516,6 +517,7 @@ __all__ = [
     "coerce_float",
     "coerce_int",
     "collapse_blank_lines",
+    "collapse_char",
     "combinations_count",
     "common_prefix",
     "common_suffix",
