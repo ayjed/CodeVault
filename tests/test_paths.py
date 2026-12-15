@@ -27,6 +27,7 @@ from codevault.paths import (
     is_hidden_path,
     is_subpath,
     is_symlink_path,
+    is_within_size_limit,
     list_subdirs,
     parent_dir_name,
     path_depth,
@@ -288,3 +289,13 @@ def test_is_existing_file_and_dir(tmp_path: Path) -> None:
 def test_path_name() -> None:
     assert path_name("a/b/report.csv") == "report.csv"
     assert path_name("") == ""
+
+
+def test_is_within_size_limit(tmp_path: Path) -> None:
+    f = tmp_path / "data.bin"
+    f.write_bytes(b"12345")
+    assert is_within_size_limit(f, 5)
+    assert not is_within_size_limit(f, 4)
+    assert not is_within_size_limit(tmp_path / "missing", 10)
+    with pytest.raises(ValueError, match="non-negative"):
+        is_within_size_limit(f, -1)

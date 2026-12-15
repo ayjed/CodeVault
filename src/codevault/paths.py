@@ -424,3 +424,15 @@ def is_existing_dir(path: str | Path) -> bool:
 def path_name(path: str | Path) -> str:
     """Return the final filename or directory component of ``path``."""
     return Path(path).name
+
+
+def is_within_size_limit(path: str | Path, max_bytes: int) -> bool:
+    """Return ``True`` if ``path`` is an existing file with size ``<= max_bytes``.
+
+    Raises:
+        ValueError: If ``max_bytes < 0``.
+    """
+    if max_bytes < 0:
+        raise ValueError("max_bytes must be non-negative")
+    target = Path(path)
+    return target.is_file() and target.stat().st_size <= max_bytes
