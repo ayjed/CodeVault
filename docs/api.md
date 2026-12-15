@@ -943,6 +943,13 @@ Example:
     >>> list(interleave([1, 2, 3], [10, 20]))
     [1, 10, 2, 20, 3]
 
+### `def nth_item(iterable: 'Iterable[T]', n: 'int', *, default: 'T | None' = None) -> 'T | None'`
+
+Return the 0-based ``n``-th element of ``iterable``, or ``default`` if shorter.
+
+Raises:
+    ValueError: If ``n < 0``.
+
 ### `def pairwise_iter(iterable: 'Iterable[T]') -> 'Iterator[tuple[T, T]]'`
 
 Yield successive overlapping pairs ``(a, b), (b, c), ...`` from ``iterable``.
@@ -963,6 +970,14 @@ Example:
     [1, 2, 3]
 
 - **`peek(self, default: 'object' = <UNSET>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
+
+### `def split_before(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
+
+Split ``iterable`` into sublists, starting a new group before ``predicate`` matches.
+
+Example:
+    >>> list(split_before([1, 2, 0, 3, 0, 4], lambda x: x == 0))
+    [[1, 2], [0, 3], [0, 4]]
 
 ### `def take(iterable: 'Iterable[T]', n: 'int') -> 'list[T]'`
 

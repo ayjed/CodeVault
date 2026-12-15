@@ -224,3 +224,34 @@ def deduplicate_iter(
         if marker not in seen:
             seen.add(marker)
             yield item
+
+
+def nth_item(iterable: Iterable[T], n: int, *, default: T | None = None) -> T | None:
+    """Return the 0-based ``n``-th element of ``iterable``, or ``default`` if shorter.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    return next(islice(iterable, n, None), default)
+
+
+def split_before(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool],
+) -> Iterator[list[T]]:
+    """Split ``iterable`` into sublists, starting a new group before ``predicate`` matches.
+
+    Example:
+        >>> list(split_before([1, 2, 0, 3, 0, 4], lambda x: x == 0))
+        [[1, 2], [0, 3], [0, 4]]
+    """
+    group: list[T] = []
+    for item in iterable:
+        if predicate(item) and group:
+            yield group
+            group = []
+        group.append(item)
+    if group:
+        yield group

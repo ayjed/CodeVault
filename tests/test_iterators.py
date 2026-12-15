@@ -9,8 +9,10 @@ from codevault.iterators import (
     deduplicate_iter,
     first,
     interleave,
+    nth_item,
     pairwise_iter,
     peekable,
+    split_before,
     take,
     window_iter,
 )
@@ -93,3 +95,18 @@ def test_cycle_n_and_deduplicate_iter() -> None:
 
     assert list(deduplicate_iter([1, 2, 1, 3, 2])) == [1, 2, 3]
     assert list(deduplicate_iter(["A", "a", "B", "b"], key=str.lower)) == ["A", "B"]
+
+
+def test_nth_item_and_split_before() -> None:
+    assert nth_item((x * 10 for x in range(5)), 3) == 30
+    assert nth_item([1, 2], 5, default=-1) == -1
+    with pytest.raises(ValueError, match="non-negative"):
+        nth_item([1], -1)
+
+    assert list(split_before([1, 2, 0, 3, 0, 4], lambda x: x == 0)) == [
+        [1, 2],
+        [0, 3],
+        [0, 4],
+    ]
+    assert list(split_before([0, 1, 2], lambda x: x == 0)) == [[0, 1, 2]]
+    assert list(split_before([], lambda _: True)) == []
