@@ -22,6 +22,8 @@ from codevault.validation import (
     is_luhn,
     is_mac_address,
     is_md5,
+    is_non_empty_dict,
+    is_non_empty_list,
     is_non_empty_str,
     is_non_negative_int,
     is_numeric_str,
@@ -265,3 +267,11 @@ def test_is_valid_port_range() -> None:
     assert is_valid_port_range(443, 443)
     assert not is_valid_port_range(8080, 8000)
     assert not is_valid_port_range(0, 80)
+
+
+def test_non_empty_container_validators() -> None:
+    assert is_non_empty_list([1])
+    assert not is_non_empty_list([])
+    assert not is_non_empty_list((1,))
+    assert is_non_empty_dict({"a": 1})
+    assert not is_non_empty_dict({})

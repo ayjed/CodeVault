@@ -448,3 +448,13 @@ def is_non_negative_int(value: Any) -> bool:
 def is_valid_port_range(start: int, end: int) -> bool:
     """Return ``True`` if ``1 <= start <= end <= 65535``."""
     return is_port(start) and is_port(end) and start <= end
+
+
+def is_non_empty_list(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``list``."""
+    return isinstance(value, list) and len(value) > 0
+
+
+def is_non_empty_dict(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``dict``."""
+    return isinstance(value, dict) and len(value) > 0
