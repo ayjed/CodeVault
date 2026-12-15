@@ -325,3 +325,34 @@ def parse_human_number(text: str) -> float:
         raise ValueError(f"Invalid compact number format: {text!r}")
     base_str, suffix = match.groups()
     return float(base_str) * _SUFFIX_MULTIPLIERS[suffix.upper()]
+
+
+def variance(values: Sequence[float], *, sample: bool = True) -> float:
+    """Return sample (or population when ``sample=False``) variance of ``values``."""
+    if not values:
+        raise ValueError("values must not be empty")
+    if sample:
+        if len(values) < 2:
+            raise ValueError("sample variance requires at least two values")
+        return float(statistics.variance(values))
+    return float(statistics.pvariance(values))
+
+
+def weighted_average(values: Sequence[float], weights: Sequence[float]) -> float:
+    """Compute the weighted arithmetic mean of ``values`` using ``weights``.
+
+    Raises:
+        ValueError: If lengths mismatch, inputs are empty, or weight sum is zero.
+
+    Example:
+        >>> weighted_average([80, 90], [0.25, 0.75])
+        87.5
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    if len(values) != len(weights):
+        raise ValueError("values and weights must have the same length")
+    total_weight = sum(weights)
+    if total_weight == 0:
+        raise ValueError("sum of weights must be non-zero")
+    return sum(v * w for v, w in zip(values, weights, strict=True)) / total_weight

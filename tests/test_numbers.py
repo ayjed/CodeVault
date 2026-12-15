@@ -21,6 +21,8 @@ from codevault.numbers import (
     round_half_up,
     safe_divide,
     stddev,
+    variance,
+    weighted_average,
 )
 
 
@@ -137,3 +139,20 @@ def test_human_int_and_parse_human_number() -> None:
     assert parse_human_number(" -2.5M ") == -2_500_000.0
     with pytest.raises(ValueError, match="Invalid"):
         parse_human_number("12X")
+
+
+def test_variance_and_weighted_average() -> None:
+    assert variance([2, 4, 4, 4, 5, 5, 7, 9], sample=False) == 4.0
+    assert round(variance([2, 4, 6]), 4) == 4.0
+    with pytest.raises(ValueError, match="empty"):
+        variance([])
+    with pytest.raises(ValueError, match="at least two"):
+        variance([1])
+
+    assert weighted_average([80, 90], [0.25, 0.75]) == 87.5
+    with pytest.raises(ValueError, match="empty"):
+        weighted_average([], [])
+    with pytest.raises(ValueError, match="same length"):
+        weighted_average([1, 2], [1])
+    with pytest.raises(ValueError, match="non-zero"):
+        weighted_average([1, 2], [1, -1])

@@ -139,6 +139,8 @@ from codevault.numbers import (
     round_half_up,
     safe_divide,
     stddev,
+    variance,
+    weighted_average,
 )
 from codevault.paths import (
     atomic_write_bytes,
@@ -433,6 +435,8 @@ __all__ = [
     "url_encode",
     "utc_now",
     "validate_keys",
+    "variance",
+    "weighted_average",
     "window_iter",
     "word_count",
     "wrap_text",

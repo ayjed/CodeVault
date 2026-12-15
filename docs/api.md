@@ -1098,6 +1098,21 @@ Example:
     >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
     2.0
 
+### `def variance(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
+
+Return sample (or population when ``sample=False``) variance of ``values``.
+
+### `def weighted_average(values: 'Sequence[float]', weights: 'Sequence[float]') -> 'float'`
+
+Compute the weighted arithmetic mean of ``values`` using ``weights``.
+
+Raises:
+    ValueError: If lengths mismatch, inputs are empty, or weight sum is zero.
+
+Example:
+    >>> weighted_average([80, 90], [0.25, 0.75])
+    87.5
+
 ## `codevault.paths`
 
 Filesystem and path manipulation utilities.
