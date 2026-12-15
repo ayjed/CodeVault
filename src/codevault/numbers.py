@@ -985,3 +985,8 @@ def is_close_zero(value: float, *, abs_tol: float = 1e-9) -> bool:
     if abs_tol < 0:
         raise ValueError("abs_tol must be non-negative")
     return abs(value) <= abs_tol
+
+
+def is_odd_or_negative(n: int) -> bool:
+    """Return ``True`` if integer ``n`` is odd or strictly negative."""
+    return n < 0 or n % 2 != 0

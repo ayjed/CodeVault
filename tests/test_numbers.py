@@ -39,6 +39,7 @@ from codevault.numbers import (
     is_finite_number,
     is_integer_value,
     is_odd,
+    is_odd_or_negative,
     is_perfect_cube,
     is_perfect_square,
     is_power_of_ten,
@@ -561,3 +562,9 @@ def test_is_close_zero() -> None:
     assert not is_close_zero(1e-3)
     with pytest.raises(ValueError, match="non-negative"):
         is_close_zero(0.0, abs_tol=-1.0)
+
+
+def test_is_odd_or_negative() -> None:
+    assert is_odd_or_negative(-2)
+    assert is_odd_or_negative(3)
+    assert not is_odd_or_negative(4)
