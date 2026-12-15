@@ -1014,3 +1014,8 @@ def strip_trailing_digits(text: str) -> str:
 def has_mixed_case(text: str) -> bool:
     """Return True if *text* contains both uppercase and lowercase letters."""
     return any(ch.isupper() for ch in text) and any(ch.islower() for ch in text)
+
+
+def strip_ansi_codes(text: str) -> str:
+    """Remove ANSI escape sequences from *text*."""
+    return re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", text)

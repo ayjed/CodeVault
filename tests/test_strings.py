@@ -62,6 +62,7 @@ from codevault.strings import (
     split_nonempty_lines,
     strip_accents,
     strip_ansi,
+    strip_ansi_codes,
     strip_bom,
     strip_comments,
     strip_control_chars,
@@ -576,3 +577,8 @@ def test_has_mixed_case() -> None:
     assert has_mixed_case("Hello") is True
     assert has_mixed_case("hello") is False
     assert has_mixed_case("HELLO") is False
+
+
+def test_strip_ansi_codes() -> None:
+    assert strip_ansi_codes("\x1b[31merror\x1b[0m") == "error"
+    assert strip_ansi_codes("plain") == "plain"
