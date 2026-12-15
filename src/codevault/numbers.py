@@ -1023,3 +1023,8 @@ def weighted_sum(values: Sequence[float], weights: Sequence[float]) -> float:
     """
     _validate_same_length(values, weights)
     return float(sum(v * w for v, w in zip(values, weights, strict=True)))
+
+
+def is_strictly_positive(value: object) -> bool:
+    """Return ``True`` if ``value`` is a finite ``int`` or ``float`` > 0 (excluding ``bool``)."""
+    return is_finite_number(value) and float(value) > 0.0  # type: ignore[arg-type]

@@ -45,6 +45,7 @@ from codevault.numbers import (
     is_power_of_ten,
     is_power_of_two,
     is_prime,
+    is_strictly_positive,
     is_within_percent,
     is_within_tolerance,
     lcm,
@@ -591,3 +592,10 @@ def test_weighted_sum() -> None:
     assert weighted_sum([10, 20, 30], [0.5, 0.3, 0.2]) == pytest.approx(17.0)
     with pytest.raises(ValueError, match="lengths must match"):
         weighted_sum([1], [1, 2])
+
+
+def test_is_strictly_positive() -> None:
+    assert is_strictly_positive(0.01)
+    assert not is_strictly_positive(0)
+    assert not is_strictly_positive(True)
+    assert not is_strictly_positive(float("inf"))
