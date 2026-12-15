@@ -25,6 +25,7 @@ from codevault.paths import (
     is_existing_dir,
     is_existing_file,
     is_hidden_path,
+    is_relative_path,
     is_subpath,
     is_symlink_path,
     is_within_size_limit,
@@ -299,3 +300,8 @@ def test_is_within_size_limit(tmp_path: Path) -> None:
     assert not is_within_size_limit(tmp_path / "missing", 10)
     with pytest.raises(ValueError, match="non-negative"):
         is_within_size_limit(f, -1)
+
+
+def test_is_relative_path(tmp_path: Path) -> None:
+    assert is_relative_path("a/b/c.txt")
+    assert not is_relative_path(tmp_path)

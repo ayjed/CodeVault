@@ -436,3 +436,8 @@ def is_within_size_limit(path: str | Path, max_bytes: int) -> bool:
         raise ValueError("max_bytes must be non-negative")
     target = Path(path)
     return target.is_file() and target.stat().st_size <= max_bytes
+
+
+def is_relative_path(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` is a relative filesystem path."""
+    return not Path(path).is_absolute()
