@@ -12,6 +12,7 @@ from codevault.dates import (
     humanize_timedelta,
     is_weekend,
     month_bounds,
+    parse_duration,
     parse_iso_datetime,
     start_of_day,
     utc_now,
@@ -125,3 +126,16 @@ def test_day_and_month_bounds() -> None:
     assert month_bounds(2026, 2) == (date(2026, 2, 1), date(2026, 2, 28))
     with pytest.raises(ValueError):
         month_bounds(2026, 13)
+
+
+def test_parse_duration() -> None:
+    assert parse_duration("1h 30m") == timedelta(hours=1, minutes=30)
+    assert parse_duration("2w 1d 500ms") == timedelta(weeks=2, days=1, milliseconds=500)
+    assert parse_duration("1.5m") == timedelta(seconds=90)
+    assert parse_duration("45s") == timedelta(seconds=45)
+    with pytest.raises(ValueError, match="empty"):
+        parse_duration("   ")
+    with pytest.raises(ValueError, match="Invalid"):
+        parse_duration("abc")
+    with pytest.raises(ValueError, match="Invalid"):
+        parse_duration("10m extra")

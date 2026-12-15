@@ -274,6 +274,19 @@ Example:
     >>> month_bounds(2024, 2)
     (datetime.date(2024, 2, 1), datetime.date(2024, 2, 29))
 
+### `def parse_duration(text: 'str') -> 'timedelta'`
+
+Parse a compact duration string (e.g. ``'1h 30m 500ms'``) into a ``timedelta``.
+
+Supports units ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms``.
+
+Raises:
+    ValueError: If ``text`` is empty or contains invalid tokens.
+
+Example:
+    >>> parse_duration("1h 30m").total_seconds()
+    5400.0
+
 ### `def parse_iso_datetime(value: 'str', *, assume_utc: 'bool' = False) -> 'datetime'`
 
 Parse an ISO-8601 datetime string, including trailing ``Z`` UTC markers.

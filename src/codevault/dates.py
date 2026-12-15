@@ -9,6 +9,15 @@ from datetime import date, datetime, time, timedelta, timezone
 
 _DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ISO_FRAC_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2})\.(\d+)(.*)$")
+_DURATION_TOKEN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w)", re.IGNORECASE)
+_DURATION_UNITS = {
+    "ms": 0.001,
+    "s": 1.0,
+    "m": 60.0,
+    "h": 3_600.0,
+    "d": 86_400.0,
+    "w": 604_800.0,
+}
 
 
 def utc_now() -> datetime:
@@ -236,3 +245,35 @@ def month_bounds(year: int, month: int) -> tuple[date, date]:
     """
     _, last_day = calendar.monthrange(year, month)
     return date(year, month, 1), date(year, month, last_day)
+
+
+def parse_duration(text: str) -> timedelta:
+    """Parse a compact duration string (e.g. ``'1h 30m 500ms'``) into a ``timedelta``.
+
+    Supports units ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms``.
+
+    Raises:
+        ValueError: If ``text`` is empty or contains invalid tokens.
+
+    Example:
+        >>> parse_duration("1h 30m").total_seconds()
+        5400.0
+    """
+    stripped = text.strip()
+    if not stripped:
+        raise ValueError("Duration string must not be empty")
+
+    pos = 0
+    total_seconds = 0.0
+    for match in _DURATION_TOKEN_RE.finditer(stripped):
+        gap = stripped[pos : match.start()]
+        if gap.strip():
+            raise ValueError(f"Invalid duration segment {gap!r} in {text!r}")
+        amount_str, unit = match.groups()
+        total_seconds += float(amount_str) * _DURATION_UNITS[unit.lower()]
+        pos = match.end()
+
+    trailing = stripped[pos:]
+    if trailing.strip() or pos == 0:
+        raise ValueError(f"Invalid duration format: {text!r}")
+    return timedelta(seconds=total_seconds)
