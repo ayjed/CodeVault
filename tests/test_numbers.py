@@ -36,6 +36,7 @@ from codevault.numbers import (
     manhattan_distance,
     mean,
     median,
+    midrange,
     moving_average,
     next_power_of_two,
     normalize_range,
@@ -392,3 +393,9 @@ def test_is_perfect_cube() -> None:
 def test_product() -> None:
     assert product([2, 3, 4]) == 24.0
     assert product([]) == 1.0
+
+
+def test_midrange() -> None:
+    assert midrange([1, 5, 9]) == 5.0
+    with pytest.raises(ValueError, match="non-empty"):
+        midrange([])

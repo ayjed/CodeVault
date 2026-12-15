@@ -778,3 +778,15 @@ def product(values: Iterable[float]) -> float:
     for val in values:
         result *= float(val)
     return result
+
+
+def midrange(values: Iterable[float]) -> float:
+    """Return ``(min(values) + max(values)) / 2``.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+    """
+    items = [float(v) for v in values]
+    if not items:
+        raise ValueError("midrange requires a non-empty sequence")
+    return (min(items) + max(items)) / 2.0
