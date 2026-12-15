@@ -518,3 +518,8 @@ def env_or_default(name: str, default: str = "") -> str:
     """Return environment variable ``name`` if set and non-empty, else ``default``."""
     val = os.environ.get(name)
     return val if val else default
+
+
+def is_ci_env() -> bool:
+    """Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) are set."""
+    return is_env_set("CI") or is_env_set("GITHUB_ACTIONS")

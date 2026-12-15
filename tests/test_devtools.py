@@ -25,6 +25,7 @@ from codevault.devtools import (
     format_exception_short,
     get_env,
     get_env_prefix,
+    is_ci_env,
     is_env_set,
     memory_size_bytes,
     python_version_tuple,
@@ -341,3 +342,11 @@ def test_env_or_default(monkeypatch: pytest.MonkeyPatch) -> None:
     assert env_or_default("CV_NAME", "dev") == "prod"
     monkeypatch.setenv("CV_NAME", "")
     assert env_or_default("CV_NAME", "dev") == "dev"
+
+
+def test_is_ci_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CI", raising=False)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert not is_ci_env()
+    monkeypatch.setenv("CI", "true")
+    assert is_ci_env()
