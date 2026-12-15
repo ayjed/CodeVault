@@ -229,6 +229,10 @@ Example:
     >>> date_range(date(2026, 1, 1), date(2026, 1, 3))
     [datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), datetime.date(2026, 1, 3)]
 
+### `def end_of_day(value: 'date | datetime') -> 'datetime'`
+
+Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone.
+
 ### `def format_duration(seconds: 'float', *, compact: 'bool' = True) -> 'str'`
 
 Format a duration in seconds into a human-readable string.
@@ -262,6 +266,14 @@ Example:
     >>> is_weekend(date(2026, 12, 19))
     True
 
+### `def month_bounds(year: 'int', month: 'int') -> 'tuple[date, date]'`
+
+Return ``(first_day, last_day)`` dates for the given ``year`` and ``month``.
+
+Example:
+    >>> month_bounds(2024, 2)
+    (datetime.date(2024, 2, 1), datetime.date(2024, 2, 29))
+
 ### `def parse_iso_datetime(value: 'str', *, assume_utc: 'bool' = False) -> 'datetime'`
 
 Parse an ISO-8601 datetime string, including trailing ``Z`` UTC markers.
@@ -276,6 +288,10 @@ Raises:
 Example:
     >>> parse_iso_datetime("2026-03-01T12:30:00Z").tzinfo
     datetime.timezone.utc
+
+### `def start_of_day(value: 'date | datetime') -> 'datetime'`
+
+Return midnight (``00:00:00``) for ``value``, preserving timezone if ``datetime``.
 
 ### `def utc_now() -> 'datetime'`
 

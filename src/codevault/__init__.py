@@ -26,10 +26,13 @@ from codevault.collections import (
 from codevault.dates import (
     add_business_days,
     date_range,
+    end_of_day,
     format_duration,
     humanize_timedelta,
     is_weekend,
+    month_bounds,
     parse_iso_datetime,
+    start_of_day,
     utc_now,
 )
 from codevault.devtools import (
@@ -215,6 +218,7 @@ __all__ = [
     "deprecated",
     "dicts_to_csv",
     "diff_dicts",
+    "end_of_day",
     "ensure_dir",
     "extract_domain",
     "file_sha256",
@@ -266,6 +270,7 @@ __all__ = [
     "mean",
     "median",
     "memoize",
+    "month_bounds",
     "most_common",
     "moving_average",
     "normalize_whitespace",
@@ -301,6 +306,7 @@ __all__ = [
     "sha256_hash",
     "sliding_window",
     "slugify",
+    "start_of_day",
     "stddev",
     "strip_accents",
     "strip_ansi",

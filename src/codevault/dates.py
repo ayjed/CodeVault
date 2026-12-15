@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import calendar
 import math
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 
 _DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ISO_FRAC_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2})\.(\d+)(.*)$")
@@ -212,3 +213,26 @@ def date_range(
         dates.append(current)
         current += delta
     return dates
+
+
+def start_of_day(value: date | datetime) -> datetime:
+    """Return midnight (``00:00:00``) for ``value``, preserving timezone if ``datetime``."""
+    tz = value.tzinfo if isinstance(value, datetime) else None
+    return datetime.combine(value, time.min, tzinfo=tz)
+
+
+def end_of_day(value: date | datetime) -> datetime:
+    """Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone."""
+    tz = value.tzinfo if isinstance(value, datetime) else None
+    return datetime.combine(value, time.max, tzinfo=tz)
+
+
+def month_bounds(year: int, month: int) -> tuple[date, date]:
+    """Return ``(first_day, last_day)`` dates for the given ``year`` and ``month``.
+
+    Example:
+        >>> month_bounds(2024, 2)
+        (datetime.date(2024, 2, 1), datetime.date(2024, 2, 29))
+    """
+    _, last_day = calendar.monthrange(year, month)
+    return date(year, month, 1), date(year, month, last_day)

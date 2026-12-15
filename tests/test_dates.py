@@ -7,10 +7,13 @@ import pytest
 from codevault.dates import (
     add_business_days,
     date_range,
+    end_of_day,
     format_duration,
     humanize_timedelta,
     is_weekend,
+    month_bounds,
     parse_iso_datetime,
+    start_of_day,
     utc_now,
 )
 
@@ -107,3 +110,18 @@ def test_date_range() -> None:
         date_range(date(2026, 1, 5), date(2026, 1, 1), step_days=1)
     with pytest.raises(ValueError, match="before"):
         date_range(date(2026, 1, 1), date(2026, 1, 5), step_days=-1)
+
+
+def test_day_and_month_bounds() -> None:
+    day = date(2026, 5, 10)
+    assert start_of_day(day) == datetime(2026, 5, 10, 0, 0, 0)
+    assert end_of_day(day) == datetime(2026, 5, 10, 23, 59, 59, 999999)
+
+    aware = datetime(2026, 5, 10, 14, 30, tzinfo=timezone.utc)
+    assert start_of_day(aware) == datetime(2026, 5, 10, 0, 0, 0, tzinfo=timezone.utc)
+    assert end_of_day(aware) == datetime(2026, 5, 10, 23, 59, 59, 999999, tzinfo=timezone.utc)
+
+    assert month_bounds(2024, 2) == (date(2024, 2, 1), date(2024, 2, 29))
+    assert month_bounds(2026, 2) == (date(2026, 2, 1), date(2026, 2, 28))
+    with pytest.raises(ValueError):
+        month_bounds(2026, 13)
