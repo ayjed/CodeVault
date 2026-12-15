@@ -63,6 +63,7 @@ from codevault.strings import (
     strip_leading_zeros,
     strip_non_ascii,
     strip_prefix_ci,
+    strip_prefixes,
     strip_suffix_ci,
     strip_suffixes,
     surround,
@@ -517,3 +518,8 @@ def test_indent_nonempty() -> None:
 def test_strip_suffixes() -> None:
     assert strip_suffixes("archive.tar.gz", [".zip", ".tar.gz"]) == "archive"
     assert strip_suffixes("readme.md", [".txt"]) == "readme.md"
+
+
+def test_strip_prefixes() -> None:
+    assert strip_prefixes("https://example.com", ["http://", "https://"]) == "example.com"
+    assert strip_prefixes("example.com", ["https://"]) == "example.com"

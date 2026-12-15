@@ -948,3 +948,11 @@ def strip_suffixes(text: str, suffixes: Iterable[str]) -> str:
         if suffix and text.endswith(suffix):
             return text[: -len(suffix)]
     return text
+
+
+def strip_prefixes(text: str, prefixes: Iterable[str]) -> str:
+    """Strip the first matching prefix from ``prefixes`` off the start of ``text``."""
+    for prefix in prefixes:
+        if prefix and text.startswith(prefix):
+            return text[len(prefix) :]
+    return text
