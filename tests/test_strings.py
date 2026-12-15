@@ -12,6 +12,8 @@ from codevault.strings import (
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
+    extract_integers,
+    extract_numbers,
     extract_urls,
     levenshtein_distance,
     line_count,
@@ -246,3 +248,10 @@ def test_split_nonempty_lines_and_count_substring() -> None:
 def test_ellipsize_lines() -> None:
     assert ellipsize_lines("ok\nhello world", 8) == "ok\nhello..."
     assert ellipsize_lines("", 10) == ""
+
+
+def test_extract_integers_and_numbers() -> None:
+    assert extract_integers("a=10, b=-3, c=0") == [10, -3, 0]
+    assert extract_integers("none") == []
+    assert extract_numbers("x=-1.25 y=42") == [-1.25, 42.0]
+    assert extract_numbers("none") == []

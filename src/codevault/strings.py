@@ -567,3 +567,27 @@ def ellipsize_lines(text: str, max_width: int, *, suffix: str = "...") -> str:
     return "\n".join(
         truncate(line, max_length=max_width, suffix=suffix) for line in text.splitlines()
     )
+
+
+_INT_EXTRACT_RE = re.compile(r"-?\d+")
+_NUM_EXTRACT_RE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def extract_integers(text: str) -> list[int]:
+    """Extract all signed integers from ``text`` in order of appearance.
+
+    Example:
+        >>> extract_integers("port 8080, delta -5")
+        [8080, -5]
+    """
+    return [int(tok) for tok in _INT_EXTRACT_RE.findall(text)]
+
+
+def extract_numbers(text: str) -> list[float]:
+    """Extract all signed integer or decimal numbers from ``text`` as floats.
+
+    Example:
+        >>> extract_numbers("temp: -2.5C, humidity: 80%")
+        [-2.5, 80.0]
+    """
+    return [float(tok) for tok in _NUM_EXTRACT_RE.findall(text)]
