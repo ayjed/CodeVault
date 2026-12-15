@@ -21,6 +21,7 @@ from codevault.devtools import (
     format_exception_short,
     get_env,
     get_env_prefix,
+    is_env_set,
     memory_size_bytes,
     python_version_tuple,
     require_env,
@@ -288,3 +289,12 @@ def test_python_version_tuple() -> None:
     ver = python_version_tuple()
     assert len(ver) == 3
     assert ver >= (3, 10, 0)
+
+
+def test_is_env_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_SET", "1")
+    assert is_env_set("CV_SET")
+    monkeypatch.setenv("CV_SET", "")
+    assert not is_env_set("CV_SET")
+    monkeypatch.delenv("CV_SET", raising=False)
+    assert not is_env_set("CV_SET")

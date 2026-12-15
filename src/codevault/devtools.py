@@ -464,3 +464,8 @@ def python_version_tuple() -> tuple[int, int, int]:
     """Return the running Python interpreter version as ``(major, minor, micro)``."""
     info = sys.version_info
     return (info.major, info.minor, info.micro)
+
+
+def is_env_set(name: str) -> bool:
+    """Return ``True`` if environment variable ``name`` is set and non-empty."""
+    return bool(os.environ.get(name))
