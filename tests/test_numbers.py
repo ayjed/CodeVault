@@ -38,6 +38,7 @@ from codevault.numbers import (
     is_even,
     is_finite_number,
     is_integer_value,
+    is_non_positive,
     is_odd,
     is_odd_or_negative,
     is_perfect_cube,
@@ -606,3 +607,10 @@ def test_mean_absolute_deviation() -> None:
     assert mean_absolute_deviation([2, 4, 6, 8]) == 2.0
     with pytest.raises(ValueError, match="non-empty"):
         mean_absolute_deviation([])
+
+
+def test_is_non_positive() -> None:
+    assert is_non_positive(0)
+    assert is_non_positive(-3.5)
+    assert not is_non_positive(0.1)
+    assert not is_non_positive(False)

@@ -1041,3 +1041,8 @@ def mean_absolute_deviation(values: Iterable[float]) -> float:
         raise ValueError("mean_absolute_deviation requires a non-empty sequence")
     avg = sum(items) / len(items)
     return sum(abs(v - avg) for v in items) / len(items)
+
+
+def is_non_positive(value: object) -> bool:
+    """Return ``True`` if ``value`` is a finite ``int`` or ``float`` <= 0 (excluding ``bool``)."""
+    return is_finite_number(value) and float(value) <= 0.0  # type: ignore[arg-type]
