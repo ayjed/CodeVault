@@ -22,6 +22,7 @@ from codevault.formatting import (
     numbered_list,
     pluralize,
     progress_bar,
+    quote_str,
     truncate_middle,
     wrap_text,
 )
@@ -209,3 +210,8 @@ def test_numbered_list() -> None:
     assert numbered_list([]) == ""
     with pytest.raises(ValueError, match="non-negative"):
         numbered_list(["a"], indent=-1)
+
+
+def test_quote_str() -> None:
+    assert quote_str('say "hi"') == '"say \\"hi\\""'
+    assert quote_str("it's", quote="'") == "'it\\'s'"

@@ -477,3 +477,9 @@ def numbered_list(items: Iterable[Any], *, start: int = 1, indent: int = 0) -> s
         raise ValueError("indent must be non-negative")
     prefix = " " * indent
     return "\n".join(f"{prefix}{idx}. {item}" for idx, item in enumerate(items, start=start))
+
+
+def quote_str(text: str, *, quote: str = '"') -> str:
+    """Wrap ``text`` in ``quote`` characters, escaping internal occurrences."""
+    escaped = text.replace("\\", "\\\\").replace(quote, f"\\{quote}")
+    return f"{quote}{escaped}{quote}"

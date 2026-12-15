@@ -209,6 +209,7 @@ from codevault.formatting import (
     numbered_list,
     pluralize,
     progress_bar,
+    quote_str,
     truncate_middle,
     wrap_text,
 )
@@ -826,6 +827,7 @@ __all__ = [
     "quarter_bounds",
     "quarter_of_date",
     "quickselect",
+    "quote_str",
     "radians_to_degrees",
     "read_bytes_range",
     "read_csv",
