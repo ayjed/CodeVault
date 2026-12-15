@@ -578,3 +578,11 @@ def has_all_keys(mapping: Mapping[K, Any], keys: Iterable[K]) -> bool:
 def has_any_key(mapping: Mapping[K, Any], keys: Iterable[K]) -> bool:
     """Return ``True`` if at least one key in ``keys`` is present in ``mapping``."""
     return any(key in mapping for key in keys)
+
+
+def merge_all_shallow(mappings: Iterable[Mapping[K, V]]) -> dict[K, V]:
+    """Shallow-merge ``mappings`` left-to-right, with later keys overwriting earlier ones."""
+    out: dict[K, V] = {}
+    for mapping in mappings:
+        out.update(mapping)
+    return out

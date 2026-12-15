@@ -27,6 +27,7 @@ from codevault.dicts import (
     invert_multi_dict,
     keys_sorted_by_value,
     map_keys,
+    merge_all_shallow,
     merge_dicts_with,
     omit,
     partition_dict,
@@ -273,3 +274,8 @@ def test_has_all_keys() -> None:
 def test_has_any_key() -> None:
     assert has_any_key({"a": 1, "b": 2}, ["z", "b"])
     assert not has_any_key({"a": 1}, ["x", "y"])
+
+
+def test_merge_all_shallow() -> None:
+    assert merge_all_shallow([{"a": 1, "b": 2}, {"b": 3, "c": 4}]) == {"a": 1, "b": 3, "c": 4}
+    assert merge_all_shallow([]) == {}
