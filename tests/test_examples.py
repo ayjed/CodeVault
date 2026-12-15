@@ -61,3 +61,19 @@ def test_config_and_logging_demo_example() -> None:
     with capture_output() as out:
         mod.main()  # type: ignore[attr-defined]
     assert "Config:" in out.stdout
+
+
+def test_search_and_similarity_demo_example() -> None:
+    mod = _load_module(EXAMPLES_DIR / "search_and_similarity_demo.py")
+    res = mod.run_demo()  # type: ignore[attr-defined]
+    assert res["route"] == (3.0, [(0, 0), (1, 0), (1, 1), (2, 0)])
+    assert res["kmp_hits"] == [0, 7]
+    assert res["jaccard"] == 0.5
+    assert res["cosine"] == 0.8
+    assert res["phonetic"] == ("R163", "R163")
+    assert res["highlighted"] == "[CodeVault] utilities make Python safe"
+
+    with capture_output() as out:
+        mod.main()  # type: ignore[attr-defined]
+    assert "[CodeVault]" in out.stdout
+    assert "kmp_hits" in out.stdout
