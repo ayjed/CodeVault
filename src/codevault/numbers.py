@@ -1069,3 +1069,8 @@ def is_even_int(value: object) -> bool:
 def is_divisible_by_all(value: int, divisors: Iterable[int]) -> bool:
     """Return True if *value* is divisible by every divisor in *divisors*."""
     return all(d != 0 and value % d == 0 for d in divisors)
+
+
+def is_multiple_of_any(value: int, divisors: Iterable[int]) -> bool:
+    """Return True if *value* is divisible by any non-zero divisor in *divisors*."""
+    return any(d != 0 and value % d == 0 for d in divisors)

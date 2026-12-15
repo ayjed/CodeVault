@@ -41,6 +41,7 @@ from codevault.numbers import (
     is_even_int,
     is_finite_number,
     is_integer_value,
+    is_multiple_of_any,
     is_non_positive,
     is_odd,
     is_odd_or_negative,
@@ -638,3 +639,8 @@ def test_is_divisible_by_all() -> None:
     assert is_divisible_by_all(12, [2, 3, 4]) is True
     assert is_divisible_by_all(12, [2, 5]) is False
     assert is_divisible_by_all(12, [2, 0]) is False
+
+
+def test_is_multiple_of_any() -> None:
+    assert is_multiple_of_any(15, [2, 3, 4]) is True
+    assert is_multiple_of_any(7, [2, 3, 0]) is False
