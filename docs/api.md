@@ -174,6 +174,16 @@ Example:
     >>> equal_range([10, 20, 20, 30], 20)
     (1, 3)
 
+### `def jaccard_similarity(a: 'Iterable[K]', b: 'Iterable[K]') -> 'float'`
+
+Compute the Jaccard similarity coefficient ``|A & B| / |A | B|`` of two iterables.
+
+Returns ``1.0`` when both inputs are empty.
+
+Example:
+    >>> jaccard_similarity(["a", "b", "c"], ["b", "c", "d"])
+    0.5
+
 ### `def kmp_search(text: 'str', pattern: 'str') -> 'list[int]'`
 
 Return all starting indices of ``pattern`` in ``text`` using KMP.
@@ -204,6 +214,16 @@ Raises:
 Example:
     >>> merge_intervals([(1, 3), (2, 6), (8, 10), (10, 12)])
     [(1, 6), (8, 12)]
+
+### `def overlap_coefficient(a: 'Iterable[K]', b: 'Iterable[K]') -> 'float'`
+
+Compute the Szymkiewicz-Simpson overlap coefficient ``|A & B| / min(|A|, |B|)``.
+
+Returns ``1.0`` when both inputs are empty and ``0.0`` when only one is empty.
+
+Example:
+    >>> overlap_coefficient({1, 2}, {1, 2, 3, 4})
+    1.0
 
 ### `def reservoir_sample(items: 'Iterable[T]', k: 'int', *, rng: 'random.Random | None' = None) -> 'list[T]'`
 

@@ -776,3 +776,39 @@ def kmp_search(text: str, pattern: str) -> list[int]:
                 matches.append(i - len(pattern) + 1)
                 j = lps[j - 1]
     return matches
+
+
+def jaccard_similarity(a: Iterable[K], b: Iterable[K]) -> float:
+    """Compute the Jaccard similarity coefficient ``|A & B| / |A | B|`` of two iterables.
+
+    Returns ``1.0`` when both inputs are empty.
+
+    Example:
+        >>> jaccard_similarity(["a", "b", "c"], ["b", "c", "d"])
+        0.5
+    """
+    set_a = set(a)
+    set_b = set(b)
+    if not set_a and not set_b:
+        return 1.0
+    union = set_a | set_b
+    return len(set_a & set_b) / len(union)
+
+
+def overlap_coefficient(a: Iterable[K], b: Iterable[K]) -> float:
+    """Compute the Szymkiewicz-Simpson overlap coefficient ``|A & B| / min(|A|, |B|)``.
+
+    Returns ``1.0`` when both inputs are empty and ``0.0`` when only one is empty.
+
+    Example:
+        >>> overlap_coefficient({1, 2}, {1, 2, 3, 4})
+        1.0
+    """
+    set_a = set(a)
+    set_b = set(b)
+    if not set_a and not set_b:
+        return 1.0
+    min_len = min(len(set_a), len(set_b))
+    if min_len == 0:
+        return 0.0
+    return len(set_a & set_b) / min_len

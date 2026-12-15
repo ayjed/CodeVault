@@ -16,9 +16,11 @@ from codevault.algorithms import (
     connected_components,
     dijkstra_shortest_path,
     equal_range,
+    jaccard_similarity,
     kmp_search,
     lower_bound,
     merge_intervals,
+    overlap_coefficient,
     reservoir_sample,
     rle_decode,
     rle_encode,
@@ -262,3 +264,13 @@ def test_kmp_search() -> None:
     assert kmp_search("hello", "xyz") == []
     assert kmp_search("hello", "") == []
     assert kmp_search("ab", "abcd") == []
+
+
+def test_set_similarities() -> None:
+    assert jaccard_similarity([1, 2, 2], [2, 3]) == pytest.approx(1 / 3)
+    assert jaccard_similarity([], []) == 1.0
+    assert jaccard_similarity([1], []) == 0.0
+    assert overlap_coefficient([1, 2], [1, 2, 3, 4]) == 1.0
+    assert overlap_coefficient([1, 2], [2, 3, 4]) == 0.5
+    assert overlap_coefficient([], []) == 1.0
+    assert overlap_coefficient([1], []) == 0.0
