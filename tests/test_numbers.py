@@ -14,6 +14,7 @@ from codevault.numbers import (
     clamp_min,
     clamp_non_negative,
     clamp_unit,
+    clamp_unit_signed,
     combinations_count,
     cube_root,
     degrees_to_radians,
@@ -505,3 +506,9 @@ def test_round_to_nearest() -> None:
     assert round_to_nearest(17.6, 5.0) == 20.0
     with pytest.raises(ValueError, match="positive"):
         round_to_nearest(10.0, 0.0)
+
+
+def test_clamp_unit_signed() -> None:
+    assert clamp_unit_signed(-2.5) == -1.0
+    assert clamp_unit_signed(0.25) == 0.25
+    assert clamp_unit_signed(3.0) == 1.0

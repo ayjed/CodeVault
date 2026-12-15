@@ -906,3 +906,8 @@ def round_to_nearest(value: float, step: float) -> float:
     if step <= 0:
         raise ValueError("step must be positive")
     return round(value / step) * step
+
+
+def clamp_unit_signed(value: float) -> float:
+    """Clamp ``value`` to the closed signed unit interval ``[-1.0, 1.0]``."""
+    return clamp(float(value), -1.0, 1.0)
