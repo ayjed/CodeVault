@@ -607,3 +607,13 @@ def dict_has_only_keys(mapping: Mapping[Any, Any], allowed: Iterable[Any]) -> bo
     """Return ``True`` if every key in ``mapping`` is contained in ``allowed``."""
     allowed_set = set(allowed)
     return all(key in allowed_set for key in mapping)
+
+
+def deep_has_all(
+    mapping: Mapping[str, Any],
+    paths: Iterable[str],
+    *,
+    sep: str = ".",
+) -> bool:
+    """Return ``True`` if every dotted path in ``paths`` exists in ``mapping``."""
+    return all(has_path(mapping, path, sep=sep) for path in paths)

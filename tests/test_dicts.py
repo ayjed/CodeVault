@@ -9,6 +9,7 @@ from codevault.dicts import (
     deep_diff,
     deep_freeze,
     deep_get,
+    deep_has_all,
     deep_merge,
     deep_set,
     dict_difference,
@@ -301,3 +302,9 @@ def test_dict_intersection() -> None:
 def test_dict_has_only_keys() -> None:
     assert dict_has_only_keys({"a": 1}, ["a", "b"])
     assert not dict_has_only_keys({"a": 1, "c": 2}, ["a", "b"])
+
+
+def test_deep_has_all() -> None:
+    cfg = {"db": {"host": "localhost", "port": 5432}}
+    assert deep_has_all(cfg, ["db.host", "db.port"])
+    assert not deep_has_all(cfg, ["db.host", "db.user"])
