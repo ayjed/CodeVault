@@ -878,3 +878,14 @@ def count_words_unique(text: str, *, ignore_case: bool = True) -> int:
     """Count distinct whitespace-separated words in ``text``."""
     words = text.casefold().split() if ignore_case else text.split()
     return len(set(words))
+
+
+def pad_center(text: str, width: int, *, fillchar: str = " ") -> str:
+    """Center ``text`` within ``width`` characters using ``fillchar``.
+
+    Raises:
+        ValueError: If ``len(fillchar) != 1``.
+    """
+    if len(fillchar) != 1:
+        raise ValueError("fillchar must be a single character")
+    return text.center(width, fillchar)

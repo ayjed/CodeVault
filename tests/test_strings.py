@@ -38,6 +38,7 @@ from codevault.strings import (
     mask_email,
     mask_sensitive,
     normalize_newlines,
+    pad_center,
     remove_affixes,
     remove_digits,
     repeat_str,
@@ -460,3 +461,9 @@ def test_split_last_word() -> None:
 def test_count_words_unique() -> None:
     assert count_words_unique("Go go GO fast") == 2
     assert count_words_unique("Go go", ignore_case=False) == 2
+
+
+def test_pad_center() -> None:
+    assert pad_center("hi", 6, fillchar="-") == "--hi--"
+    with pytest.raises(ValueError, match="single character"):
+        pad_center("hi", 4, fillchar="--")
