@@ -1745,6 +1745,19 @@ Example:
     >>> common_suffix(["test_alpha.py", "run_alpha.py"])
     '_alpha.py'
 
+### `def count_substring(text: 'str', substring: 'str', *, overlapping: 'bool' = False) -> 'int'`
+
+Count occurrences of ``substring`` in ``text``.
+
+Set ``overlapping=True`` to include overlapping matches.
+
+Raises:
+    ValueError: If ``substring`` is empty.
+
+Example:
+    >>> count_substring("aaaa", "aa", overlapping=True)
+    3
+
 ### `def dedent_strip(text: 'str') -> 'str'`
 
 Remove common leading indentation and strip outer whitespace/blank lines.
@@ -1865,6 +1878,14 @@ Returns an empty string if ``text`` contains no ASCII letters.
 Example:
     >>> soundex("Robert"), soundex("Rupert")
     ('R163', 'R163')
+
+### `def split_nonempty_lines(text: 'str', *, strip_lines: 'bool' = True) -> 'list[str]'`
+
+Split ``text`` into lines, dropping empty or whitespace-only entries.
+
+Example:
+    >>> split_nonempty_lines(" a \n\n  \n b ")
+    ['a', 'b']
 
 ### `def strip_accents(text: 'str') -> 'str'`
 

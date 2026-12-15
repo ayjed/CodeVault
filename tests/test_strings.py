@@ -5,6 +5,7 @@ import pytest
 from codevault.strings import (
     common_prefix,
     common_suffix,
+    count_substring,
     dedent_strip,
     diff_text,
     ensure_trailing_newline,
@@ -19,6 +20,7 @@ from codevault.strings import (
     similarity_ratio,
     slugify,
     soundex,
+    split_nonempty_lines,
     strip_accents,
     strip_ansi,
     strip_html_tags,
@@ -226,3 +228,15 @@ def test_wrap_code_block() -> None:
     assert wrap_code_block("nested ```block```") == "````\nnested ```block```\n````"
     with pytest.raises(ValueError, match="non-empty"):
         wrap_code_block("x", fence="")
+
+
+def test_split_nonempty_lines_and_count_substring() -> None:
+    assert split_nonempty_lines(" first \n\n  \n second\r\n") == ["first", "second"]
+    assert split_nonempty_lines("  keep\n\n  ", strip_lines=False) == ["  keep", "  "]
+    assert split_nonempty_lines("") == []
+
+    assert count_substring("ababa", "aba") == 1
+    assert count_substring("ababa", "aba", overlapping=True) == 2
+    assert count_substring("hello", "z", overlapping=True) == 0
+    with pytest.raises(ValueError, match="must not be empty"):
+        count_substring("abc", "")

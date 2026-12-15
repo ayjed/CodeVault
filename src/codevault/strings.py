@@ -517,3 +517,39 @@ def wrap_code_block(code: str, *, language: str = "", fence: str = "```") -> str
     if not body:
         return f"{header}\n{used_fence}"
     return f"{header}\n{body}\n{used_fence}"
+
+
+def split_nonempty_lines(text: str, *, strip_lines: bool = True) -> list[str]:
+    """Split ``text`` into lines, dropping empty or whitespace-only entries.
+
+    Example:
+        >>> split_nonempty_lines(" a \\n\\n  \\n b ")
+        ['a', 'b']
+    """
+    lines = [line.strip() if strip_lines else line for line in text.splitlines()]
+    return [line for line in lines if line]
+
+
+def count_substring(text: str, substring: str, *, overlapping: bool = False) -> int:
+    """Count occurrences of ``substring`` in ``text``.
+
+    Set ``overlapping=True`` to include overlapping matches.
+
+    Raises:
+        ValueError: If ``substring`` is empty.
+
+    Example:
+        >>> count_substring("aaaa", "aa", overlapping=True)
+        3
+    """
+    if not substring:
+        raise ValueError("substring must not be empty")
+    if not overlapping:
+        return text.count(substring)
+
+    count = 0
+    start = 0
+    while (idx := text.find(substring, start)) != -1:
+        count += 1
+        start = idx + 1
+    return count
