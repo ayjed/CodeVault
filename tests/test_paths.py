@@ -17,6 +17,7 @@ from codevault.paths import (
     file_sha256,
     file_stem,
     find_files,
+    has_extension,
     is_empty_dir,
     is_hidden_path,
     is_subpath,
@@ -225,3 +226,9 @@ def test_is_hidden_path() -> None:
 def test_file_stem() -> None:
     assert file_stem("dir/archive.tar.gz") == "archive.tar"
     assert file_stem("README") == "README"
+
+
+def test_has_extension() -> None:
+    assert has_extension("Report.PDF", "pdf", ".txt")
+    assert not has_extension("README", "md")
+    assert not has_extension("data.csv", "json")

@@ -363,3 +363,12 @@ def is_hidden_path(path: str | Path) -> bool:
 def file_stem(path: str | Path) -> str:
     """Return the final path component without its last suffix."""
     return Path(path).stem
+
+
+def has_extension(path: str | Path, *extensions: str) -> bool:
+    """Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive)."""
+    suffix = Path(path).suffix.lower()
+    if not suffix:
+        return False
+    normalized = {ext.lower() if ext.startswith(".") else f".{ext.lower()}" for ext in extensions}
+    return suffix in normalized
