@@ -403,6 +403,10 @@ Count how many elements in ``items`` equal ``target`` (works on unhashable items
 
 Count elements in ``items`` that evaluate to ``True``.
 
+### `def count_unique(items: 'Iterable[K]') -> 'int'`
+
+Return the number of distinct hashable elements in ``items``.
+
 ### `def dedupe_adjacent(items: 'Iterable[T]') -> 'list[T]'`
 
 Collapse consecutive equal elements in ``items`` into a single element.
@@ -508,6 +512,10 @@ Example:
 ### `def is_subset_list(subset: 'Iterable[K]', superset: 'Iterable[K]') -> 'bool'`
 
 Return ``True`` if every unique element in ``subset`` appears in ``superset``.
+
+### `def last_index_of(items: 'Sequence[T]', target: 'T') -> 'int'`
+
+Return the last 0-based index of ``target`` in ``items``, or ``-1`` if absent.
 
 ### `def last_or_default(items: 'Sequence[T]', default: 'V | None' = None) -> 'T | V | None'`
 
@@ -858,6 +866,10 @@ Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter.
 
 Return ``True`` if ``a`` and ``b`` fall in the same calendar year.
 
+### `def is_valid_date_parts(year: 'int', month: 'int', day: 'int') -> 'bool'`
+
+Return ``True`` if ``(year, month, day)`` forms a valid Gregorian calendar date.
+
 ### `def is_weekday(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on Monday through Friday.
@@ -892,6 +904,10 @@ Return ``(first_day, last_day)`` dates for the given ``year`` and ``month``.
 Example:
     >>> month_bounds(2024, 2)
     (datetime.date(2024, 2, 1), datetime.date(2024, 2, 29))
+
+### `def next_month_start(day: 'date | datetime') -> 'date'`
+
+Return the first day of the calendar month following ``day``.
 
 ### `def next_weekday(day: 'date | datetime', weekday: 'int', *, inclusive: 'bool' = False) -> 'date'`
 
@@ -1125,6 +1141,10 @@ Raises:
 
 Parse delimited environment variable ``name`` into stripped non-empty strings.
 
+### `def env_or_default(name: 'str', default: 'str' = '') -> 'str'`
+
+Return environment variable ``name`` if set and non-empty, else ``default``.
+
 ### `def format_exception_short(exc: 'BaseException') -> 'str'`
 
 Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name).
@@ -1342,6 +1362,10 @@ Example:
     >>> map_keys({"a": 1, "b": 2}, str.upper)
     {'A': 1, 'B': 2}
 
+### `def merge_all_shallow(mappings: 'Iterable[Mapping[K, V]]') -> 'dict[K, V]'`
+
+Shallow-merge ``mappings`` left-to-right, with later keys overwriting earlier ones.
+
 ### `def merge_dicts_with(mappings: 'Iterable[Mapping[K, V]]', resolver: 'Callable[[V, V], V]') -> 'dict[K, V]'`
 
 Merge ``mappings`` left-to-right, combining colliding values with ``resolver``.
@@ -1432,6 +1456,10 @@ Example:
 ### `def update_if_present(mapping: 'Mapping[K, V]', updates: 'Mapping[K, V]') -> 'dict[K, V]'`
 
 Return a copy of ``mapping`` updating only keys that already exist in ``mapping``.
+
+### `def values_sorted_by_key(mapping: 'Mapping[Any, V]', *, reverse: 'bool' = False) -> 'list[V]'`
+
+Return values from ``mapping`` ordered by their keys.
 
 ## `codevault.encoding`
 
@@ -2050,6 +2078,13 @@ Return the first ``n`` items from ``iterable`` as a list.
 Raises:
     ValueError: If ``n < 0``.
 
+### `def take_every_n(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[T]'`
+
+Lazily yield every ``n``-th item from ``iterable`` starting at index 0.
+
+Raises:
+    ValueError: If ``n < 1``.
+
 ### `def window_iter(iterable: 'Iterable[T]', size: 'int', *, step: 'int' = 1) -> 'Iterator[tuple[T, ...]]'`
 
 Lazily yield overlapping or strided tuples of ``size`` elements with stride ``step``.
@@ -2073,6 +2108,10 @@ Numeric and mathematical helper utilities.
 
 Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
 
+### `def average_or_zero(values: 'Iterable[float]') -> 'float'`
+
+Return the arithmetic mean of ``values``, or ``0.0`` if ``values`` is empty.
+
 ### `def chebyshev_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
 
 Compute the L-infinity (Chebyshev) distance between two equal-length sequences.
@@ -2094,6 +2133,10 @@ Example:
 ### `def clamp_angle_360(degrees: 'float') -> 'float'`
 
 Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``.
+
+### `def clamp_min(value: 'TNum', minimum: 'TNum') -> 'TNum'`
+
+Return ``value`` if ``value >= minimum``, otherwise ``minimum``.
 
 ### `def clamp_non_negative(value: 'TNum') -> 'TNum'`
 
@@ -2614,6 +2657,13 @@ Return the filename stem with all compound extensions removed.
 
 Compute the hexadecimal SHA-256 digest of a file using streaming reads.
 
+### `def file_size_bytes(path: 'str | Path') -> 'int'`
+
+Return the size in bytes of file ``path``.
+
+Raises:
+    FileNotFoundError: If ``path`` does not exist or is not a file.
+
 ### `def file_stem(path: 'str | Path') -> 'str'`
 
 Return the final path component without its last suffix.
@@ -3113,6 +3163,10 @@ Example:
     >>> soundex("Robert"), soundex("Rupert")
     ('R163', 'R163')
 
+### `def split_first_word(text: 'str') -> 'tuple[str, str]'`
+
+Split ``text`` into ``(first_word, rest)`` stripped of leading/trailing spaces.
+
 ### `def split_nonempty_lines(text: 'str', *, strip_lines: 'bool' = True) -> 'list[str]'`
 
 Split ``text`` into lines, dropping empty or whitespace-only entries.
@@ -3159,6 +3213,10 @@ Strip HTML tags and decode HTML character entities into plain text.
 Example:
     >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
     'Hello World & Co.'
+
+### `def strip_non_ascii(text: 'str') -> 'str'`
+
+Remove all non-ASCII characters from ``text``.
 
 ### `def strip_prefix_ci(text: 'str', prefix: 'str') -> 'str'`
 
@@ -3444,6 +3502,10 @@ Example:
     >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
     '.csv'
 
+### `def get_url_path(url: 'str') -> 'str'`
+
+Return the path component of ``url``.
+
 ### `def get_url_port(url: 'str') -> 'int | None'`
 
 Return the explicit port number from ``url``, or ``None`` if absent or invalid.
@@ -3698,6 +3760,10 @@ Return ``True`` if ``value`` is a non-empty ``dict``.
 ### `def is_non_empty_list(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty ``list``.
+
+### `def is_non_empty_mapping(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``Mapping``.
 
 ### `def is_non_empty_sequence(value: 'Any') -> 'bool'`
 
