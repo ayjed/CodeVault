@@ -6,6 +6,7 @@ from codevault.strings import (
     abbreviate_words,
     collapse_blank_lines,
     collapse_char,
+    common_lines,
     common_prefix,
     common_suffix,
     count_consonants,
@@ -486,3 +487,8 @@ def test_strip_leading_zeros() -> None:
 def test_extract_quoted_strings() -> None:
     assert extract_quoted_strings('say "hello" and \'world\'') == ["hello", "world"]
     assert extract_quoted_strings("plain text") == []
+
+
+def test_common_lines() -> None:
+    assert common_lines("a\nb\nc", "c\na\nd") == ["a", "c"]
+    assert common_lines("x", "y") == []

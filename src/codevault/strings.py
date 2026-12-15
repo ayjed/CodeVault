@@ -910,3 +910,10 @@ _QUOTED_STR_RE = re.compile(r'"([^"]*)"' + r"|'([^']*)'")
 def extract_quoted_strings(text: str) -> list[str]:
     """Extract substrings enclosed in matching double or single quotes."""
     return [d or s for d, s in _QUOTED_STR_RE.findall(text)]
+
+
+def common_lines(a: str, b: str) -> list[str]:
+    """Return sorted unique non-empty lines present in both ``a`` and ``b``."""
+    lines_a = {line for line in a.splitlines() if line}
+    lines_b = {line for line in b.splitlines() if line}
+    return sorted(lines_a & lines_b)
