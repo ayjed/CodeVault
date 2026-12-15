@@ -13,6 +13,8 @@ from codevault.strings import (
     dedent_strip,
     diff_text,
     ellipsize_lines,
+    ensure_prefix,
+    ensure_suffix,
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
@@ -342,3 +344,10 @@ def test_ascii_case_predicates() -> None:
     assert not is_uppercase_ascii("")
     assert is_lowercase_ascii("abc_1")
     assert not is_lowercase_ascii("aBc")
+
+
+def test_ensure_prefix_and_suffix() -> None:
+    assert ensure_prefix("api/v1", "/") == "/api/v1"
+    assert ensure_prefix("/api/v1", "/") == "/api/v1"
+    assert ensure_suffix("notes", ".md") == "notes.md"
+    assert ensure_suffix("notes.md", ".md") == "notes.md"

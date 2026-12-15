@@ -734,3 +734,13 @@ def is_uppercase_ascii(text: str) -> bool:
 def is_lowercase_ascii(text: str) -> bool:
     """Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are lowercase."""
     return bool(text) and text.isascii() and text.islower()
+
+
+def ensure_prefix(text: str, prefix: str) -> str:
+    """Return ``text`` with ``prefix`` prepended if not already present."""
+    return text if text.startswith(prefix) else f"{prefix}{text}"
+
+
+def ensure_suffix(text: str, suffix: str) -> str:
+    """Return ``text`` with ``suffix`` appended if not already present."""
+    return text if text.endswith(suffix) else f"{text}{suffix}"
