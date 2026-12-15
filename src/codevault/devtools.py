@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import functools
 import io
+import json
 import logging
 import os
 import time
@@ -11,6 +12,7 @@ import warnings
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from types import TracebackType
 from typing import Any, ParamSpec, TypeVar, overload
 
@@ -317,3 +319,18 @@ def capture_output() -> Iterator[CapturedOutput]:
     captured = CapturedOutput()
     with redirect_stdout(captured._stdout), redirect_stderr(captured._stderr):
         yield captured
+
+
+class JsonLogFormatter(logging.Formatter):
+    """Structured single-line JSON formatter for Python :mod:`logging` records."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload: dict[str, Any] = {
+            "timestamp": datetime.fromtimestamp(record.created, tz=timezone.utc).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "message": record.getMessage(),
+        }
+        if record.exc_info:
+            payload["exception"] = self.formatException(record.exc_info)
+        return json.dumps(payload, ensure_ascii=False)

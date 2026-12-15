@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import sys
 import warnings
@@ -10,6 +11,7 @@ from codevault.devtools import (
     CapturedOutput,
     CircuitBreaker,
     CircuitOpenError,
+    JsonLogFormatter,
     RateLimiter,
     Stopwatch,
     capture_output,
@@ -155,3 +157,36 @@ def test_capture_output() -> None:
     assert isinstance(out, CapturedOutput)
     assert out.stdout == "hello stdout\n"
     assert out.stderr == "hello stderr\n"
+
+
+def test_json_log_formatter() -> None:
+    formatter = JsonLogFormatter()
+    record = logging.LogRecord(
+        name="codevault.test",
+        level=logging.INFO,
+        pathname=__file__,
+        lineno=10,
+        msg="hello %s",
+        args=("world",),
+        exc_info=None,
+    )
+    parsed = json.loads(formatter.format(record))
+    assert parsed["level"] == "INFO"
+    assert parsed["logger"] == "codevault.test"
+    assert parsed["message"] == "hello world"
+    assert "T" in parsed["timestamp"]
+
+    try:
+        raise RuntimeError("boom")
+    except RuntimeError:
+        err_rec = logging.LogRecord(
+            name="codevault.test",
+            level=logging.ERROR,
+            pathname=__file__,
+            lineno=20,
+            msg="failed",
+            args=(),
+            exc_info=sys.exc_info(),
+        )
+    err_parsed = json.loads(formatter.format(err_rec))
+    assert "RuntimeError: boom" in err_parsed["exception"]
