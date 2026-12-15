@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 from collections import deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from typing import Any, Protocol, TypeVar
@@ -180,3 +181,57 @@ def connected_components(graph: Mapping[K, Iterable[K]]) -> list[set[K]]:
                     queue.append(neighbor)
         components.append(component)
     return components
+
+
+def dijkstra_shortest_path(
+    graph: Mapping[K, Iterable[tuple[K, float]]],
+    start: K,
+    goal: K,
+) -> tuple[float, list[K]] | None:
+    """Find a minimum-cost path from ``start`` to ``goal`` using Dijkstra's algorithm.
+
+    Each edge is ``(neighbor, weight)`` with ``weight >= 0``.
+    Returns ``(total_cost, path)`` or ``None`` if unreachable.
+
+    Raises:
+        ValueError: If any traversed edge weight is negative.
+
+    Example:
+        >>> dijkstra_shortest_path({"A": [("B", 2), ("C", 5)], "B": [("C", 1)]}, "A", "C")
+        (3.0, ['A', 'B', 'C'])
+    """
+    if start == goal:
+        return (0.0, [start]) if start in graph else None
+
+    dist: dict[K, float] = {start: 0.0}
+    parent: dict[K, K] = {}
+    counter = 0
+    heap: list[tuple[float, int, K]] = [(0.0, counter, start)]
+    visited: set[K] = set()
+
+    while heap:
+        cost, _, node = heapq.heappop(heap)
+        if node in visited:
+            continue
+        visited.add(node)
+        if node == goal:
+            path = [goal]
+            curr = goal
+            while curr in parent:
+                curr = parent[curr]
+                path.append(curr)
+            path.reverse()
+            return cost, path
+
+        for neighbor, weight in graph.get(node, ()):
+            if weight < 0:
+                raise ValueError(f"Negative edge weight {weight} is not supported")
+            if neighbor in visited:
+                continue
+            new_cost = cost + float(weight)
+            if new_cost < dist.get(neighbor, float("inf")):
+                dist[neighbor] = new_cost
+                parent[neighbor] = node
+                counter += 1
+                heapq.heappush(heap, (new_cost, counter, neighbor))
+    return None

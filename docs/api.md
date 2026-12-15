@@ -56,6 +56,20 @@ Example:
     >>> sorted(len(c) for c in connected_components({"a": ["b"], "b": [], "c": []}))
     [1, 2]
 
+### `def dijkstra_shortest_path(graph: 'Mapping[K, Iterable[tuple[K, float]]]', start: 'K', goal: 'K') -> 'tuple[float, list[K]] | None'`
+
+Find a minimum-cost path from ``start`` to ``goal`` using Dijkstra's algorithm.
+
+Each edge is ``(neighbor, weight)`` with ``weight >= 0``.
+Returns ``(total_cost, path)`` or ``None`` if unreachable.
+
+Raises:
+    ValueError: If any traversed edge weight is negative.
+
+Example:
+    >>> dijkstra_shortest_path({"A": [("B", 2), ("C", 5)], "B": [("C", 1)]}, "A", "C")
+    (3.0, ['A', 'B', 'C'])
+
 ### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
 Return the first index in sorted ``items`` whose value is ``>= target``.

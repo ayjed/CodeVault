@@ -6,6 +6,7 @@ from codevault.algorithms import (
     bfs_shortest_path,
     binary_search,
     connected_components,
+    dijkstra_shortest_path,
     lower_bound,
     topological_sort,
 )
@@ -60,3 +61,18 @@ def test_connected_components() -> None:
     comps = connected_components(graph)
     assert sorted(sorted(c) for c in comps) == [["a", "b", "c"], ["x", "y"], ["z"]]
     assert connected_components({}) == []
+
+
+def test_dijkstra_shortest_path() -> None:
+    graph = {
+        "A": [("B", 2.0), ("C", 5.0)],
+        "B": [("C", 1.0), ("D", 4.0)],
+        "C": [("D", 1.0)],
+        "D": [],
+    }
+    assert dijkstra_shortest_path(graph, "A", "D") == (4.0, ["A", "B", "C", "D"])
+    assert dijkstra_shortest_path(graph, "A", "A") == (0.0, ["A"])
+    assert dijkstra_shortest_path(graph, "D", "A") is None
+    assert dijkstra_shortest_path({}, "A", "A") is None
+    with pytest.raises(ValueError, match="Negative"):
+        dijkstra_shortest_path({"A": [("B", -1.0)]}, "A", "B")

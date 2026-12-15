@@ -6,6 +6,7 @@ from codevault.algorithms import (
     bfs_shortest_path,
     binary_search,
     connected_components,
+    dijkstra_shortest_path,
     lower_bound,
     topological_sort,
 )
@@ -261,6 +262,7 @@ __all__ = [
     "deprecated",
     "dicts_to_csv",
     "diff_dicts",
+    "dijkstra_shortest_path",
     "dir_size_bytes",
     "end_of_day",
     "ensure_dir",
