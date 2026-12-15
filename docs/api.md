@@ -426,6 +426,10 @@ Count distinct elements in ``items`` using projection ``key``.
 
 Count elements in ``items`` that evaluate to ``False``.
 
+### `def count_greater_than(items: 'Iterable[float]', threshold: 'float') -> 'int'`
+
+Count numeric elements in ``items`` strictly greater than ``threshold``.
+
 ### `def count_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'int'`
 
 Count elements in ``items`` for which ``predicate(item)`` is true.
@@ -574,6 +578,10 @@ Return ``True`` if unique elements of ``subset`` form a strict subset of ``super
 ### `def is_subset_list(subset: 'Iterable[K]', superset: 'Iterable[K]') -> 'bool'`
 
 Return ``True`` if every unique element in ``subset`` appears in ``superset``.
+
+### `def is_superset_list(superset: 'Iterable[K]', subset: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if ``superset`` contains every unique element of ``subset``.
 
 ### `def last_index_of(items: 'Sequence[T]', target: 'T') -> 'int'`
 
@@ -959,6 +967,10 @@ Return ``True`` if ``a`` and ``b`` fall in the same 10-year calendar decade.
 
 Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
 
+### `def is_same_month_and_day(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` share the same month and day (ignoring year).
+
 ### `def is_same_quarter(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter.
@@ -1316,6 +1328,10 @@ Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``d
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
 
+### `def is_interactive_tty() -> 'bool'`
+
+Return ``True`` if both ``sys.stdin`` and ``sys.stdout`` are attached to a TTY.
+
 ### `def is_linux_os() -> 'bool'`
 
 Return ``True`` if running on Linux (``sys.platform.startswith('linux')``).
@@ -1584,6 +1600,10 @@ Merge ``mappings`` left-to-right, combining colliding values with ``resolver``.
 Example:
     >>> merge_dicts_with([{"a": 1, "b": 2}, {"b": 3, "c": 4}], lambda x, y: x + y)
     {'a': 1, 'b': 5, 'c': 4}
+
+### `def merge_prefer_left(left: 'Mapping[K, V]', right: 'Mapping[K, V]') -> 'dict[K, V]'`
+
+Shallow-merge ``left`` and ``right``, keeping ``left``'s value on key collisions.
 
 ### `def omit(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
 
@@ -2361,6 +2381,13 @@ Return ``value`` if ``value >= minimum``, otherwise ``minimum``.
 
 Return ``value`` if ``>= 0``, otherwise zero of the same numeric type.
 
+### `def clamp_non_zero(value: 'float', *, epsilon: 'float' = 1e-12) -> 'float'`
+
+Return ``value`` if ``abs(value) >= epsilon``, else ``copysign(epsilon, value)``.
+
+Raises:
+    ValueError: If ``epsilon <= 0``.
+
 ### `def clamp_unit(value: 'float') -> 'float'`
 
 Clamp ``value`` to the closed unit interval ``[0.0, 1.0]``.
@@ -2538,6 +2565,10 @@ Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
 ### `def is_even(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is divisible by 2.
+
+### `def is_even_int(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is an even ``int`` (excluding ``bool``).
 
 ### `def is_finite_number(value: 'object') -> 'bool'`
 
@@ -3066,6 +3097,10 @@ Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a 
 
 Return the name of the immediate parent directory of ``path``.
 
+### `def parent_path(path: 'str | Path') -> 'Path'`
+
+Return the parent directory ``Path`` of ``path``.
+
 ### `def path_depth(path: 'str | Path') -> 'int'`
 
 Return the number of components in ``path``.
@@ -3285,6 +3320,10 @@ Return the longest common trailing substring across ``strings``.
 Example:
     >>> common_suffix(["test_alpha.py", "run_alpha.py"])
     '_alpha.py'
+
+### `def count_alphabetic(text: 'str') -> 'int'`
+
+Count alphabetic characters in ``text``.
 
 ### `def count_char(text: 'str', char: 'str') -> 'int'`
 
@@ -3669,6 +3708,10 @@ Remove ``suffix`` from ``text`` case-insensitively if present.
 
 Strip the first matching suffix from ``suffixes`` off the end of ``text``.
 
+### `def strip_trailing_digits(text: 'str') -> 'str'`
+
+Remove trailing ASCII digits ``0-9`` from ``text``.
+
 ### `def surround(text: 'str', prefix: 'str', suffix: 'str | None' = None) -> 'str'`
 
 Wrap ``text`` with ``prefix`` and ``suffix`` (defaults to ``prefix``).
@@ -4024,6 +4067,10 @@ Return ``True`` if ``url_a`` and ``url_b`` share scheme, host, and effective por
 Example:
     >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
     True
+
+### `def is_tel_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses the ``tel:`` scheme with a non-empty number.
 
 ### `def is_urn(url: 'str') -> 'bool'`
 
@@ -4388,6 +4435,10 @@ Return ``True`` if ``1 <= start <= end <= 65535``.
 ### `def is_valid_port_str(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``.
+
+### `def is_valid_sha1(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest.
 
 ### `def is_valid_uuid_v4(value: 'str') -> 'bool'`
 
