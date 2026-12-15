@@ -399,6 +399,10 @@ Count elements in ``items`` that evaluate to ``False``.
 
 Count elements in ``items`` that evaluate to ``True``.
 
+### `def drop_while_inclusive(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'list[T]'`
+
+Drop items while ``predicate(item)`` holds and also drop the first failing item.
+
 ### `def find_duplicates(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
 
 Return the first repeated element for each duplicated item/key in order.
@@ -652,6 +656,10 @@ Example:
     >>> zip_dict(["a", "b"], [1, 2])
     {'a': 1, 'b': 2}
 
+### `def zip_strict(left: 'Iterable[T]', right: 'Iterable[V]') -> 'list[tuple[T, V]]'`
+
+Zip ``left`` and ``right`` into pairs, raising ``ValueError`` on length mismatch.
+
 ## `codevault.dates`
 
 Date, time, and duration helper utilities.
@@ -755,6 +763,10 @@ Example:
     >>> humanize_timedelta(timedelta(minutes=-5))
     '5 minutes ago'
 
+### `def is_afternoon(dt: 'datetime') -> 'bool'`
+
+Return ``True`` if ``dt``'s hour is 12:00 or later.
+
 ### `def is_business_day(day: 'date | datetime', *, holidays: 'Iterable[date]' = ()) -> 'bool'`
 
 Return ``True`` if ``day`` is a weekday and not in ``holidays``.
@@ -774,6 +786,10 @@ Return ``True`` if ``day`` is February 29.
 ### `def is_leap_year(year: 'int') -> 'bool'`
 
 Return ``True`` if ``year`` is a Gregorian leap year.
+
+### `def is_morning(dt: 'datetime') -> 'bool'`
+
+Return ``True`` if ``dt``'s hour is before 12:00.
 
 ### `def is_same_day(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
@@ -909,6 +925,10 @@ Example:
     >>> dt = utc_now()
     >>> dt.tzinfo is timezone.utc
     True
+
+### `def week_of_year(day: 'date | datetime') -> 'int'`
+
+Return the ISO-8601 week number (1..53) for ``day``.
 
 ### `def weekday_name(day: 'date | datetime', *, short: 'bool' = False) -> 'str'`
 
@@ -1159,6 +1179,14 @@ Example:
     >>> filter_dict({"a": 1, "b": 10, "c": 3}, lambda _k, v: v >= 3)
     {'b': 10, 'c': 3}
 
+### `def filter_keys(mapping: 'Mapping[K, V]', predicate: 'Callable[[K], bool]') -> 'dict[K, V]'`
+
+Return a copy of ``mapping`` keeping entries whose keys satisfy ``predicate``.
+
+### `def filter_values(mapping: 'Mapping[K, V]', predicate: 'Callable[[V], bool]') -> 'dict[K, V]'`
+
+Return a copy of ``mapping`` keeping entries whose values satisfy ``predicate``.
+
 ### `def flatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.', prefix: 'str' = '') -> 'dict[str, Any]'`
 
 Flatten a nested mapping into a single-level dict with delimited keys.
@@ -1389,6 +1417,10 @@ Apply symmetric ROT47 substitution to printable ASCII characters (33..126).
 
 Return the lowercase hexadecimal SHA-1 digest of ``data`` (non-cryptographic).
 
+### `def sha224_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Return the lowercase hexadecimal SHA-224 digest of ``data``.
+
 ### `def sha256_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute the lowercase hexadecimal SHA-256 digest of ``data``.
@@ -1614,6 +1646,14 @@ Truncate the middle of ``text`` while preserving both prefix and suffix.
 Example:
     >>> truncate_middle("abcdef123456uvwxyz", 11)
     'abcd...wxyz'
+
+### `def wrap_brackets(text: 'str') -> 'str'`
+
+Wrap ``text`` in square brackets ``[...]``.
+
+### `def wrap_parens(text: 'str') -> 'str'`
+
+Wrap ``text`` in parentheses ``(...)``.
 
 ### `def wrap_text(text: 'str', width: 'int' = 80, *, indent: 'str' = '') -> 'str'`
 
@@ -2097,6 +2137,10 @@ Return ``True`` if integer ``n`` is divisible by 2.
 
 Return ``True`` if integer ``n`` is not divisible by 2.
 
+### `def is_perfect_cube(n: 'int') -> 'bool'`
+
+Return ``True`` if integer ``n`` is a perfect cube (including negative cubes).
+
 ### `def is_perfect_square(n: 'int') -> 'bool'`
 
 Return ``True`` if ``n`` is a non-negative perfect square.
@@ -2160,6 +2204,13 @@ Raises:
 Example:
     >>> median([10, 30, 20, 40])
     25.0
+
+### `def midrange(values: 'Iterable[float]') -> 'float'`
+
+Return ``(min(values) + max(values)) / 2``.
+
+Raises:
+    ValueError: If ``values`` is empty.
 
 ### `def moving_average(values: 'Sequence[float]', window: 'int') -> 'list[float]'`
 
@@ -2242,6 +2293,10 @@ Raises:
 Example:
     >>> prime_factors(360)
     [2, 2, 2, 3, 3, 5]
+
+### `def product(values: 'Iterable[float]') -> 'float'`
+
+Return the product of all numbers in ``values`` (``1.0`` for empty).
 
 ### `def radians_to_degrees(radians: 'float') -> 'float'`
 
@@ -2753,6 +2808,10 @@ Return ``True`` if ``text`` reads the same forwards and backwards.
 
 Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are uppercase.
 
+### `def keep_digits(text: 'str') -> 'str'`
+
+Return only the digit characters from ``text``.
+
 ### `def levenshtein_distance(source: 'str', target: 'str') -> 'int'`
 
 Compute the Levenshtein edit distance between ``source`` and ``target``.
@@ -2804,6 +2863,10 @@ Remove an optional leading ``prefix`` and/or trailing ``suffix`` if present.
 Example:
     >>> remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha")
     '0.1.0'
+
+### `def remove_digits(text: 'str') -> 'str'`
+
+Return ``text`` with all ASCII/Unicode decimal digits removed.
 
 ### `def reverse_words(text: 'str') -> 'str'`
 
@@ -2919,6 +2982,10 @@ Args:
 Example:
     >>> template_render("Hello, {{ name }}!", {"name": "Ada"})
     'Hello, Ada!'
+
+### `def title_words(text: 'str') -> 'str'`
+
+Capitalize the first character of each whitespace-separated word.
 
 ### `def to_camel_case(text: 'str', *, pascal: 'bool' = False) -> 'str'`
 
@@ -3431,6 +3498,10 @@ Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
 
 Rejects booleans and non-integer inputs.
 
+### `def is_positive_float(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a finite int/float strictly greater than 0.
+
 ### `def is_positive_int(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a strictly positive ``int`` (excluding ``bool``).
@@ -3469,6 +3540,14 @@ Raises:
 Example:
     >>> is_slug("hello-world-2026")
     True
+
+### `def is_strictly_decreasing(values: 'Iterable[float]') -> 'bool'`
+
+Return ``True`` if each element in ``values`` is strictly less than the previous.
+
+### `def is_strictly_increasing(values: 'Iterable[float]') -> 'bool'`
+
+Return ``True`` if each element in ``values`` is strictly greater than the previous.
 
 ### `def is_url(value: 'str', *, schemes: 'Iterable[str]' = ('http', 'https')) -> 'bool'`
 
