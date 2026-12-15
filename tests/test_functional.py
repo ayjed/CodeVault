@@ -4,6 +4,7 @@ import pytest
 
 from codevault.functional import (
     always,
+    apply_if,
     coalesce_calls,
     compose,
     fan_out,
@@ -184,3 +185,10 @@ def test_always() -> None:
     fn = always("ok")
     assert fn() == "ok"
     assert fn(1, 2, key="x") == "ok"
+
+
+def test_apply_if() -> None:
+    assert apply_if("  hi ", True, str.strip) == "hi"
+    assert apply_if("  hi ", False, str.strip) == "  hi "
+    assert apply_if(-5, lambda x: x < 0, abs) == 5
+    assert apply_if(5, lambda x: x < 0, abs) == 5

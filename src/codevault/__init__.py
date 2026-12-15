@@ -195,6 +195,7 @@ from codevault.formatting import (
 )
 from codevault.functional import (
     always,
+    apply_if,
     coalesce_calls,
     compose,
     fan_out,
@@ -475,6 +476,7 @@ __all__ = [
     "all_equal",
     "all_unique",
     "always",
+    "apply_if",
     "approx_equal",
     "argmax",
     "argmin",

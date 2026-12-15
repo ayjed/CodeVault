@@ -302,3 +302,13 @@ def always(value: T) -> Callable[..., T]:
         return value
 
     return _constant
+
+
+def apply_if(
+    value: T,
+    condition: bool | Callable[[T], bool],
+    func: Callable[[T], T],
+) -> T:
+    """Apply ``func(value)`` if ``condition`` is true (or ``condition(value)`` is true)."""
+    should_apply = condition(value) if callable(condition) else condition
+    return func(value) if should_apply else value
