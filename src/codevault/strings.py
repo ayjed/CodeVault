@@ -967,3 +967,14 @@ def pad_left(text: str, width: int, *, fillchar: str = " ") -> str:
     if len(fillchar) != 1:
         raise ValueError("fillchar must be a single character")
     return text.rjust(width, fillchar)
+
+
+def count_char(text: str, char: str) -> int:
+    """Count occurrences of single character ``char`` in ``text``.
+
+    Raises:
+        ValueError: If ``len(char) != 1``.
+    """
+    if len(char) != 1:
+        raise ValueError("char must be a single character")
+    return text.count(char)

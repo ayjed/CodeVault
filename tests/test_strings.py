@@ -9,6 +9,7 @@ from codevault.strings import (
     common_lines,
     common_prefix,
     common_suffix,
+    count_char,
     count_consonants,
     count_lines_nonempty,
     count_lowercase,
@@ -530,3 +531,9 @@ def test_pad_left() -> None:
     assert pad_left("42", 5, fillchar="0") == "00042"
     with pytest.raises(ValueError, match="single character"):
         pad_left("42", 5, fillchar="00")
+
+
+def test_count_char() -> None:
+    assert count_char("banana", "a") == 3
+    with pytest.raises(ValueError, match="single character"):
+        count_char("abc", "ab")
