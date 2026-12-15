@@ -224,3 +224,38 @@ def temp_directory(*, prefix: str = "codevault-") -> Iterator[Path]:
     """Create a temporary directory as a ``Path`` and remove it on context exit."""
     with tempfile.TemporaryDirectory(prefix=prefix) as tmp:
         yield Path(tmp)
+
+
+def remove_empty_dirs(root: str | Path, *, remove_root: bool = False) -> int:
+    """Recursively remove empty subdirectories under ``root`` bottom-up, returning count."""
+    base = Path(root)
+    if not base.exists():
+        return 0
+    removed = 0
+    for dirpath, _, _ in os.walk(base, topdown=False):
+        current = Path(dirpath)
+        if current == base and not remove_root:
+            continue
+        try:
+            if not any(current.iterdir()):
+                current.rmdir()
+                removed += 1
+        except OSError:
+            continue
+    return removed
+
+
+def split_all_extensions(path: str | Path) -> tuple[str, str]:
+    """Split filename stem and full compound extension (e.g. ``'a.tar.gz' -> ('a', '.tar.gz')``).
+
+    Example:
+        >>> split_all_extensions("backup/archive.tar.gz")
+        ('archive', '.tar.gz')
+    """
+    name = Path(path).name
+    suffixes = Path(name).suffixes
+    if not suffixes:
+        return name, ""
+    ext = "".join(suffixes)
+    stem = name[: -len(ext)]
+    return stem, ext

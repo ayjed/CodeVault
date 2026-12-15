@@ -14,8 +14,10 @@ from codevault.paths import (
     file_sha256,
     find_files,
     read_text_lines,
+    remove_empty_dirs,
     safe_join,
     sanitize_filename,
+    split_all_extensions,
     temp_directory,
     write_text_lines,
 )
@@ -120,3 +122,18 @@ def test_ensure_parent_dir_and_temp_directory(tmp_path: Path) -> None:
         probe.write_text("ok", encoding="utf-8")
         assert probe.is_file()
     assert not tmp.exists()
+
+
+def test_remove_empty_dirs_and_split_extensions(tmp_path: Path) -> None:
+    assert remove_empty_dirs(tmp_path / "missing") == 0
+    ensure_dir(tmp_path / "empty_a" / "nested")
+    keep = ensure_dir(tmp_path / "keep")
+    (keep / "data.txt").write_text("hi", encoding="utf-8")
+
+    assert remove_empty_dirs(tmp_path) == 2
+    assert not (tmp_path / "empty_a").exists()
+    assert keep.is_dir()
+
+    assert split_all_extensions("backup/archive.tar.gz") == ("archive", ".tar.gz")
+    assert split_all_extensions("README") == ("README", "")
+    assert split_all_extensions(".gitignore") == (".gitignore", "")

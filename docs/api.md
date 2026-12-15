@@ -1332,6 +1332,10 @@ Args:
 
 Read lines from ``path`` without trailing newlines, optionally dropping blank lines.
 
+### `def remove_empty_dirs(root: 'str | Path', *, remove_root: 'bool' = False) -> 'int'`
+
+Recursively remove empty subdirectories under ``root`` bottom-up, returning count.
+
 ### `def safe_join(base_dir: 'str | Path', *parts: 'str | Path') -> 'Path'`
 
 Join ``parts`` onto ``base_dir`` and ensure the resolved path stays inside ``base_dir``.
@@ -1349,6 +1353,14 @@ Sanitize a filename by replacing unsafe characters and avoiding Windows reserved
 
 Raises:
     ValueError: If ``max_length <= 0``.
+
+### `def split_all_extensions(path: 'str | Path') -> 'tuple[str, str]'`
+
+Split filename stem and full compound extension (e.g. ``'a.tar.gz' -> ('a', '.tar.gz')``).
+
+Example:
+    >>> split_all_extensions("backup/archive.tar.gz")
+    ('archive', '.tar.gz')
 
 ### `def temp_directory(*, prefix: 'str' = 'codevault-') -> 'Iterator[Path]'`
 
