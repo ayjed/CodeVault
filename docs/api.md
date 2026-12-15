@@ -141,6 +141,17 @@ Example:
     >>> binary_search([1, 3, 5, 7, 9], 4)
     -1
 
+### `def bottom_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], Any] | None' = None) -> 'list[T]'`
+
+Return the ``k`` smallest elements from ``items`` in ascending order.
+
+Raises:
+    ValueError: If ``k`` is negative.
+
+Example:
+    >>> bottom_k([3, 1, 5, 2, 4], 3)
+    [1, 2, 3]
+
 ### `def connected_components(graph: 'Mapping[K, Iterable[K]]') -> 'list[set[K]]'`
 
 Return undirected connected components for an adjacency mapping.
@@ -267,6 +278,17 @@ Run-length encode consecutive equal items into ``(item, count)`` pairs.
 Example:
     >>> rle_encode("aaabbc")
     [('a', 3), ('b', 2), ('c', 1)]
+
+### `def top_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], Any] | None' = None) -> 'list[T]'`
+
+Return the ``k`` largest elements from ``items`` in descending order.
+
+Raises:
+    ValueError: If ``k`` is negative.
+
+Example:
+    >>> top_k([3, 1, 5, 2, 4], 3)
+    [5, 4, 3]
 
 ### `def topological_sort(dependencies: 'Mapping[K, Iterable[K]]') -> 'list[K]'`
 

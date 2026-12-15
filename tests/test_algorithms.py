@@ -13,6 +13,7 @@ from codevault.algorithms import (
     a_star_search,
     bfs_shortest_path,
     binary_search,
+    bottom_k,
     connected_components,
     cosine_similarity,
     dijkstra_shortest_path,
@@ -26,6 +27,7 @@ from codevault.algorithms import (
     reservoir_sample,
     rle_decode,
     rle_encode,
+    top_k,
     topological_sort,
     upper_bound,
 )
@@ -294,3 +296,17 @@ def test_longest_common_subsequence() -> None:
     assert longest_common_subsequence("ABC", "DEF") == []
     assert longest_common_subsequence([], [1, 2]) == []
     assert longest_common_subsequence([1, 2], [1, 2]) == [1, 2]
+
+
+def test_top_k_and_bottom_k() -> None:
+    words = ["pear", "fig", "apple", "banana"]
+    assert top_k([10, 4, 7, 1, 9], 2) == [10, 9]
+    assert bottom_k([10, 4, 7, 1, 9], 2) == [1, 4]
+    assert top_k(words, 2, key=len) == ["banana", "apple"]
+    assert bottom_k(words, 2, key=len) == ["fig", "pear"]
+    assert top_k(words, 0) == []
+    assert bottom_k([], 3) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        top_k([1], -1)
+    with pytest.raises(ValueError, match="non-negative"):
+        bottom_k([1], -1)

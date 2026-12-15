@@ -868,3 +868,47 @@ def longest_common_subsequence(a: Sequence[T], b: Sequence[T]) -> list[T]:
         else:
             j += 1
     return result
+
+
+def top_k(
+    items: Iterable[T],
+    k: int,
+    *,
+    key: Callable[[T], Any] | None = None,
+) -> list[T]:
+    """Return the ``k`` largest elements from ``items`` in descending order.
+
+    Raises:
+        ValueError: If ``k`` is negative.
+
+    Example:
+        >>> top_k([3, 1, 5, 2, 4], 3)
+        [5, 4, 3]
+    """
+    if k < 0:
+        raise ValueError(f"k must be non-negative, got {k}")
+    if k == 0:
+        return []
+    return heapq.nlargest(k, items, key=key)
+
+
+def bottom_k(
+    items: Iterable[T],
+    k: int,
+    *,
+    key: Callable[[T], Any] | None = None,
+) -> list[T]:
+    """Return the ``k`` smallest elements from ``items`` in ascending order.
+
+    Raises:
+        ValueError: If ``k`` is negative.
+
+    Example:
+        >>> bottom_k([3, 1, 5, 2, 4], 3)
+        [1, 2, 3]
+    """
+    if k < 0:
+        raise ValueError(f"k must be non-negative, got {k}")
+    if k == 0:
+        return []
+    return heapq.nsmallest(k, items, key=key)
