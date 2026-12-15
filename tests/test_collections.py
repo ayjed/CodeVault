@@ -11,6 +11,8 @@ from codevault.collections import (
     circular_pairs,
     compact_truthy,
     count_by,
+    count_falsy,
+    count_truthy,
     find_duplicates,
     find_last_index,
     flatten,
@@ -254,3 +256,9 @@ def test_circular_pairs() -> None:
     assert circular_pairs([1, 2, 3]) == [(1, 2), (2, 3), (3, 1)]
     assert circular_pairs([42]) == [(42, 42)]
     assert circular_pairs([]) == []
+
+
+def test_count_truthy_and_falsy() -> None:
+    data = [0, 1, "", "ok", None, False, True]
+    assert count_truthy(data) == 3
+    assert count_falsy(data) == 4

@@ -577,3 +577,13 @@ def circular_pairs(items: Sequence[T]) -> list[tuple[T, T]]:
     if n == 0:
         return []
     return [(items[i], items[(i + 1) % n]) for i in range(n)]
+
+
+def count_truthy(items: Iterable[Any]) -> int:
+    """Count elements in ``items`` that evaluate to ``True``."""
+    return sum(1 for item in items if item)
+
+
+def count_falsy(items: Iterable[Any]) -> int:
+    """Count elements in ``items`` that evaluate to ``False``."""
+    return sum(1 for item in items if not item)
