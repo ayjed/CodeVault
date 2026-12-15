@@ -964,6 +964,14 @@ Capture ``sys.stdout`` and ``sys.stderr`` inside a ``with`` block.
 
 Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call.
 
+### `def env_flag(name: 'str', *, default: 'bool' = False) -> 'bool'`
+
+Parse boolean environment variable ``name``, returning ``default`` if unset.
+
+### `def format_exception_short(exc: 'BaseException') -> 'str'`
+
+Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name).
+
 ### `def get_env(name: 'str', default: 'Any' = None, *, cast: 'type[Any]' = <class 'str'>, required: 'bool' = False) -> 'Any'`
 
 Read an env var and cast it to ``str``, ``int``, ``float``, ``bool``, or ``list``.
@@ -1292,6 +1300,14 @@ Return the lowercase hexadecimal MD5 digest of ``data`` (non-cryptographic).
 
 Apply symmetric ROT13 letter substitution to ASCII alphabetic characters.
 
+### `def rot47(text: 'str') -> 'str'`
+
+Apply symmetric ROT47 substitution to printable ASCII characters (33..126).
+
+### `def sha1_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Return the lowercase hexadecimal SHA-1 digest of ``data`` (non-cryptographic).
+
 ### `def sha256_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute the lowercase hexadecimal SHA-256 digest of ``data``.
@@ -1367,6 +1383,13 @@ Format a numeric monetary amount with sign before currency symbol.
 Example:
     >>> format_currency(-1234.5)
     '-$1,234.50'
+
+### `def format_duration_hms(seconds: 'float') -> 'str'`
+
+Format non-negative ``seconds`` as ``HH:MM:SS``.
+
+Raises:
+    ValueError: If ``seconds < 0``.
 
 ### `def format_duration_ms(milliseconds: 'float') -> 'str'`
 
@@ -1463,6 +1486,13 @@ Example:
     >>> indent_lines("a\n\nb", prefix="> ")
     '> a\n\n> b'
 
+### `def numbered_list(items: 'Iterable[Any]', *, start: 'int' = 1, indent: 'int' = 0) -> 'str'`
+
+Format ``items`` as a numbered list starting at ``start``.
+
+Raises:
+    ValueError: If ``indent < 0``.
+
 ### `def pluralize(count: 'int', singular: 'str', plural: 'str | None' = None, *, include_count: 'bool' = True) -> 'str'`
 
 Return singular or plural word form based on ``count``.
@@ -1511,6 +1541,10 @@ Example:
     >>> get_zero = always(0)
     >>> get_zero("ignored", key="also_ignored")
     0
+
+### `def apply_if(value: 'T', condition: 'bool | Callable[[T], bool]', func: 'Callable[[T], T]') -> 'T'`
+
+Apply ``func(value)`` if ``condition`` is true (or ``condition(value)`` is true).
 
 ### `def coalesce_calls(*callables: 'Callable[[], T | None]') -> 'T | None'`
 
@@ -1640,6 +1674,10 @@ Example:
     >>> list(batched(range(5), 2))
     [(0, 1), (2, 3), (4,)]
 
+### `def chunked_by_predicate(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
+
+Yield consecutive non-empty lists of items where ``predicate(item)`` is true.
+
 ### `def consume(iterable: 'Iterable[T]', n: 'int | None' = None) -> 'None'`
 
 Advance ``iterable`` by ``n`` items, or exhaust it completely if ``n is None``.
@@ -1736,6 +1774,10 @@ Raises:
 Example:
     >>> list(repeat_each(["a", "b"], 2))
     ['a', 'a', 'b', 'b']
+
+### `def skip_none(iterable: 'Iterable[T | None]') -> 'Iterator[T]'`
+
+Lazily yield items from ``iterable`` that are not ``None``.
 
 ### `def split_after(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
 
@@ -2223,6 +2265,10 @@ Create directory ``path`` and any missing parents idempotently, returning a ``Pa
 
 Create parent directories for ``file_path`` if missing and return ``Path(file_path)``.
 
+### `def file_extension(path: 'str | Path', *, lowercase: 'bool' = True) -> 'str'`
+
+Return the final file extension (including leading dot) for ``path``.
+
 ### `def file_sha256(path: 'str | Path', *, chunk_size: 'int' = 65536) -> 'str'`
 
 Compute the hexadecimal SHA-256 digest of a file using streaming reads.
@@ -2240,6 +2286,10 @@ Args:
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` is an existing directory containing no entries.
+
+### `def is_hidden_path(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``..``).
 
 ### `def is_subpath(child: 'str | Path', parent: 'str | Path') -> 'bool'`
 
@@ -2805,6 +2855,10 @@ Example:
     >>> coerce_int(" 42 ")
     42
 
+### `def count_missing_fields(records: 'Iterable[Mapping[str, Any]]', fields: 'Iterable[str]') -> 'dict[str, int]'`
+
+Count how many records in ``records`` are missing or have ``None`` for each field.
+
 ### `def deduplicate_records(records: 'Iterable[Mapping[str, Any]]', key_fields: 'Sequence[str]') -> 'list[dict[str, Any]]'`
 
 Deduplicate record mappings by tuple of ``key_fields``, keeping first occurrence.
@@ -2815,6 +2869,10 @@ Raises:
 ### `def diff_dicts(before: 'Mapping[str, Any]', after: 'Mapping[str, Any]') -> 'DictDiff'`
 
 Compute added, removed, and changed keys between ``before`` and ``after``.
+
+### `def drop_null_fields(records: 'Iterable[Mapping[str, Any]]') -> 'list[dict[str, Any]]'`
+
+Return copies of each mapping in ``records`` with ``None`` values removed.
 
 ### `def flatten_records(records: 'Iterable[Mapping[str, Any]]', *, sep: 'str' = '.') -> 'list[dict[str, Any]]'`
 
@@ -2935,6 +2993,10 @@ Example:
     >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
     '.csv'
 
+### `def get_url_port(url: 'str') -> 'int | None'`
+
+Return the explicit port number from ``url``, or ``None`` if absent or invalid.
+
 ### `def has_query_param(url: 'str', name: 'str') -> 'bool'`
 
 Return ``True`` if query parameter ``name`` is present in ``url``.
@@ -2942,6 +3004,10 @@ Return ``True`` if query parameter ``name`` is present in ``url``.
 ### `def is_absolute_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` has both a scheme and network location.
+
+### `def is_https_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses the ``https`` scheme and has a host.
 
 ### `def is_relative_url(url: 'str') -> 'bool'`
 
