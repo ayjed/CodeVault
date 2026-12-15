@@ -36,6 +36,7 @@ from codevault.numbers import (
     is_close_zero,
     is_coprime,
     is_divisible,
+    is_divisible_by_all,
     is_even,
     is_even_int,
     is_finite_number,
@@ -631,3 +632,9 @@ def test_is_even_int() -> None:
     assert not is_even_int(3)
     assert not is_even_int(False)
     assert not is_even_int(4.0)
+
+
+def test_is_divisible_by_all() -> None:
+    assert is_divisible_by_all(12, [2, 3, 4]) is True
+    assert is_divisible_by_all(12, [2, 5]) is False
+    assert is_divisible_by_all(12, [2, 0]) is False

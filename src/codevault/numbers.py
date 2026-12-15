@@ -1064,3 +1064,8 @@ def clamp_non_zero(value: float, *, epsilon: float = 1e-12) -> float:
 def is_even_int(value: object) -> bool:
     """Return ``True`` if ``value`` is an even ``int`` (excluding ``bool``)."""
     return isinstance(value, int) and not isinstance(value, bool) and value % 2 == 0
+
+
+def is_divisible_by_all(value: int, divisors: Iterable[int]) -> bool:
+    """Return True if *value* is divisible by every divisor in *divisors*."""
+    return all(d != 0 and value % d == 0 for d in divisors)
