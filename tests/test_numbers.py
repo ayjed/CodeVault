@@ -33,6 +33,7 @@ from codevault.numbers import (
     is_divisible,
     is_even,
     is_finite_number,
+    is_integer_value,
     is_odd,
     is_perfect_cube,
     is_perfect_square,
@@ -480,3 +481,11 @@ def test_clamp_min() -> None:
 def test_clamp_max() -> None:
     assert clamp_max(10, 5) == 5
     assert clamp_max(3, 5) == 3
+
+
+def test_is_integer_value() -> None:
+    assert is_integer_value(5)
+    assert is_integer_value(5.0)
+    assert not is_integer_value(5.5)
+    assert not is_integer_value(True)
+    assert not is_integer_value(float("inf"))

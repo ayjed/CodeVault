@@ -873,3 +873,14 @@ def clamp_min(value: TNum, minimum: TNum) -> TNum:
 def clamp_max(value: TNum, maximum: TNum) -> TNum:
     """Return ``value`` if ``value <= maximum``, otherwise ``maximum``."""
     return value if value <= maximum else maximum
+
+
+def is_integer_value(value: object) -> bool:
+    """Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``."""
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    if isinstance(value, float):
+        return math.isfinite(value) and value.is_integer()
+    return False
