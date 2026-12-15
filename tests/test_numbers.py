@@ -63,6 +63,7 @@ from codevault.numbers import (
     sign_changes,
     stddev,
     sum_of_squares,
+    sum_positives,
     triangular_number,
     variance,
     weighted_average,
@@ -456,3 +457,8 @@ def test_reciprocal() -> None:
     assert reciprocal(-2) == -0.5
     with pytest.raises(ValueError, match="zero"):
         reciprocal(0)
+
+
+def test_sum_positives() -> None:
+    assert sum_positives([-3, 0, 2, 5.5, -1]) == 7.5
+    assert sum_positives([]) == 0.0

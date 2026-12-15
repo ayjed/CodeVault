@@ -852,3 +852,8 @@ def reciprocal(value: float) -> float:
     if value == 0:
         raise ValueError("reciprocal is undefined for zero")
     return 1.0 / float(value)
+
+
+def sum_positives(values: Iterable[float]) -> float:
+    """Return the sum of all strictly positive numbers in ``values``."""
+    return float(sum(float(v) for v in values if v > 0))
