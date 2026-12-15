@@ -7,9 +7,12 @@ import json
 import re
 import uuid
 from collections.abc import Iterable
+from datetime import date
 from decimal import Decimal
 from typing import TypeVar
 from urllib.parse import urlparse
+
+from codevault.dates import parse_iso_datetime
 
 T = TypeVar("T")
 TNum = TypeVar("TNum", int, float, Decimal)
@@ -219,6 +222,7 @@ _CRON_BOUNDS: tuple[tuple[int, int], ...] = (
     (1, 12),  # month
     (0, 7),   # day of week
 )
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _valid_cron_field(field: str, min_val: int, max_val: int) -> bool:
@@ -264,3 +268,27 @@ def is_cron_expr(value: str) -> bool:
         _valid_cron_field(field, min_val, max_val)
         for field, (min_val, max_val) in zip(fields, _CRON_BOUNDS, strict=True)
     )
+
+
+def is_iso_date(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid ``YYYY-MM-DD`` calendar date."""
+    if not isinstance(value, str) or not _ISO_DATE_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def is_iso_datetime(value: str, *, allow_date_only: bool = False) -> bool:
+    """Return ``True`` if ``value`` is a valid ISO-8601 datetime string."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    if not allow_date_only and _ISO_DATE_RE.match(value.strip()):
+        return False
+    try:
+        parse_iso_datetime(value)
+        return True
+    except ValueError:
+        return False

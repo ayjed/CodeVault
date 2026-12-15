@@ -10,6 +10,8 @@ from codevault.validation import (
     is_hex_color,
     is_ipv4,
     is_ipv6,
+    is_iso_date,
+    is_iso_datetime,
     is_json,
     is_mac_address,
     is_non_empty_str,
@@ -139,3 +141,16 @@ def test_is_cron_expr() -> None:
     assert not is_cron_expr("10-5 * * * *")
     assert not is_cron_expr("1,,2 * * * *")
     assert not is_cron_expr("bad * * * *")
+
+
+def test_is_iso_date_and_datetime() -> None:
+    assert is_iso_date("2026-12-15")
+    assert is_iso_date("2024-02-29")
+    assert not is_iso_date("2026-02-30")
+    assert not is_iso_date("20261215")
+
+    assert is_iso_datetime("2026-12-15T10:30:00Z")
+    assert is_iso_datetime("2026-12-15t10:30:00.5+02:00")
+    assert not is_iso_datetime("2026-12-15")
+    assert is_iso_datetime("2026-12-15", allow_date_only=True)
+    assert not is_iso_datetime("not-a-date")

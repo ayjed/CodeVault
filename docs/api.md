@@ -1641,6 +1641,14 @@ Return ``True`` if ``value`` is a valid IPv4 address.
 
 Return ``True`` if ``value`` is a valid IPv6 address.
 
+### `def is_iso_date(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid ``YYYY-MM-DD`` calendar date.
+
+### `def is_iso_datetime(value: 'str', *, allow_date_only: 'bool' = False) -> 'bool'`
+
+Return ``True`` if ``value`` is a valid ISO-8601 datetime string.
+
 ### `def is_json(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` parses cleanly as JSON.
