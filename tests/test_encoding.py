@@ -21,6 +21,7 @@ from codevault.encoding import (
     html_unescape,
     rot13,
     sha256_hash,
+    sha512_hash,
     url_decode,
     url_encode,
     verify_hmac_signature,
@@ -117,3 +118,9 @@ def test_xor_bytes() -> None:
     assert xor_bytes(b"", b"k") == b""
     with pytest.raises(ValueError, match="empty"):
         xor_bytes(b"abc", b"")
+
+
+def test_sha512_hash() -> None:
+    digest = sha512_hash("codevault")
+    assert len(digest) == 128
+    assert digest == sha512_hash(b"codevault")

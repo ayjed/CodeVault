@@ -192,3 +192,9 @@ def xor_bytes(data: bytes | bytearray, key: bytes | bytearray) -> bytes:
         raise ValueError("key must not be empty")
     key_len = len(key)
     return bytes(byte ^ key[idx % key_len] for idx, byte in enumerate(data))
+
+
+def sha512_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Return the lowercase hexadecimal SHA-512 digest of ``data``."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.sha512(raw).hexdigest()
