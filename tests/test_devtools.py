@@ -23,6 +23,7 @@ from codevault.devtools import (
     suppress_and_log,
     temp_env,
     timed,
+    warn_once,
 )
 
 
@@ -236,3 +237,15 @@ def test_temp_env(monkeypatch: pytest.MonkeyPatch) -> None:
         assert os.environ["CV_KEEP"] == "override"
         raise RuntimeError("boom")
     assert os.environ["CV_KEEP"] == "orig"
+
+
+def test_warn_once() -> None:
+    msg = "config flag deprecated in test_warn_once"
+    with pytest.warns(DeprecationWarning, match="deprecated"):
+        assert warn_once(msg, category=DeprecationWarning) is True
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        assert warn_once(msg, category=DeprecationWarning) is False
+        assert caught == []
+        assert warn_once(msg, category=UserWarning) is True
+        assert len(caught) == 1

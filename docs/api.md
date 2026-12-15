@@ -861,6 +861,12 @@ Keys mapped to ``None`` are temporarily unset; original values are restored on e
 
 Measure execution duration and pass ``(func_name, elapsed_sec)`` to ``reporter``.
 
+### `def warn_once(message: 'str', *, category: 'type[Warning]' = <class 'UserWarning'>, stacklevel: 'int' = 2) -> 'bool'`
+
+Emit ``warnings.warn`` at most once per ``(category, message)`` pair.
+
+Returns ``True`` when the warning is emitted and ``False`` when suppressed.
+
 ## `codevault.dicts`
 
 Dictionary inspection and transformation utilities.

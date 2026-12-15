@@ -94,6 +94,7 @@ from codevault.devtools import (
     suppress_and_log,
     temp_env,
     timed,
+    warn_once,
 )
 from codevault.dicts import (
     deep_delete,
@@ -684,6 +685,7 @@ __all__ = [
     "validate_keys",
     "variance",
     "verify_hmac_signature",
+    "warn_once",
     "weighted_average",
     "window_iter",
     "word_count",

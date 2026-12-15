@@ -409,3 +409,24 @@ def temp_env(updates: Mapping[str, str | None]) -> Iterator[None]:
                 os.environ.pop(key, None)
             else:
                 os.environ[key] = old_val
+
+
+_WARNED_MESSAGES: set[tuple[type[Warning], str]] = set()
+
+
+def warn_once(
+    message: str,
+    *,
+    category: type[Warning] = UserWarning,
+    stacklevel: int = 2,
+) -> bool:
+    """Emit ``warnings.warn`` at most once per ``(category, message)`` pair.
+
+    Returns ``True`` when the warning is emitted and ``False`` when suppressed.
+    """
+    key = (category, message)
+    if key in _WARNED_MESSAGES:
+        return False
+    _WARNED_MESSAGES.add(key)
+    warnings.warn(message, category=category, stacklevel=stacklevel)
+    return True
