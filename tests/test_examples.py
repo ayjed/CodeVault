@@ -48,3 +48,16 @@ def test_graph_and_cache_demo_example() -> None:
     with capture_output() as out:
         mod.main()  # type: ignore[attr-defined]
     assert "├── shortest:" in out.stdout
+
+
+def test_config_and_logging_demo_example() -> None:
+    mod = _load_module(EXAMPLES_DIR / "config_and_logging_demo.py")
+    merged, log_entry = mod.run_config_demo()  # type: ignore[attr-defined]
+    assert merged["db_url"] == "https://***@db.internal:5432/prod"
+    assert merged["server"] == {"workers": "4", "timeout": "30"}
+    assert log_entry["level"] == "INFO"
+    assert "secret" not in log_entry["message"]
+
+    with capture_output() as out:
+        mod.main()  # type: ignore[attr-defined]
+    assert "Config:" in out.stdout
