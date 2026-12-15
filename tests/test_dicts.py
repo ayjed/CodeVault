@@ -20,6 +20,7 @@ from codevault.dicts import (
     omit,
     partition_dict,
     pick,
+    rename_dict_keys,
     select_by_prefix,
     strip_none_values,
     unflatten_dict,
@@ -178,3 +179,9 @@ def test_partition_dict() -> None:
     assert high == {"b": 10}
     assert low == {"a": 1, "c": 2}
     assert partition_dict({}, lambda _k, _v: True) == ({}, {})
+
+
+def test_rename_dict_keys() -> None:
+    assert rename_dict_keys({"a": 1, "b": 2}, {"a": "x", "missing": "y"}) == {"x": 1, "b": 2}
+    with pytest.raises(ValueError, match="collision"):
+        rename_dict_keys({"a": 1, "b": 2}, {"a": "b"})

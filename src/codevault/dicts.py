@@ -443,3 +443,25 @@ def partition_dict(
         else:
             falsy[key] = value
     return truthy, falsy
+
+
+def rename_dict_keys(
+    mapping: Mapping[K, V],
+    key_map: Mapping[K, K2],
+) -> dict[K | K2, V]:
+    """Return a copy of ``mapping`` with keys translated via ``key_map``.
+
+    Raises:
+        ValueError: If renaming causes a key collision.
+
+    Example:
+        >>> rename_dict_keys({"old": 1, "keep": 2}, {"old": "new"})
+        {'new': 1, 'keep': 2}
+    """
+    result: dict[K | K2, V] = {}
+    for key, value in mapping.items():
+        new_key: K | K2 = key_map.get(key, key)
+        if new_key in result:
+            raise ValueError(f"Key collision after renaming {key!r} -> {new_key!r}")
+        result[new_key] = value
+    return result
