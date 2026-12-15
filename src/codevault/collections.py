@@ -868,3 +868,11 @@ def all_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
 def none_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
     """Return ``True`` if no element in ``items`` satisfies ``predicate``."""
     return not any(predicate(item) for item in items)
+
+
+def first_index_of(items: Sequence[T], target: T) -> int:
+    """Return the first 0-based index of ``target`` in ``items``, or ``-1`` if absent."""
+    for idx, item in enumerate(items):
+        if item == target:
+            return idx
+    return -1

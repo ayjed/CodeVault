@@ -28,6 +28,7 @@ from codevault.collections import (
     filter_not_none,
     find_duplicates,
     find_last_index,
+    first_index_of,
     first_or_default,
     flatten,
     frequencies_percent,
@@ -476,3 +477,8 @@ def test_all_matching() -> None:
 def test_none_matching() -> None:
     assert none_matching([1, 3, 5], lambda x: x % 2 == 0)
     assert not none_matching([1, 2, 5], lambda x: x % 2 == 0)
+
+
+def test_first_index_of() -> None:
+    assert first_index_of(["a", "b", "a"], "a") == 0
+    assert first_index_of(["a", "b"], "z") == -1
