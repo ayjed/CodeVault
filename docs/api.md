@@ -1035,6 +1035,18 @@ Serialize a sequence of mappings into a CSV string.
 
 If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
 
+### `def ndjson_dumps(items: 'Iterable[Any]', *, sort_keys: 'bool' = True) -> 'str'`
+
+Serialize ``items`` as newline-delimited JSON (NDJSON) text with trailing newline.
+
+### `def ndjson_loads(text: 'str') -> 'list[Any]'`
+
+Parse newline-delimited JSON (NDJSON) text, skipping blank lines.
+
+Example:
+    >>> ndjson_loads('{"id": 1}\n{"id": 2}\n')
+    [{'id': 1}, {'id': 2}]
+
 ### `def pretty_json(data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True) -> 'str'`
 
 Serialize ``data`` to formatted JSON (supports ``datetime``, ``Path``, ``UUID``, etc.).

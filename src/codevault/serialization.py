@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -177,3 +177,22 @@ def write_csv(
     """Atomically write ``rows`` to ``path`` as a CSV file."""
     content = dicts_to_csv(rows, fieldnames=fieldnames, delimiter=delimiter)
     return atomic_write_text(path, content, encoding=encoding)
+
+
+def ndjson_loads(text: str) -> list[Any]:
+    """Parse newline-delimited JSON (NDJSON) text, skipping blank lines.
+
+    Example:
+        >>> ndjson_loads('{"id": 1}\\n{"id": 2}\\n')
+        [{'id': 1}, {'id': 2}]
+    """
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def ndjson_dumps(items: Iterable[Any], *, sort_keys: bool = True) -> str:
+    """Serialize ``items`` as newline-delimited JSON (NDJSON) text with trailing newline."""
+    lines = [
+        json.dumps(item, sort_keys=sort_keys, ensure_ascii=False, default=_json_default)
+        for item in items
+    ]
+    return "\n".join(lines) + ("\n" if lines else "")

@@ -10,6 +10,8 @@ import pytest
 from codevault.serialization import (
     csv_to_dicts,
     dicts_to_csv,
+    ndjson_dumps,
+    ndjson_loads,
     pretty_json,
     read_csv,
     read_json,
@@ -67,3 +69,12 @@ def test_csv_helpers(tmp_path: Path) -> None:
     csv_path = tmp_path / "users.csv"
     write_csv(csv_path, parsed, fieldnames=["name", "role"])
     assert read_csv(csv_path) == parsed
+
+
+def test_ndjson_loads_and_dumps() -> None:
+    items = [{"id": 1, "ok": True}, {"id": 2, "ok": False}]
+    dumped = ndjson_dumps(items)
+    assert dumped == '{"id": 1, "ok": true}\n{"id": 2, "ok": false}\n'
+    assert ndjson_loads(dumped + "\n") == items
+    assert ndjson_dumps([]) == ""
+    assert ndjson_loads("  \n\n ") == []

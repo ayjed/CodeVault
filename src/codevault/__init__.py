@@ -139,6 +139,8 @@ from codevault.paths import (
 from codevault.serialization import (
     csv_to_dicts,
     dicts_to_csv,
+    ndjson_dumps,
+    ndjson_loads,
     pretty_json,
     read_csv,
     read_json,
@@ -301,6 +303,8 @@ __all__ = [
     "month_bounds",
     "most_common",
     "moving_average",
+    "ndjson_dumps",
+    "ndjson_loads",
     "normalize_whitespace",
     "omit",
     "once",
