@@ -397,3 +397,11 @@ def skip_none(iterable: Iterable[T | None]) -> Iterator[T]:
     for item in iterable:
         if item is not None:
             yield item
+
+
+def iter_non_empty_lines(lines: Iterable[str], *, strip: bool = True) -> Iterator[str]:
+    """Lazily yield non-empty lines from ``lines``, optionally stripping whitespace."""
+    for line in lines:
+        cleaned = line.strip() if strip else line
+        if cleaned:
+            yield cleaned

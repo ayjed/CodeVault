@@ -13,6 +13,7 @@ from codevault.iterators import (
     drop_until,
     first,
     interleave,
+    iter_non_empty_lines,
     nth_item,
     pad_iter,
     pairwise_iter,
@@ -172,3 +173,8 @@ def test_chunked_by_predicate() -> None:
 def test_skip_none() -> None:
     assert list(skip_none([1, None, 0, None, 2])) == [1, 0, 2]
     assert list(skip_none([None])) == []
+
+
+def test_iter_non_empty_lines() -> None:
+    assert list(iter_non_empty_lines([" a ", "", "  ", "b\n"])) == ["a", "b"]
+    assert list(iter_non_empty_lines(["  ", "x"], strip=False)) == ["  ", "x"]
