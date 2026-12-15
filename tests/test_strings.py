@@ -9,6 +9,7 @@ from codevault.strings import (
     common_prefix,
     common_suffix,
     count_consonants,
+    count_lines_nonempty,
     count_lowercase,
     count_substring,
     count_uppercase,
@@ -467,3 +468,8 @@ def test_pad_center() -> None:
     assert pad_center("hi", 6, fillchar="-") == "--hi--"
     with pytest.raises(ValueError, match="single character"):
         pad_center("hi", 4, fillchar="--")
+
+
+def test_count_lines_nonempty() -> None:
+    assert count_lines_nonempty("a\n\n  \nb\n") == 2
+    assert count_lines_nonempty("") == 0

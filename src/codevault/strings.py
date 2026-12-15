@@ -889,3 +889,8 @@ def pad_center(text: str, width: int, *, fillchar: str = " ") -> str:
     if len(fillchar) != 1:
         raise ValueError("fillchar must be a single character")
     return text.center(width, fillchar)
+
+
+def count_lines_nonempty(text: str) -> int:
+    """Count lines in ``text`` that contain at least one non-whitespace character."""
+    return sum(1 for line in text.splitlines() if line.strip())
