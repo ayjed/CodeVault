@@ -58,6 +58,7 @@ from codevault.collections import (
     split_at_indices,
     swap_elements,
     symmetric_diff,
+    symmetric_diff_count,
     tail,
     take_every,
     take_while_inclusive,
@@ -446,3 +447,8 @@ def test_frequencies_top_n() -> None:
 def test_is_disjoint_lists() -> None:
     assert is_disjoint_lists([1, 2], [3, 4])
     assert not is_disjoint_lists([1, 2], [2, 3])
+
+
+def test_symmetric_diff_count() -> None:
+    assert symmetric_diff_count([1, 2, 3], [2, 3, 4]) == 2
+    assert symmetric_diff_count([1], [1]) == 0

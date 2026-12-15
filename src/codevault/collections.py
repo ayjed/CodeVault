@@ -843,3 +843,8 @@ def frequencies_top_n(items: Iterable[K], n: int) -> list[tuple[K, int]]:
 def is_disjoint_lists(a: Iterable[K], b: Iterable[K]) -> bool:
     """Return ``True`` if ``a`` and ``b`` share no common elements."""
     return set(a).isdisjoint(b)
+
+
+def symmetric_diff_count(a: Iterable[K], b: Iterable[K]) -> int:
+    """Return the number of unique elements present in either ``a`` or ``b`` but not both."""
+    return len(set(a) ^ set(b))
