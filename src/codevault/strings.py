@@ -994,3 +994,8 @@ def pad_right(text: str, width: int, *, fillchar: str = " ") -> str:
 def is_ascii_alpha(text: str) -> bool:
     """Return ``True`` if ``text`` is non-empty and contains only ASCII letters."""
     return bool(text) and text.isascii() and text.isalpha()
+
+
+def count_digits(text: str) -> int:
+    """Count digit characters in ``text``."""
+    return sum(1 for ch in text if ch.isdigit())

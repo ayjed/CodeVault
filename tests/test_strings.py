@@ -11,6 +11,7 @@ from codevault.strings import (
     common_suffix,
     count_char,
     count_consonants,
+    count_digits,
     count_lines_nonempty,
     count_lowercase,
     count_substring,
@@ -551,3 +552,8 @@ def test_is_ascii_alpha() -> None:
     assert is_ascii_alpha("CodeVault")
     assert not is_ascii_alpha("Code1")
     assert not is_ascii_alpha("")
+
+
+def test_count_digits() -> None:
+    assert count_digits("v2.0.16") == 4
+    assert count_digits("abc") == 0
