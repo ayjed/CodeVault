@@ -381,6 +381,14 @@ Example:
     >>> find_duplicates([1, 2, 1, 3, 2, 1])
     [1, 2]
 
+### `def find_last_index(items: 'Sequence[T]', predicate: 'Callable[[T], bool]') -> 'int'`
+
+Return the last 0-based index in ``items`` satisfying ``predicate``, or ``-1``.
+
+Example:
+    >>> find_last_index([1, 4, 2, 4, 3], lambda x: x == 4)
+    3
+
 ### `def flatten(items: 'Iterable[Any]', *, depth: 'int | None' = None) -> 'list[Any]'`
 
 Flatten nested iterables up to ``depth`` levels (strings/bytes are treated as atoms).
@@ -678,6 +686,14 @@ Example:
 ### `def is_business_day(day: 'date | datetime', *, holidays: 'Iterable[date]' = ()) -> 'bool'`
 
 Return ``True`` if ``day`` is a weekday and not in ``holidays``.
+
+### `def is_first_day_of_month(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` falls on the 1st of its month.
+
+### `def is_last_day_of_month(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` falls on the final day of its month.
 
 ### `def is_leap_year(year: 'int') -> 'bool'`
 
@@ -1105,6 +1121,15 @@ Return a new dict containing only the specified ``keys`` present in ``mapping``.
 
 Example:
     >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
+    {'a': 1, 'c': 3}
+
+### `def pop_keys(mapping: 'dict[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Remove any present ``keys`` from ``mapping`` in-place and return them as a dict.
+
+Example:
+    >>> d = {"a": 1, "b": 2, "c": 3}
+    >>> pop_keys(d, ["a", "c", "missing"])
     {'a': 1, 'c': 3}
 
 ### `def rename_dict_keys(mapping: 'Mapping[K, V]', key_map: 'Mapping[K, K2]') -> 'dict[K | K2, V]'`
@@ -2056,6 +2081,16 @@ Example:
     >>> sign(-3.5), sign(0.0), sign(42)
     (-1, 0, 1)
 
+### `def sign_changes(values: 'Sequence[float]') -> 'int'`
+
+Count how many times non-zero values in ``values`` flip sign.
+
+Zeros are ignored when tracking sign transitions.
+
+Example:
+    >>> sign_changes([1, -2, 0, -3, 4])
+    2
+
 ### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
 Return the sample (or population when ``sample=False``) standard deviation.
@@ -2157,6 +2192,13 @@ Example:
 ### `def list_subdirs(root: 'str | Path', *, recursive: 'bool' = False) -> 'list[Path]'`
 
 Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir).
+
+### `def read_bytes_range(path: 'str | Path', start: 'int', length: 'int') -> 'bytes'`
+
+Read up to ``length`` bytes from ``path`` starting at byte offset ``start``.
+
+Raises:
+    ValueError: If ``start < 0`` or ``length < 0``.
 
 ### `def read_text_lines(path: 'str | Path', *, strip_empty: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[str]'`
 
@@ -2317,6 +2359,17 @@ Atomically write ``items`` to ``path`` in newline-delimited JSON format.
 ## `codevault.strings`
 
 String and text manipulation utilities.
+
+### `def collapse_blank_lines(text: 'str', *, max_consecutive: 'int' = 1) -> 'str'`
+
+Collapse runs of blank lines in ``text`` to at most ``max_consecutive`` empty lines.
+
+Raises:
+    ValueError: If ``max_consecutive < 0``.
+
+Example:
+    >>> collapse_blank_lines("a\n\n\n\nb")
+    'a\n\nb'
 
 ### `def common_prefix(strings: 'Iterable[str]') -> 'str'`
 
@@ -2806,6 +2859,10 @@ Example:
     >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
     '.csv'
 
+### `def has_query_param(url: 'str', name: 'str') -> 'bool'`
+
+Return ``True`` if query parameter ``name`` is present in ``url``.
+
 ### `def is_absolute_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` has both a scheme and network location.
@@ -2949,6 +3006,10 @@ Return ``True`` if ``value`` is a valid CSS hex color (``#RGB``, ``#RRGGBB``, et
 Example:
     >>> is_hex_color("#ff8800")
     True
+
+### `def is_hex_string(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty hexadecimal string.
 
 ### `def is_identifier(value: 'str', *, allow_keyword: 'bool' = False) -> 'bool'`
 

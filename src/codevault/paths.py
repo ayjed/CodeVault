@@ -333,3 +333,16 @@ def count_files(
 ) -> int:
     """Count files under ``root`` matching ``pattern``."""
     return len(find_files(root, pattern=pattern, recursive=recursive))
+
+
+def read_bytes_range(path: str | Path, start: int, length: int) -> bytes:
+    """Read up to ``length`` bytes from ``path`` starting at byte offset ``start``.
+
+    Raises:
+        ValueError: If ``start < 0`` or ``length < 0``.
+    """
+    if start < 0 or length < 0:
+        raise ValueError("start and length must be non-negative")
+    with Path(path).open("rb") as handle:
+        handle.seek(start)
+        return handle.read(length)

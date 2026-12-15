@@ -18,6 +18,7 @@ from codevault.paths import (
     is_empty_dir,
     is_subpath,
     list_subdirs,
+    read_bytes_range,
     read_text_lines,
     remove_empty_dirs,
     safe_join,
@@ -191,3 +192,14 @@ def test_is_empty_dir_and_count_files(tmp_path: Path) -> None:
     assert not is_empty_dir(tmp_path)
     assert count_files(tmp_path) == 2
     assert count_files(tmp_path, recursive=False) == 1
+
+
+def test_read_bytes_range(tmp_path: Path) -> None:
+    target = tmp_path / "data.bin"
+    target.write_bytes(b"0123456789")
+    assert read_bytes_range(target, 2, 4) == b"2345"
+    assert read_bytes_range(target, 8, 10) == b"89"
+    with pytest.raises(ValueError, match="non-negative"):
+        read_bytes_range(target, -1, 4)
+    with pytest.raises(ValueError, match="non-negative"):
+        read_bytes_range(target, 0, -1)
