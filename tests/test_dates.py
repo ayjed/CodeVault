@@ -22,6 +22,7 @@ from codevault.dates import (
     is_leap_year,
     is_same_day,
     is_same_month,
+    is_weekday,
     is_weekend,
     iter_months,
     month_bounds,
@@ -35,6 +36,7 @@ from codevault.dates import (
     start_of_week,
     to_unix_timestamp,
     utc_now,
+    weekday_name,
 )
 
 
@@ -279,3 +281,12 @@ def test_month_edge_predicates() -> None:
     assert is_last_day_of_month(date(2024, 2, 29))
     assert not is_last_day_of_month(date(2026, 2, 27))
     assert is_last_day_of_month(datetime(2026, 2, 28, 12, 0))
+
+
+def test_is_weekday_and_weekday_name() -> None:
+    mon = date(2026, 12, 14)
+    sat = date(2026, 12, 19)
+    assert is_weekday(mon)
+    assert not is_weekday(sat)
+    assert weekday_name(mon) == "Monday"
+    assert weekday_name(sat, short=True) == "Sat"

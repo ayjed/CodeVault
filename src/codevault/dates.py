@@ -495,3 +495,14 @@ def is_last_day_of_month(day: date | datetime) -> bool:
     """Return ``True`` if ``day`` falls on the final day of its month."""
     base = _to_date(day)
     return base.day == days_in_month(base.year, base.month)
+
+
+def is_weekday(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` falls on Monday through Friday."""
+    return _to_date(day).weekday() < 5
+
+
+def weekday_name(day: date | datetime, *, short: bool = False) -> str:
+    """Return the English weekday name for ``day`` (full or 3-letter abbreviation)."""
+    idx = _to_date(day).weekday()
+    return calendar.day_abbr[idx] if short else calendar.day_name[idx]

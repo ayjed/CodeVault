@@ -83,6 +83,7 @@ from codevault.dates import (
     is_leap_year,
     is_same_day,
     is_same_month,
+    is_weekday,
     is_weekend,
     iter_months,
     month_bounds,
@@ -96,6 +97,7 @@ from codevault.dates import (
     start_of_week,
     to_unix_timestamp,
     utc_now,
+    weekday_name,
 )
 from codevault.devtools import (
     CapturedOutput,
@@ -648,6 +650,7 @@ __all__ = [
     "is_subpath",
     "is_url",
     "is_uuid",
+    "is_weekday",
     "is_weekend",
     "iter_csv_dicts",
     "iter_months",
@@ -822,6 +825,7 @@ __all__ = [
     "variance",
     "verify_hmac_signature",
     "warn_once",
+    "weekday_name",
     "weighted_average",
     "window_iter",
     "word_count",
