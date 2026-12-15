@@ -18,6 +18,7 @@ from codevault.algorithms import (
     cosine_similarity,
     dijkstra_shortest_path,
     equal_range,
+    hamming_distance,
     jaccard_similarity,
     kmp_search,
     longest_common_subsequence,
@@ -310,3 +311,11 @@ def test_top_k_and_bottom_k() -> None:
         top_k([1], -1)
     with pytest.raises(ValueError, match="non-negative"):
         bottom_k([1], -1)
+
+
+def test_hamming_distance() -> None:
+    assert hamming_distance("karolin", "kathrin") == 3
+    assert hamming_distance([1, 0, 1], [1, 1, 0]) == 2
+    assert hamming_distance("", "") == 0
+    with pytest.raises(ValueError, match="equal length"):
+        hamming_distance("ab", "abc")

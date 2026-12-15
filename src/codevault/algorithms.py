@@ -925,3 +925,18 @@ def bottom_k(
         [1, 2, 3]
     """
     return _select_k(items, k, largest=False, key=key)
+
+
+def hamming_distance(a: Sequence[Any], b: Sequence[Any]) -> int:
+    """Return the Hamming distance between two equal-length sequences.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths.
+
+    Example:
+        >>> hamming_distance("karolin", "kathrin")
+        3
+    """
+    if len(a) != len(b):
+        raise ValueError(f"Sequences must have equal length, got {len(a)} and {len(b)}")
+    return sum(1 for x, y in zip(a, b, strict=True) if x != y)
