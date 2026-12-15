@@ -950,3 +950,12 @@ def normalize_l2(values: Sequence[float]) -> list[float]:
     if norm == 0.0:
         raise ValueError("cannot L2-normalize a zero vector")
     return [float(v) / norm for v in values]
+
+
+def is_power_of_ten(n: int) -> bool:
+    """Return ``True`` if positive integer ``n`` is an exact power of 10."""
+    if n < 1:
+        return False
+    while n % 10 == 0:
+        n //= 10
+    return n == 1

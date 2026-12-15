@@ -39,6 +39,7 @@ from codevault.numbers import (
     is_odd,
     is_perfect_cube,
     is_perfect_square,
+    is_power_of_ten,
     is_power_of_two,
     is_prime,
     is_within_tolerance,
@@ -536,3 +537,10 @@ def test_normalize_l2() -> None:
         normalize_l2([])
     with pytest.raises(ValueError, match="zero vector"):
         normalize_l2([0.0, 0.0])
+
+
+def test_is_power_of_ten() -> None:
+    assert is_power_of_ten(1)
+    assert is_power_of_ten(1000)
+    assert not is_power_of_ten(0)
+    assert not is_power_of_ten(20)
