@@ -213,6 +213,7 @@ from codevault.transforms import (
     coerce_bool,
     coerce_float,
     coerce_int,
+    deduplicate_records,
     diff_dicts,
     group_aggregate,
     map_values,
@@ -220,6 +221,7 @@ from codevault.transforms import (
     pivot_records,
     records_to_index,
     rename_keys,
+    sanitize_record_strings,
     select_fields,
 )
 from codevault.urls import (
@@ -299,6 +301,7 @@ __all__ = [
     "date_range",
     "dedent_strip",
     "deduplicate_iter",
+    "deduplicate_records",
     "deep_delete",
     "deep_diff",
     "deep_get",
@@ -432,6 +435,7 @@ __all__ = [
     "safe_join",
     "safe_json_loads",
     "sanitize_filename",
+    "sanitize_record_strings",
     "select_fields",
     "sha256_hash",
     "similarity_ratio",

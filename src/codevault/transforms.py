@@ -244,3 +244,32 @@ def coerce_float(
     if default is not None:
         return default
     raise ValueError(f"Cannot coerce {value!r} to float")
+
+
+def deduplicate_records(
+    records: Iterable[Mapping[str, Any]],
+    key_fields: Sequence[str],
+) -> list[dict[str, Any]]:
+    """Deduplicate record mappings by tuple of ``key_fields``, keeping first occurrence.
+
+    Raises:
+        ValueError: If ``key_fields`` is empty.
+    """
+    if not key_fields:
+        raise ValueError("key_fields must not be empty")
+    seen: set[tuple[Any, ...]] = set()
+    result: list[dict[str, Any]] = []
+    for record in records:
+        key_tuple = tuple(record.get(field) for field in key_fields)
+        if key_tuple not in seen:
+            seen.add(key_tuple)
+            result.append(dict(record))
+    return result
+
+
+def sanitize_record_strings(mapping: Mapping[str, Any]) -> dict[str, Any]:
+    """Normalize whitespace on every string value in ``mapping``, leaving other types intact."""
+    return {
+        k: normalize_whitespace(v) if isinstance(v, str) else v
+        for k, v in mapping.items()
+    }

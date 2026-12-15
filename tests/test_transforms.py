@@ -9,6 +9,7 @@ from codevault.transforms import (
     coerce_bool,
     coerce_float,
     coerce_int,
+    deduplicate_records,
     diff_dicts,
     group_aggregate,
     map_values,
@@ -16,6 +17,7 @@ from codevault.transforms import (
     pivot_records,
     records_to_index,
     rename_keys,
+    sanitize_record_strings,
     select_fields,
 )
 
@@ -123,3 +125,20 @@ def test_coerce_int_and_float() -> None:
         coerce_float("bad")
     with pytest.raises(ValueError, match="Cannot coerce"):
         coerce_float(object())
+
+
+def test_deduplicate_records_and_sanitize_strings() -> None:
+    rows = [
+        {"org": "a", "user": "1", "v": "first"},
+        {"org": "a", "user": "1", "v": "dup"},
+        {"org": "b", "user": "1", "v": "other"},
+    ]
+    assert deduplicate_records(rows, ["org", "user"]) == [
+        {"org": "a", "user": "1", "v": "first"},
+        {"org": "b", "user": "1", "v": "other"},
+    ]
+    with pytest.raises(ValueError, match="empty"):
+        deduplicate_records(rows, [])
+
+    cleaned = sanitize_record_strings({"name": "  Ada   Lovelace \n", "age": 36})
+    assert cleaned == {"name": "Ada Lovelace", "age": 36}

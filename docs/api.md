@@ -1600,6 +1600,13 @@ Example:
     >>> coerce_int(" 42 ")
     42
 
+### `def deduplicate_records(records: 'Iterable[Mapping[str, Any]]', key_fields: 'Sequence[str]') -> 'list[dict[str, Any]]'`
+
+Deduplicate record mappings by tuple of ``key_fields``, keeping first occurrence.
+
+Raises:
+    ValueError: If ``key_fields`` is empty.
+
 ### `def diff_dicts(before: 'Mapping[str, Any]', after: 'Mapping[str, Any]') -> 'DictDiff'`
 
 Compute added, removed, and changed keys between ``before`` and ``after``.
@@ -1646,6 +1653,10 @@ Return a copy of ``mapping`` with keys renamed according to ``key_map``.
 
 Raises:
     ValueError: If renaming creates a collision with an existing key.
+
+### `def sanitize_record_strings(mapping: 'Mapping[str, Any]') -> 'dict[str, Any]'`
+
+Normalize whitespace on every string value in ``mapping``, leaving other types intact.
 
 ### `def select_fields(records: 'Sequence[Mapping[str, Any]]', fields: 'Iterable[str]') -> 'list[dict[str, Any]]'`
 
