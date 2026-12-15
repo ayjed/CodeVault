@@ -999,3 +999,8 @@ def is_ascii_alpha(text: str) -> bool:
 def count_digits(text: str) -> int:
     """Count digit characters in ``text``."""
     return sum(1 for ch in text if ch.isdigit())
+
+
+def count_alphabetic(text: str) -> int:
+    """Count alphabetic characters in ``text``."""
+    return sum(1 for ch in text if ch.isalpha())

@@ -9,6 +9,7 @@ from codevault.strings import (
     common_lines,
     common_prefix,
     common_suffix,
+    count_alphabetic,
     count_char,
     count_consonants,
     count_digits,
@@ -557,3 +558,8 @@ def test_is_ascii_alpha() -> None:
 def test_count_digits() -> None:
     assert count_digits("v2.0.16") == 4
     assert count_digits("abc") == 0
+
+
+def test_count_alphabetic() -> None:
+    assert count_alphabetic("CodeVault 2026!") == 9
+    assert count_alphabetic("123") == 0
