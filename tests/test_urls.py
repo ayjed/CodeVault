@@ -26,6 +26,7 @@ from codevault.urls import (
     mask_url_credentials,
     normalize_url,
     parse_query_params,
+    replace_url_host,
     replace_url_path,
     resolve_url_join,
     split_host_port,
@@ -239,3 +240,10 @@ def test_has_url_credentials() -> None:
 def test_strip_url_query() -> None:
     assert strip_url_query("https://example.com/a?x=1#top") == "https://example.com/a#top"
     assert strip_url_query("https://example.com/a") == "https://example.com/a"
+
+
+def test_replace_url_host() -> None:
+    assert replace_url_host("https://u:p@old.com:8443/v1?a=1", "new.org") == (
+        "https://u:p@new.org:8443/v1?a=1"
+    )
+    assert replace_url_host("http://old.com/a", "::1") == "http://[::1]/a"

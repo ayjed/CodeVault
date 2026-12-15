@@ -477,3 +477,26 @@ def strip_url_query(url: str) -> str:
     return urlunparse(
         (parsed.scheme, parsed.netloc, parsed.path, parsed.params, "", parsed.fragment)
     )
+
+
+def replace_url_host(url: str, new_host: str) -> str:
+    """Replace the hostname in ``url`` with ``new_host`` while preserving port and auth."""
+    parsed = urlparse(url)
+    host = f"[{new_host}]" if ":" in new_host and not new_host.startswith("[") else new_host
+    auth = ""
+    if parsed.username is not None:
+        auth = parsed.username
+        if parsed.password is not None:
+            auth = f"{auth}:{parsed.password}"
+        auth = f"{auth}@"
+    port_part = f":{parsed.port}" if parsed.port is not None else ""
+    return urlunparse(
+        (
+            parsed.scheme,
+            f"{auth}{host}{port_part}",
+            parsed.path,
+            parsed.params,
+            parsed.query,
+            parsed.fragment,
+        )
+    )
