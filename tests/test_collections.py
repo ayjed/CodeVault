@@ -3,6 +3,8 @@ from __future__ import annotations
 import pytest
 
 from codevault.collections import (
+    all_equal,
+    all_unique,
     chunk,
     compact_truthy,
     count_by,
@@ -201,3 +203,13 @@ def test_is_sorted() -> None:
     assert is_sorted([3, 2, 1], reverse=True, strict=True)
     assert not is_sorted([3, 3, 1], reverse=True, strict=True)
     assert not is_sorted([1, 3, 2])
+
+
+def test_all_equal_and_all_unique() -> None:
+    assert all_equal([])
+    assert all_equal([5, 5, 5])
+    assert not all_equal([5, 5, 6])
+
+    assert all_unique([])
+    assert all_unique([1, 2, 3])
+    assert not all_unique([1, 2, 1])

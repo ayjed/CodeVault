@@ -32,6 +32,8 @@ from codevault.algorithms import (
     upper_bound,
 )
 from codevault.collections import (
+    all_equal,
+    all_unique,
     chunk,
     compact_truthy,
     count_by,
@@ -427,6 +429,8 @@ __all__ = [
     "add_months",
     "age_in_years",
     "align_columns",
+    "all_equal",
+    "all_unique",
     "approx_equal",
     "atomic_write_bytes",
     "atomic_write_text",

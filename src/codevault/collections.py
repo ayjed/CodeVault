@@ -489,3 +489,23 @@ def is_sorted(
             return False
         prev = curr
     return True
+
+
+def all_equal(items: Iterable[Any]) -> bool:
+    """Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty)."""
+    iterator = iter(items)
+    try:
+        first = next(iterator)
+    except StopIteration:
+        return True
+    return all(item == first for item in iterator)
+
+
+def all_unique(items: Iterable[Hashable]) -> bool:
+    """Return ``True`` if all elements in ``items`` are distinct."""
+    seen: set[Hashable] = set()
+    for item in items:
+        if item in seen:
+            return False
+        seen.add(item)
+    return True
