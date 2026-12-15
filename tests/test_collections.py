@@ -14,6 +14,7 @@ from codevault.collections import (
     compact_truthy,
     count_by,
     count_falsy,
+    count_none,
     count_occurrences,
     count_truthy,
     count_unique,
@@ -402,3 +403,8 @@ def test_slice_window() -> None:
 def test_filter_not_none() -> None:
     assert filter_not_none([0, None, "", None, 1]) == [0, "", 1]
     assert filter_not_none([None]) == []
+
+
+def test_count_none() -> None:
+    assert count_none([None, 0, False, None, ""]) == 2
+    assert count_none([]) == 0

@@ -771,3 +771,8 @@ def slice_window(items: Sequence[T], start: int, count: int) -> list[T]:
 def filter_not_none(items: Iterable[T | None]) -> list[T]:
     """Return a list of all elements in ``items`` that are not ``None``."""
     return [item for item in items if item is not None]
+
+
+def count_none(items: Iterable[Any]) -> int:
+    """Count how many elements in ``items`` are ``None``."""
+    return sum(1 for item in items if item is None)
