@@ -296,6 +296,7 @@ from codevault.iterators import (
 )
 from codevault.numbers import (
     approx_equal,
+    average_or_zero,
     chebyshev_distance,
     clamp,
     clamp_angle_360,
@@ -605,6 +606,7 @@ __all__ = [
     "argmin",
     "atomic_write_bytes",
     "atomic_write_text",
+    "average_or_zero",
     "b64_decode",
     "b64_encode",
     "backup_file",

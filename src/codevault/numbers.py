@@ -857,3 +857,9 @@ def reciprocal(value: float) -> float:
 def sum_positives(values: Iterable[float]) -> float:
     """Return the sum of all strictly positive numbers in ``values``."""
     return float(sum(float(v) for v in values if v > 0))
+
+
+def average_or_zero(values: Iterable[float]) -> float:
+    """Return the arithmetic mean of ``values``, or ``0.0`` if ``values`` is empty."""
+    items = [float(v) for v in values]
+    return sum(items) / len(items) if items else 0.0

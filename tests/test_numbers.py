@@ -6,6 +6,7 @@ import pytest
 
 from codevault.numbers import (
     approx_equal,
+    average_or_zero,
     chebyshev_distance,
     clamp,
     clamp_angle_360,
@@ -462,3 +463,8 @@ def test_reciprocal() -> None:
 def test_sum_positives() -> None:
     assert sum_positives([-3, 0, 2, 5.5, -1]) == 7.5
     assert sum_positives([]) == 0.0
+
+
+def test_average_or_zero() -> None:
+    assert average_or_zero([2, 4, 6]) == 4.0
+    assert average_or_zero([]) == 0.0
