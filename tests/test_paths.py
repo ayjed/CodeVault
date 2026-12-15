@@ -12,6 +12,7 @@ from codevault.paths import (
     count_files,
     dir_size_bytes,
     ensure_dir,
+    ensure_extension,
     ensure_parent_dir,
     file_extension,
     file_name_without_ext,
@@ -305,3 +306,8 @@ def test_is_within_size_limit(tmp_path: Path) -> None:
 def test_is_relative_path(tmp_path: Path) -> None:
     assert is_relative_path("a/b/c.txt")
     assert not is_relative_path(tmp_path)
+
+
+def test_ensure_extension() -> None:
+    assert ensure_extension("report", "pdf") == Path("report.pdf")
+    assert ensure_extension("report.PDF", ".pdf") == Path("report.PDF")

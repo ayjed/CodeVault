@@ -441,3 +441,12 @@ def is_within_size_limit(path: str | Path, max_bytes: int) -> bool:
 def is_relative_path(path: str | Path) -> bool:
     """Return ``True`` if ``path`` is a relative filesystem path."""
     return not Path(path).is_absolute()
+
+
+def ensure_extension(path: str | Path, extension: str) -> Path:
+    """Return ``Path(path)`` with ``extension`` appended if its suffix differs."""
+    ext = extension if extension.startswith(".") else f".{extension}"
+    target = Path(path)
+    if target.suffix.lower() == ext.lower():
+        return target
+    return Path(f"{target}{ext}")
