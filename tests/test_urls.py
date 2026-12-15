@@ -25,6 +25,7 @@ from codevault.urls import (
     split_host_port,
     strip_url_fragment,
     strip_url_params,
+    strip_url_port,
     update_query_params,
 )
 
@@ -187,3 +188,9 @@ def test_is_http_url() -> None:
 def test_get_url_scheme() -> None:
     assert get_url_scheme("HTTPS://example.com") == "https"
     assert get_url_scheme("/relative/path") == ""
+
+
+def test_strip_url_port() -> None:
+    assert strip_url_port("https://example.com:8443/api?x=1") == "https://example.com/api?x=1"
+    assert strip_url_port("http://u:p@[::1]:8080/x") == "http://u:p@[::1]/x"
+    assert strip_url_port("https://example.com/api") == "https://example.com/api"

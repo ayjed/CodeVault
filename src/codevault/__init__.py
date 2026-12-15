@@ -483,6 +483,7 @@ from codevault.urls import (
     split_host_port,
     strip_url_fragment,
     strip_url_params,
+    strip_url_port,
     update_query_params,
 )
 from codevault.validation import (
@@ -968,6 +969,7 @@ __all__ = [
     "strip_suffix_ci",
     "strip_url_fragment",
     "strip_url_params",
+    "strip_url_port",
     "sum_of_squares",
     "suppress_and_log",
     "surround",

@@ -418,3 +418,22 @@ def is_http_url(url: str) -> bool:
 def get_url_scheme(url: str) -> str:
     """Return the lowercase URL scheme of ``url`` (or ``''`` if absent)."""
     return urlparse(url.strip()).scheme.lower()
+
+
+def strip_url_port(url: str) -> str:
+    """Remove any explicit ``:port`` from ``url`` while preserving host and credentials."""
+    parsed = urlparse(url)
+    if parsed.port is None:
+        return url
+    host = parsed.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
+    auth = ""
+    if parsed.username is not None:
+        auth = parsed.username
+        if parsed.password is not None:
+            auth = f"{auth}:{parsed.password}"
+        auth = f"{auth}@"
+    return urlunparse(
+        (parsed.scheme, f"{auth}{host}", parsed.path, parsed.params, parsed.query, parsed.fragment)
+    )
