@@ -567,3 +567,8 @@ def is_debug_env() -> bool:
 def is_macos_os() -> bool:
     """Return ``True`` if running on macOS (``sys.platform == 'darwin'``)."""
     return sys.platform == "darwin"
+
+
+def is_linux_os() -> bool:
+    """Return ``True`` if running on Linux (``sys.platform.startswith('linux')``)."""
+    return sys.platform.startswith("linux")
