@@ -895,3 +895,14 @@ def percent_change(old: float, new: float) -> float:
     if old == 0:
         raise ValueError("percent_change is undefined when old == 0")
     return ((new - old) / abs(old)) * 100.0
+
+
+def round_to_nearest(value: float, step: float) -> float:
+    """Round ``value`` to the nearest multiple of positive ``step``.
+
+    Raises:
+        ValueError: If ``step <= 0``.
+    """
+    if step <= 0:
+        raise ValueError("step must be positive")
+    return round(value / step) * step

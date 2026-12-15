@@ -62,6 +62,7 @@ from codevault.numbers import (
     remap_range,
     rms,
     round_half_up,
+    round_to_nearest,
     running_total,
     safe_divide,
     sign,
@@ -497,3 +498,10 @@ def test_percent_change() -> None:
     assert percent_change(100.0, 75.0) == -25.0
     with pytest.raises(ValueError, match="old == 0"):
         percent_change(0.0, 10.0)
+
+
+def test_round_to_nearest() -> None:
+    assert round_to_nearest(17.3, 5.0) == 15.0
+    assert round_to_nearest(17.6, 5.0) == 20.0
+    with pytest.raises(ValueError, match="positive"):
+        round_to_nearest(10.0, 0.0)
