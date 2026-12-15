@@ -458,3 +458,8 @@ def has_query_string(url: str) -> bool:
 def get_url_path(url: str) -> str:
     """Return the path component of ``url``."""
     return urlparse(url).path
+
+
+def get_url_host(url: str) -> str:
+    """Return the lowercase hostname of ``url``, or ``''`` if absent."""
+    return (urlparse(url).hostname or "").lower()

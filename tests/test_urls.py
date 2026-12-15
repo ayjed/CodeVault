@@ -8,6 +8,7 @@ from codevault.urls import (
     ensure_url_scheme,
     extract_domain,
     get_url_extension,
+    get_url_host,
     get_url_path,
     get_url_port,
     get_url_scheme,
@@ -220,3 +221,8 @@ def test_has_query_string() -> None:
 def test_get_url_path() -> None:
     assert get_url_path("https://example.com/v1/users?x=1") == "/v1/users"
     assert get_url_path("https://example.com") == ""
+
+
+def test_get_url_host() -> None:
+    assert get_url_host("HTTPS://Example.COM:8443/api") == "example.com"
+    assert get_url_host("/relative") == ""
