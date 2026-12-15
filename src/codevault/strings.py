@@ -842,3 +842,8 @@ def count_uppercase(text: str) -> int:
 def count_lowercase(text: str) -> int:
     """Count lowercase characters in ``text``."""
     return sum(1 for ch in text if ch.islower())
+
+
+def strip_non_ascii(text: str) -> str:
+    """Remove all non-ASCII characters from ``text``."""
+    return "".join(ch for ch in text if ch.isascii())

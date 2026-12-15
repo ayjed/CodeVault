@@ -50,6 +50,7 @@ from codevault.strings import (
     strip_bom,
     strip_comments,
     strip_html_tags,
+    strip_non_ascii,
     strip_prefix_ci,
     strip_suffix_ci,
     surround,
@@ -429,3 +430,8 @@ def test_is_single_line() -> None:
 def test_count_case_chars() -> None:
     assert count_uppercase("CodeVault123") == 2
     assert count_lowercase("CodeVault123") == 7
+
+
+def test_strip_non_ascii() -> None:
+    assert strip_non_ascii("café 2026!") == "caf 2026!"
+    assert strip_non_ascii("abc") == "abc"
