@@ -667,3 +667,16 @@ def deep_get_many(
 ) -> dict[str, Any]:
     """Extract a dict mapping each dotted path in ``paths`` to its value or ``default``."""
     return {path: deep_get(mapping, path, default=default, sep=sep) for path in paths}
+
+
+def deep_set_default(
+    mapping: Mapping[str, Any],
+    path: str | Sequence[str],
+    default: Any,
+    *,
+    sep: str = ".",
+) -> dict[str, Any]:
+    """Return a copy of ``mapping`` setting ``path`` to ``default`` only if missing."""
+    if has_path(mapping, path, sep=sep):
+        return dict(mapping)
+    return deep_set(mapping, path, default, sep=sep)

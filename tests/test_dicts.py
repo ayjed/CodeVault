@@ -16,6 +16,7 @@ from codevault.dicts import (
     deep_has_any,
     deep_merge,
     deep_set,
+    deep_set_default,
     dict_difference,
     dict_has_only_keys,
     dict_intersection,
@@ -341,3 +342,9 @@ def test_deep_get_many() -> None:
         "db.host": "localhost",
         "db.user": "anon",
     }
+
+
+def test_deep_set_default() -> None:
+    cfg: dict[str, object] = {"db": {"host": "localhost"}}
+    assert deep_set_default(cfg, "db.host", "other") == {"db": {"host": "localhost"}}
+    assert deep_set_default(cfg, "db.port", 5432) == {"db": {"host": "localhost", "port": 5432}}
