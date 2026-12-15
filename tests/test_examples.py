@@ -34,3 +34,17 @@ def test_data_pipeline_example(tmp_path: Path) -> None:
     with capture_output() as out:
         mod.main()  # type: ignore[attr-defined]
     assert "Core Platform" in out.stdout
+
+
+def test_graph_and_cache_demo_example() -> None:
+    mod = _load_module(EXAMPLES_DIR / "graph_and_cache_demo.py")
+    res = mod.run_demo()  # type: ignore[attr-defined]
+    assert res["shortest"] == (3.5, ["gateway", "auth", "db"])
+    assert res["windows"] == [(1, 6), (8, 12)]
+    assert res["suggestions"] == ["codec", "codevault", "compress"]
+    assert res["lru_keys"] == ["k1", "k3"]
+    assert res["expired_lookup"] is None
+
+    with capture_output() as out:
+        mod.main()  # type: ignore[attr-defined]
+    assert "├── shortest:" in out.stdout
