@@ -555,3 +555,10 @@ def format_elapsed(seconds: float) -> str:
         return f"{seconds:.2f}s"
     mins, rem = divmod(int(seconds), 60)
     return f"{mins}m {rem}s"
+
+
+def is_debug_env() -> bool:
+    """Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``debug``."""
+    if env_flag("DEBUG", default=False):
+        return True
+    return os.environ.get("ENV", "").strip().lower() in {"dev", "development", "debug"}

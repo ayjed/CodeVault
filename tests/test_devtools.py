@@ -27,6 +27,7 @@ from codevault.devtools import (
     get_env,
     get_env_prefix,
     is_ci_env,
+    is_debug_env,
     is_env_set,
     is_posix_os,
     is_windows_os,
@@ -374,3 +375,14 @@ def test_format_elapsed() -> None:
     assert format_elapsed(125.0) == "2m 5s"
     with pytest.raises(ValueError, match="non-negative"):
         format_elapsed(-0.1)
+
+
+def test_is_debug_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DEBUG", raising=False)
+    monkeypatch.delenv("ENV", raising=False)
+    assert not is_debug_env()
+    monkeypatch.setenv("DEBUG", "1")
+    assert is_debug_env()
+    monkeypatch.delenv("DEBUG", raising=False)
+    monkeypatch.setenv("ENV", "development")
+    assert is_debug_env()
