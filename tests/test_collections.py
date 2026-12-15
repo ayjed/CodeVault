@@ -29,6 +29,7 @@ from codevault.collections import (
     index_where,
     intersperse,
     is_sorted,
+    last_or_default,
     min_max_by,
     most_common,
     move_item,
@@ -350,3 +351,8 @@ def test_pad_list() -> None:
 def test_first_or_default() -> None:
     assert first_or_default([10, 20]) == 10
     assert first_or_default([], default=-1) == -1
+
+
+def test_last_or_default() -> None:
+    assert last_or_default([10, 20]) == 20
+    assert last_or_default([], default=-1) == -1
