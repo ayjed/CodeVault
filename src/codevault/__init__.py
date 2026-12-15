@@ -8,6 +8,7 @@ from codevault.algorithms import (
     connected_components,
     dijkstra_shortest_path,
     lower_bound,
+    merge_intervals,
     topological_sort,
 )
 from codevault.collections import (
@@ -323,6 +324,7 @@ __all__ = [
     "mean",
     "median",
     "memoize",
+    "merge_intervals",
     "month_bounds",
     "most_common",
     "moving_average",

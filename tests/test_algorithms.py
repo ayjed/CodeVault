@@ -8,6 +8,7 @@ from codevault.algorithms import (
     connected_components,
     dijkstra_shortest_path,
     lower_bound,
+    merge_intervals,
     topological_sort,
 )
 
@@ -76,3 +77,12 @@ def test_dijkstra_shortest_path() -> None:
     assert dijkstra_shortest_path({}, "A", "A") is None
     with pytest.raises(ValueError, match="Negative"):
         dijkstra_shortest_path({"A": [("B", -1.0)]}, "A", "B")
+
+
+def test_merge_intervals() -> None:
+    assert merge_intervals([]) == []
+    assert merge_intervals([(5, 7), (1, 3), (2, 6), (8, 10), (10, 12)]) == [(1, 7), (8, 12)]
+    assert merge_intervals([(1, 3), (3, 5)], touch_merges=False) == [(1, 3), (3, 5)]
+    assert merge_intervals([(1, 10), (2, 4)]) == [(1, 10)]
+    with pytest.raises(ValueError, match="Invalid interval"):
+        merge_intervals([(5, 2)])

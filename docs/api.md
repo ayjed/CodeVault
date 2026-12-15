@@ -80,6 +80,17 @@ Example:
     >>> lower_bound([10, 20, 20, 30], 20)
     1
 
+### `def merge_intervals(intervals: 'Iterable[tuple[C, C]]', *, touch_merges: 'bool' = True) -> 'list[tuple[C, C]]'`
+
+Merge overlapping (and optionally adjacent) closed intervals ``(start, end)``.
+
+Raises:
+    ValueError: If any interval has ``start > end``.
+
+Example:
+    >>> merge_intervals([(1, 3), (2, 6), (8, 10), (10, 12)])
+    [(1, 6), (8, 12)]
+
 ### `def topological_sort(dependencies: 'Mapping[K, Iterable[K]]') -> 'list[K]'`
 
 Return a topological ordering for ``dependencies`` (node -> prerequisites).

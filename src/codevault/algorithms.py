@@ -235,3 +235,37 @@ def dijkstra_shortest_path(
                 counter += 1
                 heapq.heappush(heap, (new_cost, counter, neighbor))
     return None
+
+
+def merge_intervals(
+    intervals: Iterable[tuple[C, C]],
+    *,
+    touch_merges: bool = True,
+) -> list[tuple[C, C]]:
+    """Merge overlapping (and optionally adjacent) closed intervals ``(start, end)``.
+
+    Raises:
+        ValueError: If any interval has ``start > end``.
+
+    Example:
+        >>> merge_intervals([(1, 3), (2, 6), (8, 10), (10, 12)])
+        [(1, 6), (8, 12)]
+    """
+    items = list(intervals)
+    for start, end in items:
+        if end < start:  # type: ignore[operator]
+            raise ValueError(f"Invalid interval ({start!r}, {end!r}): start exceeds end")
+    if not items:
+        return []
+
+    items.sort(key=lambda pair: (pair[0], pair[1]))
+    merged: list[tuple[C, C]] = [items[0]]
+    for start, end in items[1:]:
+        prev_start, prev_end = merged[-1]
+        overlaps = (not (prev_end < start)) if touch_merges else (start < prev_end)  # type: ignore[operator]
+        if overlaps:
+            new_end = prev_end if end < prev_end else end  # type: ignore[operator]
+            merged[-1] = (prev_start, new_end)
+        else:
+            merged.append((start, end))
+    return merged
