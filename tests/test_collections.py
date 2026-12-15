@@ -4,6 +4,7 @@ import pytest
 
 from codevault.collections import (
     all_equal,
+    all_same_type,
     all_truthy,
     all_unique,
     any_truthy,
@@ -415,3 +416,9 @@ def test_second() -> None:
     assert second([10, 20, 30]) == 20
     assert second([10], default=-1) == -1
     assert second([]) is None
+
+
+def test_all_same_type() -> None:
+    assert all_same_type([1, 2, 3])
+    assert not all_same_type([1, True])
+    assert all_same_type([])

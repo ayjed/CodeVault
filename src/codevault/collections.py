@@ -783,3 +783,13 @@ def second(items: Iterable[T], *, default: T | None = None) -> T | None:
     iterator = iter(items)
     next(iterator, None)
     return next(iterator, default)
+
+
+def all_same_type(items: Iterable[Any]) -> bool:
+    """Return ``True`` if all elements in ``items`` have the exact same ``type``."""
+    iterator = iter(items)
+    try:
+        first_type = type(next(iterator))
+    except StopIteration:
+        return True
+    return all(type(item) is first_type for item in iterator)
