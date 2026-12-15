@@ -686,3 +686,9 @@ def is_same_week(a: date | datetime, b: date | datetime) -> bool:
 def is_same_decade(a: date | datetime, b: date | datetime) -> bool:
     """Return ``True`` if ``a`` and ``b`` fall in the same 10-year calendar decade."""
     return (_to_date(a).year // 10) == (_to_date(b).year // 10)
+
+
+def is_same_month_and_day(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` share the same month and day (ignoring year)."""
+    da, db = _to_date(a), _to_date(b)
+    return da.month == db.month and da.day == db.day

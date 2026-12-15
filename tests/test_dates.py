@@ -36,6 +36,7 @@ from codevault.dates import (
     is_same_day,
     is_same_decade,
     is_same_month,
+    is_same_month_and_day,
     is_same_quarter,
     is_same_week,
     is_same_year,
@@ -449,3 +450,8 @@ def test_is_same_week() -> None:
 def test_is_same_decade() -> None:
     assert is_same_decade(date(2020, 1, 1), date(2029, 12, 31))
     assert not is_same_decade(date(2019, 12, 31), date(2020, 1, 1))
+
+
+def test_is_same_month_and_day() -> None:
+    assert is_same_month_and_day(date(2000, 6, 15), date(2026, 6, 15))
+    assert not is_same_month_and_day(date(2000, 6, 15), date(2026, 6, 16))
