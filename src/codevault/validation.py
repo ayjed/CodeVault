@@ -514,3 +514,8 @@ def is_non_empty_bytes(value: Any) -> bool:
 def is_non_empty_sequence(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty list or tuple (excluding strings/bytes)."""
     return isinstance(value, (list, tuple)) and len(value) > 0
+
+
+def is_non_empty_mapping(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``Mapping``."""
+    return isinstance(value, Mapping) and len(value) > 0
