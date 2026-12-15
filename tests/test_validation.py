@@ -22,6 +22,7 @@ from codevault.validation import (
     is_luhn,
     is_mac_address,
     is_md5,
+    is_non_empty_bytes,
     is_non_empty_dict,
     is_non_empty_list,
     is_non_empty_set,
@@ -318,3 +319,9 @@ def test_is_valid_json_object() -> None:
     assert is_valid_json_object('{"a": 1}')
     assert not is_valid_json_object("[1, 2]")
     assert not is_valid_json_object("{bad")
+
+
+def test_is_non_empty_bytes() -> None:
+    assert is_non_empty_bytes(b"ok")
+    assert not is_non_empty_bytes(b"")
+    assert not is_non_empty_bytes("ok")

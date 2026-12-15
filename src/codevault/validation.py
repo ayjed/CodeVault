@@ -504,3 +504,8 @@ def is_valid_json_object(text: str) -> bool:
         return isinstance(json.loads(text), dict)
     except (ValueError, TypeError):
         return False
+
+
+def is_non_empty_bytes(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``bytes`` instance."""
+    return isinstance(value, bytes) and len(value) > 0
