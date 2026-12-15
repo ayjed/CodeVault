@@ -141,7 +141,7 @@ Example:
     >>> binary_search([1, 3, 5, 7, 9], 4)
     -1
 
-### `def bottom_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], Any] | None' = None) -> 'list[T]'`
+### `def bottom_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], C] | None' = None) -> 'list[T]'`
 
 Return the ``k`` smallest elements from ``items`` in ascending order.
 
@@ -279,7 +279,7 @@ Example:
     >>> rle_encode("aaabbc")
     [('a', 3), ('b', 2), ('c', 1)]
 
-### `def top_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], Any] | None' = None) -> 'list[T]'`
+### `def top_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], C] | None' = None) -> 'list[T]'`
 
 Return the ``k`` largest elements from ``items`` in descending order.
 
