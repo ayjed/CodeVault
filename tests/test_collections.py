@@ -4,6 +4,7 @@ import pytest
 
 from codevault.collections import (
     all_equal,
+    all_indices_where,
     all_matching,
     all_same_type,
     all_truthy,
@@ -512,3 +513,8 @@ def test_is_superset_list() -> None:
 def test_count_greater_than() -> None:
     assert count_greater_than([1, 5, 10, 3], 3) == 2
     assert count_greater_than([], 0) == 0
+
+
+def test_all_indices_where() -> None:
+    assert all_indices_where([1, 4, 2, 6], lambda x: x > 3) == [1, 3]
+    assert all_indices_where([1, 2], lambda x: x > 5) == []

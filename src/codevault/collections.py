@@ -909,3 +909,8 @@ def is_superset_list(superset: Iterable[K], subset: Iterable[K]) -> bool:
 def count_greater_than(items: Iterable[float], threshold: float) -> int:
     """Count numeric elements in ``items`` strictly greater than ``threshold``."""
     return sum(1 for item in items if item > threshold)
+
+
+def all_indices_where(items: Sequence[T], predicate: Callable[[T], bool]) -> list[int]:
+    """Return all 0-based indices in *items* where *predicate* holds."""
+    return [idx for idx, item in enumerate(items) if predicate(item)]
