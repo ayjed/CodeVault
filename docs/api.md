@@ -1137,6 +1137,28 @@ Strictly parse common boolean representations (bool, int 0/1, yes/no, true/false
 Raises:
     ValueError: If ``value`` cannot be interpreted as a boolean and ``default is None``.
 
+### `def coerce_float(value: 'object', *, allow_nan: 'bool' = False, default: 'float | None' = None) -> 'float'`
+
+Strictly parse ``value`` into a ``float``, rejecting booleans and non-finite values.
+
+Raises:
+    ValueError: If ``value`` cannot be parsed cleanly and ``default is None``.
+
+Example:
+    >>> coerce_float("3.14")
+    3.14
+
+### `def coerce_int(value: 'object', *, default: 'int | None' = None) -> 'int'`
+
+Strictly parse ``value`` into an ``int``, rejecting booleans and lossy floats.
+
+Raises:
+    ValueError: If ``value`` cannot be parsed cleanly and ``default is None``.
+
+Example:
+    >>> coerce_int(" 42 ")
+    42
+
 ### `def diff_dicts(before: 'Mapping[str, Any]', after: 'Mapping[str, Any]') -> 'DictDiff'`
 
 Compute added, removed, and changed keys between ``before`` and ``after``.

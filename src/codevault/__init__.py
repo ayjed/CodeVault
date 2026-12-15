@@ -148,6 +148,8 @@ from codevault.strings import (
 from codevault.transforms import (
     DictDiff,
     coerce_bool,
+    coerce_float,
+    coerce_int,
     diff_dicts,
     group_aggregate,
     map_values,
@@ -195,6 +197,8 @@ __all__ = [
     "chunk",
     "clamp",
     "coerce_bool",
+    "coerce_float",
+    "coerce_int",
     "compose",
     "connected_components",
     "constant_time_compare",

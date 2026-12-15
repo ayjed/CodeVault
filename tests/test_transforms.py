@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import math
+
 import pytest
 
 from codevault.transforms import (
     DictDiff,
     coerce_bool,
+    coerce_float,
+    coerce_int,
     diff_dicts,
     group_aggregate,
     map_values,
@@ -91,3 +95,31 @@ def test_group_aggregate() -> None:
         "ops": 1,
     }
     assert group_aggregate([], group_key="dept", value_key="cost") == {}
+
+
+def test_coerce_int_and_float() -> None:
+    assert coerce_int(10) == 10
+    assert coerce_int(" -42 ") == -42
+    assert coerce_int(5.0) == 5
+    assert coerce_int(True, default=-1) == -1
+    assert coerce_int(3.7, default=0) == 0
+    assert coerce_int("abc", default=9) == 9
+    with pytest.raises(ValueError, match="bool"):
+        coerce_int(False)
+    with pytest.raises(ValueError, match="Cannot coerce"):
+        coerce_int("3.14")
+
+    assert coerce_float(3) == 3.0
+    assert coerce_float(" 2.5 ") == 2.5
+    assert coerce_float(True, default=0.0) == 0.0
+    assert coerce_float("nan", default=-1.0) == -1.0
+    assert math.isnan(coerce_float("nan", allow_nan=True))
+    assert coerce_float(object(), default=1.5) == 1.5
+    with pytest.raises(ValueError, match="bool"):
+        coerce_float(True)
+    with pytest.raises(ValueError, match="Non-finite"):
+        coerce_float("inf")
+    with pytest.raises(ValueError, match="Cannot coerce"):
+        coerce_float("bad")
+    with pytest.raises(ValueError, match="Cannot coerce"):
+        coerce_float(object())

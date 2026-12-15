@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -175,3 +176,71 @@ def group_aggregate(
     for record in records:
         buckets.setdefault(record[group_key], []).append(record[value_key])
     return {key: aggregator(values) for key, values in buckets.items()}
+
+
+def coerce_int(value: object, *, default: int | None = None) -> int:
+    """Strictly parse ``value`` into an ``int``, rejecting booleans and lossy floats.
+
+    Raises:
+        ValueError: If ``value`` cannot be parsed cleanly and ``default is None``.
+
+    Example:
+        >>> coerce_int(" 42 ")
+        42
+    """
+    if isinstance(value, bool):
+        if default is not None:
+            return default
+        raise ValueError(f"Cannot coerce bool {value!r} to int")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        if math.isfinite(value) and value.is_integer():
+            return int(value)
+    elif isinstance(value, str):
+        stripped = value.strip()
+        if stripped:
+            try:
+                return int(stripped, 10)
+            except ValueError:
+                pass
+    if default is not None:
+        return default
+    raise ValueError(f"Cannot coerce {value!r} to int")
+
+
+def coerce_float(
+    value: object,
+    *,
+    allow_nan: bool = False,
+    default: float | None = None,
+) -> float:
+    """Strictly parse ``value`` into a ``float``, rejecting booleans and non-finite values.
+
+    Raises:
+        ValueError: If ``value`` cannot be parsed cleanly and ``default is None``.
+
+    Example:
+        >>> coerce_float("3.14")
+        3.14
+    """
+    if isinstance(value, bool):
+        if default is not None:
+            return default
+        raise ValueError(f"Cannot coerce bool {value!r} to float")
+    if isinstance(value, (int, float, str)):
+        try:
+            parsed = float(value.strip() if isinstance(value, str) else value)
+        except ValueError:
+            parsed = float("nan")
+            if default is not None:
+                return default
+            raise ValueError(f"Cannot coerce {value!r} to float") from None
+        if not allow_nan and not math.isfinite(parsed):
+            if default is not None:
+                return default
+            raise ValueError(f"Non-finite float {value!r} is not allowed")
+        return parsed
+    if default is not None:
+        return default
+    raise ValueError(f"Cannot coerce {value!r} to float")
