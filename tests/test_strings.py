@@ -46,6 +46,7 @@ from codevault.strings import (
     strip_suffix_ci,
     surround,
     template_render,
+    title_words,
     to_camel_case,
     to_kebab_case,
     to_snake_case,
@@ -371,3 +372,8 @@ def test_words_alnum() -> None:
 def test_remove_and_keep_digits() -> None:
     assert remove_digits("a1b2c3") == "abc"
     assert keep_digits("tel: (555) 123-4567") == "5551234567"
+
+
+def test_title_words() -> None:
+    assert title_words("don't stop BELIEVING") == "Don't Stop Believing"
+    assert title_words("   ") == ""

@@ -767,3 +767,8 @@ def remove_digits(text: str) -> str:
 def keep_digits(text: str) -> str:
     """Return only the digit characters from ``text``."""
     return "".join(ch for ch in text if ch.isdigit())
+
+
+def title_words(text: str) -> str:
+    """Capitalize the first character of each whitespace-separated word."""
+    return " ".join(word[:1].upper() + word[1:].lower() for word in text.split())
