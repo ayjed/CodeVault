@@ -196,3 +196,31 @@ def throttle(
         return _wrapper
 
     return _decorator
+
+
+def safe_call(
+    func: Callable[P, R],
+    *,
+    default: R | None = None,
+    exceptions: type[BaseException] | tuple[type[BaseException], ...] = Exception,
+) -> Callable[P, R | None]:
+    """Wrap ``func`` so matching ``exceptions`` return ``default`` instead of propagating."""
+
+    @functools.wraps(func)
+    def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R | None:
+        try:
+            return func(*args, **kwargs)
+        except exceptions:
+            return default
+
+    return _wrapper
+
+
+def fan_out(value: T, *functions: Callable[[T], Any]) -> list[Any]:
+    """Apply each function in ``functions`` to ``value`` and return the list of results.
+
+    Example:
+        >>> fan_out("Ada", str.lower, str.upper, len)
+        ['ada', 'ADA', 3]
+    """
+    return [fn(value) for fn in functions]

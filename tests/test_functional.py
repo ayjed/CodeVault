@@ -4,6 +4,7 @@ import pytest
 
 from codevault.functional import (
     compose,
+    fan_out,
     identity,
     memoize,
     negate,
@@ -11,6 +12,7 @@ from codevault.functional import (
     partial_right,
     pipe,
     retry,
+    safe_call,
     tap,
     throttle,
 )
@@ -118,3 +120,12 @@ def test_throttle() -> None:
 
     with pytest.raises(ValueError, match="positive"):
         throttle(0.0)
+
+
+def test_safe_call_and_fan_out() -> None:
+    parse_int = safe_call(int, default=-1, exceptions=(ValueError, TypeError))
+    assert parse_int("42") == 42
+    assert parse_int("bad") == -1
+
+    assert fan_out("Ada", str.lower, str.upper, len) == ["ada", "ADA", 3]
+    assert fan_out(10) == []

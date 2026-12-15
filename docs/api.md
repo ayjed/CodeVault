@@ -900,6 +900,14 @@ Example:
     >>> compose(str.upper, str.strip)("  hello ")
     'HELLO'
 
+### `def fan_out(value: 'T', *functions: 'Callable[[T], Any]') -> 'list[Any]'`
+
+Apply each function in ``functions`` to ``value`` and return the list of results.
+
+Example:
+    >>> fan_out("Ada", str.lower, str.upper, len)
+    ['ada', 'ADA', 3]
+
 ### `def identity(value: 'T') -> 'T'`
 
 Return ``value`` unchanged.
@@ -949,6 +957,10 @@ Retry a callable on specified exceptions with exponential backoff and optional j
 
 Raises:
     ValueError: If ``max_attempts < 1``, ``delay < 0``, ``backoff < 1``, or ``jitter < 0``.
+
+### `def safe_call(func: 'Callable[P, R]', *, default: 'R | None' = None, exceptions: 'type[BaseException] | tuple[type[BaseException], ...]' = <class 'Exception'>) -> 'Callable[P, R | None]'`
+
+Wrap ``func`` so matching ``exceptions`` return ``default`` instead of propagating.
 
 ### `def tap(value: 'T', side_effect: 'Callable[[T], Any]') -> 'T'`
 

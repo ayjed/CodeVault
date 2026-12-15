@@ -122,6 +122,7 @@ from codevault.formatting import (
 )
 from codevault.functional import (
     compose,
+    fan_out,
     identity,
     memoize,
     negate,
@@ -129,6 +130,7 @@ from codevault.functional import (
     partial_right,
     pipe,
     retry,
+    safe_call,
     tap,
     throttle,
 )
@@ -358,6 +360,7 @@ __all__ = [
     "extract_domain",
     "extract_emails",
     "extract_urls",
+    "fan_out",
     "fibonacci",
     "file_sha256",
     "filter_dict",
@@ -479,6 +482,7 @@ __all__ = [
     "retry",
     "rot13",
     "round_half_up",
+    "safe_call",
     "safe_divide",
     "safe_join",
     "safe_json_loads",
