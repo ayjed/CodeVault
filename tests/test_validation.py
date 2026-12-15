@@ -42,6 +42,7 @@ from codevault.validation import (
     is_strictly_increasing,
     is_url,
     is_uuid,
+    is_valid_json_object,
     is_valid_port_range,
     require,
     validate_keys,
@@ -311,3 +312,9 @@ def test_non_empty_tuple_and_set() -> None:
     assert not is_non_empty_tuple(())
     assert is_non_empty_set({1})
     assert not is_non_empty_set(set())
+
+
+def test_is_valid_json_object() -> None:
+    assert is_valid_json_object('{"a": 1}')
+    assert not is_valid_json_object("[1, 2]")
+    assert not is_valid_json_object("{bad")

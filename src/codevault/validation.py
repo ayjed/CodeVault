@@ -496,3 +496,11 @@ def is_non_empty_tuple(value: Any) -> bool:
 def is_non_empty_set(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``set``."""
     return isinstance(value, set) and len(value) > 0
+
+
+def is_valid_json_object(text: str) -> bool:
+    """Return ``True`` if ``text`` is valid JSON decoding to a JSON object (``dict``)."""
+    try:
+        return isinstance(json.loads(text), dict)
+    except (ValueError, TypeError):
+        return False
