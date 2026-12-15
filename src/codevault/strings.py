@@ -681,3 +681,8 @@ def is_palindrome(
     if ignore_case:
         cleaned = cleaned.casefold()
     return cleaned == cleaned[::-1]
+
+
+def reverse_words(text: str) -> str:
+    """Reverse the order of whitespace-separated words in ``text``."""
+    return " ".join(reversed(text.split()))

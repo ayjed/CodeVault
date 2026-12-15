@@ -23,6 +23,7 @@ from codevault.strings import (
     mask_sensitive,
     normalize_newlines,
     remove_affixes,
+    reverse_words,
     similarity_ratio,
     slugify,
     soundex,
@@ -301,3 +302,8 @@ def test_is_palindrome() -> None:
     assert not is_palindrome("Racecar", ignore_case=False)
     assert is_palindrome("A man, a plan, a canal: Panama!", alnum_only=True)
     assert is_palindrome("")
+
+
+def test_reverse_words() -> None:
+    assert reverse_words("hello   world python") == "python world hello"
+    assert reverse_words("   ") == ""
