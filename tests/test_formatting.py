@@ -7,6 +7,7 @@ from codevault.formatting import (
     bullet_list,
     format_bytes,
     format_currency,
+    format_duration_hms,
     format_duration_ms,
     format_kv_list,
     format_list_oxford,
@@ -192,3 +193,10 @@ def test_bullet_list() -> None:
     assert bullet_list([]) == ""
     with pytest.raises(ValueError, match="non-negative"):
         bullet_list(["a"], indent=-1)
+
+
+def test_format_duration_hms() -> None:
+    assert format_duration_hms(0) == "00:00:00"
+    assert format_duration_hms(3661.9) == "01:01:01"
+    with pytest.raises(ValueError, match="non-negative"):
+        format_duration_hms(-1)

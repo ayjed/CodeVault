@@ -451,3 +451,17 @@ def bullet_list(items: Iterable[Any], *, bullet: str = "-", indent: int = 0) -> 
         raise ValueError("indent must be non-negative")
     prefix = " " * indent
     return "\n".join(f"{prefix}{bullet} {item}" for item in items)
+
+
+def format_duration_hms(seconds: float) -> str:
+    """Format non-negative ``seconds`` as ``HH:MM:SS``.
+
+    Raises:
+        ValueError: If ``seconds < 0``.
+    """
+    if seconds < 0:
+        raise ValueError("seconds must be non-negative")
+    total = int(seconds)
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
