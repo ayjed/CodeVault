@@ -458,3 +458,9 @@ def format_exception_short(exc: BaseException) -> str:
     name = type(exc).__name__
     msg = str(exc)
     return f"{name}: {msg}" if msg else name
+
+
+def python_version_tuple() -> tuple[int, int, int]:
+    """Return the running Python interpreter version as ``(major, minor, micro)``."""
+    info = sys.version_info
+    return (info.major, info.minor, info.micro)

@@ -22,6 +22,7 @@ from codevault.devtools import (
     get_env,
     get_env_prefix,
     memory_size_bytes,
+    python_version_tuple,
     require_env,
     suppress_and_log,
     temp_env,
@@ -281,3 +282,9 @@ def test_env_flag(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_format_exception_short() -> None:
     assert format_exception_short(ValueError("bad input")) == "ValueError: bad input"
     assert format_exception_short(RuntimeError()) == "RuntimeError"
+
+
+def test_python_version_tuple() -> None:
+    ver = python_version_tuple()
+    assert len(ver) == 3
+    assert ver >= (3, 10, 0)
