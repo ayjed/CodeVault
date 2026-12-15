@@ -198,3 +198,9 @@ def sha512_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
     """Return the lowercase hexadecimal SHA-512 digest of ``data``."""
     raw = data.encode(encoding) if isinstance(data, str) else data
     return hashlib.sha512(raw).hexdigest()
+
+
+def md5_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Return the lowercase hexadecimal MD5 digest of ``data`` (non-cryptographic)."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.md5(raw, usedforsecurity=False).hexdigest()

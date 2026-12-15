@@ -19,6 +19,7 @@ from codevault.encoding import (
     hmac_sign,
     html_escape,
     html_unescape,
+    md5_hash,
     rot13,
     sha256_hash,
     sha512_hash,
@@ -124,3 +125,8 @@ def test_sha512_hash() -> None:
     digest = sha512_hash("codevault")
     assert len(digest) == 128
     assert digest == sha512_hash(b"codevault")
+
+
+def test_md5_hash() -> None:
+    assert md5_hash("") == "d41d8cd98f00b204e9800998ecf8427e"
+    assert md5_hash(b"") == "d41d8cd98f00b204e9800998ecf8427e"
