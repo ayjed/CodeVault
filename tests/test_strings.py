@@ -32,6 +32,7 @@ from codevault.strings import (
     filter_lines,
     indent_nonempty,
     is_ascii_alnum,
+    is_ascii_alpha,
     is_blank,
     is_lowercase_ascii,
     is_palindrome,
@@ -544,3 +545,9 @@ def test_pad_right() -> None:
     assert pad_right("hi", 5, fillchar=".") == "hi..."
     with pytest.raises(ValueError, match="single character"):
         pad_right("hi", 5, fillchar="..")
+
+
+def test_is_ascii_alpha() -> None:
+    assert is_ascii_alpha("CodeVault")
+    assert not is_ascii_alpha("Code1")
+    assert not is_ascii_alpha("")

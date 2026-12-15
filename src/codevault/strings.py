@@ -989,3 +989,8 @@ def pad_right(text: str, width: int, *, fillchar: str = " ") -> str:
     if len(fillchar) != 1:
         raise ValueError("fillchar must be a single character")
     return text.ljust(width, fillchar)
+
+
+def is_ascii_alpha(text: str) -> bool:
+    """Return ``True`` if ``text`` is non-empty and contains only ASCII letters."""
+    return bool(text) and text.isascii() and text.isalpha()
