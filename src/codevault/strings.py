@@ -686,3 +686,17 @@ def is_palindrome(
 def reverse_words(text: str) -> str:
     """Reverse the order of whitespace-separated words in ``text``."""
     return " ".join(reversed(text.split()))
+
+
+def strip_prefix_ci(text: str, prefix: str) -> str:
+    """Remove ``prefix`` from ``text`` case-insensitively if present."""
+    if prefix and text.casefold().startswith(prefix.casefold()):
+        return text[len(prefix) :]
+    return text
+
+
+def strip_suffix_ci(text: str, suffix: str) -> str:
+    """Remove ``suffix`` from ``text`` case-insensitively if present."""
+    if suffix and text.casefold().endswith(suffix.casefold()):
+        return text[: -len(suffix)]
+    return text

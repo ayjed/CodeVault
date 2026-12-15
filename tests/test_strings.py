@@ -32,6 +32,8 @@ from codevault.strings import (
     strip_ansi,
     strip_comments,
     strip_html_tags,
+    strip_prefix_ci,
+    strip_suffix_ci,
     surround,
     template_render,
     to_camel_case,
@@ -307,3 +309,10 @@ def test_is_palindrome() -> None:
 def test_reverse_words() -> None:
     assert reverse_words("hello   world python") == "python world hello"
     assert reverse_words("   ") == ""
+
+
+def test_strip_affixes_ci() -> None:
+    assert strip_prefix_ci("HTTPS://example.com", "https://") == "example.com"
+    assert strip_prefix_ci("example.com", "https://") == "example.com"
+    assert strip_suffix_ci("Report.PDF", ".pdf") == "Report"
+    assert strip_suffix_ci("Report.txt", ".pdf") == "Report.txt"
