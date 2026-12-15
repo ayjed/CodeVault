@@ -140,6 +140,21 @@ Example:
     >>> merge_intervals([(1, 3), (2, 6), (8, 10), (10, 12)])
     [(1, 6), (8, 12)]
 
+### `def rle_decode(runs: 'Iterable[tuple[T, int]]') -> 'list[T]'`
+
+Decode ``(item, count)`` run-length pairs back into a flat list.
+
+Raises:
+    ValueError: If any ``count`` is negative.
+
+### `def rle_encode(items: 'Iterable[T]') -> 'list[tuple[T, int]]'`
+
+Run-length encode consecutive equal items into ``(item, count)`` pairs.
+
+Example:
+    >>> rle_encode("aaabbc")
+    [('a', 3), ('b', 2), ('c', 1)]
+
 ### `def topological_sort(dependencies: 'Mapping[K, Iterable[K]]') -> 'list[K]'`
 
 Return a topological ordering for ``dependencies`` (node -> prerequisites).

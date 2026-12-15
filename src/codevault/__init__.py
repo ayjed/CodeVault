@@ -13,6 +13,8 @@ from codevault.algorithms import (
     equal_range,
     lower_bound,
     merge_intervals,
+    rle_decode,
+    rle_encode,
     topological_sort,
     upper_bound,
 )
@@ -493,6 +495,8 @@ __all__ = [
     "replace_url_path",
     "require",
     "retry",
+    "rle_decode",
+    "rle_encode",
     "rot13",
     "round_half_up",
     "running_total",

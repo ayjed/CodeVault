@@ -502,3 +502,33 @@ class TTLCache(Generic[K, V]):
             del self._store[key]
             return default
         return value
+
+
+def rle_encode(items: Iterable[T]) -> list[tuple[T, int]]:
+    """Run-length encode consecutive equal items into ``(item, count)`` pairs.
+
+    Example:
+        >>> rle_encode("aaabbc")
+        [('a', 3), ('b', 2), ('c', 1)]
+    """
+    runs: list[tuple[T, int]] = []
+    for item in items:
+        if runs and runs[-1][0] == item:
+            runs[-1] = (item, runs[-1][1] + 1)
+        else:
+            runs.append((item, 1))
+    return runs
+
+
+def rle_decode(runs: Iterable[tuple[T, int]]) -> list[T]:
+    """Decode ``(item, count)`` run-length pairs back into a flat list.
+
+    Raises:
+        ValueError: If any ``count`` is negative.
+    """
+    result: list[T] = []
+    for item, count in runs:
+        if count < 0:
+            raise ValueError("Run count must be non-negative")
+        result.extend([item] * count)
+    return result

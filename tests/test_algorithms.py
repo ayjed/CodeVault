@@ -13,6 +13,8 @@ from codevault.algorithms import (
     equal_range,
     lower_bound,
     merge_intervals,
+    rle_decode,
+    rle_encode,
     topological_sort,
     upper_bound,
 )
@@ -161,3 +163,13 @@ def test_ttl_cache() -> None:
         TTLCache(1.0, max_size=0)
     with pytest.raises(ValueError, match="ttl"):
         cache.set("x", 9, ttl=0.0)
+
+
+def test_rle_encode_and_decode() -> None:
+    runs = rle_encode("aaabbc")
+    assert runs == [("a", 3), ("b", 2), ("c", 1)]
+    assert rle_decode(runs) == ["a", "a", "a", "b", "b", "c"]
+    assert rle_encode([]) == []
+    assert rle_decode([("x", 0)]) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        rle_decode([("x", -1)])
