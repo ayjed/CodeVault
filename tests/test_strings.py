@@ -17,6 +17,7 @@ from codevault.strings import (
     extract_urls,
     levenshtein_distance,
     line_count,
+    mask_email,
     mask_sensitive,
     normalize_newlines,
     remove_affixes,
@@ -275,3 +276,12 @@ def test_surround_and_unquote() -> None:
     assert unquote("'hello'") == "hello"
     assert unquote('"hello') == '"hello'
     assert unquote("") == ""
+
+
+def test_mask_email() -> None:
+    assert mask_email("alice@example.com") == "a****@example.com"
+    assert mask_email("a@example.com") == "*@example.com"
+    with pytest.raises(ValueError, match="Invalid email"):
+        mask_email("not-an-email")
+    with pytest.raises(ValueError, match="Invalid email"):
+        mask_email("@example.com")

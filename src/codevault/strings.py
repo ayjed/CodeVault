@@ -625,3 +625,21 @@ def unquote(text: str) -> str:
     if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
         return text[1:-1]
     return text
+
+
+def mask_email(email: str, *, mask_char: str = "*") -> str:
+    """Mask the local part of ``email`` for safe logging while preserving its domain.
+
+    Raises:
+        ValueError: If ``email`` does not contain a non-empty local and domain part.
+
+    Example:
+        >>> mask_email("alice@example.com")
+        'a****@example.com'
+    """
+    local, sep, domain = email.partition("@")
+    if not sep or not local or not domain:
+        raise ValueError(f"Invalid email address: {email!r}")
+    if len(local) == 1:
+        return f"{mask_char}@{domain}"
+    return f"{local[0]}{mask_char * (len(local) - 1)}@{domain}"
