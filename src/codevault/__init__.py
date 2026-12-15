@@ -38,10 +38,12 @@ from codevault.dates import (
     utc_now,
 )
 from codevault.devtools import (
+    CapturedOutput,
     CircuitBreaker,
     CircuitOpenError,
     RateLimiter,
     Stopwatch,
+    capture_output,
     deprecated,
     get_env,
     suppress_and_log,
@@ -215,6 +217,7 @@ from codevault.validation import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "CapturedOutput",
     "CircuitBreaker",
     "CircuitOpenError",
     "DictDiff",
@@ -235,6 +238,7 @@ __all__ = [
     "blake2b_hash",
     "build_url",
     "business_days_between",
+    "capture_output",
     "chunk",
     "clamp",
     "coerce_bool",

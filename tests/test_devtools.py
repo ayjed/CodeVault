@@ -1,15 +1,18 @@
 from __future__ import annotations
 
 import logging
+import sys
 import warnings
 
 import pytest
 
 from codevault.devtools import (
+    CapturedOutput,
     CircuitBreaker,
     CircuitOpenError,
     RateLimiter,
     Stopwatch,
+    capture_output,
     deprecated,
     get_env,
     suppress_and_log,
@@ -143,3 +146,12 @@ def test_circuit_breaker() -> None:
         CircuitBreaker(0, 1.0)
     with pytest.raises(ValueError, match="recovery_timeout"):
         CircuitBreaker(1, 0.0)
+
+
+def test_capture_output() -> None:
+    with capture_output() as out:
+        print("hello stdout")
+        print("hello stderr", file=sys.stderr)
+    assert isinstance(out, CapturedOutput)
+    assert out.stdout == "hello stdout\n"
+    assert out.stderr == "hello stderr\n"

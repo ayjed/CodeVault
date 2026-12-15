@@ -331,6 +331,13 @@ Example:
 
 Developer productivity, timing, configuration, and diagnostic utilities.
 
+### `class CapturedOutput(_stdout: 'io.StringIO' = <factory>, _stderr: 'io.StringIO' = <factory>) -> None`
+
+Buffers captured by :func:`capture_output`.
+
+- **property `stderr`**: Captured standard error text.
+- **property `stdout`**: Captured standard output text.
+
 ### `class CircuitBreaker(failure_threshold: 'int' = 3, recovery_timeout: 'float' = 30.0, *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
 
 Lightweight circuit breaker with ``closed``, ``open``, and ``half_open`` states.
@@ -374,6 +381,10 @@ Example:
 - **property `elapsed`**: Return elapsed seconds (live if still running, final if stopped).
 - **`start(self) -> 'Stopwatch'`**: Start or restart the stopwatch.
 - **`stop(self) -> 'float'`**: Stop the stopwatch and return elapsed seconds.
+
+### `def capture_output() -> 'Iterator[CapturedOutput]'`
+
+Capture ``sys.stdout`` and ``sys.stderr`` inside a ``with`` block.
 
 ### `def deprecated(reason: 'str' = '', *, replacement: 'str | None' = None) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
 

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import functools
+import io
 import logging
 import os
 import time
 import warnings
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from dataclasses import dataclass, field
 from types import TracebackType
 from typing import Any, ParamSpec, TypeVar, overload
 
@@ -289,3 +291,29 @@ class CircuitBreaker:
             raise
         self.reset()
         return result
+
+
+@dataclass(slots=True)
+class CapturedOutput:
+    """Buffers captured by :func:`capture_output`."""
+
+    _stdout: io.StringIO = field(default_factory=io.StringIO)
+    _stderr: io.StringIO = field(default_factory=io.StringIO)
+
+    @property
+    def stdout(self) -> str:
+        """Captured standard output text."""
+        return self._stdout.getvalue()
+
+    @property
+    def stderr(self) -> str:
+        """Captured standard error text."""
+        return self._stderr.getvalue()
+
+
+@contextmanager
+def capture_output() -> Iterator[CapturedOutput]:
+    """Capture ``sys.stdout`` and ``sys.stderr`` inside a ``with`` block."""
+    captured = CapturedOutput()
+    with redirect_stdout(captured._stdout), redirect_stderr(captured._stderr):
+        yield captured
