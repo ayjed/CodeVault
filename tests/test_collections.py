@@ -24,6 +24,7 @@ from codevault.collections import (
     sliding_window,
     sort_by_keys,
     split_at_indices,
+    swap_elements,
     symmetric_diff,
     take_every,
     transpose_matrix,
@@ -213,3 +214,12 @@ def test_all_equal_and_all_unique() -> None:
     assert all_unique([])
     assert all_unique([1, 2, 3])
     assert not all_unique([1, 2, 1])
+
+
+def test_swap_elements() -> None:
+    assert swap_elements(["a", "b", "c"], 0, -1) == ["c", "b", "a"]
+    assert swap_elements([1, 2], 1, 1) == [1, 2]
+    with pytest.raises(IndexError):
+        swap_elements([1, 2], 5, 0)
+    with pytest.raises(IndexError):
+        swap_elements([1, 2], 0, -5)

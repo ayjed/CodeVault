@@ -509,3 +509,19 @@ def all_unique(items: Iterable[Hashable]) -> bool:
             return False
         seen.add(item)
     return True
+
+
+def swap_elements(items: Sequence[T], i: int, j: int) -> list[T]:
+    """Return a copy of ``items`` with elements at ``i`` and ``j`` swapped.
+
+    Raises:
+        IndexError: If ``i`` or ``j`` is out of bounds.
+    """
+    n = len(items)
+    if not (-n <= i < n):
+        raise IndexError(f"Index i={i} out of range for length {n}")
+    if not (-n <= j < n):
+        raise IndexError(f"Index j={j} out of range for length {n}")
+    result = list(items)
+    result[i], result[j] = result[j], result[i]
+    return result
