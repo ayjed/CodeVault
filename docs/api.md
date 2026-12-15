@@ -1255,6 +1255,14 @@ Example:
     ... """)
     'line one\nline two'
 
+### `def extract_emails(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
+
+Extract email-like tokens from ``text``, preserving first-seen order.
+
+### `def extract_urls(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
+
+Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
+
 ### `def levenshtein_distance(source: 'str', target: 'str') -> 'int'`
 
 Compute the Levenshtein edit distance between ``source`` and ``target``.

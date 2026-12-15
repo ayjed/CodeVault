@@ -169,6 +169,8 @@ from codevault.serialization import (
 )
 from codevault.strings import (
     dedent_strip,
+    extract_emails,
+    extract_urls,
     levenshtein_distance,
     line_count,
     mask_sensitive,
@@ -279,6 +281,8 @@ __all__ = [
     "ensure_dir",
     "equal_range",
     "extract_domain",
+    "extract_emails",
+    "extract_urls",
     "file_sha256",
     "filter_dict",
     "find_files",

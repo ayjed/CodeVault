@@ -12,6 +12,10 @@ _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07]*\x07")
 _WORD_BOUNDARY_RE = re.compile(r"([A-Z]+)([A-Z][a-z])|([a-z\d])([A-Z])")
 _NON_ALNUM_TOKEN_RE = re.compile(r"[^a-zA-Z0-9]+")
 _PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\}\}")
+_EMAIL_EXTRACT_RE = re.compile(
+    r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
+)
+_URL_EXTRACT_RE = re.compile(r"https?://[^\s<>\"'\)\]]+")
 
 
 def _split_words(text: str) -> list[str]:
@@ -318,3 +322,15 @@ def line_count(text: str, *, skip_empty: bool = False) -> int:
     if skip_empty:
         return sum(1 for line in lines if line.strip())
     return len(lines)
+
+
+def extract_emails(text: str, *, unique: bool = True) -> list[str]:
+    """Extract email-like tokens from ``text``, preserving first-seen order."""
+    matches = _EMAIL_EXTRACT_RE.findall(text)
+    return list(dict.fromkeys(matches)) if unique else matches
+
+
+def extract_urls(text: str, *, unique: bool = True) -> list[str]:
+    """Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation."""
+    raw = [m.rstrip(".,;:!?") for m in _URL_EXTRACT_RE.findall(text)]
+    return list(dict.fromkeys(raw)) if unique else raw

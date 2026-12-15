@@ -4,6 +4,8 @@ import pytest
 
 from codevault.strings import (
     dedent_strip,
+    extract_emails,
+    extract_urls,
     levenshtein_distance,
     line_count,
     mask_sensitive,
@@ -138,3 +140,17 @@ def test_word_and_line_count() -> None:
     assert line_count("") == 0
     assert line_count("a\n\nb\n") == 3
     assert line_count("a\n \nb\n", skip_empty=True) == 2
+
+
+def test_extract_emails_and_urls() -> None:
+    sample = (
+        "Contact ada@example.com or dev+ops@sub.example.org (and ada@example.com). "
+        "See https://github.com/ayjed/CodeVault, and http://example.org/docs?v=1."
+    )
+    assert extract_emails(sample) == ["ada@example.com", "dev+ops@sub.example.org"]
+    assert len(extract_emails(sample, unique=False)) == 3
+    assert extract_urls(sample) == [
+        "https://github.com/ayjed/CodeVault",
+        "http://example.org/docs?v=1",
+    ]
+    assert extract_urls("no links here") == []
