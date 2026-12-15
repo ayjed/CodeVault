@@ -461,3 +461,13 @@ def is_empty_file(path: str | Path) -> bool:
     """Return ``True`` if ``path`` exists as a regular file with 0 bytes."""
     target = Path(path)
     return target.is_file() and target.stat().st_size == 0
+
+
+def change_extension(path: str | Path, new_extension: str) -> Path:
+    """Return ``Path(path)`` with its final suffix replaced by ``new_extension``."""
+    ext = (
+        new_extension
+        if not new_extension or new_extension.startswith(".")
+        else f".{new_extension}"
+    )
+    return Path(path).with_suffix(ext)

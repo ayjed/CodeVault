@@ -8,6 +8,7 @@ from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
     backup_file,
+    change_extension,
     copy_file_atomic,
     count_files,
     dir_size_bytes,
@@ -327,3 +328,8 @@ def test_is_empty_file(tmp_path: Path) -> None:
     assert is_empty_file(empty)
     assert not is_empty_file(nonempty)
     assert not is_empty_file(tmp_path / "missing.txt")
+
+
+def test_change_extension() -> None:
+    assert change_extension("report.txt", "md") == Path("report.md")
+    assert change_extension("report.txt", "") == Path("report")
