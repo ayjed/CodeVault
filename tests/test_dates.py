@@ -17,6 +17,8 @@ from codevault.dates import (
     from_unix_timestamp,
     humanize_timedelta,
     is_business_day,
+    is_first_day_of_month,
+    is_last_day_of_month,
     is_leap_year,
     is_same_day,
     is_same_month,
@@ -269,3 +271,11 @@ def test_add_months() -> None:
     assert add_months(date(2024, 1, 31), 1) == date(2024, 2, 29)
     assert add_months(date(2026, 3, 31), -1) == date(2026, 2, 28)
     assert add_months(date(2026, 11, 15), 2) == date(2027, 1, 15)
+
+
+def test_month_edge_predicates() -> None:
+    assert is_first_day_of_month(date(2026, 3, 1))
+    assert not is_first_day_of_month(date(2026, 3, 2))
+    assert is_last_day_of_month(date(2024, 2, 29))
+    assert not is_last_day_of_month(date(2026, 2, 27))
+    assert is_last_day_of_month(datetime(2026, 2, 28, 12, 0))

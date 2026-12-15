@@ -484,3 +484,14 @@ def add_months(day: date, months: int) -> date:
     month = month_zero + 1
     clamped_day = min(day.day, days_in_month(year, month))
     return date(year, month, clamped_day)
+
+
+def is_first_day_of_month(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` falls on the 1st of its month."""
+    return _to_date(day).day == 1
+
+
+def is_last_day_of_month(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` falls on the final day of its month."""
+    base = _to_date(day)
+    return base.day == days_in_month(base.year, base.month)
