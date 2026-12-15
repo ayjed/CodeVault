@@ -423,3 +423,16 @@ def take_every_n(iterable: Iterable[T], n: int) -> Iterator[T]:
     for idx, item in enumerate(iterable):
         if idx % n == 0:
             yield item
+
+
+def first_where(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool],
+    *,
+    default: T | None = None,
+) -> T | None:
+    """Return the first item in ``iterable`` matching ``predicate``, or ``default``."""
+    for item in iterable:
+        if predicate(item):
+            return item
+    return default

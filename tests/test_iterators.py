@@ -13,6 +13,7 @@ from codevault.iterators import (
     deduplicate_iter,
     drop_until,
     first,
+    first_where,
     interleave,
     iter_non_empty_lines,
     nth_item,
@@ -191,3 +192,8 @@ def test_take_every_n() -> None:
     assert list(take_every_n(range(7), 2)) == [0, 2, 4, 6]
     with pytest.raises(ValueError, match="at least 1"):
         list(take_every_n([1, 2], 0))
+
+
+def test_first_where() -> None:
+    assert first_where([1, 4, 6], lambda x: x > 3) == 4
+    assert first_where([1, 2], lambda x: x > 5, default=-1) == -1
