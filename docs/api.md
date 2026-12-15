@@ -399,6 +399,10 @@ Count elements in ``items`` that evaluate to ``False``.
 
 Count elements in ``items`` that evaluate to ``True``.
 
+### `def dedupe_adjacent(items: 'Iterable[T]') -> 'list[T]'`
+
+Collapse consecutive equal elements in ``items`` into a single element.
+
 ### `def drop_while_inclusive(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'list[T]'`
 
 Drop items while ``predicate(item)`` holds and also drop the first failing item.
@@ -453,6 +457,10 @@ Group elements of ``items`` into a dictionary keyed by ``key(item)``.
 Example:
     >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
     {'a': ['apple', 'apricot'], 'b': ['banana']}
+
+### `def group_consecutive(items: 'Iterable[T]', *, key: 'Callable[[T], Any] | None' = None) -> 'list[list[T]]'`
+
+Group consecutive elements of ``items`` that share the same key.
 
 ### `def has_duplicates(items: 'Iterable[Hashable]') -> 'bool'`
 
@@ -771,6 +779,10 @@ Return ``True`` if ``dt``'s hour is 12:00 or later.
 
 Return ``True`` if ``day`` is a weekday and not in ``holidays``.
 
+### `def is_dst_active(dt: 'datetime') -> 'bool'`
+
+Return ``True`` if Daylight Saving Time is active on ``dt``.
+
 ### `def is_first_day_of_month(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on the 1st of its month.
@@ -1062,6 +1074,10 @@ Raises:
 
 Return environment variables whose names start with ``prefix``.
 
+### `def is_env_set(name: 'str') -> 'bool'`
+
+Return ``True`` if environment variable ``name`` is set and non-empty.
+
 ### `def memory_size_bytes(obj: 'object') -> 'int'`
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
@@ -1196,6 +1212,10 @@ Empty nested mappings are preserved as ``{}`` under their prefix key.
 Example:
     >>> flatten_dict({"user": {"name": "Ada", "age": 30}})
     {'user.name': 'Ada', 'user.age': 30}
+
+### `def flatten_keys_list(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.') -> 'list[str]'`
+
+Return sorted dotted leaf key paths from nested ``mapping``.
 
 ### `def get_first_present(mapping: 'Mapping[K, V]', keys: 'Iterable[K]', *, default: 'V | None' = None) -> 'V | None'`
 
@@ -1984,6 +2004,10 @@ Example:
     >>> clamp(15, 0, 10)
     10
 
+### `def clamp_angle_360(degrees: 'float') -> 'float'`
+
+Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``.
+
 ### `def clamp_unit(value: 'float') -> 'float'`
 
 Clamp ``value`` to the closed unit interval ``[0.0, 1.0]``.
@@ -2222,6 +2246,13 @@ Raises:
 Example:
     >>> moving_average([1, 2, 3, 4, 5], 3)
     [2.0, 3.0, 4.0]
+
+### `def moving_median(values: 'Sequence[float]', window: 'int') -> 'list[float]'`
+
+Return sliding-window medians of size ``window`` over ``values``.
+
+Raises:
+    ValueError: If ``window < 1`` or ``window > len(values)``.
 
 ### `def next_power_of_two(n: 'int') -> 'int'`
 
@@ -2500,6 +2531,10 @@ Example:
 
 Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir).
 
+### `def parent_dir_name(path: 'str | Path') -> 'str'`
+
+Return the name of the immediate parent directory of ``path``.
+
 ### `def read_bytes_range(path: 'str | Path', start: 'int', length: 'int') -> 'bytes'`
 
 Read up to ``length`` bytes from ``path`` starting at byte offset ``start``.
@@ -2666,6 +2701,13 @@ Atomically write ``items`` to ``path`` in newline-delimited JSON format.
 ## `codevault.strings`
 
 String and text manipulation utilities.
+
+### `def abbreviate_words(text: 'str', *, max_words: 'int', suffix: 'str' = '...') -> 'str'`
+
+Truncate ``text`` to at most ``max_words`` whitespace-separated words.
+
+Raises:
+    ValueError: If ``max_words < 0``.
 
 ### `def collapse_blank_lines(text: 'str', *, max_consecutive: 'int' = 1) -> 'str'`
 
@@ -2937,6 +2979,10 @@ Remove ANSI escape sequences (colors, cursor codes) from ``text``.
 Example:
     >>> strip_ansi("\x1b[31mError\x1b[0m")
     'Error'
+
+### `def strip_bom(text: 'str') -> 'str'`
+
+Remove a leading UTF-8 BOM (``﻿``) from ``text`` if present.
 
 ### `def strip_comments(text: 'str', *, prefix: 'str' = '#', drop_blank: 'bool' = True) -> 'str'`
 
@@ -3348,6 +3394,10 @@ Example:
 
 Remove specified query parameters (or all query parameters if ``keys is None``).
 
+### `def strip_url_port(url: 'str') -> 'str'`
+
+Remove any explicit ``:port`` from ``url`` while preserving host and credentials.
+
 ### `def update_query_params(url: 'str', updates: 'Mapping[str, Any]', *, remove: 'Iterable[str]' = ()) -> 'str'`
 
 Return ``url`` with query parameters updated, added, or removed.
@@ -3476,9 +3526,17 @@ Return ``True`` if ``value`` is a non-empty ``dict``.
 
 Return ``True`` if ``value`` is a non-empty ``list``.
 
+### `def is_non_empty_set(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``set``.
+
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
+
+### `def is_non_empty_tuple(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``tuple``.
 
 ### `def is_non_negative_int(value: 'Any') -> 'bool'`
 
