@@ -5,6 +5,7 @@ import pytest
 from codevault.algorithms import (
     LRUCache,
     PrefixTrie,
+    TTLCache,
     bfs_shortest_path,
     binary_search,
     connected_components,
@@ -135,3 +136,28 @@ def test_lru_cache() -> None:
     assert len(cache) == 0
     with pytest.raises(ValueError, match="at least 1"):
         LRUCache(0)
+
+
+def test_ttl_cache() -> None:
+    now = 100.0
+    cache: TTLCache[str, int] = TTLCache(default_ttl=10.0, max_size=2, clock=lambda: now)
+    cache.set("a", 1)
+    cache.set("b", 2, ttl=5.0)
+    assert cache.get("a") == 1
+    assert "b" in cache
+
+    now = 105.0
+    assert cache.get("b") is None
+    assert len(cache) == 1
+
+    cache.set("c", 3)
+    cache.set("d", 4)
+    assert "a" not in cache
+    assert cache.get("d") == 4
+
+    with pytest.raises(ValueError, match="default_ttl"):
+        TTLCache(0.0)
+    with pytest.raises(ValueError, match="max_size"):
+        TTLCache(1.0, max_size=0)
+    with pytest.raises(ValueError, match="ttl"):
+        cache.set("x", 9, ttl=0.0)

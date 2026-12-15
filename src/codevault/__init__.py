@@ -5,6 +5,7 @@ from __future__ import annotations
 from codevault.algorithms import (
     LRUCache,
     PrefixTrie,
+    TTLCache,
     bfs_shortest_path,
     binary_search,
     connected_components,
@@ -231,6 +232,7 @@ __all__ = [
     "PrefixTrie",
     "RateLimiter",
     "Stopwatch",
+    "TTLCache",
     "__version__",
     "add_business_days",
     "atomic_write_bytes",

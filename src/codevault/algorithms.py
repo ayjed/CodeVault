@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import time
 from collections import OrderedDict, deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from typing import Any, Generic, Protocol, TypeVar
@@ -442,3 +443,62 @@ class LRUCache(Generic[K, V]):
     def keys(self) -> list[K]:
         """Return cached keys ordered from least-recently to most-recently used."""
         return list(self._store.keys())
+
+
+class TTLCache(Generic[K, V]):
+    """In-memory key-value cache with per-entry time-to-live (TTL) expiration."""
+
+    def __init__(
+        self,
+        default_ttl: float,
+        *,
+        max_size: int | None = None,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if default_ttl <= 0:
+            raise ValueError("default_ttl must be positive")
+        if max_size is not None and max_size < 1:
+            raise ValueError("max_size must be at least 1")
+        self.default_ttl = default_ttl
+        self.max_size = max_size
+        self._clock = clock
+        self._store: OrderedDict[K, tuple[V, float]] = OrderedDict()
+
+    def purge_expired(self) -> int:
+        """Remove all expired entries and return the number of evicted keys."""
+        now = self._clock()
+        expired = [k for k, (_, expires_at) in self._store.items() if now >= expires_at]
+        for key in expired:
+            del self._store[key]
+        return len(expired)
+
+    def __len__(self) -> int:
+        self.purge_expired()
+        return len(self._store)
+
+    def __contains__(self, key: object) -> bool:
+        self.purge_expired()
+        return key in self._store
+
+    def set(self, key: K, value: V, *, ttl: float | None = None) -> None:
+        """Store ``key`` with ``value`` expiring after ``ttl`` (or ``default_ttl``) seconds."""
+        effective_ttl = self.default_ttl if ttl is None else ttl
+        if effective_ttl <= 0:
+            raise ValueError("ttl must be positive")
+        self.purge_expired()
+        if key in self._store:
+            self._store.move_to_end(key)
+        self._store[key] = (value, self._clock() + effective_ttl)
+        if self.max_size is not None and len(self._store) > self.max_size:
+            self._store.popitem(last=False)
+
+    def get(self, key: K, default: V | None = None) -> V | None:
+        """Return non-expired value for ``key``, or ``default`` if absent/expired."""
+        entry = self._store.get(key)
+        if entry is None:
+            return default
+        value, expires_at = entry
+        if self._clock() >= expires_at:
+            del self._store[key]
+            return default
+        return value

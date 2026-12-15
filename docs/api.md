@@ -58,6 +58,14 @@ Example:
 - **`insert(self, word: 'str') -> 'None'`**: Insert ``word`` into the trie.
 - **`starts_with(self, prefix: 'str') -> 'bool'`**: Return ``True`` if at least one stored word starts with ``prefix``.
 
+### `class TTLCache(default_ttl: 'float', *, max_size: 'int | None' = None, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
+
+In-memory key-value cache with per-entry time-to-live (TTL) expiration.
+
+- **`get(self, key: 'K', default: 'V | None' = None) -> 'V | None'`**: Return non-expired value for ``key``, or ``default`` if absent/expired.
+- **`purge_expired(self) -> 'int'`**: Remove all expired entries and return the number of evicted keys.
+- **`set(self, key: 'K', value: 'V', *, ttl: 'float | None' = None) -> 'None'`**: Store ``key`` with ``value`` expiring after ``ttl`` (or ``default_ttl``) seconds.
+
 ### `def bfs_shortest_path(graph: 'Mapping[K, Iterable[K]]', start: 'K', goal: 'K') -> 'list[K] | None'`
 
 Find a shortest unweighted path from ``start`` to ``goal`` using BFS.
