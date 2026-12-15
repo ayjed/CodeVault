@@ -387,3 +387,8 @@ def is_symlink_path(path: str | Path) -> bool:
 def file_name_without_ext(path: str | Path) -> str:
     """Return the filename stem with all compound extensions removed."""
     return split_all_extensions(path)[0]
+
+
+def path_depth(path: str | Path) -> int:
+    """Return the number of components in ``path``."""
+    return len(Path(path).parts)

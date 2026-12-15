@@ -25,6 +25,7 @@ from codevault.paths import (
     is_symlink_path,
     list_subdirs,
     parent_dir_name,
+    path_depth,
     read_bytes_range,
     read_text_lines,
     remove_empty_dirs,
@@ -251,3 +252,8 @@ def test_is_symlink_path(tmp_path: Path) -> None:
 def test_file_name_without_ext() -> None:
     assert file_name_without_ext("backup/archive.tar.gz") == "archive"
     assert file_name_without_ext("README") == "README"
+
+
+def test_path_depth() -> None:
+    assert path_depth("a/b/c.txt") == 3
+    assert path_depth("file.txt") == 1
