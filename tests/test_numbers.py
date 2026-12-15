@@ -52,6 +52,7 @@ from codevault.numbers import (
     moving_average,
     moving_median,
     next_power_of_two,
+    normalize_l2,
     normalize_range,
     parse_human_number,
     percent_change,
@@ -527,3 +528,11 @@ def test_linear_interpolate_series() -> None:
     assert linear_interpolate_series([5.0], 2) == [5.0]
     with pytest.raises(ValueError, match="non-negative"):
         linear_interpolate_series([1.0, 2.0], -1)
+
+
+def test_normalize_l2() -> None:
+    assert normalize_l2([3.0, 4.0]) == [0.6, 0.8]
+    with pytest.raises(ValueError, match="empty"):
+        normalize_l2([])
+    with pytest.raises(ValueError, match="zero vector"):
+        normalize_l2([0.0, 0.0])

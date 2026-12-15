@@ -936,3 +936,17 @@ def linear_interpolate_series(values: Sequence[float], steps: int) -> list[float
             out.append(lerp(start, end, s / (steps + 1)))
     out.append(float(values[-1]))
     return out
+
+
+def normalize_l2(values: Sequence[float]) -> list[float]:
+    """Return the L2-normalized unit vector for ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty or has zero norm.
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    norm = math.sqrt(sum(float(v) ** 2 for v in values))
+    if norm == 0.0:
+        raise ValueError("cannot L2-normalize a zero vector")
+    return [float(v) / norm for v in values]
