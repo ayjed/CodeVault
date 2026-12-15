@@ -12,6 +12,7 @@ from codevault.dicts import (
     deep_freeze,
     deep_get,
     deep_has_all,
+    deep_has_any,
     deep_merge,
     deep_set,
     dict_difference,
@@ -320,3 +321,9 @@ def test_deep_count_leaves() -> None:
 def test_deep_count_keys() -> None:
     assert deep_count_keys({"a": 1, "b": {"c": 2}}) == 3
     assert deep_count_keys({}) == 0
+
+
+def test_deep_has_any() -> None:
+    cfg = {"db": {"host": "localhost"}}
+    assert deep_has_any(cfg, ["db.user", "db.host"])
+    assert not deep_has_any(cfg, ["db.user", "db.port"])

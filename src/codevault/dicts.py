@@ -638,3 +638,13 @@ def deep_count_keys(mapping: Mapping[str, Any]) -> int:
         if isinstance(value, Mapping):
             total += deep_count_keys(value)
     return total
+
+
+def deep_has_any(
+    mapping: Mapping[str, Any],
+    paths: Iterable[str],
+    *,
+    sep: str = ".",
+) -> bool:
+    """Return ``True`` if at least one dotted path in ``paths`` exists in ``mapping``."""
+    return any(has_path(mapping, path, sep=sep) for path in paths)
