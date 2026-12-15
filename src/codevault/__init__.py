@@ -305,6 +305,7 @@ from codevault.serialization import (
     write_ndjson,
 )
 from codevault.strings import (
+    collapse_blank_lines,
     common_prefix,
     common_suffix,
     count_substring,
@@ -464,6 +465,7 @@ __all__ = [
     "coerce_bool",
     "coerce_float",
     "coerce_int",
+    "collapse_blank_lines",
     "combinations_count",
     "common_prefix",
     "common_suffix",

@@ -643,3 +643,28 @@ def mask_email(email: str, *, mask_char: str = "*") -> str:
     if len(local) == 1:
         return f"{mask_char}@{domain}"
     return f"{local[0]}{mask_char * (len(local) - 1)}@{domain}"
+
+
+def collapse_blank_lines(text: str, *, max_consecutive: int = 1) -> str:
+    """Collapse runs of blank lines in ``text`` to at most ``max_consecutive`` empty lines.
+
+    Raises:
+        ValueError: If ``max_consecutive < 0``.
+
+    Example:
+        >>> collapse_blank_lines("a\\n\\n\\n\\nb")
+        'a\\n\\nb'
+    """
+    if max_consecutive < 0:
+        raise ValueError("max_consecutive must be non-negative")
+    result: list[str] = []
+    blank_run = 0
+    for line in text.splitlines():
+        if not line.strip():
+            blank_run += 1
+            if blank_run <= max_consecutive:
+                result.append("")
+        else:
+            blank_run = 0
+            result.append(line)
+    return "\n".join(result)

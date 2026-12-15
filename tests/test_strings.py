@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.strings import (
+    collapse_blank_lines,
     common_prefix,
     common_suffix,
     count_substring,
@@ -285,3 +286,10 @@ def test_mask_email() -> None:
         mask_email("not-an-email")
     with pytest.raises(ValueError, match="Invalid email"):
         mask_email("@example.com")
+
+
+def test_collapse_blank_lines() -> None:
+    assert collapse_blank_lines("a\n\n   \n\nb") == "a\n\nb"
+    assert collapse_blank_lines("a\n\n\nb", max_consecutive=0) == "a\nb"
+    with pytest.raises(ValueError, match="non-negative"):
+        collapse_blank_lines("a", max_consecutive=-1)
