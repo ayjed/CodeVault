@@ -5,6 +5,7 @@ from decimal import Decimal
 import pytest
 
 from codevault.numbers import (
+    approx_equal,
     clamp,
     clamp_unit,
     combinations_count,
@@ -18,6 +19,7 @@ from codevault.numbers import (
     harmonic_mean,
     human_int,
     iqr,
+    is_divisible,
     is_even,
     is_odd,
     is_power_of_two,
@@ -285,3 +287,11 @@ def test_dot_product_and_euclidean_distance() -> None:
         dot_product([1], [1, 2])
     with pytest.raises(ValueError, match="lengths must match"):
         euclidean_distance([1, 2], [1])
+
+
+def test_is_divisible_and_approx_equal() -> None:
+    assert is_divisible(12, 4)
+    assert not is_divisible(12, 5)
+    assert not is_divisible(12, 0)
+    assert approx_equal(0.1 + 0.2, 0.3)
+    assert not approx_equal(1.0, 1.1)

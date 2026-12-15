@@ -634,3 +634,19 @@ def euclidean_distance(a: Sequence[float], b: Sequence[float]) -> float:
     """
     _validate_same_length(a, b)
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b, strict=True)))
+
+
+def is_divisible(n: int, divisor: int) -> bool:
+    """Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``)."""
+    return divisor != 0 and n % divisor == 0
+
+
+def approx_equal(
+    a: float,
+    b: float,
+    *,
+    rel_tol: float = 1e-9,
+    abs_tol: float = 0.0,
+) -> bool:
+    """Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``."""
+    return math.isclose(a, b, rel_tol=rel_tol, abs_tol=abs_tol)

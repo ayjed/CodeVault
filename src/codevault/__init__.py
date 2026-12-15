@@ -210,6 +210,7 @@ from codevault.iterators import (
     zip_longest_fill,
 )
 from codevault.numbers import (
+    approx_equal,
     clamp,
     clamp_unit,
     combinations_count,
@@ -223,6 +224,7 @@ from codevault.numbers import (
     harmonic_mean,
     human_int,
     iqr,
+    is_divisible,
     is_even,
     is_odd,
     is_power_of_two,
@@ -420,6 +422,7 @@ __all__ = [
     "add_months",
     "age_in_years",
     "align_columns",
+    "approx_equal",
     "atomic_write_bytes",
     "atomic_write_text",
     "b64_decode",
@@ -559,6 +562,7 @@ __all__ = [
     "is_business_day",
     "is_cidr",
     "is_cron_expr",
+    "is_divisible",
     "is_email",
     "is_empty_dir",
     "is_even",
