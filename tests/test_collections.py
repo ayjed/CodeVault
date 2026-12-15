@@ -27,6 +27,7 @@ from codevault.collections import (
     move_item,
     partition,
     pluck_field,
+    remove_at_indices,
     rotate_list,
     sliding_window,
     sort_by_keys,
@@ -262,3 +263,8 @@ def test_count_truthy_and_falsy() -> None:
     data = [0, 1, "", "ok", None, False, True]
     assert count_truthy(data) == 3
     assert count_falsy(data) == 4
+
+
+def test_remove_at_indices() -> None:
+    assert remove_at_indices(["a", "b", "c", "d"], [1, -1]) == ["a", "c"]
+    assert remove_at_indices([1, 2], [99]) == [1, 2]

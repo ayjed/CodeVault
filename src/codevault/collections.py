@@ -587,3 +587,10 @@ def count_truthy(items: Iterable[Any]) -> int:
 def count_falsy(items: Iterable[Any]) -> int:
     """Count elements in ``items`` that evaluate to ``False``."""
     return sum(1 for item in items if not item)
+
+
+def remove_at_indices(items: Sequence[T], indices: Iterable[int]) -> list[T]:
+    """Return a copy of ``items`` with elements at 0-based ``indices`` removed."""
+    n = len(items)
+    drop = {idx if idx >= 0 else n + idx for idx in indices}
+    return [item for idx, item in enumerate(items) if idx not in drop]
