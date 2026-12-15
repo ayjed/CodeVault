@@ -573,3 +573,8 @@ def get_nested_or(
 def has_all_keys(mapping: Mapping[K, Any], keys: Iterable[K]) -> bool:
     """Return ``True`` if every key in ``keys`` is present in ``mapping``."""
     return all(key in mapping for key in keys)
+
+
+def has_any_key(mapping: Mapping[K, Any], keys: Iterable[K]) -> bool:
+    """Return ``True`` if at least one key in ``keys`` is present in ``mapping``."""
+    return any(key in mapping for key in keys)

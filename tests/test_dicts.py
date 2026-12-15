@@ -21,6 +21,7 @@ from codevault.dicts import (
     get_first_present,
     get_nested_or,
     has_all_keys,
+    has_any_key,
     has_path,
     invert_dict,
     invert_multi_dict,
@@ -267,3 +268,8 @@ def test_get_nested_or() -> None:
 def test_has_all_keys() -> None:
     assert has_all_keys({"a": 1, "b": 2}, ["a", "b"])
     assert not has_all_keys({"a": 1}, ["a", "b"])
+
+
+def test_has_any_key() -> None:
+    assert has_any_key({"a": 1, "b": 2}, ["z", "b"])
+    assert not has_any_key({"a": 1}, ["x", "y"])
