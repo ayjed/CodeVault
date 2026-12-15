@@ -176,6 +176,7 @@ from codevault.formatting import (
     wrap_text,
 )
 from codevault.functional import (
+    always,
     coalesce_calls,
     compose,
     fan_out,
@@ -433,6 +434,7 @@ __all__ = [
     "align_columns",
     "all_equal",
     "all_unique",
+    "always",
     "approx_equal",
     "atomic_write_bytes",
     "atomic_write_text",

@@ -287,3 +287,18 @@ def memoize_ttl(
         return _wrapper
 
     return _decorator
+
+
+def always(value: T) -> Callable[..., T]:
+    """Return a function that always returns ``value`` regardless of arguments.
+
+    Example:
+        >>> get_zero = always(0)
+        >>> get_zero("ignored", key="also_ignored")
+        0
+    """
+
+    def _constant(*_args: Any, **_kwargs: Any) -> T:
+        return value
+
+    return _constant

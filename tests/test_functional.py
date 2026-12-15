@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.functional import (
+    always,
     coalesce_calls,
     compose,
     fan_out,
@@ -177,3 +178,9 @@ def test_memoize_ttl() -> None:
     assert compute(2, scale=10) == 23
     with pytest.raises(ValueError, match="positive"):
         memoize_ttl(0.0)
+
+
+def test_always() -> None:
+    fn = always("ok")
+    assert fn() == "ok"
+    assert fn(1, 2, key="x") == "ok"
