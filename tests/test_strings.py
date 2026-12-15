@@ -39,6 +39,8 @@ def test_truncate_variants() -> None:
     assert truncate("exact", 5) == "exact"
     assert truncate("The quick brown fox", 10) == "The qui..."
     assert truncate("The quick brown fox", 12, preserve_words=True) == "The quick..."
+    assert truncate("hello\nworld today", 12, preserve_words=True) == "hello..."
+    assert truncate("hello world", 8, preserve_words=True) == "hello..."
     assert truncate("Superlongwordhere", 8, preserve_words=True) == "Super..."
     assert truncate("Hello world", 3, suffix="...") == "..."
 

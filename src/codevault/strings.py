@@ -107,10 +107,10 @@ def truncate(
         return suffix
 
     candidate = text[:cutoff]
-    if preserve_words and " " in candidate and not text[cutoff].isspace():
-        word_cut = candidate.rsplit(" ", 1)[0]
-        if word_cut:
-            candidate = word_cut
+    if preserve_words and not text[cutoff].isspace():
+        match = re.search(r"^(.*\S)\s+\S*$", candidate, flags=re.DOTALL)
+        if match:
+            candidate = match.group(1)
 
     return f"{candidate.rstrip()}{suffix}" if preserve_words else f"{candidate}{suffix}"
 
