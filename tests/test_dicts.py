@@ -22,6 +22,7 @@ from codevault.dicts import (
     has_path,
     invert_dict,
     invert_multi_dict,
+    keys_sorted_by_value,
     map_keys,
     merge_dicts_with,
     omit,
@@ -248,3 +249,9 @@ def test_filter_keys_and_values() -> None:
 def test_flatten_keys_list() -> None:
     assert flatten_keys_list({"b": 1, "a": {"y": 2, "x": 3}}) == ["a.x", "a.y", "b"]
     assert flatten_keys_list({}) == []
+
+
+def test_keys_sorted_by_value() -> None:
+    scores = {"bob": 20, "alice": 50, "carol": 30}
+    assert keys_sorted_by_value(scores) == ["bob", "carol", "alice"]
+    assert keys_sorted_by_value(scores, reverse=True) == ["alice", "carol", "bob"]
