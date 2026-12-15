@@ -23,6 +23,7 @@ from codevault.numbers import (
     is_divisible,
     is_even,
     is_odd,
+    is_perfect_square,
     is_power_of_two,
     is_prime,
     lcm,
@@ -309,3 +310,11 @@ def test_sign_changes() -> None:
     assert sign_changes([1, -2, 0, -3, 4]) == 2
     assert sign_changes([0, 0, 1, 2]) == 0
     assert sign_changes([]) == 0
+
+
+def test_is_perfect_square() -> None:
+    assert is_perfect_square(0)
+    assert is_perfect_square(1)
+    assert is_perfect_square(144)
+    assert not is_perfect_square(145)
+    assert not is_perfect_square(-4)

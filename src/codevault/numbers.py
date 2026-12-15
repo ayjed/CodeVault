@@ -681,3 +681,11 @@ def sign_changes(values: Sequence[float]) -> int:
             changes += 1
         prev_sign = curr
     return changes
+
+
+def is_perfect_square(n: int) -> bool:
+    """Return ``True`` if ``n`` is a non-negative perfect square."""
+    if n < 0:
+        return False
+    root = math.isqrt(n)
+    return root * root == n
