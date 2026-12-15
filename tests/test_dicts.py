@@ -11,6 +11,7 @@ from codevault.dicts import (
     deep_diff,
     deep_freeze,
     deep_get,
+    deep_get_many,
     deep_has_all,
     deep_has_any,
     deep_merge,
@@ -332,3 +333,11 @@ def test_deep_has_any() -> None:
 
 def test_invert_dict_sets() -> None:
     assert invert_dict_sets({"a": 1, "b": 2, "c": 1}) == {1: {"a", "c"}, 2: {"b"}}
+
+
+def test_deep_get_many() -> None:
+    cfg = {"db": {"host": "localhost", "port": 5432}}
+    assert deep_get_many(cfg, ["db.host", "db.user"], default="anon") == {
+        "db.host": "localhost",
+        "db.user": "anon",
+    }

@@ -656,3 +656,14 @@ def invert_dict_sets(mapping: Mapping[K, VHash]) -> dict[VHash, set[K]]:
     for key, value in mapping.items():
         inverted.setdefault(value, set()).add(key)
     return inverted
+
+
+def deep_get_many(
+    mapping: Mapping[str, Any],
+    paths: Iterable[str],
+    *,
+    default: Any = None,
+    sep: str = ".",
+) -> dict[str, Any]:
+    """Extract a dict mapping each dotted path in ``paths`` to its value or ``default``."""
+    return {path: deep_get(mapping, path, default=default, sep=sep) for path in paths}
