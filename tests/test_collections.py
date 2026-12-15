@@ -28,6 +28,7 @@ from codevault.collections import (
     first_or_default,
     flatten,
     frequencies_percent,
+    frequencies_top_n,
     frequency_map,
     group_by,
     group_consecutive,
@@ -432,3 +433,10 @@ def test_chunk_by_size_bytes() -> None:
         chunk_by_size_bytes(["a"], 0)
     with pytest.raises(ValueError, match="exceeds"):
         chunk_by_size_bytes(["toolong"], 3)
+
+
+def test_frequencies_top_n() -> None:
+    assert frequencies_top_n(["a", "b", "a", "c", "a", "b"], 2) == [("a", 3), ("b", 2)]
+    assert frequencies_top_n(["a"], 0) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        frequencies_top_n(["a"], -1)

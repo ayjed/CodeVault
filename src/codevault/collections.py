@@ -825,3 +825,16 @@ def chunk_by_size_bytes(
     if current:
         batches.append(current)
     return batches
+
+
+def frequencies_top_n(items: Iterable[K], n: int) -> list[tuple[K, int]]:
+    """Return the ``n`` most frequent items as ``(item, count)`` pairs.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
+        return []
+    return Counter(items).most_common(n)
