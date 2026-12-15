@@ -259,3 +259,42 @@ def split_all_extensions(path: str | Path) -> tuple[str, str]:
     ext = "".join(suffixes)
     stem = name[: -len(ext)]
     return stem, ext
+
+
+def copy_file_atomic(
+    src: str | Path,
+    dst: str | Path,
+    *,
+    overwrite: bool = True,
+) -> Path:
+    """Atomically copy file ``src`` to ``dst`` via a temporary file in ``dst``'s directory.
+
+    Raises:
+        FileNotFoundError: If ``src`` does not exist or is not a file.
+        FileExistsError: If ``dst`` exists and ``overwrite=False``.
+    """
+    source = Path(src)
+    if not source.is_file():
+        raise FileNotFoundError(f"Source file not found: {source}")
+    target = Path(dst)
+    if not overwrite and target.exists():
+        raise FileExistsError(f"Destination already exists: {target}")
+
+    ensure_dir(target.parent)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        shutil.copy2(source, tmp_path)
+        os.replace(tmp_path, target)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    return target
+
+
+def touch_file(path: str | Path, *, exist_ok: bool = True) -> Path:
+    """Create parent directories if missing and touch ``path``, returning a ``Path``."""
+    target = ensure_parent_dir(path)
+    target.touch(exist_ok=exist_ok)
+    return target

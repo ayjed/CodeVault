@@ -1819,6 +1819,14 @@ Raises:
     FileNotFoundError: If ``path`` does not exist or is not a file.
     ValueError: If ``suffix`` is empty.
 
+### `def copy_file_atomic(src: 'str | Path', dst: 'str | Path', *, overwrite: 'bool' = True) -> 'Path'`
+
+Atomically copy file ``src`` to ``dst`` via a temporary file in ``dst``'s directory.
+
+Raises:
+    FileNotFoundError: If ``src`` does not exist or is not a file.
+    FileExistsError: If ``dst`` exists and ``overwrite=False``.
+
 ### `def dir_size_bytes(root: 'str | Path', *, follow_symlinks: 'bool' = False) -> 'int'`
 
 Compute total byte size of all regular files recursively inside ``root``.
@@ -1882,6 +1890,10 @@ Example:
 ### `def temp_directory(*, prefix: 'str' = 'codevault-') -> 'Iterator[Path]'`
 
 Create a temporary directory as a ``Path`` and remove it on context exit.
+
+### `def touch_file(path: 'str | Path', *, exist_ok: 'bool' = True) -> 'Path'`
+
+Create parent directories if missing and touch ``path``, returning a ``Path``.
 
 ### `def write_text_lines(path: 'str | Path', lines: 'Iterable[str]', *, encoding: 'str' = 'utf-8') -> 'Path'`
 

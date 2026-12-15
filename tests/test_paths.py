@@ -8,6 +8,7 @@ from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
     backup_file,
+    copy_file_atomic,
     dir_size_bytes,
     ensure_dir,
     ensure_parent_dir,
@@ -19,6 +20,7 @@ from codevault.paths import (
     sanitize_filename,
     split_all_extensions,
     temp_directory,
+    touch_file,
     write_text_lines,
 )
 
@@ -137,3 +139,22 @@ def test_remove_empty_dirs_and_split_extensions(tmp_path: Path) -> None:
     assert split_all_extensions("backup/archive.tar.gz") == ("archive", ".tar.gz")
     assert split_all_extensions("README") == ("README", "")
     assert split_all_extensions(".gitignore") == (".gitignore", "")
+
+
+def test_copy_file_atomic_and_touch_file(tmp_path: Path) -> None:
+    src = tmp_path / "src.txt"
+    src.write_text("payload", encoding="utf-8")
+    dst = tmp_path / "nested" / "dst.txt"
+    assert copy_file_atomic(src, dst) == dst
+    assert dst.read_text(encoding="utf-8") == "payload"
+
+    with pytest.raises(FileExistsError):
+        copy_file_atomic(src, dst, overwrite=False)
+    with pytest.raises(FileNotFoundError):
+        copy_file_atomic(tmp_path / "missing.txt", dst)
+
+    touched = touch_file(tmp_path / "deep" / "dir" / ".keep")
+    assert touched.is_file()
+    touch_file(touched, exist_ok=True)
+    with pytest.raises(FileExistsError):
+        touch_file(touched, exist_ok=False)

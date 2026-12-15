@@ -226,6 +226,7 @@ from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
     backup_file,
+    copy_file_atomic,
     dir_size_bytes,
     ensure_dir,
     ensure_parent_dir,
@@ -237,6 +238,7 @@ from codevault.paths import (
     sanitize_filename,
     split_all_extensions,
     temp_directory,
+    touch_file,
     write_text_lines,
 )
 from codevault.serialization import (
@@ -408,6 +410,7 @@ __all__ = [
     "connected_components",
     "constant_time_compare",
     "consume",
+    "copy_file_atomic",
     "cosine_similarity",
     "count_by",
     "count_iter",
@@ -654,6 +657,7 @@ __all__ = [
     "to_unix_timestamp",
     "top_k",
     "topological_sort",
+    "touch_file",
     "transpose_matrix",
     "truncate",
     "truncate_middle",
