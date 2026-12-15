@@ -15,6 +15,7 @@ from codevault.urls import (
     is_absolute_url,
     is_http_url,
     is_https_url,
+    is_localhost_url,
     is_relative_url,
     is_same_origin,
     join_url_paths,
@@ -200,3 +201,10 @@ def test_strip_url_port() -> None:
 def test_has_url_fragment() -> None:
     assert has_url_fragment("https://example.com/docs#intro")
     assert not has_url_fragment("https://example.com/docs")
+
+
+def test_is_localhost_url() -> None:
+    assert is_localhost_url("http://localhost:8000/api")
+    assert is_localhost_url("http://127.0.0.1:3000")
+    assert is_localhost_url("http://[::1]:8080")
+    assert not is_localhost_url("https://example.com")

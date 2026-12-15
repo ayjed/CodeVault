@@ -442,3 +442,9 @@ def strip_url_port(url: str) -> str:
 def has_url_fragment(url: str) -> bool:
     """Return ``True`` if ``url`` contains a non-empty ``#fragment``."""
     return bool(urlparse(url).fragment)
+
+
+def is_localhost_url(url: str) -> bool:
+    """Return ``True`` if ``url``'s hostname is ``localhost``, ``127.0.0.1``, or ``::1``."""
+    host = (urlparse(url.strip()).hostname or "").lower()
+    return host in {"localhost", "127.0.0.1", "::1"}
