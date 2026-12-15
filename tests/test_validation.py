@@ -56,6 +56,7 @@ from codevault.validation import (
     is_valid_port_range,
     is_valid_port_str,
     is_valid_sha1,
+    is_valid_sha256,
     is_valid_uuid_v4,
     require,
     validate_keys,
@@ -412,3 +413,9 @@ def test_is_non_empty_set_or_frozenset() -> None:
 def test_is_valid_sha1() -> None:
     assert is_valid_sha1("da39a3ee5e6b4b0d3255bfef95601890afd80709")
     assert not is_valid_sha1("da39a3ee")
+
+
+def test_is_valid_sha256() -> None:
+    assert is_valid_sha256("a" * 64) is True
+    assert is_valid_sha256("a" * 63) is False
+    assert is_valid_sha256("g" * 64) is False

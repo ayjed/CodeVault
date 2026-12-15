@@ -581,3 +581,8 @@ def is_non_empty_set_or_frozenset(value: Any) -> bool:
 def is_valid_sha1(value: str) -> bool:
     """Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest."""
     return _is_hex_digest(value, 40)
+
+
+def is_valid_sha256(value: str) -> bool:
+    """Return True if *value* is a 64-character hexadecimal SHA-256 digest."""
+    return len(value) == 64 and all(ch in "0123456789abcdefABCDEF" for ch in value)
