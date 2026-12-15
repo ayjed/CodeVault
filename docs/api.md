@@ -383,6 +383,13 @@ Example:
     >>> chunk([1, 2, 3, 4, 5], 2)
     [[1, 2], [3, 4], [5]]
 
+### `def chunk_by_size_bytes(items: 'Iterable[str]', max_bytes: 'int', *, encoding: 'str' = 'utf-8') -> 'list[list[str]]'`
+
+Group strings into batches whose total encoded byte length is ``<= max_bytes``.
+
+Raises:
+    ValueError: If ``max_bytes <= 0`` or a single item exceeds ``max_bytes``.
+
 ### `def circular_pairs(items: 'Sequence[T]') -> 'list[tuple[T, T]]'`
 
 Return consecutive pairs ``(items[i], items[(i + 1) % n])`` wrapping around.
@@ -473,6 +480,13 @@ Example:
 ### `def frequencies_percent(items: 'Iterable[K]') -> 'dict[K, float]'`
 
 Return percentage share (0..100) for each distinct item in ``items``.
+
+### `def frequencies_top_n(items: 'Iterable[K]', n: 'int') -> 'list[tuple[K, int]]'`
+
+Return the ``n`` most frequent items as ``(item, count)`` pairs.
+
+Raises:
+    ValueError: If ``n < 0``.
 
 ### `def frequency_map(items: 'Iterable[K]') -> 'dict[K, int]'`
 
@@ -936,6 +950,13 @@ Example:
     >>> list(iter_months(date(2025, 11, 15), date(2026, 2, 1)))
     [(2025, 11), (2025, 12), (2026, 1), (2026, 2)]
 
+### `def iter_weekdays(start: 'date', end: 'date') -> 'Iterator[date]'`
+
+Yield inclusive Monday-through-Friday dates from ``start`` to ``end``.
+
+Raises:
+    ValueError: If ``start > end``.
+
 ### `def month_bounds(year: 'int', month: 'int') -> 'tuple[date, date]'`
 
 Return ``(first_day, last_day)`` dates for the given ``year`` and ``month``.
@@ -1192,6 +1213,13 @@ Parse delimited environment variable ``name`` into stripped non-empty strings.
 
 Return environment variable ``name`` if set and non-empty, else ``default``.
 
+### `def format_elapsed(seconds: 'float') -> 'str'`
+
+Format elapsed ``seconds`` concisely as ``ms``, ``s``, or ``Xm Ys``.
+
+Raises:
+    ValueError: If ``seconds < 0``.
+
 ### `def format_exception_short(exc: 'BaseException') -> 'str'`
 
 Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name).
@@ -1271,6 +1299,10 @@ Return a copy of ``mapping`` with falsy values removed.
 ### `def count_value_types(mapping: 'Mapping[Any, Any]') -> 'dict[str, int]'`
 
 Count values in ``mapping`` grouped by their type name.
+
+### `def deep_count_leaves(mapping: 'Mapping[str, Any]') -> 'int'`
+
+Count all non-mapping leaf values recursively in ``mapping``.
 
 ### `def deep_delete(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
 
@@ -2451,6 +2483,13 @@ Example:
     >>> lerp(10.0, 20.0, 0.25)
     12.5
 
+### `def linear_interpolate_series(values: 'Sequence[float]', steps: 'int') -> 'list[float]'`
+
+Insert ``steps`` evenly spaced points between each consecutive pair in ``values``.
+
+Raises:
+    ValueError: If ``steps < 0``.
+
 ### `def manhattan_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
 
 Compute the L1 (Manhattan) distance between two equal-length numeric sequences.
@@ -2508,6 +2547,13 @@ Raises:
 ### `def next_power_of_two(n: 'int') -> 'int'`
 
 Return the smallest power of two ``>= n`` (minimum ``1``).
+
+### `def normalize_l2(values: 'Sequence[float]') -> 'list[float]'`
+
+Return the L2-normalized unit vector for ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty or has zero norm.
 
 ### `def normalize_range(values: 'Sequence[float]', *, low: 'float' = 0.0, high: 'float' = 1.0) -> 'list[float]'`
 
@@ -2827,6 +2873,13 @@ Example:
 
 Return ``True`` if ``path`` exists as a symbolic link.
 
+### `def is_within_size_limit(path: 'str | Path', max_bytes: 'int') -> 'bool'`
+
+Return ``True`` if ``path`` is an existing file with size ``<= max_bytes``.
+
+Raises:
+    ValueError: If ``max_bytes < 0``.
+
 ### `def list_subdirs(root: 'str | Path', *, recursive: 'bool' = False) -> 'list[Path]'`
 
 Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir).
@@ -3035,6 +3088,10 @@ Collapse consecutive runs of single character ``char`` in ``text`` into one.
 Raises:
     ValueError: If ``len(char) != 1``.
 
+### `def common_lines(a: 'str', b: 'str') -> 'list[str]'`
+
+Return sorted unique non-empty lines present in both ``a`` and ``b``.
+
 ### `def common_prefix(strings: 'Iterable[str]') -> 'str'`
 
 Return the longest common leading substring across ``strings``.
@@ -3153,6 +3210,10 @@ Extract all signed integer or decimal numbers from ``text`` as floats.
 Example:
     >>> extract_numbers("temp: -2.5C, humidity: 80%")
     [-2.5, 80.0]
+
+### `def extract_quoted_strings(text: 'str') -> 'list[str]'`
+
+Extract substrings enclosed in matching double or single quotes.
 
 ### `def extract_urls(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
@@ -3754,6 +3815,10 @@ Args:
     url_or_query: Full URL (e.g. ``https://x.com?a=1``) or query string (``a=1&b=2``).
     multi: If ``True``, return ``dict[str, list[str]]``; otherwise return last value per key.
 
+### `def replace_url_host(url: 'str', new_host: 'str') -> 'str'`
+
+Replace the hostname in ``url`` with ``new_host`` while preserving port and auth.
+
 ### `def replace_url_path(url: 'str', *segments: 'str') -> 'str'`
 
 Replace the path component of ``url`` with joined ``segments``.
@@ -4037,6 +4102,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_ipv4_cidr(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid IPv4 CIDR network (e.g. ``10.0.0.0/8``).
 
 ### `def is_valid_json_object(text: 'str') -> 'bool'`
 
