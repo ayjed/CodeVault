@@ -123,6 +123,7 @@ from codevault.iterators import (
     consume,
     cycle_n,
     deduplicate_iter,
+    drop_until,
     first,
     interleave,
     nth_item,
@@ -131,6 +132,7 @@ from codevault.iterators import (
     split_before,
     take,
     window_iter,
+    zip_longest_fill,
 )
 from codevault.numbers import (
     clamp,
@@ -307,6 +309,7 @@ __all__ = [
     "diff_dicts",
     "dijkstra_shortest_path",
     "dir_size_bytes",
+    "drop_until",
     "end_of_day",
     "ensure_defaults",
     "ensure_dir",
@@ -473,4 +476,5 @@ __all__ = [
     "write_ndjson",
     "write_text_lines",
     "zip_dict",
+    "zip_longest_fill",
 ]

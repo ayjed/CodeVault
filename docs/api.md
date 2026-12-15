@@ -931,6 +931,10 @@ Example:
     >>> list(deduplicate_iter([1, 2, 1, 3, 2]))
     [1, 2, 3]
 
+### `def drop_until(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[T]'`
+
+Skip items until ``predicate(item)`` becomes true, then yield that item and all remaining.
+
 ### `def first(iterable: 'Iterable[T]', *, predicate: 'Callable[[T], bool] | None' = None, default: 'T | None' = None) -> 'T | None'`
 
 Return the first element of ``iterable`` matching ``predicate``, or ``default``.
@@ -996,6 +1000,10 @@ Raises:
 Example:
     >>> list(window_iter([1, 2, 3, 4, 5], 3, step=2))
     [(1, 2, 3), (3, 4, 5)]
+
+### `def zip_longest_fill(*iterables: 'Iterable[Any]', fillvalue: 'Any' = None) -> 'Iterator[tuple[Any, ...]]'`
+
+Zip ``iterables`` until the longest is exhausted, padding shorter ones with ``fillvalue``.
 
 ## `codevault.numbers`
 

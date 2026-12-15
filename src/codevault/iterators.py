@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Callable, Hashable, Iterable, Iterator
-from itertools import islice, pairwise
-from typing import Generic, TypeVar, overload
+from itertools import islice, pairwise, zip_longest
+from typing import Any, Generic, TypeVar, overload
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -255,3 +255,24 @@ def split_before(
         group.append(item)
     if group:
         yield group
+
+
+def zip_longest_fill(
+    *iterables: Iterable[Any],
+    fillvalue: Any = None,
+) -> Iterator[tuple[Any, ...]]:
+    """Zip ``iterables`` until the longest is exhausted, padding shorter ones with ``fillvalue``."""
+    return zip_longest(*iterables, fillvalue=fillvalue)
+
+
+def drop_until(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool],
+) -> Iterator[T]:
+    """Skip items until ``predicate(item)`` becomes true, then yield that item and all remaining."""
+    iterator = iter(iterable)
+    for item in iterator:
+        if predicate(item):
+            yield item
+            yield from iterator
+            return

@@ -7,6 +7,7 @@ from codevault.iterators import (
     consume,
     cycle_n,
     deduplicate_iter,
+    drop_until,
     first,
     interleave,
     nth_item,
@@ -15,6 +16,7 @@ from codevault.iterators import (
     split_before,
     take,
     window_iter,
+    zip_longest_fill,
 )
 
 
@@ -110,3 +112,9 @@ def test_nth_item_and_split_before() -> None:
     ]
     assert list(split_before([0, 1, 2], lambda x: x == 0)) == [[0, 1, 2]]
     assert list(split_before([], lambda _: True)) == []
+
+
+def test_zip_longest_fill_and_drop_until() -> None:
+    assert list(zip_longest_fill([1, 2], ["a"], fillvalue="-")) == [(1, "a"), (2, "-")]
+    assert list(drop_until([1, 2, 3, 4, 1], lambda x: x >= 3)) == [3, 4, 1]
+    assert list(drop_until([1, 2], lambda x: x > 10)) == []
