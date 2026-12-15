@@ -19,6 +19,7 @@ from codevault.collections import (
     count_unique,
     dedupe_adjacent,
     drop_while_inclusive,
+    filter_not_none,
     find_duplicates,
     find_last_index,
     first_or_default,
@@ -396,3 +397,8 @@ def test_slice_window() -> None:
     assert slice_window([10, 20, 30, 40], 1, 2) == [20, 30]
     with pytest.raises(ValueError, match="non-negative"):
         slice_window([1], -1, 1)
+
+
+def test_filter_not_none() -> None:
+    assert filter_not_none([0, None, "", None, 1]) == [0, "", 1]
+    assert filter_not_none([None]) == []

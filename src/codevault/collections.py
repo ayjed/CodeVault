@@ -766,3 +766,8 @@ def slice_window(items: Sequence[T], start: int, count: int) -> list[T]:
     if start < 0 or count < 0:
         raise ValueError("start and count must be non-negative")
     return list(items[start : start + count])
+
+
+def filter_not_none(items: Iterable[T | None]) -> list[T]:
+    """Return a list of all elements in ``items`` that are not ``None``."""
+    return [item for item in items if item is not None]
