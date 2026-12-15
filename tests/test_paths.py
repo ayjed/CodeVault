@@ -30,6 +30,7 @@ from codevault.paths import (
     list_subdirs,
     parent_dir_name,
     path_depth,
+    path_name,
     read_bytes_range,
     read_text_lines,
     remove_empty_dirs,
@@ -282,3 +283,8 @@ def test_is_existing_file_and_dir(tmp_path: Path) -> None:
     assert not is_existing_file(tmp_path)
     assert is_existing_dir(tmp_path)
     assert not is_existing_dir(f)
+
+
+def test_path_name() -> None:
+    assert path_name("a/b/report.csv") == "report.csv"
+    assert path_name("") == ""

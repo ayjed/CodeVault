@@ -419,3 +419,8 @@ def is_existing_file(path: str | Path) -> bool:
 def is_existing_dir(path: str | Path) -> bool:
     """Return ``True`` if ``path`` exists and is a directory."""
     return Path(path).is_dir()
+
+
+def path_name(path: str | Path) -> str:
+    """Return the final filename or directory component of ``path``."""
+    return Path(path).name
