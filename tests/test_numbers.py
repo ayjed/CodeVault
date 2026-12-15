@@ -6,6 +6,7 @@ import pytest
 
 from codevault.numbers import (
     approx_equal,
+    chebyshev_distance,
     clamp,
     clamp_unit,
     combinations_count,
@@ -363,3 +364,10 @@ def test_manhattan_distance() -> None:
     assert manhattan_distance([], []) == 0.0
     with pytest.raises(ValueError, match="lengths must match"):
         manhattan_distance([1], [1, 2])
+
+
+def test_chebyshev_distance() -> None:
+    assert chebyshev_distance([1, 5, 3], [4, 0, 3]) == 5.0
+    assert chebyshev_distance([], []) == 0.0
+    with pytest.raises(ValueError, match="lengths must match"):
+        chebyshev_distance([1], [1, 2])

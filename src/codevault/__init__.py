@@ -248,6 +248,7 @@ from codevault.iterators import (
 )
 from codevault.numbers import (
     approx_equal,
+    chebyshev_distance,
     clamp,
     clamp_unit,
     combinations_count,
@@ -522,6 +523,7 @@ __all__ = [
     "business_days_between",
     "canonicalize_query",
     "capture_output",
+    "chebyshev_distance",
     "chunk",
     "chunked_by_predicate",
     "circular_pairs",

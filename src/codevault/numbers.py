@@ -745,3 +745,15 @@ def manhattan_distance(a: Sequence[float], b: Sequence[float]) -> float:
     """
     _validate_same_length(a, b)
     return float(sum(abs(x - y) for x, y in zip(a, b, strict=True)))
+
+
+def chebyshev_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute the L-infinity (Chebyshev) distance between two equal-length sequences.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths.
+    """
+    _validate_same_length(a, b)
+    if not a:
+        return 0.0
+    return float(max(abs(x - y) for x, y in zip(a, b, strict=True)))
