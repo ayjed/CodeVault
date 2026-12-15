@@ -22,6 +22,8 @@ from codevault.paths import (
     has_extension,
     has_parent_dir,
     is_empty_dir,
+    is_existing_dir,
+    is_existing_file,
     is_hidden_path,
     is_subpath,
     is_symlink_path,
@@ -272,3 +274,11 @@ def test_file_size_bytes(tmp_path: Path) -> None:
 def test_has_parent_dir() -> None:
     assert has_parent_dir("dir/file.txt")
     assert not has_parent_dir("file.txt")
+
+
+def test_is_existing_file_and_dir(tmp_path: Path) -> None:
+    f = touch_file(tmp_path / "f.txt")
+    assert is_existing_file(f)
+    assert not is_existing_file(tmp_path)
+    assert is_existing_dir(tmp_path)
+    assert not is_existing_dir(f)

@@ -409,3 +409,13 @@ def file_size_bytes(path: str | Path) -> int:
 def has_parent_dir(path: str | Path) -> bool:
     """Return ``True`` if ``path`` includes an explicit parent directory component."""
     return Path(path).parent != Path(".")
+
+
+def is_existing_file(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` exists and is a regular file."""
+    return Path(path).is_file()
+
+
+def is_existing_dir(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` exists and is a directory."""
+    return Path(path).is_dir()
