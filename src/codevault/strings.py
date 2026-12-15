@@ -553,3 +553,17 @@ def count_substring(text: str, substring: str, *, overlapping: bool = False) -> 
         count += 1
         start = idx + 1
     return count
+
+
+def ellipsize_lines(text: str, max_width: int, *, suffix: str = "...") -> str:
+    """Truncate each line in ``text`` to at most ``max_width`` characters.
+
+    Example:
+        >>> ellipsize_lines("short\\nvery long line", 8)
+        'short\\nvery ...'
+    """
+    if not text:
+        return ""
+    return "\n".join(
+        truncate(line, max_length=max_width, suffix=suffix) for line in text.splitlines()
+    )

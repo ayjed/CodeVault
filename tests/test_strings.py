@@ -8,6 +8,7 @@ from codevault.strings import (
     count_substring,
     dedent_strip,
     diff_text,
+    ellipsize_lines,
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
@@ -240,3 +241,8 @@ def test_split_nonempty_lines_and_count_substring() -> None:
     assert count_substring("hello", "z", overlapping=True) == 0
     with pytest.raises(ValueError, match="must not be empty"):
         count_substring("abc", "")
+
+
+def test_ellipsize_lines() -> None:
+    assert ellipsize_lines("ok\nhello world", 8) == "ok\nhello..."
+    assert ellipsize_lines("", 10) == ""
