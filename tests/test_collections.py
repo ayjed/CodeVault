@@ -123,7 +123,7 @@ def test_compact_truthy_and_pluck_field() -> None:
     assert compact_truthy([0, 1, None, "", "ok", False]) == [1, "ok"]
     assert compact_truthy([0, 1, None, False], none_only=True) == [0, 1, False]
 
-    rows = [{"id": 1, "name": "Ada"}, {"id": 2}]
+    rows: list[dict[str, object]] = [{"id": 1, "name": "Ada"}, {"id": 2}]
     assert pluck_field(rows, "name", default="anon") == ["Ada", "anon"]
     assert pluck_field(rows, "name", skip_missing=True) == ["Ada"]
 

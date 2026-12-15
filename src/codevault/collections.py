@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter, deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
+from operator import itemgetter
 from typing import Any, TypeVar
 
 T = TypeVar("T")
@@ -326,5 +327,5 @@ def sort_by_keys(
     result = [dict(r) for r in records]
     for spec in reversed(keys):
         field, reverse = (spec, False) if isinstance(spec, str) else spec
-        result.sort(key=lambda r, f=field: r[f], reverse=reverse)
+        result.sort(key=itemgetter(field), reverse=reverse)
     return result
