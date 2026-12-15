@@ -6,14 +6,17 @@ import pytest
 
 from codevault.numbers import (
     clamp,
+    fibonacci,
     gcd,
     human_int,
+    is_power_of_two,
     is_prime,
     lcm,
     lerp,
     mean,
     median,
     moving_average,
+    next_power_of_two,
     normalize_range,
     parse_human_number,
     percentage,
@@ -166,3 +169,20 @@ def test_normalize_range() -> None:
     assert normalize_range([]) == []
     with pytest.raises(ValueError, match="exceed"):
         normalize_range([1, 2], low=5.0, high=1.0)
+
+
+def test_fibonacci_and_powers_of_two() -> None:
+    assert [fibonacci(i) for i in range(8)] == [0, 1, 1, 2, 3, 5, 8, 13]
+    with pytest.raises(ValueError, match="non-negative"):
+        fibonacci(-1)
+
+    assert is_power_of_two(1)
+    assert is_power_of_two(64)
+    assert not is_power_of_two(0)
+    assert not is_power_of_two(-8)
+    assert not is_power_of_two(12)
+
+    assert next_power_of_two(0) == 1
+    assert next_power_of_two(1) == 1
+    assert next_power_of_two(5) == 8
+    assert next_power_of_two(16) == 16

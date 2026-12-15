@@ -942,6 +942,13 @@ Example:
     >>> clamp(15, 0, 10)
     10
 
+### `def fibonacci(n: 'int') -> 'int'`
+
+Return the ``n``-th Fibonacci number iteratively (``fibonacci(0) == 0``).
+
+Raises:
+    ValueError: If ``n < 0``.
+
 ### `def gcd(*values: 'int') -> 'int'`
 
 Compute the greatest common divisor of one or more integers.
@@ -963,6 +970,10 @@ Raises:
 Example:
     >>> human_int(1500)
     '1.5K'
+
+### `def is_power_of_two(n: 'int') -> 'bool'`
+
+Return ``True`` if positive integer ``n`` is an exact power of two.
 
 ### `def is_prime(n: 'int') -> 'bool'`
 
@@ -1023,6 +1034,10 @@ Raises:
 Example:
     >>> moving_average([1, 2, 3, 4, 5], 3)
     [2.0, 3.0, 4.0]
+
+### `def next_power_of_two(n: 'int') -> 'int'`
+
+Return the smallest power of two ``>= n`` (minimum ``1``).
 
 ### `def normalize_range(values: 'Sequence[float]', *, low: 'float' = 0.0, high: 'float' = 1.0) -> 'list[float]'`
 

@@ -386,3 +386,29 @@ def normalize_range(
         return [float(low)] * len(values)
     target_span = high - low
     return [low + ((v - min_v) / span) * target_span for v in values]
+
+
+def fibonacci(n: int) -> int:
+    """Return the ``n``-th Fibonacci number iteratively (``fibonacci(0) == 0``).
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+def is_power_of_two(n: int) -> bool:
+    """Return ``True`` if positive integer ``n`` is an exact power of two."""
+    return n > 0 and (n & (n - 1)) == 0
+
+
+def next_power_of_two(n: int) -> int:
+    """Return the smallest power of two ``>= n`` (minimum ``1``)."""
+    if n <= 1:
+        return 1
+    return 1 << (n - 1).bit_length()
