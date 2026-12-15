@@ -9,6 +9,7 @@ from codevault.numbers import (
     clamp,
     clamp_unit,
     combinations_count,
+    degrees_to_radians,
     delta_series,
     dot_product,
     euclidean_distance,
@@ -36,6 +37,7 @@ from codevault.numbers import (
     percentile,
     permutations_count,
     prime_factors,
+    radians_to_degrees,
     remap_range,
     round_half_up,
     running_total,
@@ -295,3 +297,8 @@ def test_is_divisible_and_approx_equal() -> None:
     assert not is_divisible(12, 0)
     assert approx_equal(0.1 + 0.2, 0.3)
     assert not approx_equal(1.0, 1.1)
+
+
+def test_angle_conversions() -> None:
+    assert degrees_to_radians(180.0) == pytest.approx(3.141592653589793)
+    assert radians_to_degrees(degrees_to_radians(45.0)) == pytest.approx(45.0)

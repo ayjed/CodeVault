@@ -650,3 +650,13 @@ def approx_equal(
 ) -> bool:
     """Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``."""
     return math.isclose(a, b, rel_tol=rel_tol, abs_tol=abs_tol)
+
+
+def degrees_to_radians(degrees: float) -> float:
+    """Convert an angle from degrees to radians."""
+    return math.radians(degrees)
+
+
+def radians_to_degrees(radians: float) -> float:
+    """Convert an angle from radians to degrees."""
+    return math.degrees(radians)
