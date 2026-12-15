@@ -53,6 +53,7 @@ from codevault.numbers import (
     linear_interpolate_series,
     manhattan_distance,
     mean,
+    mean_absolute_deviation,
     median,
     midrange,
     moving_average,
@@ -599,3 +600,9 @@ def test_is_strictly_positive() -> None:
     assert not is_strictly_positive(0)
     assert not is_strictly_positive(True)
     assert not is_strictly_positive(float("inf"))
+
+
+def test_mean_absolute_deviation() -> None:
+    assert mean_absolute_deviation([2, 4, 6, 8]) == 2.0
+    with pytest.raises(ValueError, match="non-empty"):
+        mean_absolute_deviation([])

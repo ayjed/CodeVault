@@ -1028,3 +1028,16 @@ def weighted_sum(values: Sequence[float], weights: Sequence[float]) -> float:
 def is_strictly_positive(value: object) -> bool:
     """Return ``True`` if ``value`` is a finite ``int`` or ``float`` > 0 (excluding ``bool``)."""
     return is_finite_number(value) and float(value) > 0.0  # type: ignore[arg-type]
+
+
+def mean_absolute_deviation(values: Iterable[float]) -> float:
+    """Return the mean absolute deviation around the arithmetic mean.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+    """
+    items = [float(v) for v in values]
+    if not items:
+        raise ValueError("mean_absolute_deviation requires a non-empty sequence")
+    avg = sum(items) / len(items)
+    return sum(abs(v - avg) for v in items) / len(items)
