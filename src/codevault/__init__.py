@@ -75,11 +75,14 @@ from codevault.iterators import (
 )
 from codevault.numbers import (
     clamp,
+    gcd,
     is_prime,
+    lcm,
     lerp,
     moving_average,
     percentage,
     percentile,
+    prime_factors,
     round_half_up,
     safe_divide,
 )
@@ -187,6 +190,7 @@ __all__ = [
     "format_duration",
     "format_number",
     "format_table",
+    "gcd",
     "get_env",
     "group_by",
     "hex_decode",
@@ -209,6 +213,7 @@ __all__ = [
     "is_uuid",
     "is_weekend",
     "join_url_paths",
+    "lcm",
     "lerp",
     "levenshtein_distance",
     "map_values",
@@ -229,6 +234,7 @@ __all__ = [
     "pivot_records",
     "pluralize",
     "pretty_json",
+    "prime_factors",
     "read_csv",
     "read_json",
     "records_to_index",

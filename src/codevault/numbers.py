@@ -164,3 +164,61 @@ def is_prime(n: int) -> bool:
             return False
         factor += 6
     return True
+
+
+def gcd(*values: int) -> int:
+    """Compute the greatest common divisor of one or more integers.
+
+    Raises:
+        ValueError: If no integers are provided.
+
+    Example:
+        >>> gcd(24, 36, 60)
+        12
+    """
+    if not values:
+        raise ValueError("at least one integer is required")
+    return math.gcd(*values)
+
+
+def lcm(*values: int) -> int:
+    """Compute the least common multiple of one or more integers.
+
+    Raises:
+        ValueError: If no integers are provided.
+
+    Example:
+        >>> lcm(4, 6, 10)
+        60
+    """
+    if not values:
+        raise ValueError("at least one integer is required")
+    return math.lcm(*values)
+
+
+def prime_factors(n: int) -> list[int]:
+    """Return the prime factorization of integer ``n >= 1`` in ascending order.
+
+    Raises:
+        ValueError: If ``n < 1``.
+
+    Example:
+        >>> prime_factors(360)
+        [2, 2, 2, 3, 3, 5]
+    """
+    if n < 1:
+        raise ValueError("n must be a positive integer")
+    factors: list[int] = []
+    remaining = n
+    while remaining % 2 == 0:
+        factors.append(2)
+        remaining //= 2
+    divisor = 3
+    while divisor * divisor <= remaining:
+        while remaining % divisor == 0:
+            factors.append(divisor)
+            remaining //= divisor
+        divisor += 2
+    if remaining > 1:
+        factors.append(remaining)
+    return factors

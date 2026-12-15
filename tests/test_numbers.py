@@ -6,11 +6,14 @@ import pytest
 
 from codevault.numbers import (
     clamp,
+    gcd,
     is_prime,
+    lcm,
     lerp,
     moving_average,
     percentage,
     percentile,
+    prime_factors,
     round_half_up,
     safe_divide,
 )
@@ -77,3 +80,23 @@ def test_is_prime() -> None:
     non_primes = [-7, 0, 1, 4, 6, 9, 15, 25, 49, 100]
     assert all(is_prime(n) for n in primes)
     assert not any(is_prime(n) for n in non_primes)
+
+
+def test_gcd_and_lcm() -> None:
+    assert gcd(24, 36, 60) == 12
+    assert gcd(-15, 25) == 5
+    assert lcm(4, 6, 10) == 60
+    assert lcm(0, 5) == 0
+    with pytest.raises(ValueError, match="at least one"):
+        gcd()
+    with pytest.raises(ValueError, match="at least one"):
+        lcm()
+
+
+def test_prime_factors() -> None:
+    assert prime_factors(1) == []
+    assert prime_factors(17) == [17]
+    assert prime_factors(360) == [2, 2, 2, 3, 3, 5]
+    assert prime_factors(81) == [3, 3, 3, 3]
+    with pytest.raises(ValueError, match="positive"):
+        prime_factors(0)

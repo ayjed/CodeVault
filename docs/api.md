@@ -518,6 +518,17 @@ Example:
     >>> clamp(15, 0, 10)
     10
 
+### `def gcd(*values: 'int') -> 'int'`
+
+Compute the greatest common divisor of one or more integers.
+
+Raises:
+    ValueError: If no integers are provided.
+
+Example:
+    >>> gcd(24, 36, 60)
+    12
+
 ### `def is_prime(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
@@ -525,6 +536,17 @@ Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
 Example:
     >>> is_prime(17)
     True
+
+### `def lcm(*values: 'int') -> 'int'`
+
+Compute the least common multiple of one or more integers.
+
+Raises:
+    ValueError: If no integers are provided.
+
+Example:
+    >>> lcm(4, 6, 10)
+    60
 
 ### `def lerp(start: 'float', end: 'float', t: 'float', *, clamp_t: 'bool' = False) -> 'float'`
 
@@ -565,6 +587,17 @@ Raises:
 Example:
     >>> percentile([10, 20, 30, 40], 50)
     25.0
+
+### `def prime_factors(n: 'int') -> 'list[int]'`
+
+Return the prime factorization of integer ``n >= 1`` in ascending order.
+
+Raises:
+    ValueError: If ``n < 1``.
+
+Example:
+    >>> prime_factors(360)
+    [2, 2, 2, 3, 3, 5]
 
 ### `def round_half_up(value: 'int | float | Decimal', decimals: 'int' = 0) -> 'Decimal'`
 
