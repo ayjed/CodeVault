@@ -18,6 +18,7 @@ from codevault.devtools import (
     capture_output,
     deprecated,
     env_flag,
+    env_float,
     env_int,
     format_exception_short,
     get_env,
@@ -311,3 +312,15 @@ def test_env_int(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CV_PORT", "abc")
     with pytest.raises(ValueError):
         env_int("CV_PORT")
+
+
+def test_env_float(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CV_RATE", raising=False)
+    assert env_float("CV_RATE", default=0.5) == 0.5
+    with pytest.raises(RuntimeError, match="missing"):
+        env_float("CV_RATE")
+    monkeypatch.setenv("CV_RATE", " 1.25 ")
+    assert env_float("CV_RATE") == 1.25
+    monkeypatch.setenv("CV_RATE", "bad")
+    with pytest.raises(ValueError):
+        env_float("CV_RATE")

@@ -484,3 +484,18 @@ def env_int(name: str, *, default: int | None = None) -> int:
             return default
         raise RuntimeError(f"Required environment variable {name!r} is missing")
     return int(raw.strip(), 10)
+
+
+def env_float(name: str, *, default: float | None = None) -> float:
+    """Parse float environment variable ``name``, or return ``default`` if unset.
+
+    Raises:
+        RuntimeError: If ``name`` is unset and ``default is None``.
+        ValueError: If the environment value is not a finite float.
+    """
+    raw = os.environ.get(name)
+    if raw is None:
+        if default is not None:
+            return default
+        raise RuntimeError(f"Required environment variable {name!r} is missing")
+    return float(raw.strip())
