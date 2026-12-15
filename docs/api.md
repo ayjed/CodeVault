@@ -391,6 +391,14 @@ Example:
     >>> count_by(["ant", "ape", "bat"], lambda s: s[0])
     {'a': 2, 'b': 1}
 
+### `def count_falsy(items: 'Iterable[Any]') -> 'int'`
+
+Count elements in ``items`` that evaluate to ``False``.
+
+### `def count_truthy(items: 'Iterable[Any]') -> 'int'`
+
+Count elements in ``items`` that evaluate to ``True``.
+
 ### `def find_duplicates(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
 
 Return the first repeated element for each duplicated item/key in order.
@@ -515,6 +523,10 @@ Example:
 
 Extract ``field`` from each mapping in ``records``.
 
+### `def remove_at_indices(items: 'Sequence[T]', indices: 'Iterable[int]') -> 'list[T]'`
+
+Return a copy of ``items`` with elements at 0-based ``indices`` removed.
+
 ### `def rotate_list(items: 'Sequence[T]', steps: 'int' = 1) -> 'list[T]'`
 
 Return a copy of ``items`` rotated by ``steps`` (right if positive, left if negative).
@@ -581,6 +593,10 @@ Raises:
 Example:
     >>> take_every([10, 20, 30, 40, 50], 2, offset=1)
     [20, 40]
+
+### `def take_while_inclusive(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'list[T]'`
+
+Collect items while ``predicate(item)`` holds, including the first failing item.
 
 ### `def transpose_matrix(rows: 'Sequence[Sequence[T]]') -> 'list[list[T]]'`
 
@@ -676,6 +692,10 @@ Return signed day count from ``reference`` (default today UTC) to ``target``.
 
 Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone.
 
+### `def end_of_month(day: 'date | datetime') -> 'date'`
+
+Return the last calendar date of ``day``'s month.
+
 ### `def end_of_week(day: 'date | datetime', *, week_start: 'int' = 0) -> 'date'`
 
 Return the last ``date`` of the week containing ``day``.
@@ -732,6 +752,10 @@ Return ``True`` if ``a`` and ``b`` fall on the same calendar date.
 ### `def is_same_month(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
+
+### `def is_same_year(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall in the same calendar year.
 
 ### `def is_weekday(day: 'date | datetime') -> 'bool'`
 
@@ -832,6 +856,10 @@ Return the calendar quarter (``1`` to ``4``) for ``day``.
 ### `def start_of_day(value: 'date | datetime') -> 'datetime'`
 
 Return midnight (``00:00:00``) for ``value``, preserving timezone if ``datetime``.
+
+### `def start_of_month(day: 'date | datetime') -> 'date'`
+
+Return the first calendar date of ``day``'s month.
 
 ### `def start_of_week(day: 'date | datetime', *, week_start: 'int' = 0) -> 'date'`
 
@@ -1020,6 +1048,10 @@ Dictionary inspection and transformation utilities.
 
 Return a copy of ``mapping`` with falsy values removed.
 
+### `def count_value_types(mapping: 'Mapping[Any, Any]') -> 'dict[str, int]'`
+
+Count values in ``mapping`` grouped by their type name.
+
 ### `def deep_delete(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
 
 Return a deep copy of ``mapping`` with the key at ``path`` removed if present.
@@ -1102,6 +1134,10 @@ Empty nested mappings are preserved as ``{}`` under their prefix key.
 Example:
     >>> flatten_dict({"user": {"name": "Ada", "age": 30}})
     {'user.name': 'Ada', 'user.age': 30}
+
+### `def get_first_present(mapping: 'Mapping[K, V]', keys: 'Iterable[K]', *, default: 'V | None' = None) -> 'V | None'`
+
+Return the value for the first key in ``keys`` found in ``mapping``, or ``default``.
 
 ### `def has_path(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'bool'`
 
@@ -1855,6 +1891,10 @@ Example:
     >>> combinations_count(5, 2)
     10
 
+### `def cube_root(value: 'float') -> 'float'`
+
+Return the real cube root of ``value``, preserving negative signs.
+
 ### `def degrees_to_radians(degrees: 'float') -> 'float'`
 
 Convert an angle from degrees to radians.
@@ -2137,6 +2177,13 @@ Example:
     >>> remap_range(5.0, 0.0, 10.0, 100.0, 200.0)
     150.0
 
+### `def rms(values: 'Iterable[float]') -> 'float'`
+
+Return the root mean square of ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty.
+
 ### `def round_half_up(value: 'int | float | Decimal', decimals: 'int' = 0) -> 'Decimal'`
 
 Round a number using standard half-up rounding via ``Decimal``.
@@ -2196,6 +2243,10 @@ Raises:
 Example:
     >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
     2.0
+
+### `def sum_of_squares(values: 'Iterable[float]') -> 'float'`
+
+Return the sum of squares of all numbers in ``values``.
 
 ### `def triangular_number(n: 'int') -> 'int'`
 
@@ -2481,6 +2532,13 @@ Example:
     >>> collapse_blank_lines("a\n\n\n\nb")
     'a\n\nb'
 
+### `def collapse_char(text: 'str', char: 'str') -> 'str'`
+
+Collapse consecutive runs of single character ``char`` in ``text`` into one.
+
+Raises:
+    ValueError: If ``len(char) != 1``.
+
 ### `def common_prefix(strings: 'Iterable[str]') -> 'str'`
 
 Return the longest common leading substring across ``strings``.
@@ -2497,6 +2555,10 @@ Example:
     >>> common_suffix(["test_alpha.py", "run_alpha.py"])
     '_alpha.py'
 
+### `def count_consonants(text: 'str') -> 'int'`
+
+Count ASCII alphabetic consonants in ``text``.
+
 ### `def count_substring(text: 'str', substring: 'str', *, overlapping: 'bool' = False) -> 'int'`
 
 Count occurrences of ``substring`` in ``text``.
@@ -2509,6 +2571,10 @@ Raises:
 Example:
     >>> count_substring("aaaa", "aa", overlapping=True)
     3
+
+### `def count_vowels(text: 'str') -> 'int'`
+
+Count ASCII vowels (a, e, i, o, u) in ``text``.
 
 ### `def dedent_strip(text: 'str') -> 'str'`
 
@@ -2572,9 +2638,17 @@ Example:
 
 Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
+### `def is_lowercase_ascii(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are lowercase.
+
 ### `def is_palindrome(text: 'str', *, ignore_case: 'bool' = True, alnum_only: 'bool' = False) -> 'bool'`
 
 Return ``True`` if ``text`` reads the same forwards and backwards.
+
+### `def is_uppercase_ascii(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are uppercase.
 
 ### `def levenshtein_distance(source: 'str', target: 'str') -> 'int'`
 
@@ -3216,6 +3290,10 @@ Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
 
+### `def is_non_negative_int(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-negative ``int`` (excluding ``bool``).
+
 ### `def is_numeric_str(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty string of ASCII digits.
@@ -3225,6 +3303,10 @@ Return ``True`` if ``value`` is a non-empty string of ASCII digits.
 Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
 
 Rejects booleans and non-integer inputs.
+
+### `def is_positive_int(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a strictly positive ``int`` (excluding ``bool``).
 
 ### `def is_printable_ascii(value: 'str') -> 'bool'`
 
@@ -3276,6 +3358,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_port_range(start: 'int', end: 'int') -> 'bool'`
+
+Return ``True`` if ``1 <= start <= end <= 65535``.
 
 ### `def require(value: 'T | None', message: 'str' = 'Value must not be None') -> 'T'`
 
