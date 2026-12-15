@@ -769,7 +769,7 @@ def is_perfect_cube(n: int) -> bool:
     root = round(abs(n) ** (1.0 / 3.0))
     if n < 0:
         root = -root
-    return root * root * root == n
+    return bool(root * root * root == n)
 
 
 def product(values: Iterable[float]) -> float:
