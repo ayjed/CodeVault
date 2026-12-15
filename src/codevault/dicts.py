@@ -591,3 +591,8 @@ def merge_all_shallow(mappings: Iterable[Mapping[K, V]]) -> dict[K, V]:
 def values_sorted_by_key(mapping: Mapping[Any, V], *, reverse: bool = False) -> list[V]:
     """Return values from ``mapping`` ordered by their keys."""
     return [mapping[k] for k in sorted(mapping.keys(), reverse=reverse)]
+
+
+def dict_difference(left: Mapping[K, V], right: Mapping[K, Any]) -> dict[K, V]:
+    """Return entries from ``left`` whose keys are not present in ``right``."""
+    return {k: v for k, v in left.items() if k not in right}

@@ -11,6 +11,7 @@ from codevault.dicts import (
     deep_get,
     deep_merge,
     deep_set,
+    dict_difference,
     dict_subset,
     ensure_defaults,
     filter_dict,
@@ -285,3 +286,7 @@ def test_merge_all_shallow() -> None:
 def test_values_sorted_by_key() -> None:
     assert values_sorted_by_key({"b": 2, "a": 1, "c": 3}) == [1, 2, 3]
     assert values_sorted_by_key({"b": 2, "a": 1}, reverse=True) == [2, 1]
+
+
+def test_dict_difference() -> None:
+    assert dict_difference({"a": 1, "b": 2}, {"b": 9, "c": 3}) == {"a": 1}
