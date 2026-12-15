@@ -23,8 +23,10 @@ from codevault.validation import (
     is_mac_address,
     is_md5,
     is_non_empty_str,
+    is_non_negative_int,
     is_numeric_str,
     is_port,
+    is_positive_int,
     is_printable_ascii,
     is_private_ip,
     is_semver,
@@ -246,3 +248,12 @@ def test_is_alnum_underscore_and_is_numeric_str() -> None:
     assert is_numeric_str("012345")
     assert not is_numeric_str("-12")
     assert not is_numeric_str("")
+
+
+def test_int_sign_validators() -> None:
+    assert is_positive_int(1)
+    assert not is_positive_int(0)
+    assert not is_positive_int(True)
+    assert is_non_negative_int(0)
+    assert not is_non_negative_int(-1)
+    assert not is_non_negative_int(False)

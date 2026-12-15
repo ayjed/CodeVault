@@ -433,3 +433,13 @@ def is_alnum_underscore(value: str) -> bool:
 def is_numeric_str(value: str) -> bool:
     """Return ``True`` if ``value`` is a non-empty string of ASCII digits."""
     return bool(value) and value.isascii() and value.isdigit()
+
+
+def is_positive_int(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a strictly positive ``int`` (excluding ``bool``)."""
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def is_non_negative_int(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-negative ``int`` (excluding ``bool``)."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
