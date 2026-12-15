@@ -821,3 +821,10 @@ def harmonic_series(n: int) -> float:
     if n < 0:
         raise ValueError("n must be non-negative")
     return float(sum(1.0 / k for k in range(1, n + 1)))
+
+
+def is_finite_number(value: object) -> bool:
+    """Return ``True`` if ``value`` is a finite ``int`` or ``float`` (excluding ``bool``)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return math.isfinite(value)

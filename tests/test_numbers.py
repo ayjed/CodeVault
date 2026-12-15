@@ -28,6 +28,7 @@ from codevault.numbers import (
     is_coprime,
     is_divisible,
     is_even,
+    is_finite_number,
     is_odd,
     is_perfect_cube,
     is_perfect_square,
@@ -422,3 +423,12 @@ def test_harmonic_series() -> None:
     assert harmonic_series(4) == pytest.approx(25.0 / 12.0)
     with pytest.raises(ValueError, match="non-negative"):
         harmonic_series(-1)
+
+
+def test_is_finite_number() -> None:
+    assert is_finite_number(42)
+    assert is_finite_number(-3.5)
+    assert not is_finite_number(True)
+    assert not is_finite_number(float("nan"))
+    assert not is_finite_number(float("inf"))
+    assert not is_finite_number("42")
