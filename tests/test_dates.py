@@ -19,8 +19,10 @@ from codevault.dates import (
     is_leap_year,
     is_weekend,
     month_bounds,
+    next_weekday,
     parse_duration,
     parse_iso_datetime,
+    previous_weekday,
     quarter_of_date,
     start_of_day,
     start_of_week,
@@ -213,3 +215,17 @@ def test_is_business_day_and_age_in_years() -> None:
     assert age_in_years(date(2000, 2, 29), reference=date(2026, 3, 1)) == 26
     with pytest.raises(ValueError, match="future"):
         age_in_years(date(2030, 1, 1), reference=date(2026, 1, 1))
+
+
+def test_next_and_previous_weekday() -> None:
+    monday = date(2026, 12, 14)
+    assert next_weekday(monday, 0) == date(2026, 12, 21)
+    assert next_weekday(monday, 0, inclusive=True) == monday
+    assert next_weekday(monday, 4) == date(2026, 12, 18)
+    assert previous_weekday(monday, 0) == date(2026, 12, 7)
+    assert previous_weekday(monday, 0, inclusive=True) == monday
+    assert previous_weekday(datetime(2026, 12, 18, 9, 0), 0) == monday
+    with pytest.raises(ValueError, match="0\\.\\.6"):
+        next_weekday(monday, 7)
+    with pytest.raises(ValueError, match="0\\.\\.6"):
+        previous_weekday(monday, -1)

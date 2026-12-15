@@ -624,6 +624,17 @@ Example:
     >>> month_bounds(2024, 2)
     (datetime.date(2024, 2, 1), datetime.date(2024, 2, 29))
 
+### `def next_weekday(day: 'date | datetime', weekday: 'int', *, inclusive: 'bool' = False) -> 'date'`
+
+Return the next ``date`` falling on ``weekday`` (``0=Monday`` .. ``6=Sunday``).
+
+Raises:
+    ValueError: If ``weekday`` is outside ``0..6``.
+
+Example:
+    >>> next_weekday(date(2026, 12, 14), 4)
+    datetime.date(2026, 12, 18)
+
 ### `def parse_duration(text: 'str') -> 'timedelta'`
 
 Parse a compact duration string (e.g. ``'1h 30m 500ms'``) into a ``timedelta``.
@@ -651,6 +662,17 @@ Raises:
 Example:
     >>> parse_iso_datetime("2026-03-01T12:30:00Z").tzinfo
     datetime.timezone.utc
+
+### `def previous_weekday(day: 'date | datetime', weekday: 'int', *, inclusive: 'bool' = False) -> 'date'`
+
+Return the previous ``date`` falling on ``weekday`` (``0=Monday`` .. ``6=Sunday``).
+
+Raises:
+    ValueError: If ``weekday`` is outside ``0..6``.
+
+Example:
+    >>> previous_weekday(date(2026, 12, 18), 0)
+    datetime.date(2026, 12, 14)
 
 ### `def quarter_of_date(day: 'date | datetime') -> 'int'`
 

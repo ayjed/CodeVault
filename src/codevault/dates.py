@@ -369,3 +369,45 @@ def age_in_years(birth_date: date, *, reference: date | None = None) -> int:
         raise ValueError("birth_date must not be in the future relative to reference")
     before_birthday = (ref.month, ref.day) < (birth_date.month, birth_date.day)
     return (ref.year - birth_date.year) - (1 if before_birthday else 0)
+
+
+def _step_weekday(
+    day: date | datetime,
+    weekday: int,
+    *,
+    forward: bool,
+    inclusive: bool,
+) -> date:
+    if not 0 <= weekday <= 6:
+        raise ValueError(f"weekday must be in 0..6, got {weekday}")
+    base = day.date() if isinstance(day, datetime) else day
+    offset = (weekday - base.weekday()) % 7 if forward else (base.weekday() - weekday) % 7
+    if offset == 0 and not inclusive:
+        offset = 7
+    return base + timedelta(days=offset if forward else -offset)
+
+
+def next_weekday(day: date | datetime, weekday: int, *, inclusive: bool = False) -> date:
+    """Return the next ``date`` falling on ``weekday`` (``0=Monday`` .. ``6=Sunday``).
+
+    Raises:
+        ValueError: If ``weekday`` is outside ``0..6``.
+
+    Example:
+        >>> next_weekday(date(2026, 12, 14), 4)
+        datetime.date(2026, 12, 18)
+    """
+    return _step_weekday(day, weekday, forward=True, inclusive=inclusive)
+
+
+def previous_weekday(day: date | datetime, weekday: int, *, inclusive: bool = False) -> date:
+    """Return the previous ``date`` falling on ``weekday`` (``0=Monday`` .. ``6=Sunday``).
+
+    Raises:
+        ValueError: If ``weekday`` is outside ``0..6``.
+
+    Example:
+        >>> previous_weekday(date(2026, 12, 18), 0)
+        datetime.date(2026, 12, 14)
+    """
+    return _step_weekday(day, weekday, forward=False, inclusive=inclusive)
