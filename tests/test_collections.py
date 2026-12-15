@@ -47,6 +47,7 @@ from codevault.collections import (
     min_max_by,
     most_common,
     move_item,
+    none_matching,
     pad_list,
     partition,
     pluck_field,
@@ -470,3 +471,8 @@ def test_any_matching() -> None:
 def test_all_matching() -> None:
     assert all_matching([2, 4, 6], lambda x: x % 2 == 0)
     assert not all_matching([2, 3, 6], lambda x: x % 2 == 0)
+
+
+def test_none_matching() -> None:
+    assert none_matching([1, 3, 5], lambda x: x % 2 == 0)
+    assert not none_matching([1, 2, 5], lambda x: x % 2 == 0)

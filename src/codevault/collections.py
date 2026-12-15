@@ -863,3 +863,8 @@ def any_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
 def all_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
     """Return ``True`` if every element in ``items`` satisfies ``predicate``."""
     return all(predicate(item) for item in items)
+
+
+def none_matching(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
+    """Return ``True`` if no element in ``items`` satisfies ``predicate``."""
+    return not any(predicate(item) for item in items)
