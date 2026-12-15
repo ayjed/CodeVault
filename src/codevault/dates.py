@@ -555,3 +555,8 @@ def is_afternoon(dt: datetime) -> bool:
 def week_of_year(day: date | datetime) -> int:
     """Return the ISO-8601 week number (1..53) for ``day``."""
     return _to_date(day).isocalendar().week
+
+
+def is_dst_active(dt: datetime) -> bool:
+    """Return ``True`` if Daylight Saving Time is active on ``dt``."""
+    return bool(dt.dst())

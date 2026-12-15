@@ -21,6 +21,7 @@ from codevault.dates import (
     humanize_timedelta,
     is_afternoon,
     is_business_day,
+    is_dst_active,
     is_first_day_of_month,
     is_last_day_of_month,
     is_leap_day,
@@ -337,3 +338,8 @@ def test_is_morning_and_afternoon() -> None:
 def test_week_of_year() -> None:
     assert week_of_year(date(2026, 1, 1)) == 1
     assert week_of_year(date(2026, 12, 31)) == 53
+
+
+def test_is_dst_active() -> None:
+    assert not is_dst_active(datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc))
+    assert not is_dst_active(datetime(2026, 1, 1, 12, 0))
