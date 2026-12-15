@@ -2254,6 +2254,17 @@ Return ``True`` if ``value`` is a valid ISO-8601 datetime string.
 
 Return ``True`` if ``value`` parses cleanly as JSON.
 
+### `def is_luhn(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` passes the Luhn mod-10 checksum.
+
+Spaces and hyphens are ignored before validation; empty or single-digit
+inputs and non-digit characters return ``False``.
+
+Example:
+    >>> is_luhn("79927398713")
+    True
+
 ### `def is_mac_address(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` matches standard colon, hyphen, or dot MAC formats.

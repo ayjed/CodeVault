@@ -337,3 +337,28 @@ def is_identifier(value: str, *, allow_keyword: bool = False) -> bool:
     if not value.isidentifier():
         return False
     return allow_keyword or not keyword.iskeyword(value)
+
+
+def is_luhn(value: str) -> bool:
+    """Return ``True`` if ``value`` passes the Luhn mod-10 checksum.
+
+    Spaces and hyphens are ignored before validation; empty or single-digit
+    inputs and non-digit characters return ``False``.
+
+    Example:
+        >>> is_luhn("79927398713")
+        True
+    """
+    cleaned = value.replace(" ", "").replace("-", "")
+    if len(cleaned) < 2 or not (cleaned.isascii() and cleaned.isdigit()):
+        return False
+
+    total = 0
+    for idx, ch in enumerate(reversed(cleaned)):
+        digit = ord(ch) - 48
+        if idx % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+    return total % 10 == 0

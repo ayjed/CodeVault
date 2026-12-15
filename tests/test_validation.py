@@ -15,6 +15,7 @@ from codevault.validation import (
     is_iso_date,
     is_iso_datetime,
     is_json,
+    is_luhn,
     is_mac_address,
     is_non_empty_str,
     is_port,
@@ -178,3 +179,12 @@ def test_is_base64_and_identifier() -> None:
     assert not is_identifier("2invalid")
     assert not is_identifier("class")
     assert is_identifier("class", allow_keyword=True)
+
+
+def test_is_luhn() -> None:
+    assert is_luhn("79927398713")
+    assert is_luhn("7992-7398-713")
+    assert is_luhn("4992 7398 716")
+    assert not is_luhn("79927398714")
+    assert not is_luhn("0")
+    assert not is_luhn("7992a398713")
