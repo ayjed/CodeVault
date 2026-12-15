@@ -19,7 +19,9 @@ from codevault.strings import (
     extract_integers,
     extract_numbers,
     extract_urls,
+    is_lowercase_ascii,
     is_palindrome,
+    is_uppercase_ascii,
     levenshtein_distance,
     line_count,
     mask_email,
@@ -332,3 +334,11 @@ def test_collapse_char() -> None:
     assert collapse_char("///a//b/", "/") == "/a/b/"
     with pytest.raises(ValueError, match="single character"):
         collapse_char("abc", "--")
+
+
+def test_ascii_case_predicates() -> None:
+    assert is_uppercase_ascii("ABC_1")
+    assert not is_uppercase_ascii("AbC")
+    assert not is_uppercase_ascii("")
+    assert is_lowercase_ascii("abc_1")
+    assert not is_lowercase_ascii("aBc")

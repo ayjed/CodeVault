@@ -724,3 +724,13 @@ def collapse_char(text: str, char: str) -> str:
     if len(char) != 1:
         raise ValueError("char must be a single character")
     return re.sub(f"{re.escape(char)}+", char, text)
+
+
+def is_uppercase_ascii(text: str) -> bool:
+    """Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are uppercase."""
+    return bool(text) and text.isascii() and text.isupper()
+
+
+def is_lowercase_ascii(text: str) -> bool:
+    """Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are lowercase."""
+    return bool(text) and text.isascii() and text.islower()
