@@ -1009,3 +1009,8 @@ def count_alphabetic(text: str) -> int:
 def strip_trailing_digits(text: str) -> str:
     """Remove trailing ASCII digits ``0-9`` from ``text``."""
     return text.rstrip("0123456789")
+
+
+def has_mixed_case(text: str) -> bool:
+    """Return True if *text* contains both uppercase and lowercase letters."""
+    return any(ch.isupper() for ch in text) and any(ch.islower() for ch in text)

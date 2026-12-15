@@ -32,6 +32,7 @@ from codevault.strings import (
     extract_quoted_strings,
     extract_urls,
     filter_lines,
+    has_mixed_case,
     indent_nonempty,
     is_ascii_alnum,
     is_ascii_alpha,
@@ -569,3 +570,9 @@ def test_count_alphabetic() -> None:
 def test_strip_trailing_digits() -> None:
     assert strip_trailing_digits("item_042") == "item_"
     assert strip_trailing_digits("abc") == "abc"
+
+
+def test_has_mixed_case() -> None:
+    assert has_mixed_case("Hello") is True
+    assert has_mixed_case("hello") is False
+    assert has_mixed_case("HELLO") is False
