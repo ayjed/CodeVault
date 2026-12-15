@@ -346,3 +346,16 @@ def ensure_trailing_newline(text: str, *, newline: str = "\n") -> str:
     if not text:
         return ""
     return text if text.endswith(newline) else f"{text}{newline}"
+
+
+def similarity_ratio(source: str, target: str) -> float:
+    """Return normalized Levenshtein similarity in ``[0.0, 1.0]``.
+
+    Example:
+        >>> similarity_ratio("code", "core")
+        0.75
+    """
+    max_len = max(len(source), len(target))
+    if max_len == 0:
+        return 1.0
+    return 1.0 - (levenshtein_distance(source, target) / max_len)

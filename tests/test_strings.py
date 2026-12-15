@@ -12,6 +12,7 @@ from codevault.strings import (
     mask_sensitive,
     normalize_newlines,
     remove_affixes,
+    similarity_ratio,
     slugify,
     strip_accents,
     strip_ansi,
@@ -164,3 +165,10 @@ def test_newline_helpers() -> None:
     assert ensure_trailing_newline("abc") == "abc\n"
     assert ensure_trailing_newline("abc\n") == "abc\n"
     assert ensure_trailing_newline("") == ""
+
+
+def test_similarity_ratio() -> None:
+    assert similarity_ratio("", "") == 1.0
+    assert similarity_ratio("abc", "abc") == 1.0
+    assert similarity_ratio("code", "core") == 0.75
+    assert similarity_ratio("abc", "xyz") == 0.0

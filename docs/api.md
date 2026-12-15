@@ -1308,6 +1308,14 @@ Example:
     >>> remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha")
     '0.1.0'
 
+### `def similarity_ratio(source: 'str', target: 'str') -> 'float'`
+
+Return normalized Levenshtein similarity in ``[0.0, 1.0]``.
+
+Example:
+    >>> similarity_ratio("code", "core")
+    0.75
+
 ### `def slugify(text: 'str', *, separator: 'str' = '-', lowercase: 'bool' = True, max_length: 'int | None' = None) -> 'str'`
 
 Convert text into a URL-friendly slug.
