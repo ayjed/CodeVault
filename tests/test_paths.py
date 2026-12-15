@@ -14,6 +14,7 @@ from codevault.paths import (
     ensure_dir,
     ensure_parent_dir,
     file_extension,
+    file_name_without_ext,
     file_sha256,
     file_stem,
     find_files,
@@ -245,3 +246,8 @@ def test_is_symlink_path(tmp_path: Path) -> None:
     target = touch_file(tmp_path / "real.txt")
     assert not is_symlink_path(target)
     assert not is_symlink_path(tmp_path / "missing")
+
+
+def test_file_name_without_ext() -> None:
+    assert file_name_without_ext("backup/archive.tar.gz") == "archive"
+    assert file_name_without_ext("README") == "README"

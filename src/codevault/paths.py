@@ -382,3 +382,8 @@ def parent_dir_name(path: str | Path) -> str:
 def is_symlink_path(path: str | Path) -> bool:
     """Return ``True`` if ``path`` exists as a symbolic link."""
     return Path(path).is_symlink()
+
+
+def file_name_without_ext(path: str | Path) -> str:
+    """Return the filename stem with all compound extensions removed."""
+    return split_all_extensions(path)[0]
