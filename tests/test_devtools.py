@@ -18,6 +18,7 @@ from codevault.devtools import (
     capture_output,
     deprecated,
     env_flag,
+    format_exception_short,
     get_env,
     get_env_prefix,
     memory_size_bytes,
@@ -275,3 +276,8 @@ def test_env_flag(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CV_FLAG", "maybe")
     with pytest.raises(ValueError, match="Invalid boolean"):
         env_flag("CV_FLAG")
+
+
+def test_format_exception_short() -> None:
+    assert format_exception_short(ValueError("bad input")) == "ValueError: bad input"
+    assert format_exception_short(RuntimeError()) == "RuntimeError"

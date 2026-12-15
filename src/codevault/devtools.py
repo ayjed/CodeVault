@@ -451,3 +451,10 @@ def env_flag(name: str, *, default: bool = False) -> bool:
     if normalized in _FALSY:
         return False
     raise ValueError(f"Invalid boolean value for {name!r}: {raw!r}")
+
+
+def format_exception_short(exc: BaseException) -> str:
+    """Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name)."""
+    name = type(exc).__name__
+    msg = str(exc)
+    return f"{name}: {msg}" if msg else name
