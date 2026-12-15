@@ -683,3 +683,62 @@ class PriorityQueue(Generic[T]):
 
     def __bool__(self) -> bool:
         return bool(self._heap)
+
+
+def a_star_search(
+    graph: Mapping[K, Iterable[tuple[K, float]]],
+    start: K,
+    goal: K,
+    heuristic: Callable[[K, K], float] | None = None,
+) -> tuple[float, list[K]] | None:
+    """Find a minimum-cost path from ``start`` to ``goal`` using A* search.
+
+    Each edge is ``(neighbor, weight)`` with ``weight >= 0``.
+    When ``heuristic`` is ``None``, a zero heuristic is used (equivalent to
+    Dijkstra's algorithm). Returns ``(total_cost, path)`` or ``None`` if unreachable.
+
+    Raises:
+        ValueError: If any traversed edge weight is negative.
+
+    Example:
+        >>> graph = {"A": [("B", 1), ("C", 4)], "B": [("C", 2)], "C": []}
+        >>> a_star_search(graph, "A", "C", lambda u, v: 0.0)
+        (3.0, ['A', 'B', 'C'])
+    """
+    if start == goal:
+        return (0.0, [start]) if start in graph else None
+
+    h_fn = heuristic if heuristic is not None else (lambda _u, _v: 0.0)
+    g_score: dict[K, float] = {start: 0.0}
+    parent: dict[K, K] = {}
+    counter = 0
+    heap: list[tuple[float, float, int, K]] = [(float(h_fn(start, goal)), 0.0, counter, start)]
+    closed: set[K] = set()
+
+    while heap:
+        _, g_curr, _, node = heapq.heappop(heap)
+        if node in closed:
+            continue
+        closed.add(node)
+        if node == goal:
+            path = [goal]
+            curr = goal
+            while curr in parent:
+                curr = parent[curr]
+                path.append(curr)
+            path.reverse()
+            return g_curr, path
+
+        for neighbor, weight in graph.get(node, ()):
+            if weight < 0:
+                raise ValueError(f"Negative edge weight {weight} is not supported")
+            if neighbor in closed:
+                continue
+            tentative_g = g_curr + float(weight)
+            if tentative_g < g_score.get(neighbor, float("inf")):
+                g_score[neighbor] = tentative_g
+                parent[neighbor] = node
+                counter += 1
+                f_score = tentative_g + float(h_fn(neighbor, goal))
+                heapq.heappush(heap, (f_score, tentative_g, counter, neighbor))
+    return None

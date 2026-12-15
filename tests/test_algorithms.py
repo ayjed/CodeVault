@@ -10,6 +10,7 @@ from codevault.algorithms import (
     PrefixTrie,
     PriorityQueue,
     TTLCache,
+    a_star_search,
     bfs_shortest_path,
     binary_search,
     connected_components,
@@ -228,3 +229,26 @@ def test_priority_queue() -> None:
         pq.pop()
     with pytest.raises(IndexError):
         pq.peek()
+
+
+def test_a_star_search() -> None:
+    coords = {
+        (0, 0): [((1, 0), 1.0), ((0, 1), 1.0)],
+        (1, 0): [((1, 1), 1.0), ((2, 0), 5.0)],
+        (0, 1): [((1, 1), 3.0)],
+        (1, 1): [((2, 0), 1.0)],
+        (2, 0): [],
+    }
+
+    def manhattan(a: tuple[int, int], b: tuple[int, int]) -> float:
+        return float(abs(a[0] - b[0]) + abs(a[1] - b[1]))
+
+    assert a_star_search(coords, (0, 0), (2, 0), manhattan) == (
+        3.0,
+        [(0, 0), (1, 0), (1, 1), (2, 0)],
+    )
+    assert a_star_search(coords, (0, 0), (0, 0)) == (0.0, [(0, 0)])
+    assert a_star_search(coords, (9, 9), (9, 9)) is None
+    assert a_star_search(coords, (2, 0), (0, 0)) is None
+    with pytest.raises(ValueError, match="Negative edge weight"):
+        a_star_search({"A": [("B", -1.0)]}, "A", "B")

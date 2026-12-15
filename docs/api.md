@@ -105,6 +105,22 @@ In-memory key-value cache with per-entry time-to-live (TTL) expiration.
 - **`purge_expired(self) -> 'int'`**: Remove all expired entries and return the number of evicted keys.
 - **`set(self, key: 'K', value: 'V', *, ttl: 'float | None' = None) -> 'None'`**: Store ``key`` with ``value`` expiring after ``ttl`` (or ``default_ttl``) seconds.
 
+### `def a_star_search(graph: 'Mapping[K, Iterable[tuple[K, float]]]', start: 'K', goal: 'K', heuristic: 'Callable[[K, K], float] | None' = None) -> 'tuple[float, list[K]] | None'`
+
+Find a minimum-cost path from ``start`` to ``goal`` using A* search.
+
+Each edge is ``(neighbor, weight)`` with ``weight >= 0``.
+When ``heuristic`` is ``None``, a zero heuristic is used (equivalent to
+Dijkstra's algorithm). Returns ``(total_cost, path)`` or ``None`` if unreachable.
+
+Raises:
+    ValueError: If any traversed edge weight is negative.
+
+Example:
+    >>> graph = {"A": [("B", 1), ("C", 4)], "B": [("C", 2)], "C": []}
+    >>> a_star_search(graph, "A", "C", lambda u, v: 0.0)
+    (3.0, ['A', 'B', 'C'])
+
 ### `def bfs_shortest_path(graph: 'Mapping[K, Iterable[K]]', start: 'K', goal: 'K') -> 'list[K] | None'`
 
 Find a shortest unweighted path from ``start`` to ``goal`` using BFS.
