@@ -1609,6 +1609,14 @@ Example:
     >>> is_cidr("192.168.1.0/24")
     True
 
+### `def is_cron_expr(value: 'str') -> 'bool'`
+
+Validate a standard 5-field cron expression (``min hour dom month dow``).
+
+Example:
+    >>> is_cron_expr("*/15 9-17 * * 1-5")
+    True
+
 ### `def is_email(value: 'str') -> 'bool'`
 
 Validate whether ``value`` looks like a well-formed email address.

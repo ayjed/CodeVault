@@ -5,6 +5,7 @@ import pytest
 from codevault.validation import (
     in_closed_range,
     is_cidr,
+    is_cron_expr,
     is_email,
     is_hex_color,
     is_ipv4,
@@ -127,3 +128,14 @@ def test_is_cidr_and_mac_address() -> None:
     assert is_mac_address("aabb.ccdd.eeff")
     assert not is_mac_address("aa:bb:cc:dd:ee")
     assert not is_mac_address("zz:bb:cc:dd:ee:ff")
+
+
+def test_is_cron_expr() -> None:
+    assert is_cron_expr("*/15 9-17 * * 1-5")
+    assert is_cron_expr("0,30 0 1 1-12/2 0")
+    assert not is_cron_expr("* * * *")
+    assert not is_cron_expr("60 * * * *")
+    assert not is_cron_expr("*/0 * * * *")
+    assert not is_cron_expr("10-5 * * * *")
+    assert not is_cron_expr("1,,2 * * * *")
+    assert not is_cron_expr("bad * * * *")

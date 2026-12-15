@@ -210,3 +210,57 @@ def is_mac_address(value: str) -> bool:
         True
     """
     return isinstance(value, str) and bool(_MAC_RE.match(value))
+
+
+_CRON_BOUNDS: tuple[tuple[int, int], ...] = (
+    (0, 59),  # minute
+    (0, 23),  # hour
+    (1, 31),  # day of month
+    (1, 12),  # month
+    (0, 7),   # day of week
+)
+
+
+def _valid_cron_field(field: str, min_val: int, max_val: int) -> bool:
+    if not field:
+        return False
+    for part in field.split(","):
+        if not part:
+            return False
+        base, sep, step_str = part.partition("/")
+        if sep and (not step_str.isdigit() or int(step_str) < 1):
+            return False
+        if base == "*":
+            continue
+        if "-" in base:
+            lo_str, dash, hi_str = base.partition("-")
+            if not dash or not lo_str.isdigit() or not hi_str.isdigit():
+                return False
+            lo, hi = int(lo_str), int(hi_str)
+            if not (min_val <= lo <= hi <= max_val):
+                return False
+        elif base.isdigit():
+            val = int(base)
+            if not (min_val <= val <= max_val):
+                return False
+        else:
+            return False
+    return True
+
+
+def is_cron_expr(value: str) -> bool:
+    """Validate a standard 5-field cron expression (``min hour dom month dow``).
+
+    Example:
+        >>> is_cron_expr("*/15 9-17 * * 1-5")
+        True
+    """
+    if not isinstance(value, str):
+        return False
+    fields = value.strip().split()
+    if len(fields) != 5:
+        return False
+    return all(
+        _valid_cron_field(field, min_val, max_val)
+        for field, (min_val, max_val) in zip(fields, _CRON_BOUNDS, strict=True)
+    )

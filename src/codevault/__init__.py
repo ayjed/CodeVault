@@ -217,6 +217,7 @@ from codevault.urls import (
 from codevault.validation import (
     in_closed_range,
     is_cidr,
+    is_cron_expr,
     is_email,
     is_hex_color,
     is_ipv4,
@@ -324,6 +325,7 @@ __all__ = [
     "interleave",
     "invert_dict",
     "is_cidr",
+    "is_cron_expr",
     "is_email",
     "is_hex_color",
     "is_ipv4",
