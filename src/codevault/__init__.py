@@ -395,6 +395,7 @@ from codevault.strings import (
     truncate,
     unquote,
     word_count,
+    words_alnum,
     wrap_code_block,
 )
 from codevault.transforms import (
@@ -917,6 +918,7 @@ __all__ = [
     "weighted_average",
     "window_iter",
     "word_count",
+    "words_alnum",
     "wrap_code_block",
     "wrap_text",
     "write_csv",

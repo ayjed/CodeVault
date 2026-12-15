@@ -749,3 +749,11 @@ def ensure_suffix(text: str, suffix: str) -> str:
 def is_blank(text: str) -> bool:
     """Return ``True`` if ``text`` is empty or contains only whitespace."""
     return not text.strip()
+
+
+_WORD_ALNUM_RE = re.compile(r"[A-Za-z0-9]+")
+
+
+def words_alnum(text: str) -> list[str]:
+    """Extract contiguous ASCII alphanumeric word tokens from ``text``."""
+    return _WORD_ALNUM_RE.findall(text)

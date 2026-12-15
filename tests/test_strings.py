@@ -50,6 +50,7 @@ from codevault.strings import (
     truncate,
     unquote,
     word_count,
+    words_alnum,
     wrap_code_block,
 )
 
@@ -358,3 +359,8 @@ def test_is_blank() -> None:
     assert is_blank("")
     assert is_blank("  \t\n ")
     assert not is_blank(" x ")
+
+
+def test_words_alnum() -> None:
+    assert words_alnum("Hello, world! v2_0") == ["Hello", "world", "v2", "0"]
+    assert words_alnum("...") == []
