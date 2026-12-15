@@ -660,3 +660,24 @@ def degrees_to_radians(degrees: float) -> float:
 def radians_to_degrees(radians: float) -> float:
     """Convert an angle from radians to degrees."""
     return math.degrees(radians)
+
+
+def sign_changes(values: Sequence[float]) -> int:
+    """Count how many times non-zero values in ``values`` flip sign.
+
+    Zeros are ignored when tracking sign transitions.
+
+    Example:
+        >>> sign_changes([1, -2, 0, -3, 4])
+        2
+    """
+    changes = 0
+    prev_sign = 0
+    for val in values:
+        if val == 0:
+            continue
+        curr = 1 if val > 0 else -1
+        if prev_sign != 0 and curr != prev_sign:
+            changes += 1
+        prev_sign = curr
+    return changes

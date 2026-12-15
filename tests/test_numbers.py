@@ -43,6 +43,7 @@ from codevault.numbers import (
     running_total,
     safe_divide,
     sign,
+    sign_changes,
     stddev,
     variance,
     weighted_average,
@@ -302,3 +303,9 @@ def test_is_divisible_and_approx_equal() -> None:
 def test_angle_conversions() -> None:
     assert degrees_to_radians(180.0) == pytest.approx(3.141592653589793)
     assert radians_to_degrees(degrees_to_radians(45.0)) == pytest.approx(45.0)
+
+
+def test_sign_changes() -> None:
+    assert sign_changes([1, -2, 0, -3, 4]) == 2
+    assert sign_changes([0, 0, 1, 2]) == 0
+    assert sign_changes([]) == 0
