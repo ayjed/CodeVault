@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import textwrap
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 
@@ -239,3 +239,33 @@ def progress_bar(
     filled = round(ratio * width)
     bar = f"{fill * filled}{empty * (width - filled)}"
     return f"[{bar}] {ratio * 100.0:.1f}%"
+
+
+def format_kv_list(items: Mapping[str, Any], *, sep: str = ": ") -> str:
+    """Format a key-value mapping into aligned ``key: value`` lines."""
+    if not items:
+        return ""
+    width = max(len(str(k)) for k in items)
+    return "\n".join(f"{str(k).ljust(width)}{sep}{v}" for k, v in items.items())
+
+
+def truncate_middle(text: str, max_length: int, *, placeholder: str = "...") -> str:
+    """Truncate the middle of ``text`` while preserving both prefix and suffix.
+
+    Example:
+        >>> truncate_middle("abcdef123456uvwxyz", 11)
+        'abcd...wxyz'
+    """
+    if max_length < 0:
+        raise ValueError("max_length must be non-negative")
+    if len(text) <= max_length:
+        return text
+    if len(placeholder) > max_length:
+        raise ValueError("max_length must be at least len(placeholder)")
+    keep = max_length - len(placeholder)
+    if keep == 0:
+        return placeholder
+    left = (keep + 1) // 2
+    right = keep - left
+    end = text[-right:] if right > 0 else ""
+    return f"{text[:left]}{placeholder}{end}"

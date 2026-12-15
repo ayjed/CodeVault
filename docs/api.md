@@ -792,6 +792,10 @@ Example:
     >>> format_currency(-1234.5)
     '-$1,234.50'
 
+### `def format_kv_list(items: 'Mapping[str, Any]', *, sep: 'str' = ': ') -> 'str'`
+
+Format a key-value mapping into aligned ``key: value`` lines.
+
 ### `def format_number(value: 'int | float', *, decimals: 'int | None' = None, thousands_sep: 'str' = ',') -> 'str'`
 
 Format a number with a custom thousands separator and optional decimal places.
@@ -849,6 +853,14 @@ Raises:
 Example:
     >>> progress_bar(3, 10, width=10)
     '[###-------] 30.0%'
+
+### `def truncate_middle(text: 'str', max_length: 'int', *, placeholder: 'str' = '...') -> 'str'`
+
+Truncate the middle of ``text`` while preserving both prefix and suffix.
+
+Example:
+    >>> truncate_middle("abcdef123456uvwxyz", 11)
+    'abcd...wxyz'
 
 ### `def wrap_text(text: 'str', width: 'int' = 80, *, indent: 'str' = '') -> 'str'`
 

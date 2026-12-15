@@ -5,12 +5,14 @@ import pytest
 from codevault.formatting import (
     format_bytes,
     format_currency,
+    format_kv_list,
     format_number,
     format_percentage,
     format_table,
     indent_lines,
     pluralize,
     progress_bar,
+    truncate_middle,
     wrap_text,
 )
 
@@ -88,3 +90,17 @@ def test_progress_bar() -> None:
         progress_bar(1, 10, width=0)
     with pytest.raises(ValueError, match="single characters"):
         progress_bar(1, 10, fill="==")
+
+
+def test_format_kv_list_and_truncate_middle() -> None:
+    assert format_kv_list({"env": "prod", "timeout": 30}) == "env    : prod\ntimeout: 30"
+    assert format_kv_list({}) == ""
+
+    assert truncate_middle("short", 10) == "short"
+    assert truncate_middle("abcdef123456uvwxyz", 11) == "abcd...wxyz"
+    assert truncate_middle("abcdef", 3, placeholder="...") == "..."
+    assert truncate_middle("abcdef", 4, placeholder="...") == "a..."
+    with pytest.raises(ValueError, match="non-negative"):
+        truncate_middle("abc", -1)
+    with pytest.raises(ValueError, match="at least len"):
+        truncate_middle("abcdef", 2, placeholder="...")

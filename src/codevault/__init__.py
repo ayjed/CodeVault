@@ -106,12 +106,14 @@ from codevault.encoding import (
 from codevault.formatting import (
     format_bytes,
     format_currency,
+    format_kv_list,
     format_number,
     format_percentage,
     format_table,
     indent_lines,
     pluralize,
     progress_bar,
+    truncate_middle,
     wrap_text,
 )
 from codevault.functional import (
@@ -345,6 +347,7 @@ __all__ = [
     "format_bytes",
     "format_currency",
     "format_duration",
+    "format_kv_list",
     "format_number",
     "format_percentage",
     "format_table",
@@ -479,6 +482,7 @@ __all__ = [
     "topological_sort",
     "transpose_matrix",
     "truncate",
+    "truncate_middle",
     "unflatten_dict",
     "unflatten_records",
     "unique_ordered",
