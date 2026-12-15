@@ -9,13 +9,16 @@ from codevault.dates import (
     business_days_between,
     date_range,
     end_of_day,
+    end_of_week,
     format_duration,
     humanize_timedelta,
     is_weekend,
     month_bounds,
     parse_duration,
     parse_iso_datetime,
+    quarter_of_date,
     start_of_day,
+    start_of_week,
     utc_now,
 )
 
@@ -155,3 +158,16 @@ def test_business_days_between() -> None:
     assert business_days_between(friday, friday) == 0
     assert business_days_between(friday, friday, inclusive=True) == 1
     assert business_days_between(saturday, saturday, inclusive=True) == 0
+
+
+def test_week_bounds_and_quarter() -> None:
+    wed = datetime(2026, 12, 16, 10, 0)
+    assert start_of_week(wed) == date(2026, 12, 14)
+    assert end_of_week(wed) == date(2026, 12, 20)
+    assert start_of_week(date(2026, 12, 16), week_start=6) == date(2026, 12, 13)
+    assert quarter_of_date(date(2026, 1, 1)) == 1
+    assert quarter_of_date(date(2026, 4, 15)) == 2
+    assert quarter_of_date(date(2026, 9, 30)) == 3
+    assert quarter_of_date(wed) == 4
+    with pytest.raises(ValueError, match="week_start"):
+        start_of_week(wed, week_start=7)

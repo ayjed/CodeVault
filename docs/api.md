@@ -364,6 +364,10 @@ Example:
 
 Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone.
 
+### `def end_of_week(day: 'date | datetime', *, week_start: 'int' = 0) -> 'date'`
+
+Return the last ``date`` of the week containing ``day``.
+
 ### `def format_duration(seconds: 'float', *, compact: 'bool' = True) -> 'str'`
 
 Format a duration in seconds into a human-readable string.
@@ -433,9 +437,17 @@ Example:
     >>> parse_iso_datetime("2026-03-01T12:30:00Z").tzinfo
     datetime.timezone.utc
 
+### `def quarter_of_date(day: 'date | datetime') -> 'int'`
+
+Return the calendar quarter (``1`` to ``4``) for ``day``.
+
 ### `def start_of_day(value: 'date | datetime') -> 'datetime'`
 
 Return midnight (``00:00:00``) for ``value``, preserving timezone if ``datetime``.
+
+### `def start_of_week(day: 'date | datetime', *, week_start: 'int' = 0) -> 'date'`
+
+Return the first ``date`` of the week containing ``day`` (``0=Monday .. 6=Sunday``).
 
 ### `def utc_now() -> 'datetime'`
 

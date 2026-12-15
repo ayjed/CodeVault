@@ -303,3 +303,22 @@ def business_days_between(start: date, end: date, *, inclusive: bool = False) ->
         if (start_wd + offset) % 7 < 5:
             weekdays += 1
     return sign * weekdays
+
+
+def start_of_week(day: date | datetime, *, week_start: int = 0) -> date:
+    """Return the first ``date`` of the week containing ``day`` (``0=Monday .. 6=Sunday``)."""
+    if not 0 <= week_start <= 6:
+        raise ValueError("week_start must be between 0 (Monday) and 6 (Sunday)")
+    base = day.date() if isinstance(day, datetime) else day
+    offset = (base.weekday() - week_start) % 7
+    return base - timedelta(days=offset)
+
+
+def end_of_week(day: date | datetime, *, week_start: int = 0) -> date:
+    """Return the last ``date`` of the week containing ``day``."""
+    return start_of_week(day, week_start=week_start) + timedelta(days=6)
+
+
+def quarter_of_date(day: date | datetime) -> int:
+    """Return the calendar quarter (``1`` to ``4``) for ``day``."""
+    return ((day.month - 1) // 3) + 1
