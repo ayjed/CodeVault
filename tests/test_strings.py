@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.strings import (
+    abbreviate_words,
     collapse_blank_lines,
     collapse_char,
     common_prefix,
@@ -383,3 +384,11 @@ def test_title_words() -> None:
 def test_strip_bom() -> None:
     assert strip_bom("\ufeffhello") == "hello"
     assert strip_bom("hello") == "hello"
+
+
+def test_abbreviate_words() -> None:
+    assert abbreviate_words("one two three four", max_words=2) == "one two..."
+    assert abbreviate_words("one two", max_words=5) == "one two"
+    assert abbreviate_words("one two", max_words=0) == "..."
+    with pytest.raises(ValueError, match="non-negative"):
+        abbreviate_words("a", max_words=-1)

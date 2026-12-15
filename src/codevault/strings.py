@@ -777,3 +777,19 @@ def title_words(text: str) -> str:
 def strip_bom(text: str) -> str:
     """Remove a leading UTF-8 BOM (``\ufeff``) from ``text`` if present."""
     return text.removeprefix("\ufeff")
+
+
+def abbreviate_words(text: str, *, max_words: int, suffix: str = "...") -> str:
+    """Truncate ``text`` to at most ``max_words`` whitespace-separated words.
+
+    Raises:
+        ValueError: If ``max_words < 0``.
+    """
+    if max_words < 0:
+        raise ValueError("max_words must be non-negative")
+    words = text.split()
+    if len(words) <= max_words:
+        return " ".join(words)
+    if max_words == 0:
+        return suffix if words else ""
+    return f"{' '.join(words[:max_words])}{suffix}"

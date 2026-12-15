@@ -379,6 +379,7 @@ from codevault.serialization import (
     write_ndjson,
 )
 from codevault.strings import (
+    abbreviate_words,
     collapse_blank_lines,
     collapse_char,
     common_prefix,
@@ -540,6 +541,7 @@ __all__ = [
     "TTLCache",
     "__version__",
     "a_star_search",
+    "abbreviate_words",
     "accumulate_iter",
     "add_business_days",
     "add_months",
