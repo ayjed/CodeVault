@@ -692,3 +692,8 @@ def is_same_month_and_day(a: date | datetime, b: date | datetime) -> bool:
     """Return ``True`` if ``a`` and ``b`` share the same month and day (ignoring year)."""
     da, db = _to_date(a), _to_date(b)
     return da.month == db.month and da.day == db.day
+
+
+def is_first_day_of_year(d: date) -> bool:
+    """Return True if *d* is January 1st."""
+    return d.month == 1 and d.day == 1

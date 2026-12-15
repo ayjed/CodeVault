@@ -26,6 +26,7 @@ from codevault.dates import (
     is_dst_active,
     is_end_of_quarter,
     is_first_day_of_month,
+    is_first_day_of_year,
     is_future_date,
     is_last_day_of_month,
     is_leap_day,
@@ -455,3 +456,8 @@ def test_is_same_decade() -> None:
 def test_is_same_month_and_day() -> None:
     assert is_same_month_and_day(date(2000, 6, 15), date(2026, 6, 15))
     assert not is_same_month_and_day(date(2000, 6, 15), date(2026, 6, 16))
+
+
+def test_is_first_day_of_year() -> None:
+    assert is_first_day_of_year(date(2024, 1, 1)) is True
+    assert is_first_day_of_year(date(2024, 1, 2)) is False
