@@ -392,3 +392,15 @@ def file_name_without_ext(path: str | Path) -> str:
 def path_depth(path: str | Path) -> int:
     """Return the number of components in ``path``."""
     return len(Path(path).parts)
+
+
+def file_size_bytes(path: str | Path) -> int:
+    """Return the size in bytes of file ``path``.
+
+    Raises:
+        FileNotFoundError: If ``path`` does not exist or is not a file.
+    """
+    target = Path(path)
+    if not target.is_file():
+        raise FileNotFoundError(f"File not found: {target}")
+    return target.stat().st_size

@@ -16,6 +16,7 @@ from codevault.paths import (
     file_extension,
     file_name_without_ext,
     file_sha256,
+    file_size_bytes,
     file_stem,
     find_files,
     has_extension,
@@ -257,3 +258,11 @@ def test_file_name_without_ext() -> None:
 def test_path_depth() -> None:
     assert path_depth("a/b/c.txt") == 3
     assert path_depth("file.txt") == 1
+
+
+def test_file_size_bytes(tmp_path: Path) -> None:
+    f = tmp_path / "sample.bin"
+    f.write_bytes(b"12345")
+    assert file_size_bytes(f) == 5
+    with pytest.raises(FileNotFoundError):
+        file_size_bytes(tmp_path / "missing.bin")
