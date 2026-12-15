@@ -67,6 +67,7 @@ from codevault.devtools import (
     deprecated,
     get_env,
     get_env_prefix,
+    memory_size_bytes,
     suppress_and_log,
     timed,
 )
@@ -437,6 +438,7 @@ __all__ = [
     "mean",
     "median",
     "memoize",
+    "memory_size_bytes",
     "merge_intervals",
     "month_bounds",
     "most_common",

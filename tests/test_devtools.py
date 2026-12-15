@@ -18,6 +18,7 @@ from codevault.devtools import (
     deprecated,
     get_env,
     get_env_prefix,
+    memory_size_bytes,
     suppress_and_log,
     timed,
 )
@@ -203,3 +204,18 @@ def test_get_env_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
     }
     with pytest.raises(ValueError, match="empty"):
         get_env_prefix("")
+
+
+def test_stopwatch_lap_and_memory_size_bytes() -> None:
+    ticks = iter([1.0, 1.5, 2.25, 3.0])
+    sw = Stopwatch(clock=lambda: next(ticks))
+    with pytest.raises(RuntimeError, match="not been started"):
+        sw.lap()
+    sw.start()
+    assert sw.lap() == 0.5
+    assert sw.lap() == 0.75
+    assert sw.stop() == 2.0
+
+    nested: list[object] = [1, {"a": "hello"}]
+    nested.append(nested)  # cycle safe
+    assert memory_size_bytes(nested) > sys.getsizeof(nested)

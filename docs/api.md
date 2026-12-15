@@ -572,6 +572,7 @@ Example:
     True
 
 - **property `elapsed`**: Return elapsed seconds (live if still running, final if stopped).
+- **`lap(self) -> 'float'`**: Return seconds elapsed since start or previous ``lap()`` call.
 - **`start(self) -> 'Stopwatch'`**: Start or restart the stopwatch.
 - **`stop(self) -> 'float'`**: Stop the stopwatch and return elapsed seconds.
 
@@ -594,6 +595,10 @@ Raises:
 ### `def get_env_prefix(prefix: 'str', *, strip_prefix: 'bool' = True, lowercase_keys: 'bool' = False) -> 'dict[str, str]'`
 
 Return environment variables whose names start with ``prefix``.
+
+### `def memory_size_bytes(obj: 'object') -> 'int'`
+
+Recursively estimate the in-memory footprint in bytes for containers and objects.
 
 ### `def suppress_and_log(*exceptions: 'type[BaseException]', logger: 'logging.Logger | None' = None, message: 'str' = 'Suppressed exception') -> 'Iterator[list[BaseException]]'`
 

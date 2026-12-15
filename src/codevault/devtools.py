@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import os
+import sys
 import time
 import warnings
 from collections.abc import Callable, Iterator
@@ -38,12 +39,24 @@ class Stopwatch:
         self._clock = clock
         self._start: float | None = None
         self._end: float | None = None
+        self._last_lap: float | None = None
 
     def start(self) -> Stopwatch:
         """Start or restart the stopwatch."""
-        self._start = self._clock()
+        now = self._clock()
+        self._start = now
+        self._last_lap = now
         self._end = None
         return self
+
+    def lap(self) -> float:
+        """Return seconds elapsed since start or previous ``lap()`` call."""
+        if self._start is None:
+            raise RuntimeError("Stopwatch has not been started")
+        now = self._clock() if self._end is None else self._end
+        baseline = self._last_lap if self._last_lap is not None else self._start
+        self._last_lap = now
+        return now - baseline
 
     def stop(self) -> float:
         """Stop the stopwatch and return elapsed seconds."""
@@ -353,3 +366,24 @@ def get_env_prefix(
                 out_key = out_key.lower()
             result[out_key] = value
     return result
+
+
+def memory_size_bytes(obj: object) -> int:
+    """Recursively estimate the in-memory footprint in bytes for containers and objects."""
+    seen: set[int] = set()
+    stack: list[object] = [obj]
+    total = 0
+
+    while stack:
+        current = stack.pop()
+        obj_id = id(current)
+        if obj_id in seen:
+            continue
+        seen.add(obj_id)
+        total += sys.getsizeof(current)
+        if isinstance(current, dict):
+            stack.extend(current.keys())
+            stack.extend(current.values())
+        elif isinstance(current, (list, tuple, set, frozenset)):
+            stack.extend(current)
+    return total
