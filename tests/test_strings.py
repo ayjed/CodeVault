@@ -45,6 +45,7 @@ from codevault.strings import (
     normalize_newlines,
     pad_center,
     pad_left,
+    pad_right,
     remove_affixes,
     remove_digits,
     repeat_str,
@@ -537,3 +538,9 @@ def test_count_char() -> None:
     assert count_char("banana", "a") == 3
     with pytest.raises(ValueError, match="single character"):
         count_char("abc", "ab")
+
+
+def test_pad_right() -> None:
+    assert pad_right("hi", 5, fillchar=".") == "hi..."
+    with pytest.raises(ValueError, match="single character"):
+        pad_right("hi", 5, fillchar="..")

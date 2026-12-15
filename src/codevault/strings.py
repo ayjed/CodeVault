@@ -978,3 +978,14 @@ def count_char(text: str, char: str) -> int:
     if len(char) != 1:
         raise ValueError("char must be a single character")
     return text.count(char)
+
+
+def pad_right(text: str, width: int, *, fillchar: str = " ") -> str:
+    """Left-align ``text`` within ``width`` characters using ``fillchar``.
+
+    Raises:
+        ValueError: If ``len(fillchar) != 1``.
+    """
+    if len(fillchar) != 1:
+        raise ValueError("fillchar must be a single character")
+    return text.ljust(width, fillchar)
