@@ -1,0 +1,145 @@
+"""List and collection manipulation utilities."""
+
+from __future__ import annotations
+
+from collections import deque
+from collections.abc import Callable, Hashable, Iterable
+from typing import Any, TypeVar
+
+T = TypeVar("T")
+K = TypeVar("K", bound=Hashable)
+
+
+def chunk(items: Iterable[T], size: int) -> list[list[T]]:
+    """Split ``items`` into consecutive lists of up to ``size`` elements.
+
+    Raises:
+        ValueError: If ``size <= 0``.
+
+    Example:
+        >>> chunk([1, 2, 3, 4, 5], 2)
+        [[1, 2], [3, 4], [5]]
+    """
+    if size <= 0:
+        raise ValueError("size must be a positive integer")
+    result: list[list[T]] = []
+    current: list[T] = []
+    for item in items:
+        current.append(item)
+        if len(current) == size:
+            result.append(current)
+            current = []
+    if current:
+        result.append(current)
+    return result
+
+
+def unique_ordered(
+    items: Iterable[T],
+    *,
+    key: Callable[[T], Hashable] | None = None,
+) -> list[T]:
+    """Deduplicate ``items`` while preserving first-seen order.
+
+    Example:
+        >>> unique_ordered(["a", "b", "a", "c", "b"])
+        ['a', 'b', 'c']
+    """
+    seen: set[Hashable] = set()
+    result: list[T] = []
+    for item in items:
+        marker: Hashable = key(item) if key is not None else item
+        if marker not in seen:
+            seen.add(marker)
+            result.append(item)
+    return result
+
+
+def flatten(items: Iterable[Any], *, depth: int | None = None) -> list[Any]:
+    """Flatten nested iterables up to ``depth`` levels (strings/bytes are treated as atoms).
+
+    Args:
+        items: Nested iterable to flatten.
+        depth: Maximum depth to flatten. ``None`` flattens arbitrarily deep.
+
+    Raises:
+        ValueError: If ``depth`` is negative.
+
+    Example:
+        >>> flatten([1, [2, [3, 4]], 5])
+        [1, 2, 3, 4, 5]
+    """
+    if depth is not None and depth < 0:
+        raise ValueError("depth must be non-negative")
+
+    result: list[Any] = []
+
+    def _walk(sub: Iterable[Any], remaining: int | None) -> None:
+        for element in sub:
+            is_nested = (
+                isinstance(element, Iterable)
+                and not isinstance(element, (str, bytes, bytearray))
+            )
+            if is_nested and (remaining is None or remaining > 0):
+                next_depth = None if remaining is None else remaining - 1
+                _walk(element, next_depth)
+            else:
+                result.append(element)
+
+    _walk(items, depth)
+    return result
+
+
+def group_by(items: Iterable[T], key: Callable[[T], K]) -> dict[K, list[T]]:
+    """Group elements of ``items`` into a dictionary keyed by ``key(item)``.
+
+    Example:
+        >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
+        {'a': ['apple', 'apricot'], 'b': ['banana']}
+    """
+    groups: dict[K, list[T]] = {}
+    for item in items:
+        group_key = key(item)
+        groups.setdefault(group_key, []).append(item)
+    return groups
+
+
+def partition(
+    items: Iterable[T],
+    predicate: Callable[[T], bool],
+) -> tuple[list[T], list[T]]:
+    """Split ``items`` into ``(matching, non_matching)`` based on ``predicate``.
+
+    Example:
+        >>> partition([1, 2, 3, 4], lambda x: x % 2 == 0)
+        ([2, 4], [1, 3])
+    """
+    truthy: list[T] = []
+    falsy: list[T] = []
+    for item in items:
+        if predicate(item):
+            truthy.append(item)
+        else:
+            falsy.append(item)
+    return truthy, falsy
+
+
+def sliding_window(items: Iterable[T], size: int) -> list[tuple[T, ...]]:
+    """Generate overlapping fixed-size tuples across ``items``.
+
+    Raises:
+        ValueError: If ``size <= 0``.
+
+    Example:
+        >>> sliding_window([1, 2, 3, 4], 3)
+        [(1, 2, 3), (2, 3, 4)]
+    """
+    if size <= 0:
+        raise ValueError("size must be a positive integer")
+    window: deque[T] = deque(maxlen=size)
+    result: list[tuple[T, ...]] = []
+    for item in items:
+        window.append(item)
+        if len(window) == size:
+            result.append(tuple(window))
+    return result

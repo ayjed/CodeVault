@@ -1,0 +1,201 @@
+"""Dictionary inspection and transformation utilities."""
+
+from __future__ import annotations
+
+from collections.abc import Hashable, Iterable, Mapping, Sequence
+from copy import deepcopy
+from typing import Any, TypeVar
+
+K = TypeVar("K", bound=Hashable)
+V = TypeVar("V")
+VHash = TypeVar("VHash", bound=Hashable)
+
+
+def _resolve_path(path: str | Sequence[str], sep: str) -> list[str]:
+    if isinstance(path, str):
+        if not path:
+            raise ValueError("path must not be empty")
+        return path.split(sep)
+    parts = list(path)
+    if not parts:
+        raise ValueError("path must not be empty")
+    return parts
+
+
+def deep_get(
+    mapping: Mapping[str, Any],
+    path: str | Sequence[str],
+    default: Any = None,
+    *,
+    sep: str = ".",
+) -> Any:
+    """Retrieve a nested value from ``mapping`` via a delimited path or key sequence.
+
+    Example:
+        >>> deep_get({"a": {"b": {"c": 42}}}, "a.b.c")
+        42
+    """
+    keys = _resolve_path(path, sep)
+    current: Any = mapping
+    for key in keys:
+        if isinstance(current, Mapping) and key in current:
+            current = current[key]
+        else:
+            return default
+    return current
+
+
+def deep_set(
+    mapping: Mapping[str, Any],
+    path: str | Sequence[str],
+    value: Any,
+    *,
+    sep: str = ".",
+) -> dict[str, Any]:
+    """Return a deep copy of ``mapping`` with ``value`` set at ``path``.
+
+    Intermediate dictionaries are created as needed. Existing non-mapping values
+    along the path are replaced with dictionaries.
+
+    Example:
+        >>> deep_set({"a": {"b": 1}}, "a.c", 2)
+        {'a': {'b': 1, 'c': 2}}
+    """
+    keys = _resolve_path(path, sep)
+    root: dict[str, Any] = deepcopy(dict(mapping))
+    current = root
+    for key in keys[:-1]:
+        next_val = current.get(key)
+        if not isinstance(next_val, dict):
+            next_val = {}
+            current[key] = next_val
+        current = next_val
+    current[keys[-1]] = deepcopy(value)
+    return root
+
+
+def deep_merge(*mappings: Mapping[str, Any]) -> dict[str, Any]:
+    """Recursively merge multiple mappings from left to right without mutating inputs.
+
+    Later mappings take precedence. Nested mappings are merged recursively;
+    non-mapping values are deep-copied and overwritten.
+
+    Example:
+        >>> deep_merge({"a": {"x": 1}}, {"a": {"y": 2}, "b": 3})
+        {'a': {'x': 1, 'y': 2}, 'b': 3}
+    """
+    result: dict[str, Any] = {}
+    for mapping in mappings:
+        for key, value in mapping.items():
+            if (
+                key in result
+                and isinstance(result[key], dict)
+                and isinstance(value, Mapping)
+            ):
+                result[key] = deep_merge(result[key], value)
+            elif isinstance(value, Mapping):
+                result[key] = deep_merge(value)
+            else:
+                result[key] = deepcopy(value)
+    return result
+
+
+def flatten_dict(
+    mapping: Mapping[str, Any],
+    *,
+    sep: str = ".",
+    prefix: str = "",
+) -> dict[str, Any]:
+    """Flatten a nested mapping into a single-level dict with delimited keys.
+
+    Empty nested mappings are preserved as ``{}`` under their prefix key.
+
+    Example:
+        >>> flatten_dict({"user": {"name": "Ada", "age": 30}})
+        {'user.name': 'Ada', 'user.age': 30}
+    """
+    if not sep:
+        raise ValueError("sep must be a non-empty string")
+    result: dict[str, Any] = {}
+    for key, value in mapping.items():
+        full_key = f"{prefix}{sep}{key}" if prefix else str(key)
+        if isinstance(value, Mapping) and value:
+            result.update(flatten_dict(value, sep=sep, prefix=full_key))
+        elif isinstance(value, Mapping):
+            result[full_key] = {}
+        else:
+            result[full_key] = value
+    return result
+
+
+def unflatten_dict(mapping: Mapping[str, Any], *, sep: str = ".") -> dict[str, Any]:
+    """Reconstruct a nested dictionary from a flattened key-value mapping.
+
+    Raises:
+        ValueError: If ``sep`` is empty or conflicting nested/scalar paths collide.
+
+    Example:
+        >>> unflatten_dict({"user.name": "Ada", "user.age": 30})
+        {'user': {'name': 'Ada', 'age': 30}}
+    """
+    if not sep:
+        raise ValueError("sep must be a non-empty string")
+    root: dict[str, Any] = {}
+    for flat_key, value in mapping.items():
+        parts = flat_key.split(sep)
+        current = root
+        for part in parts[:-1]:
+            if part not in current:
+                current[part] = {}
+            elif not isinstance(current[part], dict):
+                raise ValueError(f"Path conflict at segment {part!r} for key {flat_key!r}")
+            current = current[part]
+        leaf = parts[-1]
+        if leaf in current and isinstance(current[leaf], dict):
+            raise ValueError(f"Path conflict at leaf {leaf!r} for key {flat_key!r}")
+        current[leaf] = value
+    return root
+
+
+def pick(mapping: Mapping[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Return a new dict containing only the specified ``keys`` present in ``mapping``.
+
+    Example:
+        >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
+        {'a': 1, 'c': 3}
+    """
+    allowed = set(keys)
+    return {k: v for k, v in mapping.items() if k in allowed}
+
+
+def omit(mapping: Mapping[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Return a new dict excluding the specified ``keys``.
+
+    Example:
+        >>> omit({"a": 1, "b": 2, "c": 3}, ["b"])
+        {'a': 1, 'c': 3}
+    """
+    excluded = set(keys)
+    return {k: v for k, v in mapping.items() if k not in excluded}
+
+
+def invert_dict(
+    mapping: Mapping[K, VHash],
+    *,
+    allow_overwrite: bool = False,
+) -> dict[VHash, K]:
+    """Invert keys and values of ``mapping``.
+
+    Raises:
+        ValueError: If duplicate values exist and ``allow_overwrite`` is ``False``.
+
+    Example:
+        >>> invert_dict({"a": 1, "b": 2})
+        {1: 'a', 2: 'b'}
+    """
+    result: dict[VHash, K] = {}
+    for key, value in mapping.items():
+        if value in result and not allow_overwrite:
+            raise ValueError(f"Duplicate value {value!r} cannot be inverted unambiguously")
+        result[value] = key
+    return result

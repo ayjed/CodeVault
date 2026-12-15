@@ -1,0 +1,166 @@
+"""Numeric and mathematical helper utilities."""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Sequence
+from decimal import ROUND_HALF_UP, Decimal
+from typing import TypeVar
+
+TNum = TypeVar("TNum", int, float, Decimal)
+
+
+def clamp(value: TNum, min_value: TNum, max_value: TNum) -> TNum:
+    """Clamp ``value`` to the inclusive interval ``[min_value, max_value]``.
+
+    Raises:
+        ValueError: If ``min_value > max_value``.
+
+    Example:
+        >>> clamp(15, 0, 10)
+        10
+    """
+    if min_value > max_value:
+        raise ValueError(f"min_value ({min_value}) must not exceed max_value ({max_value})")
+    if value < min_value:
+        return min_value
+    if value > max_value:
+        return max_value
+    return value
+
+
+def safe_divide(numerator: float, denominator: float, *, default: float = 0.0) -> float:
+    """Divide ``numerator`` by ``denominator``, returning ``default`` if denominator is zero.
+
+    Example:
+        >>> safe_divide(10, 0, default=-1.0)
+        -1.0
+    """
+    if denominator == 0:
+        return default
+    return numerator / denominator
+
+
+def round_half_up(value: int | float | Decimal, decimals: int = 0) -> Decimal:
+    """Round a number using standard half-up rounding via ``Decimal``.
+
+    Args:
+        value: Numeric value to round.
+        decimals: Number of decimal places (can be negative for tens, hundreds, etc.).
+
+    Example:
+        >>> round_half_up(2.345, 2)
+        Decimal('2.35')
+    """
+    dec = value if isinstance(value, Decimal) else Decimal(str(value))
+    if decimals >= 0:
+        quantum = Decimal(f"1e-{decimals}") if decimals > 0 else Decimal("1")
+    else:
+        quantum = Decimal(f"1e{-decimals}")
+    return dec.quantize(quantum, rounding=ROUND_HALF_UP)
+
+
+def percentage(
+    part: float,
+    whole: float,
+    *,
+    decimals: int = 2,
+    default: float = 0.0,
+) -> float:
+    """Calculate ``(part / whole) * 100`` rounded to ``decimals`` places.
+
+    Returns ``default`` when ``whole`` is zero.
+
+    Example:
+        >>> percentage(3, 8)
+        37.5
+    """
+    if whole == 0:
+        return default
+    return round((part / whole) * 100.0, decimals)
+
+
+def moving_average(values: Sequence[float], window: int) -> list[float]:
+    """Compute the simple moving average over ``values`` with window size ``window``.
+
+    Raises:
+        ValueError: If ``window <= 0`` or ``window > len(values)`` (when ``values`` is non-empty).
+
+    Example:
+        >>> moving_average([1, 2, 3, 4, 5], 3)
+        [2.0, 3.0, 4.0]
+    """
+    if window <= 0:
+        raise ValueError("window must be a positive integer")
+    if not values:
+        return []
+    if window > len(values):
+        raise ValueError("window cannot exceed the number of values")
+
+    running_sum = sum(values[:window])
+    result = [running_sum / window]
+    for idx in range(window, len(values)):
+        running_sum += values[idx] - values[idx - window]
+        result.append(running_sum / window)
+    return result
+
+
+def lerp(start: float, end: float, t: float, *, clamp_t: bool = False) -> float:
+    """Linearly interpolate between ``start`` and ``end`` at factor ``t``.
+
+    Example:
+        >>> lerp(10.0, 20.0, 0.25)
+        12.5
+    """
+    factor = clamp(t, 0.0, 1.0) if clamp_t else t
+    return start + (end - start) * factor
+
+
+def percentile(values: Sequence[float], q: float) -> float:
+    """Compute the ``q``-th percentile (0 <= q <= 100) using linear interpolation.
+
+    Raises:
+        ValueError: If ``values`` is empty or ``q`` is outside ``[0, 100]``.
+
+    Example:
+        >>> percentile([10, 20, 30, 40], 50)
+        25.0
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    if not 0.0 <= q <= 100.0:
+        raise ValueError("q must be between 0 and 100 inclusive")
+
+    sorted_vals = sorted(float(v) for v in values)
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+
+    rank = (q / 100.0) * (len(sorted_vals) - 1)
+    lower_idx = math.floor(rank)
+    upper_idx = math.ceil(rank)
+    if lower_idx == upper_idx:
+        return sorted_vals[lower_idx]
+
+    weight = rank - lower_idx
+    return sorted_vals[lower_idx] * (1.0 - weight) + sorted_vals[upper_idx] * weight
+
+
+def is_prime(n: int) -> bool:
+    """Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
+
+    Example:
+        >>> is_prime(17)
+        True
+    """
+    if n < 2:
+        return False
+    if n in (2, 3):
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    factor = 5
+    while factor * factor <= n:
+        if n % factor == 0 or n % (factor + 2) == 0:
+            return False
+        factor += 6
+    return True

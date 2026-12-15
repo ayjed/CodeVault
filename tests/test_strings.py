@@ -1,0 +1,91 @@
+from __future__ import annotations
+
+import pytest
+
+from codevault.strings import (
+    dedent_strip,
+    mask_sensitive,
+    slugify,
+    strip_ansi,
+    to_camel_case,
+    to_kebab_case,
+    to_snake_case,
+    truncate,
+)
+
+
+def test_slugify_basic_and_unicode() -> None:
+    assert slugify("Hello, Café World! 2026") == "hello-cafe-world-2026"
+    assert slugify("  Multiple   Spaces & Symbols!!  ") == "multiple-spaces-symbols"
+    assert slugify("Keep_Case", separator="_", lowercase=False) == "Keep_Case"
+    assert slugify("hello world test", max_length=11) == "hello-world"
+    assert slugify("hello world test", max_length=6) == "hello"
+    assert slugify("!!!") == ""
+
+
+def test_slugify_invalid_args() -> None:
+    with pytest.raises(ValueError, match="separator"):
+        slugify("abc", separator="")
+    with pytest.raises(ValueError, match="max_length"):
+        slugify("abc", max_length=-1)
+
+
+def test_truncate_variants() -> None:
+    assert truncate("short", 10) == "short"
+    assert truncate("exact", 5) == "exact"
+    assert truncate("The quick brown fox", 10) == "The qui..."
+    assert truncate("The quick brown fox", 12, preserve_words=True) == "The quick..."
+    assert truncate("Superlongwordhere", 8, preserve_words=True) == "Super..."
+    assert truncate("Hello world", 3, suffix="...") == "..."
+
+
+def test_truncate_invalid_args() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        truncate("abc", -1)
+    with pytest.raises(ValueError, match="at least len"):
+        truncate("abcdef", 2, suffix="...")
+
+
+def test_case_conversions() -> None:
+    assert to_snake_case("HTTPResponseCode") == "http_response_code"
+    assert to_snake_case("userProfileID") == "user_profile_id"
+    assert to_snake_case("hello-world test") == "hello_world_test"
+    assert to_snake_case("   ") == ""
+
+    assert to_kebab_case("userProfileID") == "user-profile-id"
+    assert to_kebab_case("hello_world") == "hello-world"
+
+    assert to_camel_case("hello_world_api") == "helloWorldApi"
+    assert to_camel_case("hello_world_api", pascal=True) == "HelloWorldApi"
+    assert to_camel_case("HTTPResponseCode") == "httpResponseCode"
+    assert to_camel_case("") == ""
+
+
+def test_strip_ansi() -> None:
+    assert strip_ansi("\x1b[31mError\x1b[0m: \x1b[1;34mDetail\x1b[0m") == "Error: Detail"
+    assert strip_ansi("\x1b]0;Window Title\x07Done") == "Done"
+    assert strip_ansi("plain text") == "plain text"
+
+
+def test_mask_sensitive() -> None:
+    assert mask_sensitive("sk-1234567890", visible_start=3, visible_end=4) == "sk-******7890"
+    assert mask_sensitive("secret", visible_start=0, visible_end=0) == "******"
+    assert mask_sensitive("abcd", visible_start=2, visible_end=2) == "****"
+    assert mask_sensitive("secret", visible_start=2, visible_end=0, mask_char="#") == "se####"
+    assert mask_sensitive("") == ""
+
+
+def test_mask_sensitive_invalid_args() -> None:
+    with pytest.raises(ValueError, match="non-negative"):
+        mask_sensitive("abc", visible_start=-1)
+    with pytest.raises(ValueError, match="single character"):
+        mask_sensitive("abc", mask_char="**")
+
+
+def test_dedent_strip() -> None:
+    raw = """
+        line one
+            indented
+        line two
+    """
+    assert dedent_strip(raw) == "line one\n    indented\nline two"

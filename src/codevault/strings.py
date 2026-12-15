@@ -1,0 +1,211 @@
+"""String and text manipulation utilities."""
+
+from __future__ import annotations
+
+import re
+import textwrap
+import unicodedata
+
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07]*\x07")
+_WORD_BOUNDARY_RE = re.compile(r"([A-Z]+)([A-Z][a-z])|([a-z\d])([A-Z])")
+_NON_ALNUM_TOKEN_RE = re.compile(r"[^a-zA-Z0-9]+")
+
+
+def _split_words(text: str) -> list[str]:
+    """Split camelCase, PascalCase, snake_case, kebab-case, and whitespace text into words."""
+    normalized = _WORD_BOUNDARY_RE.sub(r"\1\3 \2\4", text)
+    tokens = _NON_ALNUM_TOKEN_RE.split(normalized.strip())
+    return [token for token in tokens if token]
+
+
+def slugify(
+    text: str,
+    *,
+    separator: str = "-",
+    lowercase: bool = True,
+    max_length: int | None = None,
+) -> str:
+    """Convert text into a URL-friendly slug.
+
+    Normalizes Unicode characters to ASCII equivalents, replaces runs of
+    non-alphanumeric characters with ``separator``, and strips leading or
+    trailing separators.
+
+    Args:
+        text: Input string to slugify.
+        separator: Word separator character or string. Defaults to ``"-"``.
+        lowercase: Whether to lowercase the output. Defaults to ``True``.
+        max_length: Optional maximum length of the resulting slug. Must be >= 0.
+
+    Returns:
+        A clean slug string.
+
+    Raises:
+        ValueError: If ``separator`` is empty or ``max_length`` is negative.
+
+    Example:
+        >>> slugify("Hello, Café World! 2026")
+        'hello-cafe-world-2026'
+    """
+    if not separator:
+        raise ValueError("separator must be a non-empty string")
+    if max_length is not None and max_length < 0:
+        raise ValueError("max_length must be non-negative")
+
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
+    if lowercase:
+        ascii_text = ascii_text.lower()
+
+    escaped_sep = re.escape(separator)
+    slug = re.sub(r"[^a-zA-Z0-9]+", separator, ascii_text)
+    slug = re.sub(rf"(?:{escaped_sep})+", separator, slug).strip(separator)
+
+    if max_length is not None:
+        slug = slug[:max_length].rstrip(separator)
+    return slug
+
+
+def truncate(
+    text: str,
+    max_length: int,
+    *,
+    suffix: str = "...",
+    preserve_words: bool = False,
+) -> str:
+    """Truncate ``text`` to at most ``max_length`` characters.
+
+    Args:
+        text: String to truncate.
+        max_length: Maximum allowed length including ``suffix``.
+        suffix: Ellipsis or trailing marker appended when truncated.
+        preserve_words: Avoid cutting in the middle of a word when possible.
+
+    Returns:
+        The original text if it fits, otherwise a truncated string ending with ``suffix``.
+
+    Raises:
+        ValueError: If ``max_length`` is negative or smaller than ``len(suffix)`` when
+            truncation is required.
+
+    Example:
+        >>> truncate("The quick brown fox", 12, preserve_words=True)
+        'The quick...'
+    """
+    if max_length < 0:
+        raise ValueError("max_length must be non-negative")
+    if len(text) <= max_length:
+        return text
+    if len(suffix) > max_length:
+        raise ValueError("max_length must be at least len(suffix) when truncating")
+
+    cutoff = max_length - len(suffix)
+    if cutoff == 0:
+        return suffix
+
+    candidate = text[:cutoff]
+    if preserve_words and " " in candidate and not text[cutoff].isspace():
+        word_cut = candidate.rsplit(" ", 1)[0]
+        if word_cut:
+            candidate = word_cut
+
+    return f"{candidate.rstrip()}{suffix}" if preserve_words else f"{candidate}{suffix}"
+
+
+def to_snake_case(text: str) -> str:
+    """Convert a string from camelCase, PascalCase, kebab-case, or prose to snake_case.
+
+    Example:
+        >>> to_snake_case("HTTPResponseCode")
+        'http_response_code'
+    """
+    return "_".join(word.lower() for word in _split_words(text))
+
+
+def to_kebab_case(text: str) -> str:
+    """Convert a string to kebab-case.
+
+    Example:
+        >>> to_kebab_case("userProfileID")
+        'user-profile-id'
+    """
+    return "-".join(word.lower() for word in _split_words(text))
+
+
+def to_camel_case(text: str, *, pascal: bool = False) -> str:
+    """Convert a string to camelCase or PascalCase.
+
+    Args:
+        text: Input string.
+        pascal: If ``True``, capitalize the first word as well (PascalCase).
+
+    Example:
+        >>> to_camel_case("hello_world_api")
+        'helloWorldApi'
+        >>> to_camel_case("hello_world_api", pascal=True)
+        'HelloWorldApi'
+    """
+    words = _split_words(text)
+    if not words:
+        return ""
+    first = words[0].capitalize() if pascal else words[0].lower()
+    rest = [word.capitalize() for word in words[1:]]
+    return "".join([first, *rest])
+
+
+def strip_ansi(text: str) -> str:
+    """Remove ANSI escape sequences (colors, cursor codes) from ``text``.
+
+    Example:
+        >>> strip_ansi("\\x1b[31mError\\x1b[0m")
+        'Error'
+    """
+    return _ANSI_ESCAPE_RE.sub("", text)
+
+
+def mask_sensitive(
+    text: str,
+    *,
+    visible_start: int = 2,
+    visible_end: int = 2,
+    mask_char: str = "*",
+) -> str:
+    """Mask sensitive characters while optionally keeping prefix/suffix characters visible.
+
+    If ``len(text) <= visible_start + visible_end``, all characters are masked to avoid
+    leaking the entire secret.
+
+    Raises:
+        ValueError: If ``visible_start`` or ``visible_end`` is negative, or
+            ``len(mask_char) != 1``.
+
+    Example:
+        >>> mask_sensitive("sk-1234567890", visible_start=3, visible_end=4)
+        'sk-******7890'
+    """
+    if visible_start < 0 or visible_end < 0:
+        raise ValueError("visible_start and visible_end must be non-negative")
+    if len(mask_char) != 1:
+        raise ValueError("mask_char must be a single character")
+    if not text:
+        return ""
+    if len(text) <= visible_start + visible_end:
+        return mask_char * len(text)
+
+    middle_len = len(text) - visible_start - visible_end
+    start = text[:visible_start] if visible_start > 0 else ""
+    end = text[-visible_end:] if visible_end > 0 else ""
+    return f"{start}{mask_char * middle_len}{end}"
+
+
+def dedent_strip(text: str) -> str:
+    """Remove common leading indentation and strip outer whitespace/blank lines.
+
+    Example:
+        >>> dedent_strip(\"\"\"
+        ...     line one
+        ...     line two
+        ... \"\"\")
+        'line one\\nline two'
+    """
+    return textwrap.dedent(text).strip()

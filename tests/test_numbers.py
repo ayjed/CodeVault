@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from codevault.numbers import (
+    clamp,
+    is_prime,
+    lerp,
+    moving_average,
+    percentage,
+    percentile,
+    round_half_up,
+    safe_divide,
+)
+
+
+def test_clamp() -> None:
+    assert clamp(5, 0, 10) == 5
+    assert clamp(-5, 0, 10) == 0
+    assert clamp(15, 0, 10) == 10
+    assert clamp(Decimal("1.5"), Decimal("0.0"), Decimal("1.0")) == Decimal("1.0")
+    with pytest.raises(ValueError, match="min_value"):
+        clamp(5, 10, 0)
+
+
+def test_safe_divide() -> None:
+    assert safe_divide(10, 2) == 5.0
+    assert safe_divide(10, 0) == 0.0
+    assert safe_divide(10, 0, default=-1.0) == -1.0
+
+
+def test_round_half_up() -> None:
+    assert round_half_up(2.345, 2) == Decimal("2.35")
+    assert round_half_up(-2.345, 2) == Decimal("-2.35")
+    assert round_half_up(Decimal("2.5"), 0) == Decimal("3")
+    assert round_half_up(15, -1) == Decimal("2E+1")
+
+
+def test_percentage() -> None:
+    assert percentage(3, 8) == 37.5
+    assert percentage(1, 3, decimals=1) == 33.3
+    assert percentage(5, 0, default=100.0) == 100.0
+
+
+def test_moving_average() -> None:
+    assert moving_average([1, 2, 3, 4, 5], 3) == [2.0, 3.0, 4.0]
+    assert moving_average([10, 20], 1) == [10.0, 20.0]
+    assert moving_average([], 3) == []
+    with pytest.raises(ValueError, match="positive"):
+        moving_average([1, 2], 0)
+    with pytest.raises(ValueError, match="exceed"):
+        moving_average([1, 2], 3)
+
+
+def test_lerp() -> None:
+    assert lerp(10.0, 20.0, 0.25) == 12.5
+    assert lerp(10.0, 20.0, 1.5) == 25.0
+    assert lerp(10.0, 20.0, 1.5, clamp_t=True) == 20.0
+    assert lerp(10.0, 20.0, -0.5, clamp_t=True) == 10.0
+
+
+def test_percentile() -> None:
+    assert percentile([40, 10, 30, 20], 50) == 25.0
+    assert percentile([10, 20, 30, 40], 0) == 10.0
+    assert percentile([10, 20, 30, 40], 100) == 40.0
+    assert percentile([42], 75) == 42.0
+    with pytest.raises(ValueError, match="empty"):
+        percentile([], 50)
+    with pytest.raises(ValueError, match="between 0 and 100"):
+        percentile([1, 2], 101)
+
+
+def test_is_prime() -> None:
+    primes = [2, 3, 5, 7, 11, 13, 17, 97, 7919]
+    non_primes = [-7, 0, 1, 4, 6, 9, 15, 25, 49, 100]
+    assert all(is_prime(n) for n in primes)
+    assert not any(is_prime(n) for n in non_primes)

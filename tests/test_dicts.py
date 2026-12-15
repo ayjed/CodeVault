@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import pytest
+
+from codevault.dicts import (
+    deep_get,
+    deep_merge,
+    deep_set,
+    flatten_dict,
+    invert_dict,
+    omit,
+    pick,
+    unflatten_dict,
+)
+
+
+def test_deep_get() -> None:
+    data = {"a": {"b": {"c": 42}}, "x": None}
+    assert deep_get(data, "a.b.c") == 42
+    assert deep_get(data, ["a", "b", "c"]) == 42
+    assert deep_get(data, "x", default="missing") is None
+    assert deep_get(data, "a.b.missing", default="fallback") == "fallback"
+    assert deep_get(data, "a.b.c.d", default="nope") == "nope"
+    with pytest.raises(ValueError, match="empty"):
+        deep_get(data, "")
+    with pytest.raises(ValueError, match="empty"):
+        deep_get(data, [])
+
+
+def test_deep_set_is_non_mutating() -> None:
+    original = {"a": {"b": 1}, "scalar": 10}
+    updated = deep_set(original, "a.c.d", 99)
+    assert updated == {"a": {"b": 1, "c": {"d": 99}}, "scalar": 10}
+    assert original == {"a": {"b": 1}, "scalar": 10}
+
+    overwritten = deep_set(original, "scalar.nested", True)
+    assert overwritten["scalar"] == {"nested": True}
+
+
+def test_deep_merge() -> None:
+    base = {"a": {"x": 1, "nested": {"k": 1}}, "b": [1, 2]}
+    override = {"a": {"y": 2, "nested": {"k": 2}}, "c": 3}
+    merged = deep_merge(base, override)
+    assert merged == {"a": {"x": 1, "y": 2, "nested": {"k": 2}}, "b": [1, 2], "c": 3}
+    merged["b"].append(3)
+    assert base["b"] == [1, 2]
+    assert deep_merge({"a": 1}, {"a": {"b": 2}}) == {"a": {"b": 2}}
+
+
+def test_flatten_and_unflatten_dict() -> None:
+    nested = {"user": {"name": "Ada", "meta": {"role": "admin"}}, "empty": {}}
+    flat = flatten_dict(nested)
+    assert flat == {"user.name": "Ada", "user.meta.role": "admin", "empty": {}}
+    assert unflatten_dict(flat) == nested
+
+    assert flatten_dict({"a": {"b": 1}}, sep="/") == {"a/b": 1}
+    assert unflatten_dict({"a/b": 1}, sep="/") == {"a": {"b": 1}}
+
+    with pytest.raises(ValueError, match="sep"):
+        flatten_dict({}, sep="")
+    with pytest.raises(ValueError, match="sep"):
+        unflatten_dict({}, sep="")
+    with pytest.raises(ValueError, match="conflict"):
+        unflatten_dict({"a": 1, "a.b": 2})
+    with pytest.raises(ValueError, match="conflict"):
+        unflatten_dict({"a.b": 2, "a": 1})
+
+
+def test_pick_and_omit() -> None:
+    data = {"a": 1, "b": 2, "c": 3}
+    assert pick(data, ["a", "c", "z"]) == {"a": 1, "c": 3}
+    assert omit(data, ["b", "z"]) == {"a": 1, "c": 3}
+
+
+def test_invert_dict() -> None:
+    assert invert_dict({"a": 1, "b": 2}) == {1: "a", 2: "b"}
+    with pytest.raises(ValueError, match="Duplicate"):
+        invert_dict({"a": 1, "b": 1})
+    assert invert_dict({"a": 1, "b": 1}, allow_overwrite=True) == {1: "b"}
