@@ -35,6 +35,8 @@ from codevault.validation import (
     is_semver,
     is_sha256,
     is_slug,
+    is_strictly_decreasing,
+    is_strictly_increasing,
     is_url,
     is_uuid,
     is_valid_port_range,
@@ -284,3 +286,10 @@ def test_is_percentage() -> None:
     assert not is_percentage(-0.1)
     assert not is_percentage(100.1)
     assert not is_percentage(float("nan"))
+
+
+def test_monotonic_validators() -> None:
+    assert is_strictly_increasing([1, 2, 3])
+    assert not is_strictly_increasing([1, 2, 2])
+    assert is_strictly_decreasing([3, 2, 1])
+    assert not is_strictly_decreasing([3, 3, 1])

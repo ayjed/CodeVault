@@ -465,3 +465,15 @@ def is_percentage(value: float) -> bool:
     import math
 
     return math.isfinite(value) and 0.0 <= value <= 100.0
+
+
+def is_strictly_increasing(values: Iterable[float]) -> bool:
+    """Return ``True`` if each element in ``values`` is strictly greater than the previous."""
+    items = list(values)
+    return all(items[i] < items[i + 1] for i in range(len(items) - 1))
+
+
+def is_strictly_decreasing(values: Iterable[float]) -> bool:
+    """Return ``True`` if each element in ``values`` is strictly less than the previous."""
+    items = list(values)
+    return all(items[i] > items[i + 1] for i in range(len(items) - 1))
