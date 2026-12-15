@@ -2409,6 +2409,16 @@ Example:
     >>> build_url("https://api.example.com/v1/", "/items", params={"page": 2, "tag": "a"})
     'https://api.example.com/v1/items?page=2&tag=a'
 
+### `def canonicalize_query(query: 'str', *, keep_blank_values: 'bool' = False) -> 'str'`
+
+Normalize a URL query string by sorting ``(key, value)`` pairs lexicographically.
+
+Leading ``'?'`` is stripped before canonicalization.
+
+Example:
+    >>> canonicalize_query("?b=2&a=2&a=1")
+    'a=1&a=2&b=2'
+
 ### `def ensure_url_scheme(url: 'str', *, scheme: 'str' = 'https') -> 'str'`
 
 Ensure ``url`` includes an explicit scheme (defaulting to ``https``).
@@ -2480,6 +2490,17 @@ Resolve ``relative_url`` against ``base_url`` using RFC 3986 resolution rules.
 Example:
     >>> resolve_url_join("https://example.com/docs/intro/", "../api/ref")
     'https://example.com/docs/api/ref'
+
+### `def split_host_port(address: 'str', *, default_port: 'int | None' = None) -> 'tuple[str, int | None]'`
+
+Split ``host[:port]`` (including bracketed IPv6 ``[::1]:8080``) into ``(host, port)``.
+
+Raises:
+    ValueError: If ``address`` is empty, malformed, or has an invalid port outside ``1..65535``.
+
+Example:
+    >>> split_host_port("[::1]:8080")
+    ('::1', 8080)
 
 ### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
 

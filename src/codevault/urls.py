@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
-from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
 
 def join_url_paths(*segments: str) -> str:
@@ -301,3 +301,65 @@ def resolve_url_join(base_url: str, relative_url: str) -> str:
         'https://example.com/docs/api/ref'
     """
     return urljoin(base_url, relative_url)
+
+
+def split_host_port(
+    address: str,
+    *,
+    default_port: int | None = None,
+) -> tuple[str, int | None]:
+    """Split ``host[:port]`` (including bracketed IPv6 ``[::1]:8080``) into ``(host, port)``.
+
+    Raises:
+        ValueError: If ``address`` is empty, malformed, or has an invalid port outside ``1..65535``.
+
+    Example:
+        >>> split_host_port("[::1]:8080")
+        ('::1', 8080)
+    """
+    raw = address.strip()
+    if not raw:
+        raise ValueError("address must not be empty")
+
+    port_str: str | None = None
+    if raw.startswith("["):
+        end_bracket = raw.find("]")
+        if end_bracket == -1:
+            raise ValueError(f"Invalid IPv6 host address: {address!r}")
+        host = raw[1:end_bracket]
+        remainder = raw[end_bracket + 1 :]
+        if remainder:
+            if not remainder.startswith(":"):
+                raise ValueError(f"Invalid host:port syntax: {address!r}")
+            port_str = remainder[1:]
+    elif ":" in raw:
+        if raw.count(":") > 1:
+            raise ValueError(f"Unbracketed IPv6 address with ambiguity: {address!r}")
+        host, port_str = raw.split(":", 1)
+    else:
+        host = raw
+
+    if not host:
+        raise ValueError(f"Missing host in address: {address!r}")
+    if port_str is None:
+        return host, default_port
+    if not port_str.isdigit():
+        raise ValueError(f"Invalid port in address: {address!r}")
+    port = int(port_str)
+    if not 1 <= port <= 65535:
+        raise ValueError(f"Port must be in 1..65535, got {port}")
+    return host, port
+
+
+def canonicalize_query(query: str, *, keep_blank_values: bool = False) -> str:
+    """Normalize a URL query string by sorting ``(key, value)`` pairs lexicographically.
+
+    Leading ``'?'`` is stripped before canonicalization.
+
+    Example:
+        >>> canonicalize_query("?b=2&a=2&a=1")
+        'a=1&a=2&b=2'
+    """
+    raw = query.lstrip("?")
+    pairs = sorted(parse_qsl(raw, keep_blank_values=keep_blank_values))
+    return urlencode(pairs)

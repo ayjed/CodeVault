@@ -313,6 +313,7 @@ from codevault.transforms import (
 )
 from codevault.urls import (
     build_url,
+    canonicalize_query,
     ensure_url_scheme,
     extract_domain,
     is_absolute_url,
@@ -324,6 +325,7 @@ from codevault.urls import (
     parse_query_params,
     replace_url_path,
     resolve_url_join,
+    split_host_port,
     strip_url_params,
     update_query_params,
 )
@@ -391,6 +393,7 @@ __all__ = [
     "bottom_k",
     "build_url",
     "business_days_between",
+    "canonicalize_query",
     "capture_output",
     "chunk",
     "clamp",
@@ -627,6 +630,7 @@ __all__ = [
     "split_after",
     "split_all_extensions",
     "split_before",
+    "split_host_port",
     "split_nonempty_lines",
     "start_of_day",
     "start_of_week",

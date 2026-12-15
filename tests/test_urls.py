@@ -4,6 +4,7 @@ import pytest
 
 from codevault.urls import (
     build_url,
+    canonicalize_query,
     ensure_url_scheme,
     extract_domain,
     is_absolute_url,
@@ -15,6 +16,7 @@ from codevault.urls import (
     parse_query_params,
     replace_url_path,
     resolve_url_join,
+    split_host_port,
     strip_url_params,
     update_query_params,
 )
@@ -128,3 +130,16 @@ def test_is_relative_url_and_resolve_url_join() -> None:
     assert resolve_url_join("https://example.com/a", "https://other.org/b") == (
         "https://other.org/b"
     )
+
+
+def test_split_host_port_and_canonicalize_query() -> None:
+    assert split_host_port("example.com:443") == ("example.com", 443)
+    assert split_host_port("localhost", default_port=8000) == ("localhost", 8000)
+    assert split_host_port("[::1]:8080") == ("::1", 8080)
+    assert split_host_port("[2001:db8::1]") == ("2001:db8::1", None)
+    for bad in ("", "[::1", "[::1]x", "::1", ":80", "host:abc", "host:70000"):
+        with pytest.raises(ValueError):
+            split_host_port(bad)
+
+    assert canonicalize_query("?z=1&a=3&a=1&empty=") == "a=1&a=3&z=1"
+    assert canonicalize_query("a=1&flag=", keep_blank_values=True) == "a=1&flag="
