@@ -5,6 +5,7 @@ import pytest
 from codevault.formatting import (
     align_columns,
     bullet_list,
+    format_bool,
     format_bytes,
     format_currency,
     format_duration_hms,
@@ -215,3 +216,9 @@ def test_numbered_list() -> None:
 def test_quote_str() -> None:
     assert quote_str('say "hi"') == '"say \\"hi\\""'
     assert quote_str("it's", quote="'") == "'it\\'s'"
+
+
+def test_format_bool() -> None:
+    assert format_bool(True) == "yes"
+    assert format_bool(False) == "no"
+    assert format_bool(True, true_text="enabled", false_text="disabled") == "enabled"

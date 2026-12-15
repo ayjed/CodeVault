@@ -192,6 +192,7 @@ from codevault.encoding import (
 from codevault.formatting import (
     align_columns,
     bullet_list,
+    format_bool,
     format_bytes,
     format_currency,
     format_duration_hms,
@@ -638,6 +639,7 @@ __all__ = [
     "flatten",
     "flatten_dict",
     "flatten_records",
+    "format_bool",
     "format_bytes",
     "format_currency",
     "format_duration",

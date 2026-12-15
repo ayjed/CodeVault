@@ -483,3 +483,13 @@ def quote_str(text: str, *, quote: str = '"') -> str:
     """Wrap ``text`` in ``quote`` characters, escaping internal occurrences."""
     escaped = text.replace("\\", "\\\\").replace(quote, f"\\{quote}")
     return f"{quote}{escaped}{quote}"
+
+
+def format_bool(
+    value: bool,
+    *,
+    true_text: str = "yes",
+    false_text: str = "no",
+) -> str:
+    """Format a boolean ``value`` as human-readable text."""
+    return true_text if value else false_text
