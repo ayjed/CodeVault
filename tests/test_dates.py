@@ -12,6 +12,7 @@ from codevault.dates import (
     date_range,
     days_in_month,
     days_in_year,
+    days_since,
     days_until,
     end_of_day,
     end_of_month,
@@ -368,3 +369,8 @@ def test_past_and_future_date() -> None:
 def test_is_same_quarter() -> None:
     assert is_same_quarter(date(2026, 1, 1), date(2026, 3, 31))
     assert not is_same_quarter(date(2026, 3, 31), date(2026, 4, 1))
+
+
+def test_days_since() -> None:
+    assert days_since(date(2026, 12, 10), reference=date(2026, 12, 15)) == 5
+    assert days_since(date(2026, 12, 20), reference=date(2026, 12, 15)) == -5
