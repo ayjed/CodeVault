@@ -41,6 +41,7 @@ from codevault.numbers import (
     prime_factors,
     radians_to_degrees,
     remap_range,
+    rms,
     round_half_up,
     running_total,
     safe_divide,
@@ -340,3 +341,10 @@ def test_digital_root() -> None:
 def test_sum_of_squares() -> None:
     assert sum_of_squares([3, 4]) == 25.0
     assert sum_of_squares([]) == 0.0
+
+
+def test_rms() -> None:
+    assert rms([3.0, 4.0]) == pytest.approx(12.5**0.5)
+    assert rms([-2.0, 2.0]) == 2.0
+    with pytest.raises(ValueError, match="non-empty"):
+        rms([])

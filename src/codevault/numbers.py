@@ -718,3 +718,15 @@ def digital_root(n: int) -> int:
 def sum_of_squares(values: Iterable[float]) -> float:
     """Return the sum of squares of all numbers in ``values``."""
     return float(sum(float(v) ** 2 for v in values))
+
+
+def rms(values: Iterable[float]) -> float:
+    """Return the root mean square of ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+    """
+    items = [float(v) for v in values]
+    if not items:
+        raise ValueError("rms requires a non-empty sequence of numbers")
+    return math.sqrt(sum(v * v for v in items) / len(items))
