@@ -680,3 +680,8 @@ def deep_set_default(
     if has_path(mapping, path, sep=sep):
         return dict(mapping)
     return deep_set(mapping, path, default, sep=sep)
+
+
+def merge_prefer_left(left: Mapping[K, V], right: Mapping[K, V]) -> dict[K, V]:
+    """Shallow-merge ``left`` and ``right``, keeping ``left``'s value on key collisions."""
+    return {**right, **left}

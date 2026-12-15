@@ -39,6 +39,7 @@ from codevault.dicts import (
     map_keys,
     merge_all_shallow,
     merge_dicts_with,
+    merge_prefer_left,
     omit,
     partition_dict,
     pick,
@@ -348,3 +349,7 @@ def test_deep_set_default() -> None:
     cfg: dict[str, object] = {"db": {"host": "localhost"}}
     assert deep_set_default(cfg, "db.host", "other") == {"db": {"host": "localhost"}}
     assert deep_set_default(cfg, "db.port", 5432) == {"db": {"host": "localhost", "port": 5432}}
+
+
+def test_merge_prefer_left() -> None:
+    assert merge_prefer_left({"a": 1}, {"a": 9, "b": 2}) == {"a": 1, "b": 2}
