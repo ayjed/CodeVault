@@ -1059,3 +1059,8 @@ def clamp_non_zero(value: float, *, epsilon: float = 1e-12) -> float:
     if abs(value) >= epsilon:
         return float(value)
     return math.copysign(epsilon, value)
+
+
+def is_even_int(value: object) -> bool:
+    """Return ``True`` if ``value`` is an even ``int`` (excluding ``bool``)."""
+    return isinstance(value, int) and not isinstance(value, bool) and value % 2 == 0

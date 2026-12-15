@@ -37,6 +37,7 @@ from codevault.numbers import (
     is_coprime,
     is_divisible,
     is_even,
+    is_even_int,
     is_finite_number,
     is_integer_value,
     is_non_positive,
@@ -623,3 +624,10 @@ def test_clamp_non_zero() -> None:
     assert clamp_non_zero(2.5, epsilon=1e-6) == 2.5
     with pytest.raises(ValueError, match="positive"):
         clamp_non_zero(1.0, epsilon=0.0)
+
+
+def test_is_even_int() -> None:
+    assert is_even_int(4)
+    assert not is_even_int(3)
+    assert not is_even_int(False)
+    assert not is_even_int(4.0)
