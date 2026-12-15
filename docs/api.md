@@ -1024,6 +1024,19 @@ Example:
     >>> moving_average([1, 2, 3, 4, 5], 3)
     [2.0, 3.0, 4.0]
 
+### `def normalize_range(values: 'Sequence[float]', *, low: 'float' = 0.0, high: 'float' = 1.0) -> 'list[float]'`
+
+Scale ``values`` linearly into ``[low, high]`` using min-max normalization.
+
+Constant sequences map all items to ``low``.
+
+Raises:
+    ValueError: If ``low > high``.
+
+Example:
+    >>> normalize_range([10, 20, 30])
+    [0.0, 0.5, 1.0]
+
 ### `def parse_human_number(text: 'str') -> 'float'`
 
 Parse a compact number string such as ``'1.5K'`` or ``'2M'`` into a float.

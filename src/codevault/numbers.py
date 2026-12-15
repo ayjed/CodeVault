@@ -356,3 +356,33 @@ def weighted_average(values: Sequence[float], weights: Sequence[float]) -> float
     if total_weight == 0:
         raise ValueError("sum of weights must be non-zero")
     return sum(v * w for v, w in zip(values, weights, strict=True)) / total_weight
+
+
+def normalize_range(
+    values: Sequence[float],
+    *,
+    low: float = 0.0,
+    high: float = 1.0,
+) -> list[float]:
+    """Scale ``values`` linearly into ``[low, high]`` using min-max normalization.
+
+    Constant sequences map all items to ``low``.
+
+    Raises:
+        ValueError: If ``low > high``.
+
+    Example:
+        >>> normalize_range([10, 20, 30])
+        [0.0, 0.5, 1.0]
+    """
+    if low > high:
+        raise ValueError("low must not exceed high")
+    if not values:
+        return []
+    min_v = min(values)
+    max_v = max(values)
+    span = max_v - min_v
+    if span == 0:
+        return [float(low)] * len(values)
+    target_span = high - low
+    return [low + ((v - min_v) / span) * target_span for v in values]

@@ -14,6 +14,7 @@ from codevault.numbers import (
     mean,
     median,
     moving_average,
+    normalize_range,
     parse_human_number,
     percentage,
     percentile,
@@ -156,3 +157,12 @@ def test_variance_and_weighted_average() -> None:
         weighted_average([1, 2], [1])
     with pytest.raises(ValueError, match="non-zero"):
         weighted_average([1, 2], [1, -1])
+
+
+def test_normalize_range() -> None:
+    assert normalize_range([10, 20, 30]) == [0.0, 0.5, 1.0]
+    assert normalize_range([0, 5, 10], low=-1.0, high=1.0) == [-1.0, 0.0, 1.0]
+    assert normalize_range([7, 7, 7], low=2.0, high=5.0) == [2.0, 2.0, 2.0]
+    assert normalize_range([]) == []
+    with pytest.raises(ValueError, match="exceed"):
+        normalize_range([1, 2], low=5.0, high=1.0)
