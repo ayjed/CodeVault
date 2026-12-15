@@ -834,3 +834,14 @@ def clamp_non_negative(value: TNum) -> TNum:
     """Return ``value`` if ``>= 0``, otherwise zero of the same numeric type."""
     zero: TNum = type(value)(0)
     return value if value >= zero else zero
+
+
+def is_within_tolerance(actual: float, expected: float, tolerance: float) -> bool:
+    """Return ``True`` if ``abs(actual - expected) <= tolerance``.
+
+    Raises:
+        ValueError: If ``tolerance < 0``.
+    """
+    if tolerance < 0:
+        raise ValueError("tolerance must be non-negative")
+    return abs(actual - expected) <= tolerance

@@ -35,6 +35,7 @@ from codevault.numbers import (
     is_perfect_square,
     is_power_of_two,
     is_prime,
+    is_within_tolerance,
     lcm,
     lerp,
     manhattan_distance,
@@ -440,3 +441,10 @@ def test_clamp_non_negative() -> None:
     assert clamp_non_negative(5) == 5
     assert clamp_non_negative(-2.5) == 0.0
     assert clamp_non_negative(Decimal("-1.2")) == Decimal("0")
+
+
+def test_is_within_tolerance() -> None:
+    assert is_within_tolerance(10.05, 10.0, 0.1)
+    assert not is_within_tolerance(10.2, 10.0, 0.1)
+    with pytest.raises(ValueError, match="non-negative"):
+        is_within_tolerance(1.0, 1.0, -0.1)
