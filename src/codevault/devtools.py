@@ -229,3 +229,63 @@ def deprecated(
         return _wrapper
 
     return _decorator
+
+
+class CircuitOpenError(RuntimeError):
+    """Raised when a call is rejected because the ``CircuitBreaker`` is open."""
+
+
+class CircuitBreaker:
+    """Lightweight circuit breaker with ``closed``, ``open``, and ``half_open`` states.
+
+    Args:
+        failure_threshold: Consecutive failures before tripping to ``open``.
+        recovery_timeout: Seconds to wait in ``open`` state before probing via ``half_open``.
+        clock: Monotonic clock callable for deterministic testing.
+    """
+
+    def __init__(
+        self,
+        failure_threshold: int = 3,
+        recovery_timeout: float = 30.0,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if failure_threshold <= 0:
+            raise ValueError("failure_threshold must be positive")
+        if recovery_timeout <= 0:
+            raise ValueError("recovery_timeout must be positive")
+        self.failure_threshold = failure_threshold
+        self.recovery_timeout = recovery_timeout
+        self._clock = clock
+        self._failures = 0
+        self._opened_at: float | None = None
+
+    @property
+    def state(self) -> str:
+        """Return current circuit state: ``'closed'``, ``'open'``, or ``'half_open'``."""
+        if self._opened_at is None:
+            return "closed"
+        if (self._clock() - self._opened_at) >= self.recovery_timeout:
+            return "half_open"
+        return "open"
+
+    def reset(self) -> None:
+        """Reset failure counter and close the circuit."""
+        self._failures = 0
+        self._opened_at = None
+
+    def call(self, func: Callable[P, R], *args: P.args, **kwargs: P.kwargs) -> R:
+        """Execute ``func(*args, **kwargs)`` under circuit-breaker protection."""
+        current_state = self.state
+        if current_state == "open":
+            raise CircuitOpenError("Circuit breaker is open")
+        try:
+            result = func(*args, **kwargs)
+        except Exception:
+            self._failures += 1
+            if current_state == "half_open" or self._failures >= self.failure_threshold:
+                self._opened_at = self._clock()
+            raise
+        self.reset()
+        return result

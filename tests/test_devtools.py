@@ -5,7 +5,16 @@ import warnings
 
 import pytest
 
-from codevault.devtools import RateLimiter, Stopwatch, deprecated, get_env, suppress_and_log, timed
+from codevault.devtools import (
+    CircuitBreaker,
+    CircuitOpenError,
+    RateLimiter,
+    Stopwatch,
+    deprecated,
+    get_env,
+    suppress_and_log,
+    timed,
+)
 
 
 def test_stopwatch() -> None:
@@ -99,3 +108,38 @@ def test_deprecated() -> None:
     assert len(caught) == 1
     assert issubclass(caught[0].category, DeprecationWarning)
     assert "Use new_fn instead." in str(caught[0].message)
+
+
+def test_circuit_breaker() -> None:
+    now = 0.0
+    cb = CircuitBreaker(failure_threshold=2, recovery_timeout=5.0, clock=lambda: now)
+    assert cb.state == "closed"
+
+    def fail() -> None:
+        raise OSError("down")
+
+    with pytest.raises(OSError):
+        cb.call(fail)
+    assert cb.state == "closed"
+
+    with pytest.raises(OSError):
+        cb.call(fail)
+    assert cb.state == "open"
+
+    with pytest.raises(CircuitOpenError, match="open"):
+        cb.call(lambda: "ok")
+
+    now = 5.0
+    assert cb.state == "half_open"
+    with pytest.raises(OSError):
+        cb.call(fail)
+    assert cb.state == "open"
+
+    now = 10.0
+    assert cb.call(lambda x: x * 2, 21) == 42
+    assert cb.state == "closed"
+
+    with pytest.raises(ValueError, match="failure_threshold"):
+        CircuitBreaker(0, 1.0)
+    with pytest.raises(ValueError, match="recovery_timeout"):
+        CircuitBreaker(1, 0.0)

@@ -38,6 +38,8 @@ from codevault.dates import (
     utc_now,
 )
 from codevault.devtools import (
+    CircuitBreaker,
+    CircuitOpenError,
     RateLimiter,
     Stopwatch,
     deprecated,
@@ -213,6 +215,8 @@ from codevault.validation import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "CircuitBreaker",
+    "CircuitOpenError",
     "DictDiff",
     "RateLimiter",
     "Stopwatch",

@@ -331,6 +331,24 @@ Example:
 
 Developer productivity, timing, configuration, and diagnostic utilities.
 
+### `class CircuitBreaker(failure_threshold: 'int' = 3, recovery_timeout: 'float' = 30.0, *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
+
+Lightweight circuit breaker with ``closed``, ``open``, and ``half_open`` states.
+
+Args:
+    failure_threshold: Consecutive failures before tripping to ``open``.
+    recovery_timeout: Seconds to wait in ``open`` state before probing via ``half_open``.
+    clock: Monotonic clock callable for deterministic testing.
+
+- **`call(self, func: 'Callable[P, R]', *args: 'P.args', **kwargs: 'P.kwargs') -> 'R'`**: Execute ``func(*args, **kwargs)`` under circuit-breaker protection.
+- **`reset(self) -> 'None'`**: Reset failure counter and close the circuit.
+- **property `state`**: Return current circuit state: ``'closed'``, ``'open'``, or ``'half_open'``.
+
+### `class CircuitOpenError()`
+
+Raised when a call is rejected because the ``CircuitBreaker`` is open.
+
+
 ### `class RateLimiter(max_calls: 'int', period: 'float', *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'None'`
 
 Token-bucket rate limiter supporting deterministic clock injection.
