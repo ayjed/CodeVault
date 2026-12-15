@@ -872,3 +872,9 @@ def split_last_word(text: str) -> tuple[str, str]:
     if len(parts) == 1:
         return ("", parts[0])
     return (parts[0], parts[1])
+
+
+def count_words_unique(text: str, *, ignore_case: bool = True) -> int:
+    """Count distinct whitespace-separated words in ``text``."""
+    words = text.casefold().split() if ignore_case else text.split()
+    return len(set(words))

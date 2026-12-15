@@ -13,6 +13,7 @@ from codevault.strings import (
     count_substring,
     count_uppercase,
     count_vowels,
+    count_words_unique,
     dedent_strip,
     diff_text,
     ellipsize_lines,
@@ -454,3 +455,8 @@ def test_split_last_word() -> None:
     assert split_last_word("  one two three ") == ("one two", "three")
     assert split_last_word("only") == ("", "only")
     assert split_last_word("  ") == ("", "")
+
+
+def test_count_words_unique() -> None:
+    assert count_words_unique("Go go GO fast") == 2
+    assert count_words_unique("Go go", ignore_case=False) == 2
