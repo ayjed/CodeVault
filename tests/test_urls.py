@@ -25,6 +25,7 @@ from codevault.urls import (
     is_mailto_url,
     is_relative_url,
     is_same_origin,
+    is_urn,
     is_ws_url,
     join_url_paths,
     mask_url_credentials,
@@ -272,3 +273,8 @@ def test_is_ws_url() -> None:
 def test_is_data_url() -> None:
     assert is_data_url("data:text/plain;base64,SGVsbG8=")
     assert not is_data_url("https://example.com")
+
+
+def test_is_urn() -> None:
+    assert is_urn("urn:isbn:0451450523")
+    assert not is_urn("https://example.com")

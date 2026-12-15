@@ -523,3 +523,9 @@ def is_ws_url(url: str) -> bool:
 def is_data_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses the ``data:`` URI scheme."""
     return urlparse(url.strip()).scheme.lower() == "data"
+
+
+def is_urn(url: str) -> bool:
+    """Return ``True`` if ``url`` uses the ``urn:`` scheme with a non-empty identifier."""
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() == "urn" and bool(parsed.path)
