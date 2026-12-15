@@ -72,6 +72,7 @@ from codevault.collections import (
     transpose_matrix,
     unique_ordered,
     zip_dict,
+    zip_strict,
 )
 from codevault.dates import (
     add_business_days,
@@ -983,4 +984,5 @@ __all__ = [
     "xor_bytes",
     "zip_dict",
     "zip_longest_fill",
+    "zip_strict",
 ]

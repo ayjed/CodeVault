@@ -43,6 +43,7 @@ from codevault.collections import (
     transpose_matrix,
     unique_ordered,
     zip_dict,
+    zip_strict,
 )
 
 
@@ -301,3 +302,9 @@ def test_head_and_tail() -> None:
 def test_replace_where() -> None:
     assert replace_where([1, -2, 3, -4], lambda x: x < 0, 0) == [1, 0, 3, 0]
     assert replace_where([], lambda _: True, 1) == []
+
+
+def test_zip_strict() -> None:
+    assert zip_strict([1, 2], ["a", "b"]) == [(1, "a"), (2, "b")]
+    with pytest.raises(ValueError):
+        zip_strict([1, 2], ["a"])

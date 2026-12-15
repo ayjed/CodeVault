@@ -647,3 +647,8 @@ def replace_where(
 ) -> list[T]:
     """Return a list replacing every item matching ``predicate`` with ``replacement``."""
     return [replacement if predicate(item) else item for item in items]
+
+
+def zip_strict(left: Iterable[T], right: Iterable[V]) -> list[tuple[T, V]]:
+    """Zip ``left`` and ``right`` into pairs, raising ``ValueError`` on length mismatch."""
+    return list(zip(left, right, strict=True))
