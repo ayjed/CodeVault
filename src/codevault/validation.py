@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 import ipaddress
 import json
+import keyword
 import re
 import uuid
 from collections.abc import Iterable, Mapping
@@ -312,3 +315,25 @@ def validate_keys(
         unexpected = sorted(present - allowed_set)
         if unexpected:
             raise ValueError(f"Unexpected keys: {', '.join(unexpected)}")
+
+
+def is_base64(value: str, *, urlsafe: bool = False) -> bool:
+    """Return ``True`` if ``value`` is valid non-empty Base64 (or URL-safe Base64) text."""
+    if not value or any(ch.isspace() for ch in value):
+        return False
+    try:
+        raw = value.encode("ascii")
+        if urlsafe:
+            base64.urlsafe_b64decode(raw)
+            return base64.urlsafe_b64encode(base64.urlsafe_b64decode(raw)).decode("ascii") == value
+        base64.b64decode(raw, validate=True)
+        return True
+    except (UnicodeEncodeError, binascii.Error, ValueError):
+        return False
+
+
+def is_identifier(value: str, *, allow_keyword: bool = False) -> bool:
+    """Return ``True`` if ``value`` is a valid Python identifier (excluding keywords by default)."""
+    if not value.isidentifier():
+        return False
+    return allow_keyword or not keyword.iskeyword(value)

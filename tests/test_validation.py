@@ -4,10 +4,12 @@ import pytest
 
 from codevault.validation import (
     in_closed_range,
+    is_base64,
     is_cidr,
     is_cron_expr,
     is_email,
     is_hex_color,
+    is_identifier,
     is_ipv4,
     is_ipv6,
     is_iso_date,
@@ -163,3 +165,16 @@ def test_validate_keys() -> None:
         validate_keys({}, required=["host", "api_key"])
     with pytest.raises(ValueError, match="Unexpected keys: extra"):
         validate_keys({"host": "x", "extra": 1}, required=["host"], allowed=["port"])
+
+
+def test_is_base64_and_identifier() -> None:
+    assert is_base64("aGVsbG8=")
+    assert not is_base64("")
+    assert not is_base64("not!base64!")
+    assert is_base64("--__--__", urlsafe=True)
+    assert not is_base64("a+b/", urlsafe=True)
+
+    assert is_identifier("valid_name_2")
+    assert not is_identifier("2invalid")
+    assert not is_identifier("class")
+    assert is_identifier("class", allow_keyword=True)

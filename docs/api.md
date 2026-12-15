@@ -2002,6 +2002,10 @@ Return ``True`` if ``min_value <= value <= max_value``.
 Raises:
     ValueError: If ``min_value > max_value``.
 
+### `def is_base64(value: 'str', *, urlsafe: 'bool' = False) -> 'bool'`
+
+Return ``True`` if ``value`` is valid non-empty Base64 (or URL-safe Base64) text.
+
 ### `def is_cidr(value: 'str', *, strict: 'bool' = True) -> 'bool'`
 
 Return ``True`` if ``value`` is a valid IPv4 or IPv6 CIDR network block.
@@ -2033,6 +2037,10 @@ Return ``True`` if ``value`` is a valid CSS hex color (``#RGB``, ``#RRGGBB``, et
 Example:
     >>> is_hex_color("#ff8800")
     True
+
+### `def is_identifier(value: 'str', *, allow_keyword: 'bool' = False) -> 'bool'`
+
+Return ``True`` if ``value`` is a valid Python identifier (excluding keywords by default).
 
 ### `def is_ipv4(value: 'str') -> 'bool'`
 
