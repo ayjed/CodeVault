@@ -595,6 +595,7 @@ from codevault.validation import (
     is_uuid,
     is_valid_json_object,
     is_valid_port_range,
+    is_valid_port_str,
     require,
     validate_keys,
 )
@@ -924,6 +925,7 @@ __all__ = [
     "is_valid_iso_date_str",
     "is_valid_json_object",
     "is_valid_port_range",
+    "is_valid_port_str",
     "is_weekday",
     "is_weekend",
     "is_weekend_or_holiday",

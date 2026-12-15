@@ -47,6 +47,7 @@ from codevault.validation import (
     is_uuid,
     is_valid_json_object,
     is_valid_port_range,
+    is_valid_port_str,
     require,
     validate_keys,
 )
@@ -341,3 +342,9 @@ def test_is_non_empty_mapping() -> None:
     assert is_non_empty_mapping({"a": 1})
     assert not is_non_empty_mapping({})
     assert not is_non_empty_mapping([1])
+
+
+def test_is_valid_port_str() -> None:
+    assert is_valid_port_str("8080")
+    assert not is_valid_port_str("0")
+    assert not is_valid_port_str("abc")

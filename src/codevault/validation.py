@@ -519,3 +519,8 @@ def is_non_empty_sequence(value: Any) -> bool:
 def is_non_empty_mapping(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``Mapping``."""
     return isinstance(value, Mapping) and len(value) > 0
+
+
+def is_valid_port_str(value: str) -> bool:
+    """Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``."""
+    return is_numeric_str(value) and is_port(int(value))
