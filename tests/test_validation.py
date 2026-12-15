@@ -34,6 +34,7 @@ from codevault.validation import (
     is_slug,
     is_url,
     is_uuid,
+    is_valid_port_range,
     require,
     validate_keys,
 )
@@ -257,3 +258,10 @@ def test_int_sign_validators() -> None:
     assert is_non_negative_int(0)
     assert not is_non_negative_int(-1)
     assert not is_non_negative_int(False)
+
+
+def test_is_valid_port_range() -> None:
+    assert is_valid_port_range(8000, 8080)
+    assert is_valid_port_range(443, 443)
+    assert not is_valid_port_range(8080, 8000)
+    assert not is_valid_port_range(0, 80)

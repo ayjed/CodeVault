@@ -443,3 +443,8 @@ def is_positive_int(value: Any) -> bool:
 def is_non_negative_int(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-negative ``int`` (excluding ``bool``)."""
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def is_valid_port_range(start: int, end: int) -> bool:
+    """Return ``True`` if ``1 <= start <= end <= 65535``."""
+    return is_port(start) and is_port(end) and start <= end

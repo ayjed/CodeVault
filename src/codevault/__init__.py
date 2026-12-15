@@ -468,6 +468,7 @@ from codevault.validation import (
     is_slug,
     is_url,
     is_uuid,
+    is_valid_port_range,
     require,
     validate_keys,
 )
@@ -715,6 +716,7 @@ __all__ = [
     "is_uppercase_ascii",
     "is_url",
     "is_uuid",
+    "is_valid_port_range",
     "is_weekday",
     "is_weekend",
     "iter_csv_dicts",
