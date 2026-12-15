@@ -41,6 +41,12 @@ def test_flatten() -> None:
     assert flatten([1, [2, [3, 4]], 5], depth=1) == [1, 2, [3, 4], 5]
     assert flatten([1, [2, [3]]], depth=0) == [1, [2, [3]]]
     assert flatten(["ab", b"cd", [1, (2, 3)]]) == ["ab", b"cd", 1, 2, 3]
+
+    deep: object = 99
+    for _ in range(1500):
+        deep = [deep]
+    assert flatten([deep]) == [99]
+
     with pytest.raises(ValueError, match="non-negative"):
         flatten([1, 2], depth=-1)
 

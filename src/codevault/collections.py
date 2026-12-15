@@ -74,20 +74,25 @@ def flatten(items: Iterable[Any], *, depth: int | None = None) -> list[Any]:
         raise ValueError("depth must be non-negative")
 
     result: list[Any] = []
+    stack: list[tuple[Any, int | None]] = [(iter(items), depth)]
+    while stack:
+        iterator, remaining = stack[-1]
+        try:
+            element = next(iterator)
+        except StopIteration:
+            stack.pop()
+            continue
 
-    def _walk(sub: Iterable[Any], remaining: int | None) -> None:
-        for element in sub:
-            is_nested = (
-                isinstance(element, Iterable)
-                and not isinstance(element, (str, bytes, bytearray))
-            )
-            if is_nested and (remaining is None or remaining > 0):
-                next_depth = None if remaining is None else remaining - 1
-                _walk(element, next_depth)
-            else:
-                result.append(element)
+        is_nested = (
+            isinstance(element, Iterable)
+            and not isinstance(element, (str, bytes, bytearray))
+        )
+        if is_nested and (remaining is None or remaining > 0):
+            next_depth = None if remaining is None else remaining - 1
+            stack.append((iter(element), next_depth))
+        else:
+            result.append(element)
 
-    _walk(items, depth)
     return result
 
 
