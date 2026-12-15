@@ -533,3 +533,13 @@ def swap_dict_keys(mapping: Mapping[K, V], a: K, b: K) -> dict[K, V]:
     result = dict(mapping)
     result[a], result[b] = result[b], result[a]
     return result
+
+
+def filter_keys(mapping: Mapping[K, V], predicate: Callable[[K], bool]) -> dict[K, V]:
+    """Return a copy of ``mapping`` keeping entries whose keys satisfy ``predicate``."""
+    return {k: v for k, v in mapping.items() if predicate(k)}
+
+
+def filter_values(mapping: Mapping[K, V], predicate: Callable[[V], bool]) -> dict[K, V]:
+    """Return a copy of ``mapping`` keeping entries whose values satisfy ``predicate``."""
+    return {k: v for k, v in mapping.items() if predicate(v)}

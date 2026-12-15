@@ -14,6 +14,8 @@ from codevault.dicts import (
     dict_subset,
     ensure_defaults,
     filter_dict,
+    filter_keys,
+    filter_values,
     flatten_dict,
     get_first_present,
     has_path,
@@ -234,3 +236,9 @@ def test_swap_dict_keys() -> None:
     assert swap_dict_keys({"a": 1, "b": 2, "c": 3}, "a", "b") == {"a": 2, "b": 1, "c": 3}
     with pytest.raises(KeyError):
         swap_dict_keys({"a": 1}, "a", "missing")
+
+
+def test_filter_keys_and_values() -> None:
+    data = {"a": 1, "bb": 10, "ccc": 2}
+    assert filter_keys(data, lambda k: len(k) > 1) == {"bb": 10, "ccc": 2}
+    assert filter_values(data, lambda v: v >= 5) == {"bb": 10}
