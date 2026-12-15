@@ -20,6 +20,7 @@ from codevault.devtools import (
     get_env,
     get_env_prefix,
     memory_size_bytes,
+    require_env,
     suppress_and_log,
     temp_env,
     timed,
@@ -249,3 +250,14 @@ def test_warn_once() -> None:
         assert caught == []
         assert warn_once(msg, category=UserWarning) is True
         assert len(caught) == 1
+
+
+def test_require_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_API_KEY", "secret-token")
+    assert require_env("CV_API_KEY") == "secret-token"
+    monkeypatch.setenv("CV_EMPTY", "   ")
+    with pytest.raises(RuntimeError, match="missing or empty"):
+        require_env("CV_EMPTY")
+    monkeypatch.delenv("CV_MISSING", raising=False)
+    with pytest.raises(RuntimeError, match="missing or empty"):
+        require_env("CV_MISSING")

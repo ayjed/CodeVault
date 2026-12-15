@@ -338,6 +338,14 @@ Example:
 
 List and collection manipulation utilities.
 
+### `def all_equal(items: 'Iterable[Any]') -> 'bool'`
+
+Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
+
+### `def all_unique(items: 'Iterable[Hashable]') -> 'bool'`
+
+Return ``True`` if all elements in ``items`` are distinct.
+
 ### `def chunk(items: 'Iterable[T]', size: 'int') -> 'list[list[T]]'`
 
 Split ``items`` into consecutive lists of up to ``size`` elements.
@@ -515,6 +523,13 @@ Raises:
 Example:
     >>> split_at_indices([1, 2, 3, 4, 5], [2, 4])
     [[1, 2], [3, 4], [5]]
+
+### `def swap_elements(items: 'Sequence[T]', i: 'int', j: 'int') -> 'list[T]'`
+
+Return a copy of ``items`` with elements at ``i`` and ``j`` swapped.
+
+Raises:
+    IndexError: If ``i`` or ``j`` is out of bounds.
 
 ### `def symmetric_diff(left: 'Iterable[K]', right: 'Iterable[K]') -> 'list[K]'`
 
@@ -914,6 +929,10 @@ Return environment variables whose names start with ``prefix``.
 ### `def memory_size_bytes(obj: 'object') -> 'int'`
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
+
+### `def require_env(name: 'str') -> 'str'`
+
+Return non-empty environment variable ``name`` or raise ``RuntimeError``.
 
 ### `def suppress_and_log(*exceptions: 'type[BaseException]', logger: 'logging.Logger | None' = None, message: 'str' = 'Suppressed exception') -> 'Iterator[list[BaseException]]'`
 
@@ -1417,6 +1436,15 @@ Raises:
 
 Functional programming and higher-order control-flow utilities.
 
+### `def always(value: 'T') -> 'Callable[..., T]'`
+
+Return a function that always returns ``value`` regardless of arguments.
+
+Example:
+    >>> get_zero = always(0)
+    >>> get_zero("ignored", key="also_ignored")
+    0
+
 ### `def coalesce_calls(*callables: 'Callable[[], T | None]') -> 'T | None'`
 
 Invoke zero-argument ``callables`` lazily in order and return the first non-``None`` result.
@@ -1631,6 +1659,17 @@ Example:
 
 - **`peek(self, default: 'object' = <UNSET>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
 
+### `def repeat_each(iterable: 'Iterable[T]', times: 'int') -> 'Iterator[T]'`
+
+Lazily yield each item from ``iterable`` repeated ``times`` times.
+
+Raises:
+    ValueError: If ``times < 0``.
+
+Example:
+    >>> list(repeat_each(["a", "b"], 2))
+    ['a', 'a', 'b', 'b']
+
 ### `def split_after(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
 
 Split ``iterable`` into sublists, ending each group immediately after ``predicate`` matches.
@@ -1673,6 +1712,10 @@ Zip ``iterables`` until the longest is exhausted, padding shorter ones with ``fi
 
 Numeric and mathematical helper utilities.
 
+### `def approx_equal(a: 'float', b: 'float', *, rel_tol: 'float' = 1e-09, abs_tol: 'float' = 0.0) -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
+
 ### `def clamp(value: 'TNum', min_value: 'TNum', max_value: 'TNum') -> 'TNum'`
 
 Clamp ``value`` to the inclusive interval ``[min_value, max_value]``.
@@ -1702,6 +1745,10 @@ Raises:
 Example:
     >>> combinations_count(5, 2)
     10
+
+### `def degrees_to_radians(degrees: 'float') -> 'float'`
+
+Convert an angle from degrees to radians.
 
 ### `def delta_series(values: 'Sequence[float]') -> 'list[float]'`
 
@@ -1805,6 +1852,10 @@ Raises:
 Example:
     >>> iqr([1, 2, 3, 4, 5])
     2.0
+
+### `def is_divisible(n: 'int', divisor: 'int') -> 'bool'`
+
+Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
 
 ### `def is_even(n: 'int') -> 'bool'`
 
@@ -1948,6 +1999,10 @@ Raises:
 Example:
     >>> prime_factors(360)
     [2, 2, 2, 3, 3, 5]
+
+### `def radians_to_degrees(radians: 'float') -> 'float'`
+
+Convert an angle from radians to degrees.
 
 ### `def remap_range(value: 'float', in_min: 'float', in_max: 'float', out_min: 'float', out_max: 'float', *, clamped: 'bool' = False) -> 'float'`
 
@@ -2368,6 +2423,17 @@ Example:
 
 Count lines in ``text``, optionally excluding blank/whitespace-only lines.
 
+### `def mask_email(email: 'str', *, mask_char: 'str' = '*') -> 'str'`
+
+Mask the local part of ``email`` for safe logging while preserving its domain.
+
+Raises:
+    ValueError: If ``email`` does not contain a non-empty local and domain part.
+
+Example:
+    >>> mask_email("alice@example.com")
+    'a****@example.com'
+
 ### `def mask_sensitive(text: 'str', *, visible_start: 'int' = 2, visible_end: 'int' = 2, mask_char: 'str' = '*') -> 'str'`
 
 Mask sensitive characters while optionally keeping prefix/suffix characters visible.
@@ -2480,6 +2546,10 @@ Example:
     >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
     'Hello World & Co.'
 
+### `def surround(text: 'str', prefix: 'str', suffix: 'str | None' = None) -> 'str'`
+
+Wrap ``text`` with ``prefix`` and ``suffix`` (defaults to ``prefix``).
+
 ### `def template_render(template: 'str', context: 'Mapping[str, Any]', *, strict: 'bool' = True, default: 'str' = '') -> 'str'`
 
 Safely render ``{{ key }}`` placeholders using ``context`` without code execution.
@@ -2544,6 +2614,10 @@ Raises:
 Example:
     >>> truncate("The quick brown fox", 12, preserve_words=True)
     'The quick...'
+
+### `def unquote(text: 'str') -> 'str'`
+
+Remove matching outer single or double quotes from ``text`` if present.
 
 ### `def word_count(text: 'str') -> 'int'`
 

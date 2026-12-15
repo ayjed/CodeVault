@@ -430,3 +430,11 @@ def warn_once(
     _WARNED_MESSAGES.add(key)
     warnings.warn(message, category=category, stacklevel=stacklevel)
     return True
+
+
+def require_env(name: str) -> str:
+    """Return non-empty environment variable ``name`` or raise ``RuntimeError``."""
+    value = os.environ.get(name)
+    if value is None or not value.strip():
+        raise RuntimeError(f"Required environment variable {name!r} is missing or empty")
+    return value
