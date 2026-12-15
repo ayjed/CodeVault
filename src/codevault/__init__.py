@@ -67,6 +67,7 @@ from codevault.dicts import (
     deep_get,
     deep_merge,
     deep_set,
+    ensure_defaults,
     filter_dict,
     flatten_dict,
     has_path,
@@ -74,6 +75,7 @@ from codevault.dicts import (
     map_keys,
     omit,
     pick,
+    strip_none_values,
     unflatten_dict,
 )
 from codevault.encoding import (
@@ -304,6 +306,7 @@ __all__ = [
     "dijkstra_shortest_path",
     "dir_size_bytes",
     "end_of_day",
+    "ensure_defaults",
     "ensure_dir",
     "ensure_trailing_newline",
     "equal_range",
@@ -434,6 +437,7 @@ __all__ = [
     "strip_accents",
     "strip_ansi",
     "strip_html_tags",
+    "strip_none_values",
     "strip_url_params",
     "suppress_and_log",
     "symmetric_diff",

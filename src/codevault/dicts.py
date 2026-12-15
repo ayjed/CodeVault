@@ -321,3 +321,31 @@ def deep_diff(
 
     _walk(before, after, "")
     return {"added": added, "removed": removed, "changed": changed}
+
+
+def strip_none_values(
+    mapping: Mapping[str, Any],
+    *,
+    recursive: bool = False,
+) -> dict[str, Any]:
+    """Return a copy of ``mapping`` with ``None`` values removed.
+
+    When ``recursive=True``, nested mappings are also stripped recursively.
+    """
+    result: dict[str, Any] = {}
+    for key, value in mapping.items():
+        if value is None:
+            continue
+        if recursive and isinstance(value, Mapping):
+            result[key] = strip_none_values(value, recursive=True)
+        else:
+            result[key] = deepcopy(value)
+    return result
+
+
+def ensure_defaults(
+    mapping: Mapping[str, Any],
+    defaults: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Return a new dict containing ``mapping`` with missing keys populated from ``defaults``."""
+    return deep_merge(defaults, mapping)

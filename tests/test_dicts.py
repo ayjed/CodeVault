@@ -8,6 +8,7 @@ from codevault.dicts import (
     deep_get,
     deep_merge,
     deep_set,
+    ensure_defaults,
     filter_dict,
     flatten_dict,
     has_path,
@@ -15,6 +16,7 @@ from codevault.dicts import (
     map_keys,
     omit,
     pick,
+    strip_none_values,
     unflatten_dict,
 )
 
@@ -121,3 +123,12 @@ def test_deep_diff() -> None:
     }
     with pytest.raises(ValueError, match="sep"):
         deep_diff({}, {}, sep="")
+
+
+def test_strip_none_values_and_ensure_defaults() -> None:
+    raw = {"a": 1, "b": None, "nested": {"x": 2, "y": None}}
+    assert strip_none_values(raw) == {"a": 1, "nested": {"x": 2, "y": None}}
+    assert strip_none_values(raw, recursive=True) == {"a": 1, "nested": {"x": 2}}
+
+    cfg = ensure_defaults({"db": {"host": "prod"}}, {"db": {"host": "localhost", "port": 5432}})
+    assert cfg == {"db": {"host": "prod", "port": 5432}}

@@ -575,6 +575,10 @@ Example:
     >>> deep_set({"a": {"b": 1}}, "a.c", 2)
     {'a': {'b': 1, 'c': 2}}
 
+### `def ensure_defaults(mapping: 'Mapping[str, Any]', defaults: 'Mapping[str, Any]') -> 'dict[str, Any]'`
+
+Return a new dict containing ``mapping`` with missing keys populated from ``defaults``.
+
 ### `def filter_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'dict[K, V]'`
 
 Return a new dictionary containing items for which ``predicate(key, value)`` is true.
@@ -638,6 +642,12 @@ Return a new dict containing only the specified ``keys`` present in ``mapping``.
 Example:
     >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
     {'a': 1, 'c': 3}
+
+### `def strip_none_values(mapping: 'Mapping[str, Any]', *, recursive: 'bool' = False) -> 'dict[str, Any]'`
+
+Return a copy of ``mapping`` with ``None`` values removed.
+
+When ``recursive=True``, nested mappings are also stripped recursively.
 
 ### `def unflatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
 
