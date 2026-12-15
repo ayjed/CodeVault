@@ -1,0 +1,149 @@
+"""Filesystem and path manipulation utilities."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import tempfile
+from collections.abc import Iterable
+from pathlib import Path
+
+_UNSAFE_FILENAME_RE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
+_WINDOWS_RESERVED_NAMES = frozenset(
+    {
+        "CON",
+        "PRN",
+        "AUX",
+        "NUL",
+        *(f"COM{i}" for i in range(1, 10)),
+        *(f"LPT{i}" for i in range(1, 10)),
+    }
+)
+
+
+def ensure_dir(path: str | Path) -> Path:
+    """Create directory ``path`` and any missing parents idempotently, returning a ``Path``."""
+    dir_path = Path(path)
+    dir_path.mkdir(parents=True, exist_ok=True)
+    return dir_path
+
+
+def safe_join(base_dir: str | Path, *parts: str | Path) -> Path:
+    """Join ``parts`` onto ``base_dir`` and ensure the resolved path stays inside ``base_dir``.
+
+    Raises:
+        ValueError: If any component attempts path traversal outside ``base_dir``.
+
+    Example:
+        >>> safe_join("/var/data", "uploads", "report.csv").name
+        'report.csv'
+    """
+    base = Path(base_dir).resolve()
+    candidate = base.joinpath(*parts).resolve()
+    try:
+        candidate.relative_to(base)
+    except ValueError as exc:
+        raise ValueError(f"Path traversal detected: {candidate} escapes {base}") from exc
+    return candidate
+
+
+def atomic_write_bytes(path: str | Path, data: bytes) -> Path:
+    """Write ``data`` atomically via a same-directory temp file and ``os.replace``."""
+    target = Path(path)
+    ensure_dir(target.parent)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{target.name}.", suffix=".tmp", dir=target.parent)
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, target)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    return target
+
+
+def atomic_write_text(path: str | Path, text: str, *, encoding: str = "utf-8") -> Path:
+    """Write ``text`` atomically to ``path`` using UTF-8 (or specified encoding)."""
+    return atomic_write_bytes(path, text.encode(encoding))
+
+
+def find_files(
+    root: str | Path,
+    *,
+    pattern: str = "*",
+    extensions: Iterable[str] | None = None,
+    recursive: bool = True,
+) -> list[Path]:
+    """Find files under ``root`` matching ``pattern`` and optional ``extensions`` sorted by path.
+
+    Args:
+        root: Directory to search.
+        pattern: Glob pattern (e.g. ``"*"``, ``"test_*.py"``).
+        extensions: Optional case-insensitive extensions (with or without leading dot).
+        recursive: Whether to search subdirectories recursively.
+    """
+    base = Path(root)
+    if not base.exists():
+        return []
+
+    normalized_exts: set[str] | None = None
+    if extensions is not None:
+        normalized_exts = {
+            ext.lower() if ext.startswith(".") else f".{ext.lower()}"
+            for ext in extensions
+        }
+
+    iterator = base.rglob(pattern) if recursive else base.glob(pattern)
+    matches = [
+        p
+        for p in iterator
+        if p.is_file()
+        and (normalized_exts is None or p.suffix.lower() in normalized_exts)
+    ]
+    return sorted(matches)
+
+
+def sanitize_filename(
+    filename: str,
+    *,
+    replacement: str = "_",
+    max_length: int = 255,
+) -> str:
+    """Sanitize a filename by replacing unsafe characters and avoiding Windows reserved names.
+
+    Raises:
+        ValueError: If ``max_length <= 0``.
+    """
+    if max_length <= 0:
+        raise ValueError("max_length must be positive")
+    cleaned = _UNSAFE_FILENAME_RE.sub(replacement, filename).strip(" .")
+    if not cleaned:
+        cleaned = "untitled"
+
+    stem, dot, ext = cleaned.partition(".")
+    if stem.upper() in _WINDOWS_RESERVED_NAMES:
+        stem = f"{stem}{replacement}file"
+        cleaned = f"{stem}{dot}{ext}" if dot else stem
+
+    if len(cleaned) > max_length:
+        if dot and len(ext) < max_length - 1:
+            keep = max_length - len(ext) - 1
+            cleaned = f"{stem[:keep]}.{ext}"
+        else:
+            cleaned = cleaned[:max_length]
+    return cleaned
+
+
+def file_sha256(path: str | Path, *, chunk_size: int = 65_536) -> str:
+    """Compute the hexadecimal SHA-256 digest of a file using streaming reads."""
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        while block := handle.read(chunk_size):
+            digest.update(block)
+    return digest.hexdigest()

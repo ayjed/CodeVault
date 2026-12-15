@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import binascii
+
+import pytest
+
+from codevault.encoding import (
+    b64_decode,
+    b64_encode,
+    constant_time_compare,
+    hex_decode,
+    hex_encode,
+    hmac_sign,
+    html_escape,
+    html_unescape,
+    sha256_hash,
+)
+
+
+def test_b64_roundtrip() -> None:
+    encoded = b64_encode("hello café")
+    assert b64_decode(encoded) == "hello café"
+    assert b64_decode(encoded, as_bytes=True) == "hello café".encode()
+
+    url_tok = b64_encode(b"\xff\xef\xfe", urlsafe=True)
+    assert "-" in url_tok or "_" in url_tok
+    assert b64_decode(url_tok, urlsafe=True, as_bytes=True) == b"\xff\xef\xfe"
+
+    with pytest.raises((binascii.Error, ValueError)):
+        b64_decode("not!valid!b64!")
+
+
+def test_hex_roundtrip() -> None:
+    encoded = hex_encode("abc")
+    assert encoded == "616263"
+    assert hex_decode(encoded) == "abc"
+    assert hex_decode(encoded, as_bytes=True) == b"abc"
+    with pytest.raises(ValueError):
+        hex_decode("zz")
+
+
+def test_hashing_and_hmac() -> None:
+    digest = sha256_hash("codevault")
+    assert len(digest) == 64
+    assert digest == sha256_hash(b"codevault")
+
+    sig1 = hmac_sign("secret", "payload")
+    sig2 = hmac_sign(b"secret", b"payload")
+    assert sig1 == sig2
+    assert len(sig1) == 64
+    assert constant_time_compare(sig1, sig2)
+    assert not constant_time_compare("abc", "abd")
+
+
+def test_html_escape_unescape() -> None:
+    escaped = html_escape('<script>alert("x")</script>')
+    assert escaped == "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;"
+    assert html_unescape(escaped) == '<script>alert("x")</script>'

@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import pytest
+
+from codevault.iterators import batched, consume, first, interleave, peekable, take
+
+
+def test_batched() -> None:
+    assert list(batched(range(5), 2)) == [(0, 1), (2, 3), (4,)]
+    assert list(batched([], 3)) == []
+    with pytest.raises(ValueError, match="at least one"):
+        list(batched([1, 2], 0))
+
+
+def test_take() -> None:
+    assert take(range(10), 3) == [0, 1, 2]
+    assert take(range(2), 5) == [0, 1]
+    assert take(range(5), 0) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        take(range(5), -1)
+
+
+def test_first() -> None:
+    assert first([1, 3, 4, 6], predicate=lambda x: x % 2 == 0) == 4
+    assert first([1, 3, 5], predicate=lambda x: x % 2 == 0, default=-1) == -1
+    assert first([], default=99) == 99
+    assert first(["x", "y"]) == "x"
+
+
+def test_interleave() -> None:
+    assert list(interleave([1, 2, 3], [10, 20], [100])) == [1, 10, 100, 2, 20, 3]
+    assert list(interleave()) == []
+
+
+def test_consume() -> None:
+    it = iter([1, 2, 3, 4, 5])
+    consume(it, 2)
+    assert list(it) == [3, 4, 5]
+
+    it2 = iter([1, 2, 3])
+    consume(it2)
+    assert list(it2) == []
+
+    with pytest.raises(ValueError, match="non-negative"):
+        consume(iter([1]), -1)
+
+
+def test_peekable() -> None:
+    it = peekable([10, 20])
+    assert bool(it) is True
+    assert it.peek() == 10
+    assert it.peek() == 10
+    assert next(it) == 10
+    assert it.peek() == 20
+    assert next(it) == 20
+    assert bool(it) is False
+    assert it.peek(default="end") == "end"
+    with pytest.raises(StopIteration):
+        it.peek()

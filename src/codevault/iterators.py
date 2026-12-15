@@ -1,0 +1,132 @@
+"""Lazy iterator and stream processing utilities."""
+
+from __future__ import annotations
+
+from collections import deque
+from collections.abc import Callable, Iterable, Iterator
+from itertools import islice
+from typing import Generic, TypeVar, overload
+
+T = TypeVar("T")
+U = TypeVar("U")
+
+_SENTINEL = object()
+
+
+def batched(iterable: Iterable[T], n: int) -> Iterator[tuple[T, ...]]:
+    """Yield successive ``n``-sized tuples from ``iterable`` (Python 3.10+ compatible).
+
+    Raises:
+        ValueError: If ``n < 1``.
+
+    Example:
+        >>> list(batched(range(5), 2))
+        [(0, 1), (2, 3), (4,)]
+    """
+    if n < 1:
+        raise ValueError("n must be at least one")
+    iterator = iter(iterable)
+    while batch := tuple(islice(iterator, n)):
+        yield batch
+
+
+def take(iterable: Iterable[T], n: int) -> list[T]:
+    """Return the first ``n`` items from ``iterable`` as a list.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    return list(islice(iterable, n))
+
+
+def first(
+    iterable: Iterable[T],
+    *,
+    predicate: Callable[[T], bool] | None = None,
+    default: T | None = None,
+) -> T | None:
+    """Return the first element of ``iterable`` matching ``predicate``, or ``default``."""
+    for item in iterable:
+        if predicate is None or predicate(item):
+            return item
+    return default
+
+
+def interleave(*iterables: Iterable[T]) -> Iterator[T]:
+    """Yield elements from ``iterables`` in round-robin order until all are exhausted.
+
+    Example:
+        >>> list(interleave([1, 2, 3], [10, 20]))
+        [1, 10, 2, 20, 3]
+    """
+    iterators = deque(iter(it) for it in iterables)
+    while iterators:
+        current = iterators.popleft()
+        try:
+            yield next(current)
+            iterators.append(current)
+        except StopIteration:
+            continue
+
+
+def consume(iterable: Iterable[T], n: int | None = None) -> None:
+    """Advance ``iterable`` by ``n`` items, or exhaust it completely if ``n is None``."""
+    iterator = iter(iterable)
+    if n is None:
+        deque(iterator, maxlen=0)
+    elif n > 0:
+        next(islice(iterator, n, n), None)
+    elif n < 0:
+        raise ValueError("n must be non-negative or None")
+
+
+class peekable(Generic[T]):
+    """Iterator wrapper allowing single-step or multi-step lookahead without advancing.
+
+    Example:
+        >>> it = peekable([1, 2, 3])
+        >>> it.peek()
+        1
+        >>> list(it)
+        [1, 2, 3]
+    """
+
+    def __init__(self, iterable: Iterable[T]) -> None:
+        self._iterator: Iterator[T] = iter(iterable)
+        self._buffer: deque[T] = deque()
+
+    def __iter__(self) -> peekable[T]:
+        return self
+
+    def __next__(self) -> T:
+        if self._buffer:
+            return self._buffer.popleft()
+        return next(self._iterator)
+
+    def __bool__(self) -> bool:
+        if self._buffer:
+            return True
+        try:
+            self._buffer.append(next(self._iterator))
+            return True
+        except StopIteration:
+            return False
+
+    @overload
+    def peek(self) -> T: ...
+
+    @overload
+    def peek(self, default: U) -> T | U: ...
+
+    def peek(self, default: object = _SENTINEL) -> T | object:
+        """Return the next item without consuming it, or ``default`` if exhausted."""
+        if not self._buffer:
+            try:
+                self._buffer.append(next(self._iterator))
+            except StopIteration as exc:
+                if default is _SENTINEL:
+                    raise StopIteration("peekable iterator is exhausted") from exc
+                return default
+        return self._buffer[0]

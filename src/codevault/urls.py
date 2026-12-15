@@ -1,0 +1,158 @@
+"""URL construction, inspection, and query-parameter utilities."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping, Sequence
+from typing import Any
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
+
+
+def join_url_paths(*segments: str) -> str:
+    """Join URL path segments without creating duplicate or missing slashes.
+
+    Example:
+        >>> join_url_paths("/api/", "/v1/", "users/42/")
+        '/api/v1/users/42/'
+    """
+    non_empty = [seg for seg in segments if seg]
+    if not non_empty:
+        return ""
+    leading_slash = non_empty[0].startswith("/")
+    trailing_slash = non_empty[-1].endswith("/")
+    cleaned = [seg.strip("/") for seg in non_empty if seg.strip("/")]
+    if not cleaned:
+        return "/" if (leading_slash or trailing_slash) else ""
+    joined = "/".join(cleaned)
+    if leading_slash:
+        joined = f"/{joined}"
+    if trailing_slash:
+        joined = f"{joined}/"
+    return joined
+
+
+def build_url(
+    base_url: str,
+    *path_segments: str,
+    params: Mapping[str, Any] | None = None,
+    fragment: str | None = None,
+) -> str:
+    """Construct a full URL from ``base_url``, optional path segments, and query parameters.
+
+    Parameters with ``None`` values are omitted; sequence values are expanded via ``doseq=True``.
+
+    Example:
+        >>> build_url("https://api.example.com/v1/", "/items", params={"page": 2, "tag": "a"})
+        'https://api.example.com/v1/items?page=2&tag=a'
+    """
+    parsed = urlparse(base_url)
+    base_path = parsed.path
+    if path_segments:
+        merged_path = join_url_paths(base_path, *path_segments)
+        if not merged_path.startswith("/") and parsed.netloc:
+            merged_path = f"/{merged_path}"
+    else:
+        merged_path = base_path
+
+    query_pairs: list[tuple[str, str]] = []
+    if parsed.query:
+        for k, vals in parse_qs(parsed.query, keep_blank_values=True).items():
+            for v in vals:
+                query_pairs.append((k, v))
+
+    if params:
+        for key, value in params.items():
+            if value is None:
+                continue
+            if isinstance(value, (list, tuple)):
+                for item in value:
+                    if item is not None:
+                        query_pairs.append((str(key), str(item)))
+            else:
+                query_pairs.append((str(key), str(value)))
+
+    encoded_query = urlencode(query_pairs)
+    final_fragment = fragment if fragment is not None else parsed.fragment
+    return urlunparse(
+        (parsed.scheme, parsed.netloc, merged_path, parsed.params, encoded_query, final_fragment)
+    )
+
+
+def parse_query_params(
+    url_or_query: str,
+    *,
+    multi: bool = False,
+) -> dict[str, str] | dict[str, list[str]]:
+    """Parse query parameters from a full URL or raw query string.
+
+    Args:
+        url_or_query: Full URL (e.g. ``https://x.com?a=1``) or query string (``a=1&b=2``).
+        multi: If ``True``, return ``dict[str, list[str]]``; otherwise return last value per key.
+    """
+    is_full_or_q = "://" in url_or_query or "?" in url_or_query
+    query = urlparse(url_or_query).query if is_full_or_q else url_or_query
+    if query.startswith("?"):
+        query = query[1:]
+    parsed = parse_qs(query, keep_blank_values=True)
+    if multi:
+        return parsed
+    return {k: vals[-1] for k, vals in parsed.items() if vals}
+
+
+def update_query_params(
+    url: str,
+    updates: Mapping[str, Any],
+    *,
+    remove: Iterable[str] = (),
+) -> str:
+    """Return ``url`` with query parameters updated, added, or removed.
+
+    Keys mapped to ``None`` in ``updates`` or listed in ``remove`` are deleted.
+    """
+    parsed = urlparse(url)
+    current = parse_qs(parsed.query, keep_blank_values=True)
+
+    for key in remove:
+        current.pop(key, None)
+
+    for key, value in updates.items():
+        if value is None:
+            current.pop(key, None)
+        elif isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+            current[key] = [str(v) for v in value if v is not None]
+        else:
+            current[key] = [str(value)]
+
+    encoded = urlencode(current, doseq=True)
+    return urlunparse(
+        (parsed.scheme, parsed.netloc, parsed.path, parsed.params, encoded, parsed.fragment)
+    )
+
+
+def strip_url_params(
+    url: str,
+    keys: Iterable[str] | None = None,
+    *,
+    strip_fragment: bool = False,
+) -> str:
+    """Remove specified query parameters (or all query parameters if ``keys is None``)."""
+    parsed = urlparse(url)
+    if keys is None:
+        new_query = ""
+    else:
+        to_remove = set(keys)
+        current = parse_qs(parsed.query, keep_blank_values=True)
+        filtered = {k: v for k, v in current.items() if k not in to_remove}
+        new_query = urlencode(filtered, doseq=True)
+    new_fragment = "" if strip_fragment else parsed.fragment
+    return urlunparse(
+        (parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, new_fragment)
+    )
+
+
+def extract_domain(url: str, *, strip_www: bool = False) -> str:
+    """Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``."""
+    parsed = urlparse(url if "://" in url else f"//{url}")
+    host = (parsed.hostname or "").lower()
+    if strip_www and host.startswith("www."):
+        return host[4:]
+    return host

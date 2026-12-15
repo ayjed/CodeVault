@@ -1,0 +1,89 @@
+"""Encoding, decoding, hashing, and escaping utilities."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import html
+
+
+def b64_encode(data: str | bytes, *, urlsafe: bool = False, encoding: str = "utf-8") -> str:
+    """Encode string or bytes to Base64 ASCII text.
+
+    Example:
+        >>> b64_encode("hello")
+        'aGVsbG8='
+    """
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    encoded = base64.urlsafe_b64encode(raw) if urlsafe else base64.b64encode(raw)
+    return encoded.decode("ascii")
+
+
+def b64_decode(
+    token: str | bytes,
+    *,
+    urlsafe: bool = False,
+    as_bytes: bool = False,
+    encoding: str = "utf-8",
+) -> str | bytes:
+    """Decode Base64 data into a UTF-8 string or raw ``bytes``.
+
+    Example:
+        >>> b64_decode("aGVsbG8=")
+        'hello'
+    """
+    raw = token.encode("ascii") if isinstance(token, str) else token
+    decoded = (
+        base64.urlsafe_b64decode(raw)
+        if urlsafe
+        else base64.b64decode(raw, validate=True)
+    )
+    return decoded if as_bytes else decoded.decode(encoding)
+
+
+def hex_encode(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Encode string or bytes into lowercase hexadecimal characters."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return raw.hex()
+
+
+def hex_decode(
+    hex_str: str,
+    *,
+    as_bytes: bool = False,
+    encoding: str = "utf-8",
+) -> str | bytes:
+    """Decode a hexadecimal string into ``str`` or ``bytes``."""
+    raw = bytes.fromhex(hex_str)
+    return raw if as_bytes else raw.decode(encoding)
+
+
+def sha256_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Compute the lowercase hexadecimal SHA-256 digest of ``data``."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.sha256(raw).hexdigest()
+
+
+def hmac_sign(key: str | bytes, message: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Compute a lowercase hexadecimal HMAC-SHA256 signature."""
+    key_bytes = key.encode(encoding) if isinstance(key, str) else key
+    msg_bytes = message.encode(encoding) if isinstance(message, str) else message
+    return hmac.new(key_bytes, msg_bytes, hashlib.sha256).hexdigest()
+
+
+def constant_time_compare(a: str | bytes, b: str | bytes, *, encoding: str = "utf-8") -> bool:
+    """Compare two secrets in constant time to mitigate timing attacks."""
+    a_bytes = a.encode(encoding) if isinstance(a, str) else a
+    b_bytes = b.encode(encoding) if isinstance(b, str) else b
+    return hmac.compare_digest(a_bytes, b_bytes)
+
+
+def html_escape(text: str, *, quote: bool = True) -> str:
+    """Escape HTML special characters (``&``, ``<``, ``>``, quotes)."""
+    return html.escape(text, quote=quote)
+
+
+def html_unescape(text: str) -> str:
+    """Unescape HTML character references back into Unicode text."""
+    return html.unescape(text)

@@ -1,0 +1,69 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from codevault.paths import (
+    atomic_write_bytes,
+    atomic_write_text,
+    ensure_dir,
+    file_sha256,
+    find_files,
+    safe_join,
+    sanitize_filename,
+)
+
+
+def test_ensure_dir(tmp_path: Path) -> None:
+    nested = ensure_dir(tmp_path / "a" / "b" / "c")
+    assert nested.is_dir()
+    assert ensure_dir(nested) == nested
+
+
+def test_safe_join(tmp_path: Path) -> None:
+    base = ensure_dir(tmp_path / "sandbox")
+    joined = safe_join(base, "sub", "file.txt")
+    assert joined == (base / "sub" / "file.txt").resolve()
+
+    with pytest.raises(ValueError, match="traversal"):
+        safe_join(base, "..", "outside.txt")
+
+
+def test_atomic_writes_and_sha256(tmp_path: Path) -> None:
+    target = tmp_path / "dir" / "hello.txt"
+    atomic_write_text(target, "hello world")
+    assert target.read_text(encoding="utf-8") == "hello world"
+
+    bin_target = tmp_path / "data.bin"
+    atomic_write_bytes(bin_target, b"\x00\x01\x02")
+    assert bin_target.read_bytes() == b"\x00\x01\x02"
+    assert len(file_sha256(bin_target, chunk_size=2)) == 64
+
+    with pytest.raises(ValueError, match="positive"):
+        file_sha256(bin_target, chunk_size=0)
+
+
+def test_find_files(tmp_path: Path) -> None:
+    ensure_dir(tmp_path / "sub")
+    f1 = tmp_path / "a.py"
+    f2 = tmp_path / "b.txt"
+    f3 = tmp_path / "sub" / "c.PY"
+    for f in (f1, f2, f3):
+        f.write_text("x", encoding="utf-8")
+
+    assert find_files(tmp_path, extensions=["py"]) == sorted([f1, f3])
+    assert find_files(tmp_path, extensions=[".txt"], recursive=False) == [f2]
+    assert find_files(tmp_path / "nonexistent") == []
+
+
+def test_sanitize_filename() -> None:
+    assert sanitize_filename('  report: <2026>?.txt  ') == "report_ _2026__.txt"
+    assert sanitize_filename("CON.txt") == "CON_file.txt"
+    assert sanitize_filename("aux") == "aux_file"
+    assert sanitize_filename("...") == "untitled"
+    assert len(sanitize_filename("a" * 50 + ".log", max_length=10)) == 10
+    assert sanitize_filename("a" * 50 + ".log", max_length=10).endswith(".log")
+    assert len(sanitize_filename("a" * 50, max_length=10)) == 10
+    with pytest.raises(ValueError, match="positive"):
+        sanitize_filename("abc", max_length=0)
