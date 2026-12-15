@@ -14,6 +14,7 @@ from codevault.urls import (
     get_url_scheme,
     has_query_param,
     has_query_string,
+    has_url_credentials,
     has_url_fragment,
     is_absolute_url,
     is_http_url,
@@ -226,3 +227,9 @@ def test_get_url_path() -> None:
 def test_get_url_host() -> None:
     assert get_url_host("HTTPS://Example.COM:8443/api") == "example.com"
     assert get_url_host("/relative") == ""
+
+
+def test_has_url_credentials() -> None:
+    assert has_url_credentials("https://user:pass@example.com")
+    assert has_url_credentials("https://user@example.com")
+    assert not has_url_credentials("https://example.com")

@@ -463,3 +463,9 @@ def get_url_path(url: str) -> str:
 def get_url_host(url: str) -> str:
     """Return the lowercase hostname of ``url``, or ``''`` if absent."""
     return (urlparse(url).hostname or "").lower()
+
+
+def has_url_credentials(url: str) -> bool:
+    """Return ``True`` if ``url`` contains a username or password."""
+    parsed = urlparse(url)
+    return parsed.username is not None or parsed.password is not None
