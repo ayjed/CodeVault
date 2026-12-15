@@ -16,6 +16,7 @@ from codevault.algorithms import (
     connected_components,
     dijkstra_shortest_path,
     equal_range,
+    kmp_search,
     lower_bound,
     merge_intervals,
     reservoir_sample,
@@ -252,3 +253,12 @@ def test_a_star_search() -> None:
     assert a_star_search(coords, (2, 0), (0, 0)) is None
     with pytest.raises(ValueError, match="Negative edge weight"):
         a_star_search({"A": [("B", -1.0)]}, "A", "B")
+
+
+def test_kmp_search() -> None:
+    assert kmp_search("ababa", "aba") == [0, 2]
+    assert kmp_search("aaaa", "aa") == [0, 1, 2]
+    assert kmp_search("hello world", "world") == [6]
+    assert kmp_search("hello", "xyz") == []
+    assert kmp_search("hello", "") == []
+    assert kmp_search("ab", "abcd") == []

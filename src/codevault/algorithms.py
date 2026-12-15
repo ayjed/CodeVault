@@ -742,3 +742,37 @@ def a_star_search(
                 f_score = tentative_g + float(h_fn(neighbor, goal))
                 heapq.heappush(heap, (f_score, tentative_g, counter, neighbor))
     return None
+
+
+def kmp_search(text: str, pattern: str) -> list[int]:
+    """Return all starting indices of ``pattern`` in ``text`` using KMP.
+
+    Supports overlapping matches. Returns an empty list if ``pattern`` is empty.
+
+    Example:
+        >>> kmp_search("ababa", "aba")
+        [0, 2]
+    """
+    if not pattern or len(pattern) > len(text):
+        return []
+
+    lps = [0] * len(pattern)
+    prefix_len = 0
+    for i in range(1, len(pattern)):
+        while prefix_len > 0 and pattern[i] != pattern[prefix_len]:
+            prefix_len = lps[prefix_len - 1]
+        if pattern[i] == pattern[prefix_len]:
+            prefix_len += 1
+            lps[i] = prefix_len
+
+    matches: list[int] = []
+    j = 0
+    for i, ch in enumerate(text):
+        while j > 0 and ch != pattern[j]:
+            j = lps[j - 1]
+        if ch == pattern[j]:
+            j += 1
+            if j == len(pattern):
+                matches.append(i - len(pattern) + 1)
+                j = lps[j - 1]
+    return matches

@@ -174,6 +174,16 @@ Example:
     >>> equal_range([10, 20, 20, 30], 20)
     (1, 3)
 
+### `def kmp_search(text: 'str', pattern: 'str') -> 'list[int]'`
+
+Return all starting indices of ``pattern`` in ``text`` using KMP.
+
+Supports overlapping matches. Returns an empty list if ``pattern`` is empty.
+
+Example:
+    >>> kmp_search("ababa", "aba")
+    [0, 2]
+
 ### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
 Return the first index in sorted ``items`` whose value is ``>= target``.
