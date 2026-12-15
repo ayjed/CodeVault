@@ -509,3 +509,8 @@ def is_valid_json_object(text: str) -> bool:
 def is_non_empty_bytes(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``bytes`` instance."""
     return isinstance(value, bytes) and len(value) > 0
+
+
+def is_non_empty_sequence(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty list or tuple (excluding strings/bytes)."""
+    return isinstance(value, (list, tuple)) and len(value) > 0

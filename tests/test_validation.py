@@ -25,6 +25,7 @@ from codevault.validation import (
     is_non_empty_bytes,
     is_non_empty_dict,
     is_non_empty_list,
+    is_non_empty_sequence,
     is_non_empty_set,
     is_non_empty_str,
     is_non_empty_tuple,
@@ -325,3 +326,11 @@ def test_is_non_empty_bytes() -> None:
     assert is_non_empty_bytes(b"ok")
     assert not is_non_empty_bytes(b"")
     assert not is_non_empty_bytes("ok")
+
+
+def test_is_non_empty_sequence() -> None:
+    assert is_non_empty_sequence([1])
+    assert is_non_empty_sequence((1,))
+    assert not is_non_empty_sequence([])
+    assert not is_non_empty_sequence("abc")
+    assert not is_non_empty_sequence(b"abc")
