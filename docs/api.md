@@ -354,6 +354,10 @@ Return ``True`` if every item in ``items`` is truthy (or ``items`` is empty).
 
 Return ``True`` if all elements in ``items`` are distinct.
 
+### `def any_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
+
+Return ``True`` if at least one element in ``items`` satisfies ``predicate``.
+
 ### `def any_truthy(items: 'Iterable[Any]') -> 'bool'`
 
 Return ``True`` if at least one item in ``items`` is truthy.
@@ -413,6 +417,10 @@ Example:
 ### `def count_falsy(items: 'Iterable[Any]') -> 'int'`
 
 Count elements in ``items`` that evaluate to ``False``.
+
+### `def count_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'int'`
+
+Count elements in ``items`` for which ``predicate(item)`` is true.
 
 ### `def count_none(items: 'Iterable[Any]') -> 'int'`
 
@@ -927,6 +935,10 @@ Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter.
 
 Return ``True`` if ``a`` and ``b`` fall in the same calendar year.
 
+### `def is_start_of_quarter(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` is the first calendar day of its quarter.
+
 ### `def is_valid_date_parts(year: 'int', month: 'int', day: 'int') -> 'bool'`
 
 Return ``True`` if ``(year, month, day)`` forms a valid Gregorian calendar date.
@@ -1260,6 +1272,10 @@ Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``d
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
 
+### `def is_macos_os() -> 'bool'`
+
+Return ``True`` if running on macOS (``sys.platform == 'darwin'``).
+
 ### `def is_posix_os() -> 'bool'`
 
 Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``).
@@ -1362,6 +1378,10 @@ Example:
 ### `def deep_has_all(mapping: 'Mapping[str, Any]', paths: 'Iterable[str]', *, sep: 'str' = '.') -> 'bool'`
 
 Return ``True`` if every dotted path in ``paths`` exists in ``mapping``.
+
+### `def deep_has_any(mapping: 'Mapping[str, Any]', paths: 'Iterable[str]', *, sep: 'str' = '.') -> 'bool'`
+
+Return ``True`` if at least one dotted path in ``paths`` exists in ``mapping``.
 
 ### `def deep_merge(*mappings: 'Mapping[str, Any]') -> 'dict[str, Any]'`
 
@@ -2440,6 +2460,13 @@ Example:
 
 Return ``True`` if ``low < value < high``.
 
+### `def is_close_zero(value: 'float', *, abs_tol: 'float' = 1e-09) -> 'bool'`
+
+Return ``True`` if ``abs(value) <= abs_tol``.
+
+Raises:
+    ValueError: If ``abs_tol < 0``.
+
 ### `def is_coprime(a: 'int', b: 'int') -> 'bool'`
 
 Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``).
@@ -2463,6 +2490,10 @@ Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``.
 ### `def is_odd(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is not divisible by 2.
+
+### `def is_odd_or_negative(n: 'int') -> 'bool'`
+
+Return ``True`` if integer ``n`` is odd or strictly negative.
 
 ### `def is_perfect_cube(n: 'int') -> 'bool'`
 
@@ -2830,6 +2861,10 @@ Compute total byte size of all regular files recursively inside ``root``.
 ### `def ensure_dir(path: 'str | Path') -> 'Path'`
 
 Create directory ``path`` and any missing parents idempotently, returning a ``Path``.
+
+### `def ensure_extension(path: 'str | Path', extension: 'str') -> 'Path'`
+
+Return ``Path(path)`` with ``extension`` appended if its suffix differs.
 
 ### `def ensure_parent_dir(file_path: 'str | Path') -> 'Path'`
 
@@ -3258,6 +3293,13 @@ Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
 Filter lines of ``text`` by substring containment and/or non-emptiness.
 
+### `def indent_nonempty(text: 'str', spaces: 'int' = 4) -> 'str'`
+
+Indent non-blank lines in ``text`` by ``spaces`` spaces, leaving blank lines empty.
+
+Raises:
+    ValueError: If ``spaces < 0``.
+
 ### `def is_ascii_alnum(text: 'str') -> 'bool'`
 
 Return ``True`` if ``text`` is non-empty and contains only ASCII letters/digits.
@@ -3481,6 +3523,10 @@ Remove ``prefix`` from ``text`` case-insensitively if present.
 ### `def strip_suffix_ci(text: 'str', suffix: 'str') -> 'str'`
 
 Remove ``suffix`` from ``text`` case-insensitively if present.
+
+### `def strip_suffixes(text: 'str', suffixes: 'Iterable[str]') -> 'str'`
+
+Strip the first matching suffix from ``suffixes`` off the end of ``text``.
 
 ### `def surround(text: 'str', prefix: 'str', suffix: 'str | None' = None) -> 'str'`
 
@@ -3798,6 +3844,10 @@ Return ``True`` if ``url`` contains a non-empty ``#fragment``.
 
 Return ``True`` if ``url`` has both a scheme and network location.
 
+### `def is_ftp_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses ``ftp`` or ``ftps`` and has a host.
+
 ### `def is_http_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` uses ``http`` or ``https`` and has a host.
@@ -4040,6 +4090,10 @@ Return ``True`` if ``value`` is a non-empty ``str`` or ``bytes``.
 ### `def is_non_empty_dict(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty ``dict``.
+
+### `def is_non_empty_frozenset(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``frozenset``.
 
 ### `def is_non_empty_list(value: 'Any') -> 'bool'`
 
