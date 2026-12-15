@@ -538,3 +538,25 @@ def find_last_index(items: Sequence[T], predicate: Callable[[T], bool]) -> int:
         if predicate(items[idx]):
             return idx
     return -1
+
+
+def argmax(items: Sequence[Any]) -> int:
+    """Return the index of the maximum element in non-empty ``items``.
+
+    Raises:
+        ValueError: If ``items`` is empty.
+    """
+    if not items:
+        raise ValueError("argmax() arg is an empty sequence")
+    return max(range(len(items)), key=items.__getitem__)
+
+
+def argmin(items: Sequence[Any]) -> int:
+    """Return the index of the minimum element in non-empty ``items``.
+
+    Raises:
+        ValueError: If ``items`` is empty.
+    """
+    if not items:
+        raise ValueError("argmin() arg is an empty sequence")
+    return min(range(len(items)), key=items.__getitem__)

@@ -34,6 +34,8 @@ from codevault.algorithms import (
 from codevault.collections import (
     all_equal,
     all_unique,
+    argmax,
+    argmin,
     chunk,
     compact_truthy,
     count_by,
@@ -453,6 +455,8 @@ __all__ = [
     "all_unique",
     "always",
     "approx_equal",
+    "argmax",
+    "argmin",
     "atomic_write_bytes",
     "atomic_write_text",
     "b64_decode",

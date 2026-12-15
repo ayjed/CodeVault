@@ -5,6 +5,8 @@ import pytest
 from codevault.collections import (
     all_equal,
     all_unique,
+    argmax,
+    argmin,
     chunk,
     compact_truthy,
     count_by,
@@ -230,3 +232,12 @@ def test_find_last_index() -> None:
     assert find_last_index([1, 4, 2, 4, 3], lambda x: x == 4) == 3
     assert find_last_index([1, 2, 3], lambda x: x > 10) == -1
     assert find_last_index([], lambda _: True) == -1
+
+
+def test_argmax_and_argmin() -> None:
+    assert argmax([10, 50, 30, 50]) == 1
+    assert argmin([10, 5, 30, 5]) == 1
+    with pytest.raises(ValueError, match="empty"):
+        argmax([])
+    with pytest.raises(ValueError, match="empty"):
+        argmin([])
