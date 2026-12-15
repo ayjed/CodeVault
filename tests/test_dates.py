@@ -19,11 +19,13 @@ from codevault.dates import (
     format_duration,
     from_unix_timestamp,
     humanize_timedelta,
+    is_afternoon,
     is_business_day,
     is_first_day_of_month,
     is_last_day_of_month,
     is_leap_day,
     is_leap_year,
+    is_morning,
     is_same_day,
     is_same_month,
     is_same_year,
@@ -322,3 +324,10 @@ def test_is_leap_day() -> None:
 def test_days_in_year() -> None:
     assert days_in_year(2024) == 366
     assert days_in_year(2026) == 365
+
+
+def test_is_morning_and_afternoon() -> None:
+    assert is_morning(datetime(2026, 1, 1, 9, 30))
+    assert not is_morning(datetime(2026, 1, 1, 12, 0))
+    assert is_afternoon(datetime(2026, 1, 1, 12, 0))
+    assert not is_afternoon(datetime(2026, 1, 1, 11, 59))

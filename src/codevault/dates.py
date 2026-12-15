@@ -540,3 +540,13 @@ def is_leap_day(day: date | datetime) -> bool:
 def days_in_year(year: int) -> int:
     """Return ``366`` for leap years and ``365`` for common years."""
     return 366 if is_leap_year(year) else 365
+
+
+def is_morning(dt: datetime) -> bool:
+    """Return ``True`` if ``dt``'s hour is before 12:00."""
+    return dt.hour < 12
+
+
+def is_afternoon(dt: datetime) -> bool:
+    """Return ``True`` if ``dt``'s hour is 12:00 or later."""
+    return dt.hour >= 12
