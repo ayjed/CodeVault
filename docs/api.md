@@ -612,6 +612,17 @@ Example:
     >>> pluralize(1, "child", "children")
     '1 child'
 
+### `def progress_bar(current: 'float', total: 'float', *, width: 'int' = 20, fill: 'str' = '#', empty: 'str' = '-') -> 'str'`
+
+Render an ASCII progress bar string such as ``'[######--------------] 30.0%'``.
+
+Raises:
+    ValueError: If ``total < 0``, ``width < 1``, or ``fill``/``empty`` are not 1-char strings.
+
+Example:
+    >>> progress_bar(3, 10, width=10)
+    '[###-------] 30.0%'
+
 ### `def wrap_text(text: 'str', width: 'int' = 80, *, indent: 'str' = '') -> 'str'`
 
 Wrap paragraphs in ``text`` to ``width`` characters preserving paragraph breaks.

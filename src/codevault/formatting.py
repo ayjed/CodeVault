@@ -209,3 +209,33 @@ def wrap_text(text: str, width: int = 80, *, indent: str = "") -> str:
         for para in paragraphs
     ]
     return "\n".join(wrapped)
+
+
+def progress_bar(
+    current: float,
+    total: float,
+    *,
+    width: int = 20,
+    fill: str = "#",
+    empty: str = "-",
+) -> str:
+    """Render an ASCII progress bar string such as ``'[######--------------] 30.0%'``.
+
+    Raises:
+        ValueError: If ``total < 0``, ``width < 1``, or ``fill``/``empty`` are not 1-char strings.
+
+    Example:
+        >>> progress_bar(3, 10, width=10)
+        '[###-------] 30.0%'
+    """
+    if total < 0:
+        raise ValueError("total must be non-negative")
+    if width < 1:
+        raise ValueError("width must be at least 1")
+    if len(fill) != 1 or len(empty) != 1:
+        raise ValueError("fill and empty must be single characters")
+
+    ratio = 1.0 if total == 0 else max(0.0, min(1.0, current / total))
+    filled = round(ratio * width)
+    bar = f"{fill * filled}{empty * (width - filled)}"
+    return f"[{bar}] {ratio * 100.0:.1f}%"

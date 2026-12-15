@@ -78,6 +78,7 @@ from codevault.formatting import (
     format_table,
     indent_lines,
     pluralize,
+    progress_bar,
     wrap_text,
 )
 from codevault.functional import (
@@ -307,6 +308,7 @@ __all__ = [
     "pluralize",
     "pretty_json",
     "prime_factors",
+    "progress_bar",
     "read_csv",
     "read_json",
     "records_to_index",

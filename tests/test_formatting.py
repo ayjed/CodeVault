@@ -10,6 +10,7 @@ from codevault.formatting import (
     format_table,
     indent_lines,
     pluralize,
+    progress_bar,
     wrap_text,
 )
 
@@ -74,3 +75,16 @@ def test_format_percentage_and_wrap_text() -> None:
     assert wrapped == "  hello\n  world test\n\n  another\n  line here"
     with pytest.raises(ValueError, match="width"):
         wrap_text("hi", width=2, indent="   ")
+
+
+def test_progress_bar() -> None:
+    assert progress_bar(3, 10, width=10) == "[###-------] 30.0%"
+    assert progress_bar(15, 10, width=5) == "[#####] 100.0%"
+    assert progress_bar(-2, 10, width=5) == "[-----] 0.0%"
+    assert progress_bar(0, 0, width=4) == "[####] 100.0%"
+    with pytest.raises(ValueError, match="total"):
+        progress_bar(1, -1)
+    with pytest.raises(ValueError, match="width"):
+        progress_bar(1, 10, width=0)
+    with pytest.raises(ValueError, match="single characters"):
+        progress_bar(1, 10, fill="==")
