@@ -732,3 +732,11 @@ def is_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
 def rotate_left(items: Sequence[T], steps: int = 1) -> list[T]:
     """Return a copy of ``items`` rotated left by ``steps`` positions."""
     return rotate_list(items, -steps)
+
+
+def last_index_of(items: Sequence[T], target: T) -> int:
+    """Return the last 0-based index of ``target`` in ``items``, or ``-1`` if absent."""
+    for idx in range(len(items) - 1, -1, -1):
+        if items[idx] == target:
+            return idx
+    return -1

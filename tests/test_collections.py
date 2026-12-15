@@ -30,6 +30,7 @@ from codevault.collections import (
     intersperse,
     is_sorted,
     is_subset_list,
+    last_index_of,
     last_or_default,
     min_max_by,
     most_common,
@@ -368,3 +369,8 @@ def test_is_subset_list() -> None:
 def test_rotate_left() -> None:
     assert rotate_left([1, 2, 3, 4], 1) == [2, 3, 4, 1]
     assert rotate_left([], 2) == []
+
+
+def test_last_index_of() -> None:
+    assert last_index_of(["a", "b", "a", "c"], "a") == 2
+    assert last_index_of(["a", "b"], "z") == -1
