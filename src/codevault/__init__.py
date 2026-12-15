@@ -155,6 +155,7 @@ from codevault.iterators import (
 )
 from codevault.numbers import (
     clamp,
+    delta_series,
     fibonacci,
     gcd,
     human_int,
@@ -172,6 +173,7 @@ from codevault.numbers import (
     percentile,
     prime_factors,
     round_half_up,
+    running_total,
     safe_divide,
     stddev,
     variance,
@@ -348,6 +350,7 @@ __all__ = [
     "deep_get",
     "deep_merge",
     "deep_set",
+    "delta_series",
     "deprecated",
     "dicts_to_csv",
     "diff_dicts",
@@ -492,6 +495,7 @@ __all__ = [
     "retry",
     "rot13",
     "round_half_up",
+    "running_total",
     "safe_call",
     "safe_divide",
     "safe_join",

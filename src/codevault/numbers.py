@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 import statistics
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TypeVar
 
@@ -412,3 +412,30 @@ def next_power_of_two(n: int) -> int:
     if n <= 1:
         return 1
     return 1 << (n - 1).bit_length()
+
+
+def running_total(values: Iterable[float]) -> list[float]:
+    """Return cumulative prefix sums for ``values`` as floats.
+
+    Example:
+        >>> running_total([1, 2, 3, 4])
+        [1.0, 3.0, 6.0, 10.0]
+    """
+    total = 0.0
+    result: list[float] = []
+    for val in values:
+        total += float(val)
+        result.append(total)
+    return result
+
+
+def delta_series(values: Sequence[float]) -> list[float]:
+    """Return consecutive differences ``[values[i] - values[i - 1]]`` for ``i >= 1``.
+
+    Example:
+        >>> delta_series([10, 15, 12, 20])
+        [5.0, -3.0, 8.0]
+    """
+    if len(values) < 2:
+        return []
+    return [float(values[i] - values[i - 1]) for i in range(1, len(values))]

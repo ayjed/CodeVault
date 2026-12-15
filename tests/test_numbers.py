@@ -6,6 +6,7 @@ import pytest
 
 from codevault.numbers import (
     clamp,
+    delta_series,
     fibonacci,
     gcd,
     human_int,
@@ -23,6 +24,7 @@ from codevault.numbers import (
     percentile,
     prime_factors,
     round_half_up,
+    running_total,
     safe_divide,
     stddev,
     variance,
@@ -186,3 +188,11 @@ def test_fibonacci_and_powers_of_two() -> None:
     assert next_power_of_two(1) == 1
     assert next_power_of_two(5) == 8
     assert next_power_of_two(16) == 16
+
+
+def test_running_total_and_delta_series() -> None:
+    assert running_total([1, 2, 3, 4]) == [1.0, 3.0, 6.0, 10.0]
+    assert running_total([]) == []
+    assert delta_series([10, 15, 12, 20]) == [5.0, -3.0, 8.0]
+    assert delta_series([42]) == []
+    assert delta_series([]) == []

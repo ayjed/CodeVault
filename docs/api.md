@@ -1153,6 +1153,14 @@ Example:
     >>> clamp(15, 0, 10)
     10
 
+### `def delta_series(values: 'Sequence[float]') -> 'list[float]'`
+
+Return consecutive differences ``[values[i] - values[i - 1]]`` for ``i >= 1``.
+
+Example:
+    >>> delta_series([10, 15, 12, 20])
+    [5.0, -3.0, 8.0]
+
 ### `def fibonacci(n: 'int') -> 'int'`
 
 Return the ``n``-th Fibonacci number iteratively (``fibonacci(0) == 0``).
@@ -1317,6 +1325,14 @@ Args:
 Example:
     >>> round_half_up(2.345, 2)
     Decimal('2.35')
+
+### `def running_total(values: 'Iterable[float]') -> 'list[float]'`
+
+Return cumulative prefix sums for ``values`` as floats.
+
+Example:
+    >>> running_total([1, 2, 3, 4])
+    [1.0, 3.0, 6.0, 10.0]
 
 ### `def safe_divide(numerator: 'float', denominator: 'float', *, default: 'float' = 0.0) -> 'float'`
 
