@@ -24,6 +24,7 @@ from codevault.urls import (
     is_mailto_url,
     is_relative_url,
     is_same_origin,
+    is_ws_url,
     join_url_paths,
     mask_url_credentials,
     normalize_url,
@@ -260,3 +261,8 @@ def test_is_mailto_url() -> None:
 def test_is_ftp_url() -> None:
     assert is_ftp_url("ftp://files.example.com/pub")
     assert not is_ftp_url("https://example.com")
+
+
+def test_is_ws_url() -> None:
+    assert is_ws_url("wss://socket.example.com/stream")
+    assert not is_ws_url("https://example.com")

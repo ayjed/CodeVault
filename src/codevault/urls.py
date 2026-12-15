@@ -512,3 +512,9 @@ def is_ftp_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses ``ftp`` or ``ftps`` and has a host."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() in {"ftp", "ftps"} and bool(parsed.netloc)
+
+
+def is_ws_url(url: str) -> bool:
+    """Return ``True`` if ``url`` uses ``ws`` or ``wss`` and has a host."""
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() in {"ws", "wss"} and bool(parsed.netloc)
