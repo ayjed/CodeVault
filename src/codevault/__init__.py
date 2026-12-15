@@ -104,6 +104,7 @@ from codevault.serialization import (
 )
 from codevault.strings import (
     dedent_strip,
+    levenshtein_distance,
     mask_sensitive,
     slugify,
     strip_ansi,
@@ -206,6 +207,7 @@ __all__ = [
     "is_weekend",
     "join_url_paths",
     "lerp",
+    "levenshtein_distance",
     "map_values",
     "mask_sensitive",
     "memoize",

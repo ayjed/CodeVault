@@ -209,3 +209,31 @@ def dedent_strip(text: str) -> str:
         'line one\\nline two'
     """
     return textwrap.dedent(text).strip()
+
+
+def levenshtein_distance(source: str, target: str) -> int:
+    """Compute the Levenshtein edit distance between ``source`` and ``target``.
+
+    Uses O(min(len(source), len(target))) space via two rolling rows.
+
+    Example:
+        >>> levenshtein_distance("kitten", "sitting")
+        3
+    """
+    if source == target:
+        return 0
+    if len(source) < len(target):
+        source, target = target, source
+    if not target:
+        return len(source)
+
+    previous_row = list(range(len(target) + 1))
+    for i, src_char in enumerate(source, start=1):
+        current_row = [i]
+        for j, tgt_char in enumerate(target, start=1):
+            insert_cost = current_row[j - 1] + 1
+            delete_cost = previous_row[j] + 1
+            replace_cost = previous_row[j - 1] + (0 if src_char == tgt_char else 1)
+            current_row.append(min(insert_cost, delete_cost, replace_cost))
+        previous_row = current_row
+    return previous_row[-1]

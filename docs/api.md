@@ -701,6 +701,16 @@ Example:
     ... """)
     'line one\nline two'
 
+### `def levenshtein_distance(source: 'str', target: 'str') -> 'int'`
+
+Compute the Levenshtein edit distance between ``source`` and ``target``.
+
+Uses O(min(len(source), len(target))) space via two rolling rows.
+
+Example:
+    >>> levenshtein_distance("kitten", "sitting")
+    3
+
 ### `def mask_sensitive(text: 'str', *, visible_start: 'int' = 2, visible_end: 'int' = 2, mask_char: 'str' = '*') -> 'str'`
 
 Mask sensitive characters while optionally keeping prefix/suffix characters visible.

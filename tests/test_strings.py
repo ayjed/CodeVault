@@ -4,6 +4,7 @@ import pytest
 
 from codevault.strings import (
     dedent_strip,
+    levenshtein_distance,
     mask_sensitive,
     slugify,
     strip_ansi,
@@ -89,3 +90,12 @@ def test_dedent_strip() -> None:
         line two
     """
     assert dedent_strip(raw) == "line one\n    indented\nline two"
+
+
+def test_levenshtein_distance() -> None:
+    assert levenshtein_distance("", "") == 0
+    assert levenshtein_distance("abc", "") == 3
+    assert levenshtein_distance("", "xyz") == 3
+    assert levenshtein_distance("same", "same") == 0
+    assert levenshtein_distance("kitten", "sitting") == 3
+    assert levenshtein_distance("flaw", "lawn") == 2
