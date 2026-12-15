@@ -205,3 +205,35 @@ def zip_dict(keys: Iterable[K], values: Iterable[V], *, strict: bool = True) -> 
         {'a': 1, 'b': 2}
     """
     return dict(zip(keys, values, strict=strict))
+
+
+def index_where(items: Iterable[T], predicate: Callable[[T], bool]) -> int:
+    """Return the 0-based index of the first item satisfying ``predicate``, or ``-1``.
+
+    Example:
+        >>> index_where([10, 25, 30], lambda x: x > 20)
+        1
+    """
+    for idx, item in enumerate(items):
+        if predicate(item):
+            return idx
+    return -1
+
+
+def symmetric_diff(left: Iterable[K], right: Iterable[K]) -> list[K]:
+    """Return unique elements present in either ``left`` or ``right`` but not both.
+
+    Preserves first-seen order (``left`` items followed by ``right`` items).
+
+    Example:
+        >>> symmetric_diff([1, 2, 3], [3, 4, 5])
+        [1, 2, 4, 5]
+    """
+    left_list = list(left)
+    right_list = list(right)
+    left_set = set(left_list)
+    right_set = set(right_list)
+    combined = [x for x in left_list if x not in right_set] + [
+        y for y in right_list if y not in left_set
+    ]
+    return unique_ordered(combined)

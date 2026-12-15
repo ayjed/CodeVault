@@ -126,6 +126,14 @@ Example:
     >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
     {'a': ['apple', 'apricot'], 'b': ['banana']}
 
+### `def index_where(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'int'`
+
+Return the 0-based index of the first item satisfying ``predicate``, or ``-1``.
+
+Example:
+    >>> index_where([10, 25, 30], lambda x: x > 20)
+    1
+
 ### `def most_common(items: 'Iterable[K]', n: 'int | None' = None) -> 'list[tuple[K, int]]'`
 
 Return the ``n`` most frequent items as ``(item, count)`` tuples in descending order.
@@ -155,6 +163,16 @@ Raises:
 Example:
     >>> sliding_window([1, 2, 3, 4], 3)
     [(1, 2, 3), (2, 3, 4)]
+
+### `def symmetric_diff(left: 'Iterable[K]', right: 'Iterable[K]') -> 'list[K]'`
+
+Return unique elements present in either ``left`` or ``right`` but not both.
+
+Preserves first-seen order (``left`` items followed by ``right`` items).
+
+Example:
+    >>> symmetric_diff([1, 2, 3], [3, 4, 5])
+    [1, 2, 4, 5]
 
 ### `def transpose_matrix(rows: 'Sequence[Sequence[T]]') -> 'list[list[T]]'`
 

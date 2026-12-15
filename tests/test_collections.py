@@ -7,9 +7,11 @@ from codevault.collections import (
     flatten,
     frequency_map,
     group_by,
+    index_where,
     most_common,
     partition,
     sliding_window,
+    symmetric_diff,
     transpose_matrix,
     unique_ordered,
     zip_dict,
@@ -86,3 +88,12 @@ def test_transpose_matrix_and_zip_dict() -> None:
     assert zip_dict(["a", "b"], [1], strict=False) == {"a": 1}
     with pytest.raises(ValueError):
         zip_dict(["a", "b"], [1])
+
+
+def test_index_where_and_symmetric_diff() -> None:
+    assert index_where([10, 25, 30], lambda x: x > 20) == 1
+    assert index_where([1, 2, 3], lambda x: x > 10) == -1
+    assert index_where([], lambda _: True) == -1
+
+    assert symmetric_diff([1, 2, 2, 3], [3, 4, 4, 5]) == [1, 2, 4, 5]
+    assert symmetric_diff([1, 2], [1, 2]) == []
