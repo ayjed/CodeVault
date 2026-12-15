@@ -11,6 +11,7 @@ from codevault.collections import (
     frequency_map,
     group_by,
     index_where,
+    min_max_by,
     most_common,
     move_item,
     partition,
@@ -153,3 +154,11 @@ def test_rotate_list_and_move_item() -> None:
         move_item([1, 2], 5, 0)
     with pytest.raises(IndexError):
         move_item([1, 2], 0, -5)
+
+
+def test_min_max_by() -> None:
+    assert min_max_by([5, 2, 9, 1, 7]) == (1, 9)
+    assert min_max_by(["aa", "b", "ccc", "d"], key=len) == ("b", "ccc")
+    assert min_max_by([42]) == (42, 42)
+    with pytest.raises(ValueError, match="empty"):
+        min_max_by([])

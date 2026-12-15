@@ -390,6 +390,19 @@ Example:
     >>> index_where([10, 25, 30], lambda x: x > 20)
     1
 
+### `def min_max_by(items: 'Iterable[T]', key: 'Callable[[T], Any] | None' = None) -> 'tuple[T, T]'`
+
+Return ``(minimum, maximum)`` from ``items`` in a single pass.
+
+When multiple items share an extreme key value, the earliest seen is returned.
+
+Raises:
+    ValueError: If ``items`` is empty.
+
+Example:
+    >>> min_max_by(["pear", "fig", "banana"], key=len)
+    ('fig', 'banana')
+
 ### `def most_common(items: 'Iterable[K]', n: 'int | None' = None) -> 'list[tuple[K, int]]'`
 
 Return the ``n`` most frequent items as ``(item, count)`` tuples in descending order.

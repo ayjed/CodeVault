@@ -370,3 +370,38 @@ def move_item(items: Sequence[T], src_index: int, dst_index: int) -> list[T]:
     item = result.pop(src)
     result.insert(dst, item)
     return result
+
+
+def min_max_by(
+    items: Iterable[T],
+    key: Callable[[T], Any] | None = None,
+) -> tuple[T, T]:
+    """Return ``(minimum, maximum)`` from ``items`` in a single pass.
+
+    When multiple items share an extreme key value, the earliest seen is returned.
+
+    Raises:
+        ValueError: If ``items`` is empty.
+
+    Example:
+        >>> min_max_by(["pear", "fig", "banana"], key=len)
+        ('fig', 'banana')
+    """
+    iterator = iter(items)
+    try:
+        first_item = next(iterator)
+    except StopIteration as exc:
+        raise ValueError("min_max_by() arg is an empty iterable") from exc
+
+    min_item = max_item = first_item
+    min_key: Any = key(first_item) if key is not None else first_item
+    max_key: Any = min_key
+    for item in iterator:
+        curr_key: Any = key(item) if key is not None else item
+        if curr_key < min_key:
+            min_key = curr_key
+            min_item = item
+        if curr_key > max_key:
+            max_key = curr_key
+            max_item = item
+    return min_item, max_item
