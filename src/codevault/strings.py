@@ -612,3 +612,16 @@ def strip_comments(text: str, *, prefix: str = "#", drop_blank: bool = True) -> 
             continue
         lines.append(cleaned)
     return "\n".join(lines)
+
+
+def surround(text: str, prefix: str, suffix: str | None = None) -> str:
+    """Wrap ``text`` with ``prefix`` and ``suffix`` (defaults to ``prefix``)."""
+    end = prefix if suffix is None else suffix
+    return f"{prefix}{text}{end}"
+
+
+def unquote(text: str) -> str:
+    """Remove matching outer single or double quotes from ``text`` if present."""
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
+        return text[1:-1]
+    return text

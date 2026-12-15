@@ -28,11 +28,13 @@ from codevault.strings import (
     strip_ansi,
     strip_comments,
     strip_html_tags,
+    surround,
     template_render,
     to_camel_case,
     to_kebab_case,
     to_snake_case,
     truncate,
+    unquote,
     word_count,
     wrap_code_block,
 )
@@ -264,3 +266,12 @@ def test_strip_comments() -> None:
     assert strip_comments("a // b\n// c", prefix="//", drop_blank=False) == "a\n"
     with pytest.raises(ValueError, match="empty"):
         strip_comments("abc", prefix="")
+
+
+def test_surround_and_unquote() -> None:
+    assert surround("hi", '"') == '"hi"'
+    assert surround("x", "[", "]") == "[x]"
+    assert unquote('"hello"') == "hello"
+    assert unquote("'hello'") == "hello"
+    assert unquote('"hello') == '"hello'
+    assert unquote("") == ""
