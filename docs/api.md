@@ -342,6 +342,10 @@ List and collection manipulation utilities.
 
 Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
 
+### `def all_same_type(items: 'Iterable[Any]') -> 'bool'`
+
+Return ``True`` if all elements in ``items`` have the exact same ``type``.
+
 ### `def all_truthy(items: 'Iterable[Any]') -> 'bool'`
 
 Return ``True`` if every item in ``items`` is truthy (or ``items`` is empty).
@@ -613,6 +617,10 @@ Example:
     >>> rotate_list([1, 2, 3, 4], 1)
     [4, 1, 2, 3]
 
+### `def second(items: 'Iterable[T]', *, default: 'T | None' = None) -> 'T | None'`
+
+Return the second element of ``items``, or ``default`` if fewer than 2 items.
+
 ### `def slice_window(items: 'Sequence[T]', start: 'int', count: 'int') -> 'list[T]'`
 
 Return up to ``count`` elements from ``items`` starting at index ``start``.
@@ -783,6 +791,10 @@ Return the number of days in ``month`` (1-12) of ``year``.
 ### `def days_in_year(year: 'int') -> 'int'`
 
 Return ``366`` for leap years and ``365`` for common years.
+
+### `def days_left_in_month(day: 'date | datetime') -> 'int'`
+
+Return the number of days remaining in ``day``'s month after ``day``.
 
 ### `def days_since(past: 'date', *, reference: 'date | None' = None) -> 'int'`
 
@@ -1216,6 +1228,10 @@ Return ``True`` if running on Windows (``sys.platform == 'win32'``).
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
 
+### `def python_major_minor() -> 'tuple[int, int]'`
+
+Return the running Python interpreter ``(major, minor)`` version tuple.
+
 ### `def python_version_tuple() -> 'tuple[int, int, int]'`
 
 Return the running Python interpreter version as ``(major, minor, micro)``.
@@ -1290,6 +1306,10 @@ Retrieve a nested value from ``mapping`` via a delimited path or key sequence.
 Example:
     >>> deep_get({"a": {"b": {"c": 42}}}, "a.b.c")
     42
+
+### `def deep_has_all(mapping: 'Mapping[str, Any]', paths: 'Iterable[str]', *, sep: 'str' = '.') -> 'bool'`
+
+Return ``True`` if every dotted path in ``paths`` exists in ``mapping``.
 
 ### `def deep_merge(*mappings: 'Mapping[str, Any]') -> 'dict[str, Any]'`
 
@@ -2217,6 +2237,10 @@ Example:
     >>> clamp_unit(1.25), clamp_unit(-0.5)
     (1.0, 0.0)
 
+### `def clamp_unit_signed(value: 'float') -> 'float'`
+
+Clamp ``value`` to the closed signed unit interval ``[-1.0, 1.0]``.
+
 ### `def combinations_count(n: 'int', k: 'int') -> 'int'`
 
 Return the binomial coefficient ``n choose k``.
@@ -2352,6 +2376,10 @@ Raises:
 Example:
     >>> iqr([1, 2, 3, 4, 5])
     2.0
+
+### `def is_between_exclusive(value: 'float', low: 'float', high: 'float') -> 'bool'`
+
+Return ``True`` if ``low < value < high``.
 
 ### `def is_coprime(a: 'int', b: 'int') -> 'bool'`
 
@@ -2811,6 +2839,10 @@ Return the name of the immediate parent directory of ``path``.
 
 Return the number of components in ``path``.
 
+### `def path_name(path: 'str | Path') -> 'str'`
+
+Return the final filename or directory component of ``path``.
+
 ### `def read_bytes_range(path: 'str | Path', start: 'int', length: 'int') -> 'bytes'`
 
 Read up to ``length`` bytes from ``path`` starting at byte offset ``start``.
@@ -3022,6 +3054,10 @@ Example:
 ### `def count_consonants(text: 'str') -> 'int'`
 
 Count ASCII alphabetic consonants in ``text``.
+
+### `def count_lines_nonempty(text: 'str') -> 'int'`
+
+Count lines in ``text`` that contain at least one non-whitespace character.
 
 ### `def count_lowercase(text: 'str') -> 'int'`
 
@@ -3329,6 +3365,10 @@ Strip HTML tags and decode HTML character entities into plain text.
 Example:
     >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
     'Hello World & Co.'
+
+### `def strip_leading_zeros(text: 'str') -> 'str'`
+
+Strip leading ``'0'`` characters, preserving a single ``'0'`` if all zeros.
 
 ### `def strip_non_ascii(text: 'str') -> 'str'`
 
@@ -3753,6 +3793,10 @@ Remove specified query parameters (or all query parameters if ``keys is None``).
 
 Remove any explicit ``:port`` from ``url`` while preserving host and credentials.
 
+### `def strip_url_query(url: 'str') -> 'str'`
+
+Return ``url`` with its ``?query`` component removed.
+
 ### `def update_query_params(url: 'str', updates: 'Mapping[str, Any]', *, remove: 'Iterable[str]' = ()) -> 'str'`
 
 Return ``url`` with query parameters updated, added, or removed.
@@ -3876,6 +3920,10 @@ Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
 ### `def is_non_empty_bytes(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty ``bytes`` instance.
+
+### `def is_non_empty_bytes_or_str(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``str`` or ``bytes``.
 
 ### `def is_non_empty_dict(value: 'Any') -> 'bool'`
 
