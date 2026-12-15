@@ -29,6 +29,7 @@ from codevault.strings import (
     extract_quoted_strings,
     extract_urls,
     filter_lines,
+    indent_nonempty,
     is_ascii_alnum,
     is_blank,
     is_lowercase_ascii,
@@ -504,3 +505,9 @@ def test_strip_empty_lines() -> None:
 def test_wrap_quotes() -> None:
     assert wrap_quotes("hello") == '"hello"'
     assert wrap_quotes("hello", single=True) == "'hello'"
+
+
+def test_indent_nonempty() -> None:
+    assert indent_nonempty("a\n\nb", spaces=2) == "  a\n\n  b"
+    with pytest.raises(ValueError, match="non-negative"):
+        indent_nonempty("a", spaces=-1)

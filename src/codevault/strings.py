@@ -928,3 +928,15 @@ def wrap_quotes(text: str, *, single: bool = False) -> str:
     """Wrap ``text`` in double quotes (or single quotes when ``single=True``)."""
     q = "'" if single else '"'
     return f"{q}{text}{q}"
+
+
+def indent_nonempty(text: str, spaces: int = 4) -> str:
+    """Indent non-blank lines in ``text`` by ``spaces`` spaces, leaving blank lines empty.
+
+    Raises:
+        ValueError: If ``spaces < 0``.
+    """
+    if spaces < 0:
+        raise ValueError("spaces must be non-negative")
+    pad = " " * spaces
+    return "\n".join(f"{pad}{line}" if line.strip() else "" for line in text.splitlines())
