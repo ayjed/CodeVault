@@ -25,12 +25,14 @@ from codevault.strings import (
     is_lowercase_ascii,
     is_palindrome,
     is_uppercase_ascii,
+    keep_digits,
     levenshtein_distance,
     line_count,
     mask_email,
     mask_sensitive,
     normalize_newlines,
     remove_affixes,
+    remove_digits,
     reverse_words,
     similarity_ratio,
     slugify,
@@ -364,3 +366,8 @@ def test_is_blank() -> None:
 def test_words_alnum() -> None:
     assert words_alnum("Hello, world! v2_0") == ["Hello", "world", "v2", "0"]
     assert words_alnum("...") == []
+
+
+def test_remove_and_keep_digits() -> None:
+    assert remove_digits("a1b2c3") == "abc"
+    assert keep_digits("tel: (555) 123-4567") == "5551234567"

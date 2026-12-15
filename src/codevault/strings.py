@@ -757,3 +757,13 @@ _WORD_ALNUM_RE = re.compile(r"[A-Za-z0-9]+")
 def words_alnum(text: str) -> list[str]:
     """Extract contiguous ASCII alphanumeric word tokens from ``text``."""
     return _WORD_ALNUM_RE.findall(text)
+
+
+def remove_digits(text: str) -> str:
+    """Return ``text`` with all ASCII/Unicode decimal digits removed."""
+    return "".join(ch for ch in text if not ch.isdigit())
+
+
+def keep_digits(text: str) -> str:
+    """Return only the digit characters from ``text``."""
+    return "".join(ch for ch in text if ch.isdigit())
