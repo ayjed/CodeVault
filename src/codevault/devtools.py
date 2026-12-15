@@ -572,3 +572,11 @@ def is_macos_os() -> bool:
 def is_linux_os() -> bool:
     """Return ``True`` if running on Linux (``sys.platform.startswith('linux')``)."""
     return sys.platform.startswith("linux")
+
+
+def env_or_none(name: str) -> str | None:
+    """Return stripped environment variable ``name`` if non-empty, else ``None``."""
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return None
+    return raw.strip()

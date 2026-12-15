@@ -22,6 +22,7 @@ from codevault.devtools import (
     env_int,
     env_list,
     env_or_default,
+    env_or_none,
     format_elapsed,
     format_exception_short,
     get_env,
@@ -396,3 +397,12 @@ def test_is_macos_os() -> None:
 
 def test_is_linux_os() -> None:
     assert isinstance(is_linux_os(), bool)
+
+
+def test_env_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_OPT", "  val  ")
+    assert env_or_none("CV_OPT") == "val"
+    monkeypatch.setenv("CV_OPT", "   ")
+    assert env_or_none("CV_OPT") is None
+    monkeypatch.delenv("CV_OPT", raising=False)
+    assert env_or_none("CV_OPT") is None
