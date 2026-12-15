@@ -44,6 +44,7 @@ from codevault.dicts import (
     partition_dict,
     pick,
     pop_keys,
+    pop_many,
     rename_dict_keys,
     select_by_prefix,
     strip_none_values,
@@ -353,3 +354,9 @@ def test_deep_set_default() -> None:
 
 def test_merge_prefer_left() -> None:
     assert merge_prefer_left({"a": 1}, {"a": 9, "b": 2}) == {"a": 1, "b": 2}
+
+
+def test_pop_many() -> None:
+    data = {"a": 1, "b": 2, "c": 3}
+    assert pop_many(data, ["a", "c", "z"]) == {"a": 1, "c": 3}
+    assert data == {"b": 2}

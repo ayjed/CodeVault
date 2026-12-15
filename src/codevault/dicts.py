@@ -685,3 +685,12 @@ def deep_set_default(
 def merge_prefer_left(left: Mapping[K, V], right: Mapping[K, V]) -> dict[K, V]:
     """Shallow-merge ``left`` and ``right``, keeping ``left``'s value on key collisions."""
     return {**right, **left}
+
+
+def pop_many(mapping: dict[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Remove and return a dict of *keys* present in *mapping*."""
+    removed: dict[K, V] = {}
+    for key in keys:
+        if key in mapping:
+            removed[key] = mapping.pop(key)
+    return removed
