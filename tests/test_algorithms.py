@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.algorithms import (
+    LRUCache,
     PrefixTrie,
     bfs_shortest_path,
     binary_search,
@@ -116,3 +117,21 @@ def test_prefix_trie() -> None:
     assert trie.autocomplete("missing") == []
     with pytest.raises(ValueError, match="non-negative"):
         trie.autocomplete("c", limit=-1)
+
+
+def test_lru_cache() -> None:
+    cache: LRUCache[str, int] = LRUCache(2)
+    cache.set("a", 1)
+    cache.set("b", 2)
+    assert cache.get("a") == 1
+    cache.set("a", 10)
+    cache.set("c", 3)
+    assert "b" not in cache
+    assert cache.keys() == ["a", "c"]
+    assert cache.get("missing", -1) == -1
+    assert cache.delete("a") is True
+    assert cache.delete("a") is False
+    cache.clear()
+    assert len(cache) == 0
+    with pytest.raises(ValueError, match="at least 1"):
+        LRUCache(0)

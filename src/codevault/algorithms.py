@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import heapq
-from collections import deque
+from collections import OrderedDict, deque
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
-from typing import Any, Protocol, TypeVar
+from typing import Any, Generic, Protocol, TypeVar
 
 
 class _Comparable(Protocol):
@@ -15,6 +15,7 @@ class _Comparable(Protocol):
 T = TypeVar("T")
 C = TypeVar("C", bound=_Comparable)
 K = TypeVar("K", bound=Hashable)
+V = TypeVar("V")
 
 
 def lower_bound(
@@ -385,3 +386,59 @@ class PrefixTrie:
             for ch in sorted(node.children.keys(), reverse=True):
                 stack.append((node.children[ch], f"{current}{ch}"))
         return results
+
+
+class LRUCache(Generic[K, V]):
+    """Capacity-bounded Least Recently Used (LRU) cache container.
+
+    Raises:
+        ValueError: If ``capacity < 1``.
+
+    Example:
+        >>> cache: LRUCache[str, int] = LRUCache(2)
+        >>> cache.set("a", 1); cache.set("b", 2); _ = cache.get("a"); cache.set("c", 3)
+        >>> "b" in cache
+        False
+    """
+
+    def __init__(self, capacity: int) -> None:
+        if capacity < 1:
+            raise ValueError("capacity must be at least 1")
+        self.capacity = capacity
+        self._store: OrderedDict[K, V] = OrderedDict()
+
+    def __len__(self) -> int:
+        return len(self._store)
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._store
+
+    def get(self, key: K, default: V | None = None) -> V | None:
+        """Return value for ``key`` and mark it most-recently used, or ``default``."""
+        if key not in self._store:
+            return default
+        self._store.move_to_end(key)
+        return self._store[key]
+
+    def set(self, key: K, value: V) -> None:
+        """Insert or update ``key`` with ``value``, evicting least-recently-used if full."""
+        if key in self._store:
+            self._store.move_to_end(key)
+        self._store[key] = value
+        if len(self._store) > self.capacity:
+            self._store.popitem(last=False)
+
+    def delete(self, key: K) -> bool:
+        """Remove ``key`` if present, returning ``True`` if deleted."""
+        if key in self._store:
+            del self._store[key]
+            return True
+        return False
+
+    def clear(self) -> None:
+        """Remove all entries from the cache."""
+        self._store.clear()
+
+    def keys(self) -> list[K]:
+        """Return cached keys ordered from least-recently to most-recently used."""
+        return list(self._store.keys())

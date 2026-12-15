@@ -25,6 +25,25 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 
 Classic searching, ordering, and graph algorithms.
 
+### `class LRUCache(capacity: 'int') -> 'None'`
+
+Capacity-bounded Least Recently Used (LRU) cache container.
+
+Raises:
+    ValueError: If ``capacity < 1``.
+
+Example:
+    >>> cache: LRUCache[str, int] = LRUCache(2)
+    >>> cache.set("a", 1); cache.set("b", 2); _ = cache.get("a"); cache.set("c", 3)
+    >>> "b" in cache
+    False
+
+- **`clear(self) -> 'None'`**: Remove all entries from the cache.
+- **`delete(self, key: 'K') -> 'bool'`**: Remove ``key`` if present, returning ``True`` if deleted.
+- **`get(self, key: 'K', default: 'V | None' = None) -> 'V | None'`**: Return value for ``key`` and mark it most-recently used, or ``default``.
+- **`keys(self) -> 'list[K]'`**: Return cached keys ordered from least-recently to most-recently used.
+- **`set(self, key: 'K', value: 'V') -> 'None'`**: Insert or update ``key`` with ``value``, evicting least-recently-used if full.
+
 ### `class PrefixTrie(words: 'Iterable[str]' = ()) -> 'None'`
 
 In-memory prefix tree (trie) supporting exact lookup and sorted autocomplete.
