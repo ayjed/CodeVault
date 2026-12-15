@@ -405,3 +405,8 @@ def iter_non_empty_lines(lines: Iterable[str], *, strip: bool = True) -> Iterato
         cleaned = line.strip() if strip else line
         if cleaned:
             yield cleaned
+
+
+def count_true(iterable: Iterable[Any]) -> int:
+    """Count truthy items in ``iterable`` in constant memory."""
+    return sum(1 for item in iterable if item)

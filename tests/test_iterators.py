@@ -8,6 +8,7 @@ from codevault.iterators import (
     chunked_by_predicate,
     consume,
     count_iter,
+    count_true,
     cycle_n,
     deduplicate_iter,
     drop_until,
@@ -178,3 +179,8 @@ def test_skip_none() -> None:
 def test_iter_non_empty_lines() -> None:
     assert list(iter_non_empty_lines([" a ", "", "  ", "b\n"])) == ["a", "b"]
     assert list(iter_non_empty_lines(["  ", "x"], strip=False)) == ["  ", "x"]
+
+
+def test_count_true() -> None:
+    assert count_true([0, 1, "", "ok", None, True]) == 3
+    assert count_true([]) == 0
