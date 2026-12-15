@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import textwrap
 from collections.abc import Iterable, Sequence
 from typing import Any
 
@@ -164,3 +165,47 @@ def indent_lines(text: str, prefix: str = "    ", *, skip_empty: bool = True) ->
     if text.endswith("\n"):
         result += "\n"
     return result
+
+
+def format_percentage(
+    value: float,
+    *,
+    decimals: int = 1,
+    is_fraction: bool = True,
+) -> str:
+    """Format a fraction (``0.75``) or raw percentage (``75.0``) as ``'75.0%'``.
+
+    Raises:
+        ValueError: If ``decimals < 0``.
+
+    Example:
+        >>> format_percentage(0.875)
+        '87.5%'
+    """
+    if decimals < 0:
+        raise ValueError("decimals must be non-negative")
+    pct = value * 100.0 if is_fraction else float(value)
+    return f"{pct:.{decimals}f}%"
+
+
+def wrap_text(text: str, width: int = 80, *, indent: str = "") -> str:
+    """Wrap paragraphs in ``text`` to ``width`` characters preserving paragraph breaks.
+
+    Raises:
+        ValueError: If ``width <= len(indent)``.
+    """
+    if width <= len(indent):
+        raise ValueError("width must be greater than len(indent)")
+    paragraphs = text.splitlines()
+    wrapped = [
+        textwrap.fill(
+            para,
+            width=width,
+            initial_indent=indent,
+            subsequent_indent=indent,
+        )
+        if para.strip()
+        else ""
+        for para in paragraphs
+    ]
+    return "\n".join(wrapped)

@@ -573,6 +573,17 @@ Example:
     >>> format_number(1234567.891, decimals=2)
     '1,234,567.89'
 
+### `def format_percentage(value: 'float', *, decimals: 'int' = 1, is_fraction: 'bool' = True) -> 'str'`
+
+Format a fraction (``0.75``) or raw percentage (``75.0``) as ``'75.0%'``.
+
+Raises:
+    ValueError: If ``decimals < 0``.
+
+Example:
+    >>> format_percentage(0.875)
+    '87.5%'
+
 ### `def format_table(rows: 'Iterable[Sequence[Any]]', *, headers: 'Sequence[str] | None' = None, markdown: 'bool' = False) -> 'str'`
 
 Render tabular data as a clean aligned text or Markdown table.
@@ -600,6 +611,13 @@ Example:
     '3 items'
     >>> pluralize(1, "child", "children")
     '1 child'
+
+### `def wrap_text(text: 'str', width: 'int' = 80, *, indent: 'str' = '') -> 'str'`
+
+Wrap paragraphs in ``text`` to ``width`` characters preserving paragraph breaks.
+
+Raises:
+    ValueError: If ``width <= len(indent)``.
 
 ## `codevault.functional`
 

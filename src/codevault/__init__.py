@@ -74,9 +74,11 @@ from codevault.formatting import (
     format_bytes,
     format_currency,
     format_number,
+    format_percentage,
     format_table,
     indent_lines,
     pluralize,
+    wrap_text,
 )
 from codevault.functional import (
     compose,
@@ -239,6 +241,7 @@ __all__ = [
     "format_currency",
     "format_duration",
     "format_number",
+    "format_percentage",
     "format_table",
     "frequency_map",
     "gcd",
@@ -342,6 +345,7 @@ __all__ = [
     "update_query_params",
     "utc_now",
     "window_iter",
+    "wrap_text",
     "write_csv",
     "write_json",
     "zip_dict",

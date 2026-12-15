@@ -6,9 +6,11 @@ from codevault.formatting import (
     format_bytes,
     format_currency,
     format_number,
+    format_percentage,
     format_table,
     indent_lines,
     pluralize,
+    wrap_text,
 )
 
 
@@ -60,3 +62,15 @@ def test_format_table() -> None:
 def test_indent_lines() -> None:
     assert indent_lines("a\n\nb\n", prefix="> ") == "> a\n\n> b\n"
     assert indent_lines("a\n\nb", prefix="  ", skip_empty=False) == "  a\n  \n  b"
+
+
+def test_format_percentage_and_wrap_text() -> None:
+    assert format_percentage(0.875) == "87.5%"
+    assert format_percentage(75, decimals=0, is_fraction=False) == "75%"
+    with pytest.raises(ValueError, match="decimals"):
+        format_percentage(0.5, decimals=-1)
+
+    wrapped = wrap_text("hello world test\n\nanother line here", width=12, indent="  ")
+    assert wrapped == "  hello\n  world test\n\n  another\n  line here"
+    with pytest.raises(ValueError, match="width"):
+        wrap_text("hi", width=2, indent="   ")
