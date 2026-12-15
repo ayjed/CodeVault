@@ -312,3 +312,8 @@ def apply_if(
     """Apply ``func(value)`` if ``condition`` is true (or ``condition(value)`` is true)."""
     should_apply = condition(value) if callable(condition) else condition
     return func(value) if should_apply else value
+
+
+def call_with(value: T, func: Callable[[T], R]) -> R:
+    """Invoke ``func(value)`` and return its result."""
+    return func(value)

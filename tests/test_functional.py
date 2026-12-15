@@ -5,6 +5,7 @@ import pytest
 from codevault.functional import (
     always,
     apply_if,
+    call_with,
     coalesce_calls,
     compose,
     fan_out,
@@ -192,3 +193,8 @@ def test_apply_if() -> None:
     assert apply_if("  hi ", False, str.strip) == "  hi "
     assert apply_if(-5, lambda x: x < 0, abs) == 5
     assert apply_if(5, lambda x: x < 0, abs) == 5
+
+
+def test_call_with() -> None:
+    assert call_with("  hi ", str.strip) == "hi"
+    assert call_with(5, lambda x: x * 2) == 10

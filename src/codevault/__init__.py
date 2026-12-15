@@ -218,6 +218,7 @@ from codevault.formatting import (
 from codevault.functional import (
     always,
     apply_if,
+    call_with,
     coalesce_calls,
     compose,
     fan_out,
@@ -545,6 +546,7 @@ __all__ = [
     "build_url",
     "bullet_list",
     "business_days_between",
+    "call_with",
     "canonicalize_query",
     "capture_output",
     "chebyshev_distance",
