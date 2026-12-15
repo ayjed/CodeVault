@@ -259,8 +259,6 @@ def is_cron_expr(value: str) -> bool:
         >>> is_cron_expr("*/15 9-17 * * 1-5")
         True
     """
-    if not isinstance(value, str):
-        return False
     fields = value.strip().split()
     if len(fields) != 5:
         return False

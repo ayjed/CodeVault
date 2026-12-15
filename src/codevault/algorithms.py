@@ -255,7 +255,7 @@ def merge_intervals(
     """
     items = list(intervals)
     for start, end in items:
-        if end < start:  # type: ignore[operator]
+        if end < start:
             raise ValueError(f"Invalid interval ({start!r}, {end!r}): start exceeds end")
     if not items:
         return []
@@ -264,9 +264,9 @@ def merge_intervals(
     merged: list[tuple[C, C]] = [items[0]]
     for start, end in items[1:]:
         prev_start, prev_end = merged[-1]
-        overlaps = (not (prev_end < start)) if touch_merges else (start < prev_end)  # type: ignore[operator]
+        overlaps = (not (prev_end < start)) if touch_merges else (start < prev_end)
         if overlaps:
-            new_end = prev_end if end < prev_end else end  # type: ignore[operator]
+            new_end = prev_end if end < prev_end else end
             merged[-1] = (prev_start, new_end)
         else:
             merged.append((start, end))
@@ -290,7 +290,7 @@ def upper_bound(
     while low < high:
         mid = (low + high) // 2
         val: object = key(items[mid]) if key is not None else items[mid]
-        if target < val:  # type: ignore[operator]
+        if target < val:
             high = mid
         else:
             low = mid + 1
