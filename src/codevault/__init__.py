@@ -158,6 +158,7 @@ from codevault.dicts import (
     select_by_prefix,
     strip_none_values,
     unflatten_dict,
+    update_if_present,
 )
 from codevault.encoding import (
     b64_decode,
@@ -913,6 +914,7 @@ __all__ = [
     "unflatten_records",
     "unique_ordered",
     "unquote",
+    "update_if_present",
     "update_query_params",
     "upper_bound",
     "url_decode",

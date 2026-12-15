@@ -29,6 +29,7 @@ from codevault.dicts import (
     select_by_prefix,
     strip_none_values,
     unflatten_dict,
+    update_if_present,
 )
 
 
@@ -220,3 +221,9 @@ def test_get_first_present() -> None:
 def test_count_value_types() -> None:
     assert count_value_types({"a": 1, "b": "x", "c": 2}) == {"int": 2, "str": 1}
     assert count_value_types({}) == {}
+
+
+def test_update_if_present() -> None:
+    base = {"a": 1, "b": 2}
+    assert update_if_present(base, {"b": 20, "c": 30}) == {"a": 1, "b": 20}
+    assert base == {"a": 1, "b": 2}

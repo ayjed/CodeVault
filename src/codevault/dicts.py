@@ -512,3 +512,11 @@ def count_value_types(mapping: Mapping[Any, Any]) -> dict[str, int]:
         tname = type(value).__name__
         counts[tname] = counts.get(tname, 0) + 1
     return counts
+
+
+def update_if_present(
+    mapping: Mapping[K, V],
+    updates: Mapping[K, V],
+) -> dict[K, V]:
+    """Return a copy of ``mapping`` updating only keys that already exist in ``mapping``."""
+    return {key: updates.get(key, val) for key, val in mapping.items()}
