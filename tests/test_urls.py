@@ -11,6 +11,7 @@ from codevault.urls import (
     get_url_port,
     get_url_scheme,
     has_query_param,
+    has_query_string,
     has_url_fragment,
     is_absolute_url,
     is_http_url,
@@ -208,3 +209,8 @@ def test_is_localhost_url() -> None:
     assert is_localhost_url("http://127.0.0.1:3000")
     assert is_localhost_url("http://[::1]:8080")
     assert not is_localhost_url("https://example.com")
+
+
+def test_has_query_string() -> None:
+    assert has_query_string("https://example.com?a=1")
+    assert not has_query_string("https://example.com")

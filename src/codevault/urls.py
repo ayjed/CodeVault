@@ -448,3 +448,8 @@ def is_localhost_url(url: str) -> bool:
     """Return ``True`` if ``url``'s hostname is ``localhost``, ``127.0.0.1``, or ``::1``."""
     host = (urlparse(url.strip()).hostname or "").lower()
     return host in {"localhost", "127.0.0.1", "::1"}
+
+
+def has_query_string(url: str) -> bool:
+    """Return ``True`` if ``url`` contains a non-empty query string."""
+    return bool(urlparse(url).query)
