@@ -990,3 +990,14 @@ def is_close_zero(value: float, *, abs_tol: float = 1e-9) -> bool:
 def is_odd_or_negative(n: int) -> bool:
     """Return ``True`` if integer ``n`` is odd or strictly negative."""
     return n < 0 or n % 2 != 0
+
+
+def is_within_percent(actual: float, expected: float, percent: float) -> bool:
+    """Return ``True`` if ``actual`` is within ``percent``% of ``expected``.
+
+    Raises:
+        ValueError: If ``percent < 0``.
+    """
+    if percent < 0:
+        raise ValueError("percent must be non-negative")
+    return abs(actual - expected) <= abs(expected) * (percent / 100.0)

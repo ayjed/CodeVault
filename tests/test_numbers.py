@@ -45,6 +45,7 @@ from codevault.numbers import (
     is_power_of_ten,
     is_power_of_two,
     is_prime,
+    is_within_percent,
     is_within_tolerance,
     lcm,
     lerp,
@@ -568,3 +569,10 @@ def test_is_odd_or_negative() -> None:
     assert is_odd_or_negative(-2)
     assert is_odd_or_negative(3)
     assert not is_odd_or_negative(4)
+
+
+def test_is_within_percent() -> None:
+    assert is_within_percent(105.0, 100.0, 5.0)
+    assert not is_within_percent(106.0, 100.0, 5.0)
+    with pytest.raises(ValueError, match="non-negative"):
+        is_within_percent(1.0, 1.0, -1.0)
