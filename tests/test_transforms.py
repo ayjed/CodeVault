@@ -183,11 +183,11 @@ def test_pivot_counts_and_normalize_record_keys() -> None:
 
 
 def test_drop_null_fields() -> None:
-    rows = [{"a": 1, "b": None}, {"a": 0, "b": ""}]
+    rows: list[dict[str, object]] = [{"a": 1, "b": None}, {"a": 0, "b": ""}]
     assert drop_null_fields(rows) == [{"a": 1}, {"a": 0, "b": ""}]
     assert drop_null_fields([]) == []
 
 
 def test_count_missing_fields() -> None:
-    rows = [{"a": 1, "b": None}, {"a": 2}, {"a": 3, "b": "ok"}]
+    rows: list[dict[str, object]] = [{"a": 1, "b": None}, {"a": 2}, {"a": 3, "b": "ok"}]
     assert count_missing_fields(rows, ["a", "b", "c"]) == {"a": 0, "b": 2, "c": 3}
