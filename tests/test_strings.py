@@ -45,6 +45,7 @@ from codevault.strings import (
     slugify,
     soundex,
     split_first_word,
+    split_last_word,
     split_nonempty_lines,
     strip_accents,
     strip_ansi,
@@ -447,3 +448,9 @@ def test_split_first_word() -> None:
 
 def test_strip_control_chars() -> None:
     assert strip_control_chars("ab\x00c\n\x7fd") == "abcd"
+
+
+def test_split_last_word() -> None:
+    assert split_last_word("  one two three ") == ("one two", "three")
+    assert split_last_word("only") == ("", "only")
+    assert split_last_word("  ") == ("", "")

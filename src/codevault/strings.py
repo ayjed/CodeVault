@@ -862,3 +862,13 @@ def split_first_word(text: str) -> tuple[str, str]:
 def strip_control_chars(text: str) -> str:
     """Remove ASCII control characters (``0x00..0x1f`` and ``0x7f``) from ``text``."""
     return "".join(ch for ch in text if ord(ch) >= 32 and ord(ch) != 127)
+
+
+def split_last_word(text: str) -> tuple[str, str]:
+    """Split ``text`` into ``(prefix, last_word)`` stripped of outer whitespace."""
+    parts = text.strip().rsplit(None, 1)
+    if not parts:
+        return ("", "")
+    if len(parts) == 1:
+        return ("", parts[0])
+    return (parts[0], parts[1])
