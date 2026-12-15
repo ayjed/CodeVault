@@ -10,7 +10,9 @@ from codevault.collections import (
     most_common,
     partition,
     sliding_window,
+    transpose_matrix,
     unique_ordered,
+    zip_dict,
 )
 
 
@@ -71,3 +73,16 @@ def test_frequency_map_and_most_common() -> None:
     assert most_common(["a", "b", "a"]) == [("a", 2), ("b", 1)]
     with pytest.raises(ValueError, match="non-negative"):
         most_common(["a"], -1)
+
+
+def test_transpose_matrix_and_zip_dict() -> None:
+    assert transpose_matrix([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]]
+    assert transpose_matrix([]) == []
+    assert transpose_matrix([[], []]) == []
+    with pytest.raises(ValueError, match="same length"):
+        transpose_matrix([[1, 2], [3]])
+
+    assert zip_dict(["a", "b"], [1, 2]) == {"a": 1, "b": 2}
+    assert zip_dict(["a", "b"], [1], strict=False) == {"a": 1}
+    with pytest.raises(ValueError):
+        zip_dict(["a", "b"], [1])

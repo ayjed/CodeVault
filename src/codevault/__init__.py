@@ -17,7 +17,9 @@ from codevault.collections import (
     most_common,
     partition,
     sliding_window,
+    transpose_matrix,
     unique_ordered,
+    zip_dict,
 )
 from codevault.dates import (
     add_business_days,
@@ -288,6 +290,7 @@ __all__ = [
     "to_kebab_case",
     "to_snake_case",
     "topological_sort",
+    "transpose_matrix",
     "truncate",
     "unflatten_dict",
     "unique_ordered",
@@ -295,4 +298,5 @@ __all__ = [
     "utc_now",
     "write_csv",
     "write_json",
+    "zip_dict",
 ]

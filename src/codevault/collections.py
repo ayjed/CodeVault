@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from collections import Counter, deque
-from collections.abc import Callable, Hashable, Iterable
+from collections.abc import Callable, Hashable, Iterable, Sequence
 from typing import Any, TypeVar
 
 T = TypeVar("T")
 K = TypeVar("K", bound=Hashable)
+V = TypeVar("V")
 
 
 def chunk(items: Iterable[T], size: int) -> list[list[T]]:
@@ -171,3 +172,36 @@ def most_common(items: Iterable[K], n: int | None = None) -> list[tuple[K, int]]
     if n is not None and n < 0:
         raise ValueError("n must be non-negative")
     return Counter(items).most_common(n)
+
+
+def transpose_matrix(rows: Sequence[Sequence[T]]) -> list[list[T]]:
+    """Transpose a rectangular 2D sequence of rows into columns.
+
+    Raises:
+        ValueError: If rows have uneven lengths.
+
+    Example:
+        >>> transpose_matrix([[1, 2, 3], [4, 5, 6]])
+        [[1, 4], [2, 5], [3, 6]]
+    """
+    if not rows:
+        return []
+    width = len(rows[0])
+    if any(len(row) != width for row in rows[1:]):
+        raise ValueError("All rows must have the same length to transpose")
+    return [[row[col_idx] for row in rows] for col_idx in range(width)]
+
+
+def zip_dict(keys: Iterable[K], values: Iterable[V], *, strict: bool = True) -> dict[K, V]:
+    """Build a dictionary by pairing ``keys`` with ``values``.
+
+    Args:
+        keys: Iterable of dictionary keys.
+        values: Iterable of corresponding values.
+        strict: If ``True`` (default), raise ``ValueError`` when lengths differ.
+
+    Example:
+        >>> zip_dict(["a", "b"], [1, 2])
+        {'a': 1, 'b': 2}
+    """
+    return dict(zip(keys, values, strict=strict))

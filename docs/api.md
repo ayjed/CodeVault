@@ -156,6 +156,17 @@ Example:
     >>> sliding_window([1, 2, 3, 4], 3)
     [(1, 2, 3), (2, 3, 4)]
 
+### `def transpose_matrix(rows: 'Sequence[Sequence[T]]') -> 'list[list[T]]'`
+
+Transpose a rectangular 2D sequence of rows into columns.
+
+Raises:
+    ValueError: If rows have uneven lengths.
+
+Example:
+    >>> transpose_matrix([[1, 2, 3], [4, 5, 6]])
+    [[1, 4], [2, 5], [3, 6]]
+
 ### `def unique_ordered(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
 
 Deduplicate ``items`` while preserving first-seen order.
@@ -163,6 +174,19 @@ Deduplicate ``items`` while preserving first-seen order.
 Example:
     >>> unique_ordered(["a", "b", "a", "c", "b"])
     ['a', 'b', 'c']
+
+### `def zip_dict(keys: 'Iterable[K]', values: 'Iterable[V]', *, strict: 'bool' = True) -> 'dict[K, V]'`
+
+Build a dictionary by pairing ``keys`` with ``values``.
+
+Args:
+    keys: Iterable of dictionary keys.
+    values: Iterable of corresponding values.
+    strict: If ``True`` (default), raise ``ValueError`` when lengths differ.
+
+Example:
+    >>> zip_dict(["a", "b"], [1, 2])
+    {'a': 1, 'b': 2}
 
 ## `codevault.dates`
 
