@@ -8,6 +8,7 @@ from codevault.numbers import (
     approx_equal,
     chebyshev_distance,
     clamp,
+    clamp_angle_360,
     clamp_unit,
     combinations_count,
     cube_root,
@@ -399,3 +400,9 @@ def test_midrange() -> None:
     assert midrange([1, 5, 9]) == 5.0
     with pytest.raises(ValueError, match="non-empty"):
         midrange([])
+
+
+def test_clamp_angle_360() -> None:
+    assert clamp_angle_360(450.0) == 90.0
+    assert clamp_angle_360(-90.0) == 270.0
+    assert clamp_angle_360(360.0) == 0.0

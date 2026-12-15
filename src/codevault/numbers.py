@@ -790,3 +790,9 @@ def midrange(values: Iterable[float]) -> float:
     if not items:
         raise ValueError("midrange requires a non-empty sequence")
     return (min(items) + max(items)) / 2.0
+
+
+def clamp_angle_360(degrees: float) -> float:
+    """Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``."""
+    result = float(degrees) % 360.0
+    return 0.0 if result == 360.0 else result
