@@ -744,3 +744,8 @@ def ensure_prefix(text: str, prefix: str) -> str:
 def ensure_suffix(text: str, suffix: str) -> str:
     """Return ``text`` with ``suffix`` appended if not already present."""
     return text if text.endswith(suffix) else f"{text}{suffix}"
+
+
+def is_blank(text: str) -> bool:
+    """Return ``True`` if ``text`` is empty or contains only whitespace."""
+    return not text.strip()

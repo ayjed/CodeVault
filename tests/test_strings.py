@@ -21,6 +21,7 @@ from codevault.strings import (
     extract_integers,
     extract_numbers,
     extract_urls,
+    is_blank,
     is_lowercase_ascii,
     is_palindrome,
     is_uppercase_ascii,
@@ -351,3 +352,9 @@ def test_ensure_prefix_and_suffix() -> None:
     assert ensure_prefix("/api/v1", "/") == "/api/v1"
     assert ensure_suffix("notes", ".md") == "notes.md"
     assert ensure_suffix("notes.md", ".md") == "notes.md"
+
+
+def test_is_blank() -> None:
+    assert is_blank("")
+    assert is_blank("  \t\n ")
+    assert not is_blank(" x ")
