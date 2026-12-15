@@ -5,6 +5,7 @@ import pytest
 from codevault.dicts import (
     deep_delete,
     deep_diff,
+    deep_freeze,
     deep_get,
     deep_merge,
     deep_set,
@@ -132,3 +133,14 @@ def test_strip_none_values_and_ensure_defaults() -> None:
 
     cfg = ensure_defaults({"db": {"host": "prod"}}, {"db": {"host": "localhost", "port": 5432}})
     assert cfg == {"db": {"host": "prod", "port": 5432}}
+
+
+def test_deep_freeze() -> None:
+    frozen = deep_freeze({"items": [1, {"x": 2}], "tags": {"a", "b"}, "label": "ok"})
+    assert frozen["items"] == (1, {"x": 2})
+    assert isinstance(frozen["tags"], frozenset)
+    assert frozen["label"] == "ok"
+    with pytest.raises(TypeError):
+        frozen["label"] = "mutated"
+    with pytest.raises(TypeError):
+        frozen["items"][1]["x"] = 99

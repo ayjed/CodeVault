@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from copy import deepcopy
+from types import MappingProxyType
 from typing import Any, TypeVar
 
 K = TypeVar("K", bound=Hashable)
@@ -349,3 +350,22 @@ def ensure_defaults(
 ) -> dict[str, Any]:
     """Return a new dict containing ``mapping`` with missing keys populated from ``defaults``."""
     return deep_merge(defaults, mapping)
+
+
+def deep_freeze(value: Any) -> Any:
+    """Recursively freeze mappings (to ``MappingProxyType``), sequences (to ``tuple``), and sets.
+
+    Strings and bytes are returned unchanged.
+
+    Example:
+        >>> frozen = deep_freeze({"nums": [1, 2], "meta": {"ok": True}})
+        >>> frozen["nums"]
+        (1, 2)
+    """
+    if isinstance(value, Mapping):
+        return MappingProxyType({k: deep_freeze(v) for k, v in value.items()})
+    if isinstance(value, (list, tuple)):
+        return tuple(deep_freeze(item) for item in value)
+    if isinstance(value, (set, frozenset)):
+        return frozenset(deep_freeze(item) for item in value)
+    return value

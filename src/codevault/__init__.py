@@ -93,6 +93,7 @@ from codevault.devtools import (
 from codevault.dicts import (
     deep_delete,
     deep_diff,
+    deep_freeze,
     deep_get,
     deep_merge,
     deep_set,
@@ -393,6 +394,7 @@ __all__ = [
     "deduplicate_records",
     "deep_delete",
     "deep_diff",
+    "deep_freeze",
     "deep_get",
     "deep_merge",
     "deep_set",
