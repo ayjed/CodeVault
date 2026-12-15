@@ -634,3 +634,9 @@ def is_valid_iso_date_str(value: str) -> bool:
 def year_bounds(year: int) -> tuple[date, date]:
     """Return inclusive ``(Jan 1, Dec 31)`` dates for ``year``."""
     return (date(year, 1, 1), date(year, 12, 31))
+
+
+def days_left_in_month(day: date | datetime) -> int:
+    """Return the number of days remaining in ``day``'s month after ``day``."""
+    base = _to_date(day)
+    return days_in_month(base.year, base.month) - base.day

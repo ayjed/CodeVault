@@ -12,6 +12,7 @@ from codevault.dates import (
     date_range,
     days_in_month,
     days_in_year,
+    days_left_in_month,
     days_since,
     days_until,
     end_of_day,
@@ -405,3 +406,8 @@ def test_is_valid_iso_date_str() -> None:
 
 def test_year_bounds() -> None:
     assert year_bounds(2026) == (date(2026, 1, 1), date(2026, 12, 31))
+
+
+def test_days_left_in_month() -> None:
+    assert days_left_in_month(date(2024, 2, 20)) == 9
+    assert days_left_in_month(date(2026, 12, 31)) == 0
