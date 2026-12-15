@@ -29,6 +29,7 @@ from codevault.collections import (
     index_where,
     intersperse,
     is_sorted,
+    is_subset_list,
     last_or_default,
     min_max_by,
     most_common,
@@ -356,3 +357,8 @@ def test_first_or_default() -> None:
 def test_last_or_default() -> None:
     assert last_or_default([10, 20]) == 20
     assert last_or_default([], default=-1) == -1
+
+
+def test_is_subset_list() -> None:
+    assert is_subset_list([1, 2], [3, 2, 1])
+    assert not is_subset_list([1, 4], [1, 2, 3])

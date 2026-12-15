@@ -722,3 +722,8 @@ def first_or_default(items: Iterable[T], default: V | None = None) -> T | V | No
 def last_or_default(items: Sequence[T], default: V | None = None) -> T | V | None:
     """Return the last element of ``items``, or ``default`` if ``items`` is empty."""
     return items[-1] if items else default
+
+
+def is_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
+    """Return ``True`` if every unique element in ``subset`` appears in ``superset``."""
+    return set(subset).issubset(superset)
