@@ -50,6 +50,7 @@ from codevault.strings import (
     strip_ansi,
     strip_bom,
     strip_comments,
+    strip_control_chars,
     strip_html_tags,
     strip_non_ascii,
     strip_prefix_ci,
@@ -442,3 +443,7 @@ def test_split_first_word() -> None:
     assert split_first_word("  hello   world again ") == ("hello", "world again")
     assert split_first_word("single") == ("single", "")
     assert split_first_word("   ") == ("", "")
+
+
+def test_strip_control_chars() -> None:
+    assert strip_control_chars("ab\x00c\n\x7fd") == "abcd"
