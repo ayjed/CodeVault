@@ -10,12 +10,15 @@ from codevault.numbers import (
     is_prime,
     lcm,
     lerp,
+    mean,
+    median,
     moving_average,
     percentage,
     percentile,
     prime_factors,
     round_half_up,
     safe_divide,
+    stddev,
 )
 
 
@@ -100,3 +103,20 @@ def test_prime_factors() -> None:
     assert prime_factors(81) == [3, 3, 3, 3]
     with pytest.raises(ValueError, match="positive"):
         prime_factors(0)
+
+
+def test_summary_statistics() -> None:
+    assert mean([2, 4, 6]) == 4.0
+    assert median([10, 30, 20]) == 20.0
+    assert median([10, 30, 20, 40]) == 25.0
+    assert stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False) == 2.0
+    assert round(stddev([10, 12, 23, 23, 16, 23, 21, 16]), 4) == 5.2372
+
+    with pytest.raises(ValueError, match="empty"):
+        mean([])
+    with pytest.raises(ValueError, match="empty"):
+        median([])
+    with pytest.raises(ValueError, match="empty"):
+        stddev([])
+    with pytest.raises(ValueError, match="at least two"):
+        stddev([5])

@@ -556,6 +556,28 @@ Example:
     >>> lerp(10.0, 20.0, 0.25)
     12.5
 
+### `def mean(values: 'Sequence[float]') -> 'float'`
+
+Return the arithmetic mean of ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty.
+
+Example:
+    >>> mean([2, 4, 6])
+    4.0
+
+### `def median(values: 'Sequence[float]') -> 'float'`
+
+Return the median (middle value) of ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty.
+
+Example:
+    >>> median([10, 30, 20, 40])
+    25.0
+
 ### `def moving_average(values: 'Sequence[float]', window: 'int') -> 'list[float]'`
 
 Compute the simple moving average over ``values`` with window size ``window``.
@@ -618,6 +640,17 @@ Divide ``numerator`` by ``denominator``, returning ``default`` if denominator is
 Example:
     >>> safe_divide(10, 0, default=-1.0)
     -1.0
+
+### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
+
+Return the sample (or population when ``sample=False``) standard deviation.
+
+Raises:
+    ValueError: If ``values`` is empty or has fewer than 2 items when ``sample=True``.
+
+Example:
+    >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
+    2.0
 
 ## `codevault.paths`
 

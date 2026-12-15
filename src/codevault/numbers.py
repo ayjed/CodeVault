@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import statistics
 from collections.abc import Sequence
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TypeVar
@@ -222,3 +223,52 @@ def prime_factors(n: int) -> list[int]:
     if remaining > 1:
         factors.append(remaining)
     return factors
+
+
+def mean(values: Sequence[float]) -> float:
+    """Return the arithmetic mean of ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+
+    Example:
+        >>> mean([2, 4, 6])
+        4.0
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    return float(statistics.fmean(values))
+
+
+def median(values: Sequence[float]) -> float:
+    """Return the median (middle value) of ``values``.
+
+    Raises:
+        ValueError: If ``values`` is empty.
+
+    Example:
+        >>> median([10, 30, 20, 40])
+        25.0
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    return float(statistics.median(values))
+
+
+def stddev(values: Sequence[float], *, sample: bool = True) -> float:
+    """Return the sample (or population when ``sample=False``) standard deviation.
+
+    Raises:
+        ValueError: If ``values`` is empty or has fewer than 2 items when ``sample=True``.
+
+    Example:
+        >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
+        2.0
+    """
+    if not values:
+        raise ValueError("values must not be empty")
+    if sample:
+        if len(values) < 2:
+            raise ValueError("sample standard deviation requires at least two values")
+        return float(statistics.stdev(values))
+    return float(statistics.pstdev(values))
