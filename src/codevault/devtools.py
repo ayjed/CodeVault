@@ -587,3 +587,8 @@ def env_bool_or_none(name: str) -> bool | None:
     if name not in os.environ:
         return None
     return env_flag(name)
+
+
+def is_interactive_tty() -> bool:
+    """Return ``True`` if both ``sys.stdin`` and ``sys.stdout`` are attached to a TTY."""
+    return sys.stdin.isatty() and sys.stdout.isatty()

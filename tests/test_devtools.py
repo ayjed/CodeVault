@@ -31,6 +31,7 @@ from codevault.devtools import (
     is_ci_env,
     is_debug_env,
     is_env_set,
+    is_interactive_tty,
     is_linux_os,
     is_macos_os,
     is_posix_os,
@@ -414,3 +415,7 @@ def test_env_bool_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
     assert env_bool_or_none("CV_OPT_BOOL") is None
     monkeypatch.setenv("CV_OPT_BOOL", "true")
     assert env_bool_or_none("CV_OPT_BOOL") is True
+
+
+def test_is_interactive_tty() -> None:
+    assert isinstance(is_interactive_tty(), bool)
