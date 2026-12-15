@@ -535,3 +535,8 @@ def is_tel_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses the ``tel:`` scheme with a non-empty number."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() == "tel" and bool(parsed.path)
+
+
+def is_ssh_url(url: str) -> bool:
+    """Return True if *url* uses the ``ssh`` scheme."""
+    return url.lower().startswith("ssh://")

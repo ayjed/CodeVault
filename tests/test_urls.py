@@ -25,6 +25,7 @@ from codevault.urls import (
     is_mailto_url,
     is_relative_url,
     is_same_origin,
+    is_ssh_url,
     is_tel_url,
     is_urn,
     is_ws_url,
@@ -284,3 +285,8 @@ def test_is_urn() -> None:
 def test_is_tel_url() -> None:
     assert is_tel_url("tel:+1-555-0199")
     assert not is_tel_url("https://example.com")
+
+
+def test_is_ssh_url() -> None:
+    assert is_ssh_url("ssh://git@github.com/org/repo.git") is True
+    assert is_ssh_url("https://github.com/org/repo.git") is False
