@@ -11,8 +11,10 @@ from codevault.iterators import (
     first,
     interleave,
     nth_item,
+    pad_iter,
     pairwise_iter,
     peekable,
+    split_after,
     split_before,
     take,
     window_iter,
@@ -118,3 +120,19 @@ def test_zip_longest_fill_and_drop_until() -> None:
     assert list(zip_longest_fill([1, 2], ["a"], fillvalue="-")) == [(1, "a"), (2, "-")]
     assert list(drop_until([1, 2, 3, 4, 1], lambda x: x >= 3)) == [3, 4, 1]
     assert list(drop_until([1, 2], lambda x: x > 10)) == []
+
+
+def test_pad_iter_and_split_after() -> None:
+    assert list(pad_iter([1, 2], 4, fillvalue=0)) == [1, 2, 0, 0]
+    assert list(pad_iter([1, 2, 3], 2, fillvalue=0)) == [1, 2, 3]
+    assert list(pad_iter([], 2)) == [None, None]
+    with pytest.raises(ValueError, match="non-negative"):
+        list(pad_iter([1], -1))
+
+    assert list(split_after([1, 0, 2, 3, 0, 4], lambda x: x == 0)) == [
+        [1, 0],
+        [2, 3, 0],
+        [4],
+    ]
+    assert list(split_after([1, 0], lambda x: x == 0)) == [[1, 0]]
+    assert list(split_after([], lambda _: True)) == []

@@ -1329,6 +1329,17 @@ Return the 0-based ``n``-th element of ``iterable``, or ``default`` if shorter.
 Raises:
     ValueError: If ``n < 0``.
 
+### `def pad_iter(iterable: 'Iterable[T]', min_length: 'int', *, fillvalue: 'U | None' = None) -> 'Iterator[T | U | None]'`
+
+Yield items from ``iterable`` and pad with ``fillvalue`` to at least ``min_length``.
+
+Raises:
+    ValueError: If ``min_length < 0``.
+
+Example:
+    >>> list(pad_iter([1, 2], 4, fillvalue=0))
+    [1, 2, 0, 0]
+
 ### `def pairwise_iter(iterable: 'Iterable[T]') -> 'Iterator[tuple[T, T]]'`
 
 Yield successive overlapping pairs ``(a, b), (b, c), ...`` from ``iterable``.
@@ -1349,6 +1360,14 @@ Example:
     [1, 2, 3]
 
 - **`peek(self, default: 'object' = <UNSET>) -> 'T | object'`**: Return the next item without consuming it, or ``default`` if exhausted.
+
+### `def split_after(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
+
+Split ``iterable`` into sublists, ending each group immediately after ``predicate`` matches.
+
+Example:
+    >>> list(split_after([1, 0, 2, 3, 0, 4], lambda x: x == 0))
+    [[1, 0], [2, 3, 0], [4]]
 
 ### `def split_before(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'Iterator[list[T]]'`
 

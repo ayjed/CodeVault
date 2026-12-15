@@ -276,3 +276,48 @@ def drop_until(
             yield item
             yield from iterator
             return
+
+
+def pad_iter(
+    iterable: Iterable[T],
+    min_length: int,
+    *,
+    fillvalue: U | None = None,
+) -> Iterator[T | U | None]:
+    """Yield items from ``iterable`` and pad with ``fillvalue`` to at least ``min_length``.
+
+    Raises:
+        ValueError: If ``min_length < 0``.
+
+    Example:
+        >>> list(pad_iter([1, 2], 4, fillvalue=0))
+        [1, 2, 0, 0]
+    """
+    if min_length < 0:
+        raise ValueError(f"min_length must be non-negative, got {min_length}")
+    count = 0
+    for item in iterable:
+        count += 1
+        yield item
+    for _ in range(count, min_length):
+        yield fillvalue
+
+
+def split_after(
+    iterable: Iterable[T],
+    predicate: Callable[[T], bool],
+) -> Iterator[list[T]]:
+    """Split ``iterable`` into sublists, ending each group immediately after ``predicate`` matches.
+
+    Example:
+        >>> list(split_after([1, 0, 2, 3, 0, 4], lambda x: x == 0))
+        [[1, 0], [2, 3, 0], [4]]
+    """
+    group: list[T] = []
+    for item in iterable:
+        group.append(item)
+        if predicate(item):
+            yield group
+            group = []
+    if group:
+        yield group
