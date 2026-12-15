@@ -610,3 +610,11 @@ def next_month_start(day: date | datetime) -> date:
     if base.month == 12:
         return date(base.year + 1, 1, 1)
     return date(base.year, base.month + 1, 1)
+
+
+def previous_month_start(day: date | datetime) -> date:
+    """Return the first day of the calendar month preceding ``day``."""
+    base = _to_date(day)
+    if base.month == 1:
+        return date(base.year - 1, 12, 1)
+    return date(base.year, base.month - 1, 1)

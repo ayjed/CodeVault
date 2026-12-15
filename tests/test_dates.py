@@ -44,6 +44,7 @@ from codevault.dates import (
     next_weekday,
     parse_duration,
     parse_iso_datetime,
+    previous_month_start,
     previous_weekday,
     quarter_bounds,
     quarter_of_date,
@@ -387,3 +388,8 @@ def test_is_valid_date_parts() -> None:
 def test_next_month_start() -> None:
     assert next_month_start(date(2026, 12, 16)) == date(2027, 1, 1)
     assert next_month_start(date(2026, 3, 15)) == date(2026, 4, 1)
+
+
+def test_previous_month_start() -> None:
+    assert previous_month_start(date(2026, 1, 15)) == date(2025, 12, 1)
+    assert previous_month_start(date(2026, 5, 20)) == date(2026, 4, 1)
