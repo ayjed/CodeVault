@@ -47,6 +47,7 @@ from codevault.validation import (
     is_strictly_increasing,
     is_url,
     is_uuid,
+    is_valid_email_list,
     is_valid_ipv4_cidr,
     is_valid_ipv6_cidr,
     is_valid_json_object,
@@ -386,3 +387,8 @@ def test_is_non_empty_frozenset() -> None:
     assert is_non_empty_frozenset(frozenset({1}))
     assert not is_non_empty_frozenset(frozenset())
     assert not is_non_empty_frozenset({1})
+
+
+def test_is_valid_email_list() -> None:
+    assert is_valid_email_list(["a@b.com", "c@d.org"])
+    assert not is_valid_email_list(["a@b.com", "invalid"])

@@ -557,3 +557,8 @@ def is_valid_ipv6_cidr(value: str) -> bool:
 def is_non_empty_frozenset(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``frozenset``."""
     return isinstance(value, frozenset) and len(value) > 0
+
+
+def is_valid_email_list(values: Iterable[str]) -> bool:
+    """Return ``True`` if every string in ``values`` is a valid email address."""
+    return all(is_email(v) for v in values)
