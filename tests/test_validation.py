@@ -19,11 +19,13 @@ from codevault.validation import (
     is_loopback_ip,
     is_luhn,
     is_mac_address,
+    is_md5,
     is_non_empty_str,
     is_port,
     is_printable_ascii,
     is_private_ip,
     is_semver,
+    is_sha256,
     is_slug,
     is_url,
     is_uuid,
@@ -215,3 +217,14 @@ def test_is_ascii_and_printable_ascii() -> None:
     assert is_printable_ascii("hello 123!")
     assert not is_printable_ascii("hello\n")
     assert not is_printable_ascii("café")
+
+
+def test_is_md5_and_is_sha256() -> None:
+    assert is_md5("d41d8cd98f00b204e9800998ecf8427e")
+    assert is_md5("D41D8CD98F00B204E9800998ECF8427E")
+    assert not is_md5("d41d8cd9")
+    assert not is_md5("g" * 32)
+
+    assert is_sha256("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    assert not is_sha256("a" * 63)
+    assert not is_sha256("z" * 64)

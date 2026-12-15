@@ -401,3 +401,20 @@ def is_ascii(value: str) -> bool:
 def is_printable_ascii(value: str) -> bool:
     """Return ``True`` if all characters in ``value`` are printable ASCII (0x20..0x7E)."""
     return value.isascii() and value.isprintable()
+
+
+_HEX_CHARS = frozenset("0123456789abcdefABCDEF")
+
+
+def _is_hex_digest(value: str, length: int) -> bool:
+    return len(value) == length and all(ch in _HEX_CHARS for ch in value)
+
+
+def is_md5(value: str) -> bool:
+    """Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest."""
+    return _is_hex_digest(value, 32)
+
+
+def is_sha256(value: str) -> bool:
+    """Return ``True`` if ``value`` is a 64-character hexadecimal SHA-256 digest."""
+    return _is_hex_digest(value, 64)

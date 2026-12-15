@@ -398,6 +398,14 @@ Example:
     >>> intersperse([1, 2, 3], 0)
     [1, 0, 2, 0, 3]
 
+### `def is_sorted(items: 'Iterable[Any]', *, reverse: 'bool' = False, strict: 'bool' = False) -> 'bool'`
+
+Return ``True`` if ``items`` are sorted (optionally descending or strictly).
+
+Example:
+    >>> is_sorted([1, 2, 2, 3]), is_sorted([1, 2, 2, 3], strict=True)
+    (True, False)
+
 ### `def min_max_by(items: 'Iterable[T]', key: 'Callable[[T], Any] | None' = None) -> 'tuple[T, T]'`
 
 Return ``(minimum, maximum)`` from ``items`` in a single pass.
@@ -475,6 +483,17 @@ Example:
     >>> sort_by_keys(rows, ["g", ("n", True)])
     [{'g': 'a', 'n': 10}, {'g': 'a', 'n': 2}, {'g': 'b', 'n': 1}]
 
+### `def split_at_indices(items: 'Sequence[T]', indices: 'Iterable[int]') -> 'list[list[T]]'`
+
+Split ``items`` into slices at the sorted 0-based ``indices``.
+
+Raises:
+    ValueError: If any index is negative.
+
+Example:
+    >>> split_at_indices([1, 2, 3, 4, 5], [2, 4])
+    [[1, 2], [3, 4], [5]]
+
 ### `def symmetric_diff(left: 'Iterable[K]', right: 'Iterable[K]') -> 'list[K]'`
 
 Return unique elements present in either ``left`` or ``right`` but not both.
@@ -484,6 +503,17 @@ Preserves first-seen order (``left`` items followed by ``right`` items).
 Example:
     >>> symmetric_diff([1, 2, 3], [3, 4, 5])
     [1, 2, 4, 5]
+
+### `def take_every(items: 'Iterable[T]', step: 'int', *, offset: 'int' = 0) -> 'list[T]'`
+
+Return every ``step``-th element from ``items`` starting at index ``offset``.
+
+Raises:
+    ValueError: If ``step < 1`` or ``offset < 0``.
+
+Example:
+    >>> take_every([10, 20, 30, 40, 50], 2, offset=1)
+    [20, 40]
 
 ### `def transpose_matrix(rows: 'Sequence[Sequence[T]]') -> 'list[list[T]]'`
 
@@ -1004,6 +1034,14 @@ Example:
     >>> omit({"a": 1, "b": 2, "c": 3}, ["b"])
     {'a': 1, 'c': 3}
 
+### `def partition_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'tuple[dict[K, V], dict[K, V]]'`
+
+Split ``mapping`` into ``(matching, non_matching)`` dicts using ``predicate(key, value)``.
+
+Example:
+    >>> partition_dict({"a": 1, "b": 10, "c": 2}, lambda _k, v: v >= 5)
+    ({'b': 10}, {'a': 1, 'c': 2})
+
 ### `def pick(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
 
 Return a new dict containing only the specified ``keys`` present in ``mapping``.
@@ -1011,6 +1049,28 @@ Return a new dict containing only the specified ``keys`` present in ``mapping``.
 Example:
     >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
     {'a': 1, 'c': 3}
+
+### `def rename_dict_keys(mapping: 'Mapping[K, V]', key_map: 'Mapping[K, K2]') -> 'dict[K | K2, V]'`
+
+Return a copy of ``mapping`` with keys translated via ``key_map``.
+
+Raises:
+    ValueError: If renaming causes a key collision.
+
+Example:
+    >>> rename_dict_keys({"old": 1, "keep": 2}, {"old": "new"})
+    {'new': 1, 'keep': 2}
+
+### `def select_by_prefix(mapping: 'Mapping[str, V]', prefix: 'str', *, strip_prefix: 'bool' = False) -> 'dict[str, V]'`
+
+Return a dict of entries whose keys start with ``prefix``.
+
+Raises:
+    ValueError: If ``prefix`` is empty.
+
+Example:
+    >>> select_by_prefix({"db_host": "localhost", "api_port": 80}, "db_", strip_prefix=True)
+    {'host': 'localhost'}
 
 ### `def strip_none_values(mapping: 'Mapping[str, Any]', *, recursive: 'bool' = False) -> 'dict[str, Any]'`
 
@@ -1564,6 +1624,17 @@ Example:
     >>> clamp_unit(1.25), clamp_unit(-0.5)
     (1.0, 0.0)
 
+### `def combinations_count(n: 'int', k: 'int') -> 'int'`
+
+Return the binomial coefficient ``n choose k``.
+
+Raises:
+    ValueError: If ``n < 0`` or ``k < 0``.
+
+Example:
+    >>> combinations_count(5, 2)
+    10
+
 ### `def delta_series(values: 'Sequence[float]') -> 'list[float]'`
 
 Return consecutive differences ``[values[i] - values[i - 1]]`` for ``i >= 1``.
@@ -1571,6 +1642,28 @@ Return consecutive differences ``[values[i] - values[i - 1]]`` for ``i >= 1``.
 Example:
     >>> delta_series([10, 15, 12, 20])
     [5.0, -3.0, 8.0]
+
+### `def dot_product(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Compute the dot product of two equal-length numeric sequences.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths.
+
+Example:
+    >>> dot_product([1, 2, 3], [4, 5, 6])
+    32.0
+
+### `def euclidean_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Compute the Euclidean distance between two equal-length numeric sequences.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths.
+
+Example:
+    >>> euclidean_distance([0, 0], [3, 4])
+    5.0
 
 ### `def factorial(n: 'int') -> 'int'`
 
@@ -1633,6 +1726,17 @@ Raises:
 Example:
     >>> human_int(1500)
     '1.5K'
+
+### `def iqr(values: 'Iterable[float]') -> 'float'`
+
+Return the interquartile range (Q3 - Q1) of ``values``.
+
+Raises:
+    ValueError: If ``values`` is empty.
+
+Example:
+    >>> iqr([1, 2, 3, 4, 5])
+    2.0
 
 ### `def is_even(n: 'int') -> 'bool'`
 
@@ -1755,6 +1859,17 @@ Example:
     >>> percentile([10, 20, 30, 40], 50)
     25.0
 
+### `def permutations_count(n: 'int', k: 'int') -> 'int'`
+
+Return the number of ``k``-permutations of ``n`` items.
+
+Raises:
+    ValueError: If ``n < 0`` or ``k < 0``.
+
+Example:
+    >>> permutations_count(5, 2)
+    20
+
 ### `def prime_factors(n: 'int') -> 'list[int]'`
 
 Return the prime factorization of integer ``n >= 1`` in ascending order.
@@ -1806,6 +1921,17 @@ Divide ``numerator`` by ``denominator``, returning ``default`` if denominator is
 Example:
     >>> safe_divide(10, 0, default=-1.0)
     -1.0
+
+### `def sign(value: 'float') -> 'int'`
+
+Return ``-1`` if ``value < 0``, ``1`` if ``value > 0``, or ``0`` if ``value == 0``.
+
+Raises:
+    ValueError: If ``value`` is NaN.
+
+Example:
+    >>> sign(-3.5), sign(0.0), sign(42)
+    (-1, 0, 1)
 
 ### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
@@ -2112,6 +2238,14 @@ Example:
     >>> "-old" in diff_text("old\n", "new\n")
     True
 
+### `def ellipsize_lines(text: 'str', max_width: 'int', *, suffix: 'str' = '...') -> 'str'`
+
+Truncate each line in ``text`` to at most ``max_width`` characters.
+
+Example:
+    >>> ellipsize_lines("short\nvery long line", 8)
+    'short\nvery ...'
+
 ### `def ensure_trailing_newline(text: 'str', *, newline: 'str' = '\n') -> 'str'`
 
 Ensure non-empty ``text`` ends with ``newline`` without duplicating it.
@@ -2123,6 +2257,22 @@ Escape Markdown formatting characters in ``text`` with backslashes.
 ### `def extract_emails(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
 Extract email-like tokens from ``text``, preserving first-seen order.
+
+### `def extract_integers(text: 'str') -> 'list[int]'`
+
+Extract all signed integers from ``text`` in order of appearance.
+
+Example:
+    >>> extract_integers("port 8080, delta -5")
+    [8080, -5]
+
+### `def extract_numbers(text: 'str') -> 'list[float]'`
+
+Extract all signed integer or decimal numbers from ``text`` as floats.
+
+Example:
+    >>> extract_numbers("temp: -2.5C, humidity: 80%")
+    [-2.5, 80.0]
 
 ### `def extract_urls(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
@@ -2234,6 +2384,17 @@ Remove ANSI escape sequences (colors, cursor codes) from ``text``.
 Example:
     >>> strip_ansi("\x1b[31mError\x1b[0m")
     'Error'
+
+### `def strip_comments(text: 'str', *, prefix: 'str' = '#', drop_blank: 'bool' = True) -> 'str'`
+
+Remove comments starting with ``prefix`` from each line of ``text``.
+
+Raises:
+    ValueError: If ``prefix`` is empty.
+
+Example:
+    >>> strip_comments("host=localhost # local\n# full comment\nport=8080")
+    'host=localhost\nport=8080'
 
 ### `def strip_html_tags(html_text: 'str') -> 'str'`
 
@@ -2583,6 +2744,10 @@ Return ``True`` if ``min_value <= value <= max_value``.
 Raises:
     ValueError: If ``min_value > max_value``.
 
+### `def is_ascii(value: 'str') -> 'bool'`
+
+Return ``True`` if all characters in ``value`` are ASCII (U+0000..U+007F).
+
 ### `def is_base64(value: 'str', *, urlsafe: 'bool' = False) -> 'bool'`
 
 Return ``True`` if ``value`` is valid non-empty Base64 (or URL-safe Base64) text.
@@ -2670,6 +2835,10 @@ Example:
     >>> is_mac_address("aa:bb:cc:dd:ee:ff")
     True
 
+### `def is_md5(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
+
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
@@ -2679,6 +2848,10 @@ Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
 Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
 
 Rejects booleans and non-integer inputs.
+
+### `def is_printable_ascii(value: 'str') -> 'bool'`
+
+Return ``True`` if all characters in ``value`` are printable ASCII (0x20..0x7E).
 
 ### `def is_private_ip(value: 'str') -> 'bool'`
 
@@ -2695,6 +2868,10 @@ Return ``True`` if ``value`` conforms to Semantic Versioning 2.0.0.
 Example:
     >>> is_semver("1.2.3-alpha.1+build.42")
     True
+
+### `def is_sha256(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a 64-character hexadecimal SHA-256 digest.
 
 ### `def is_slug(value: 'str', *, separator: 'str' = '-') -> 'bool'`
 
