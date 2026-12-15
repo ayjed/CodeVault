@@ -940,3 +940,41 @@ def hamming_distance(a: Sequence[Any], b: Sequence[Any]) -> int:
     if len(a) != len(b):
         raise ValueError(f"Sequences must have equal length, got {len(a)} and {len(b)}")
     return sum(1 for x, y in zip(a, b, strict=True) if x != y)
+
+
+def quickselect(items: Sequence[C], k: int) -> C:
+    """Return the 0-based ``k``-th smallest element from ``items`` without mutating ``items``.
+
+    Raises:
+        IndexError: If ``items`` is empty or ``k`` is outside ``0 <= k < len(items)``.
+
+    Example:
+        >>> quickselect([7, 2, 5, 1, 9], 2)
+        5
+    """
+    if not 0 <= k < len(items):
+        raise IndexError(f"k={k} out of range for sequence of length {len(items)}")
+    arr = list(items)
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        pivot = arr[(low + high) // 2]
+        lt = low
+        i = low
+        gt = high
+        while i <= gt:
+            if arr[i] < pivot:
+                arr[lt], arr[i] = arr[i], arr[lt]
+                lt += 1
+                i += 1
+            elif arr[i] > pivot:  # type: ignore[operator]
+                arr[i], arr[gt] = arr[gt], arr[i]
+                gt -= 1
+            else:
+                i += 1
+        if k < lt:
+            high = lt - 1
+        elif k > gt:
+            low = gt + 1
+        else:
+            return arr[k]
+    raise AssertionError("unreachable")  # pragma: no cover

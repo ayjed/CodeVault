@@ -25,6 +25,7 @@ from codevault.algorithms import (
     lower_bound,
     merge_intervals,
     overlap_coefficient,
+    quickselect,
     reservoir_sample,
     rle_decode,
     rle_encode,
@@ -319,3 +320,15 @@ def test_hamming_distance() -> None:
     assert hamming_distance("", "") == 0
     with pytest.raises(ValueError, match="equal length"):
         hamming_distance("ab", "abc")
+
+
+def test_quickselect() -> None:
+    data = [9, 1, 5, 3, 7, 3]
+    assert [quickselect(data, i) for i in range(len(data))] == sorted(data)
+    assert data == [9, 1, 5, 3, 7, 3]
+    with pytest.raises(IndexError):
+        quickselect([], 0)
+    with pytest.raises(IndexError):
+        quickselect(data, -1)
+    with pytest.raises(IndexError):
+        quickselect(data, 6)
