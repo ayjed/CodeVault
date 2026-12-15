@@ -560,3 +560,12 @@ def argmin(items: Sequence[Any]) -> int:
     if not items:
         raise ValueError("argmin() arg is an empty sequence")
     return min(range(len(items)), key=items.__getitem__)
+
+
+def frequencies_percent(items: Iterable[K]) -> dict[K, float]:
+    """Return percentage share (0..100) for each distinct item in ``items``."""
+    counts = Counter(items)
+    total = sum(counts.values())
+    if total == 0:
+        return {}
+    return {key: (count / total) * 100.0 for key, count in counts.items()}

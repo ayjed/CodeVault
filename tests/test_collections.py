@@ -13,6 +13,7 @@ from codevault.collections import (
     find_duplicates,
     find_last_index,
     flatten,
+    frequencies_percent,
     frequency_map,
     group_by,
     index_where,
@@ -241,3 +242,8 @@ def test_argmax_and_argmin() -> None:
         argmax([])
     with pytest.raises(ValueError, match="empty"):
         argmin([])
+
+
+def test_frequencies_percent() -> None:
+    assert frequencies_percent(["a", "b", "a", "a"]) == {"a": 75.0, "b": 25.0}
+    assert frequencies_percent([]) == {}
