@@ -198,6 +198,17 @@ Example:
     >>> equal_range([10, 20, 20, 30], 20)
     (1, 3)
 
+### `def hamming_distance(a: 'Sequence[Any]', b: 'Sequence[Any]') -> 'int'`
+
+Return the Hamming distance between two equal-length sequences.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths.
+
+Example:
+    >>> hamming_distance("karolin", "kathrin")
+    3
+
 ### `def jaccard_similarity(a: 'Iterable[K]', b: 'Iterable[K]') -> 'float'`
 
 Compute the Jaccard similarity coefficient ``|A & B| / |A | B|`` of two iterables.
@@ -256,6 +267,17 @@ Returns ``1.0`` when both inputs are empty and ``0.0`` when only one is empty.
 Example:
     >>> overlap_coefficient({1, 2}, {1, 2, 3, 4})
     1.0
+
+### `def quickselect(items: 'Sequence[C]', k: 'int') -> 'C'`
+
+Return the 0-based ``k``-th smallest element from ``items`` without mutating ``items``.
+
+Raises:
+    IndexError: If ``items`` is empty or ``k`` is outside ``0 <= k < len(items)``.
+
+Example:
+    >>> quickselect([7, 2, 5, 1, 9], 2)
+    5
 
 ### `def reservoir_sample(items: 'Iterable[T]', k: 'int', *, rng: 'random.Random | None' = None) -> 'list[T]'`
 
@@ -559,6 +581,14 @@ Example:
     >>> add_business_days(date(2026, 12, 18), 1)
     datetime.date(2026, 12, 21)
 
+### `def add_months(day: 'date', months: 'int') -> 'date'`
+
+Shift ``day`` by ``months`` calendar months, clamping day-of-month if needed.
+
+Example:
+    >>> add_months(date(2026, 1, 31), 1)
+    datetime.date(2026, 2, 28)
+
 ### `def age_in_years(birth_date: 'date', *, reference: 'date | None' = None) -> 'int'`
 
 Calculate completed whole years from ``birth_date`` to ``reference`` (default today UTC).
@@ -637,6 +667,14 @@ Return ``True`` if ``day`` is a weekday and not in ``holidays``.
 ### `def is_leap_year(year: 'int') -> 'bool'`
 
 Return ``True`` if ``year`` is a Gregorian leap year.
+
+### `def is_same_day(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall on the same calendar date.
+
+### `def is_same_month(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
 
 ### `def is_weekend(day: 'date | datetime') -> 'bool'`
 
@@ -1160,6 +1198,10 @@ Escape HTML special characters (``&``, ``<``, ``>``, quotes).
 
 Unescape HTML character references back into Unicode text.
 
+### `def md5_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Return the lowercase hexadecimal MD5 digest of ``data`` (non-cryptographic).
+
 ### `def rot13(text: 'str') -> 'str'`
 
 Apply symmetric ROT13 letter substitution to ASCII alphabetic characters.
@@ -1167,6 +1209,10 @@ Apply symmetric ROT13 letter substitution to ASCII alphabetic characters.
 ### `def sha256_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute the lowercase hexadecimal SHA-256 digest of ``data``.
+
+### `def sha512_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Return the lowercase hexadecimal SHA-512 digest of ``data``.
 
 ### `def url_decode(text: 'str', *, plus_spaces: 'bool' = False) -> 'str'`
 
@@ -1206,6 +1252,17 @@ Example:
     >>> align_columns([["a", 1], ["longer", 20]], alignments=["left", "right"])
     'a        1\nlonger  20'
 
+### `def bullet_list(items: 'Iterable[Any]', *, bullet: 'str' = '-', indent: 'int' = 0) -> 'str'`
+
+Format ``items`` as a bulleted list with optional leading ``indent`` spaces.
+
+Raises:
+    ValueError: If ``indent < 0``.
+
+Example:
+    >>> bullet_list(["one", "two"])
+    '- one\n- two'
+
 ### `def format_bytes(size: 'int', *, binary: 'bool' = False, decimals: 'int' = 2) -> 'str'`
 
 Format a byte count into human-readable units (SI ``KB/MB`` or IEC ``KiB/MiB``).
@@ -1224,6 +1281,17 @@ Format a numeric monetary amount with sign before currency symbol.
 Example:
     >>> format_currency(-1234.5)
     '-$1,234.50'
+
+### `def format_duration_ms(milliseconds: 'float') -> 'str'`
+
+Format a non-negative duration in milliseconds into ``ms``, ``s``, or ``m``.
+
+Raises:
+    ValueError: If ``milliseconds < 0``.
+
+Example:
+    >>> format_duration_ms(450), format_duration_ms(1250)
+    ('450ms', '1.25s')
 
 ### `def format_kv_list(items: 'Mapping[str, Any]', *, sep: 'str' = ': ') -> 'str'`
 
@@ -1989,6 +2057,10 @@ Raises:
     FileNotFoundError: If ``src`` does not exist or is not a file.
     FileExistsError: If ``dst`` exists and ``overwrite=False``.
 
+### `def count_files(root: 'str | Path', *, pattern: 'str' = '*', recursive: 'bool' = True) -> 'int'`
+
+Count files under ``root`` matching ``pattern``.
+
 ### `def dir_size_bytes(root: 'str | Path', *, follow_symlinks: 'bool' = False) -> 'int'`
 
 Compute total byte size of all regular files recursively inside ``root``.
@@ -2014,6 +2086,10 @@ Args:
     pattern: Glob pattern (e.g. ``"*"``, ``"test_*.py"``).
     extensions: Optional case-insensitive extensions (with or without leading dot).
     recursive: Whether to search subdirectories recursively.
+
+### `def is_empty_dir(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` is an existing directory containing no entries.
 
 ### `def is_subpath(child: 'str | Path', parent: 'str | Path') -> 'bool'`
 
@@ -2648,6 +2724,14 @@ Ensure ``url`` includes an explicit scheme (defaulting to ``https``).
 
 Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``.
 
+### `def get_url_extension(url: 'str') -> 'str'`
+
+Return the lowercase file extension from ``url``'s path, or ``''`` if none.
+
+Example:
+    >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
+    '.csv'
+
 ### `def is_absolute_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` has both a scheme and network location.
@@ -2722,6 +2806,14 @@ Raises:
 Example:
     >>> split_host_port("[::1]:8080")
     ('::1', 8080)
+
+### `def strip_url_fragment(url: 'str') -> 'str'`
+
+Return ``url`` without its ``#fragment`` component.
+
+Example:
+    >>> strip_url_fragment("https://example.com/docs?q=1#top")
+    'https://example.com/docs?q=1'
 
 ### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
 

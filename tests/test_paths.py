@@ -9,11 +9,13 @@ from codevault.paths import (
     atomic_write_text,
     backup_file,
     copy_file_atomic,
+    count_files,
     dir_size_bytes,
     ensure_dir,
     ensure_parent_dir,
     file_sha256,
     find_files,
+    is_empty_dir,
     is_subpath,
     list_subdirs,
     read_text_lines,
@@ -177,3 +179,15 @@ def test_list_subdirs_and_is_subpath(tmp_path: Path) -> None:
     assert is_subpath(sub_a, tmp_path)
     assert is_subpath(tmp_path, tmp_path)
     assert not is_subpath(tmp_path / ".." / "outside", tmp_path)
+
+
+def test_is_empty_dir_and_count_files(tmp_path: Path) -> None:
+    empty = ensure_dir(tmp_path / "empty")
+    assert is_empty_dir(empty)
+    assert not is_empty_dir(tmp_path / "missing")
+
+    touch_file(tmp_path / "a.py")
+    touch_file(tmp_path / "sub" / "b.py")
+    assert not is_empty_dir(tmp_path)
+    assert count_files(tmp_path) == 2
+    assert count_files(tmp_path, recursive=False) == 1

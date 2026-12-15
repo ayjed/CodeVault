@@ -317,3 +317,19 @@ def is_subpath(child: str | Path, parent: str | Path) -> bool:
         True
     """
     return Path(child).resolve().is_relative_to(Path(parent).resolve())
+
+
+def is_empty_dir(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` is an existing directory containing no entries."""
+    target = Path(path)
+    return target.is_dir() and not any(target.iterdir())
+
+
+def count_files(
+    root: str | Path,
+    *,
+    pattern: str = "*",
+    recursive: bool = True,
+) -> int:
+    """Count files under ``root`` matching ``pattern``."""
+    return len(find_files(root, pattern=pattern, recursive=recursive))
