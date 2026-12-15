@@ -30,6 +30,7 @@ from codevault.dates import (
     is_last_day_of_month,
     is_leap_day,
     is_leap_year,
+    is_leap_year_date,
     is_morning,
     is_past_date,
     is_same_day,
@@ -431,3 +432,8 @@ def test_is_end_of_quarter() -> None:
 def test_is_start_of_quarter() -> None:
     assert is_start_of_quarter(date(2026, 4, 1))
     assert not is_start_of_quarter(date(2026, 4, 2))
+
+
+def test_is_leap_year_date() -> None:
+    assert is_leap_year_date(date(2024, 5, 1))
+    assert not is_leap_year_date(date(2026, 5, 1))

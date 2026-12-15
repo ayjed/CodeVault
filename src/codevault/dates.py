@@ -669,3 +669,8 @@ def is_start_of_quarter(day: date | datetime) -> bool:
     base = _to_date(day)
     q_start, _ = quarter_bounds(base.year, quarter_of_date(base))
     return base == q_start
+
+
+def is_leap_year_date(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` falls in a Gregorian leap year."""
+    return is_leap_year(_to_date(day).year)
