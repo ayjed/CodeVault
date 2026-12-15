@@ -917,3 +917,8 @@ def common_lines(a: str, b: str) -> list[str]:
     lines_a = {line for line in a.splitlines() if line}
     lines_b = {line for line in b.splitlines() if line}
     return sorted(lines_a & lines_b)
+
+
+def strip_empty_lines(text: str) -> str:
+    """Remove empty or whitespace-only lines from ``text``."""
+    return "\n".join(line for line in text.splitlines() if line.strip())

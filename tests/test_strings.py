@@ -57,6 +57,7 @@ from codevault.strings import (
     strip_bom,
     strip_comments,
     strip_control_chars,
+    strip_empty_lines,
     strip_html_tags,
     strip_leading_zeros,
     strip_non_ascii,
@@ -492,3 +493,8 @@ def test_extract_quoted_strings() -> None:
 def test_common_lines() -> None:
     assert common_lines("a\nb\nc", "c\na\nd") == ["a", "c"]
     assert common_lines("x", "y") == []
+
+
+def test_strip_empty_lines() -> None:
+    assert strip_empty_lines("a\n\n  \nb") == "a\nb"
+    assert strip_empty_lines("   ") == ""
