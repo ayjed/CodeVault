@@ -427,6 +427,10 @@ Example:
     >>> find_last_index([1, 4, 2, 4, 3], lambda x: x == 4)
     3
 
+### `def first_or_default(items: 'Iterable[T]', default: 'V | None' = None) -> 'T | V | None'`
+
+Return the first element of ``items``, or ``default`` if ``items`` is empty.
+
 ### `def flatten(items: 'Iterable[Any]', *, depth: 'int | None' = None) -> 'list[Any]'`
 
 Flatten nested iterables up to ``depth`` levels (strings/bytes are treated as atoms).
@@ -500,6 +504,10 @@ Return ``True`` if ``items`` are sorted (optionally descending or strictly).
 Example:
     >>> is_sorted([1, 2, 2, 3]), is_sorted([1, 2, 2, 3], strict=True)
     (True, False)
+
+### `def last_or_default(items: 'Sequence[T]', default: 'V | None' = None) -> 'T | V | None'`
+
+Return the last element of ``items``, or ``default`` if ``items`` is empty.
 
 ### `def min_max_by(items: 'Iterable[T]', key: 'Callable[[T], Any] | None' = None) -> 'tuple[T, T]'`
 
@@ -798,6 +806,10 @@ Return ``True`` if Daylight Saving Time is active on ``dt``.
 
 Return ``True`` if ``day`` falls on the 1st of its month.
 
+### `def is_future_date(day: 'date', *, reference: 'date | None' = None) -> 'bool'`
+
+Return ``True`` if ``day`` is strictly after ``reference`` (default today UTC).
+
 ### `def is_last_day_of_month(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on the final day of its month.
@@ -813,6 +825,10 @@ Return ``True`` if ``year`` is a Gregorian leap year.
 ### `def is_morning(dt: 'datetime') -> 'bool'`
 
 Return ``True`` if ``dt``'s hour is before 12:00.
+
+### `def is_past_date(day: 'date', *, reference: 'date | None' = None) -> 'bool'`
+
+Return ``True`` if ``day`` is strictly before ``reference`` (default today UTC).
 
 ### `def is_same_day(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
@@ -1073,6 +1089,14 @@ Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call.
 
 Parse boolean environment variable ``name``, returning ``default`` if unset.
 
+### `def env_float(name: 'str', *, default: 'float | None' = None) -> 'float'`
+
+Parse float environment variable ``name``, or return ``default`` if unset.
+
+Raises:
+    RuntimeError: If ``name`` is unset and ``default is None``.
+    ValueError: If the environment value is not a finite float.
+
 ### `def env_int(name: 'str', *, default: 'int | None' = None) -> 'int'`
 
 Parse integer environment variable ``name``, or return ``default`` if unset.
@@ -1243,6 +1267,10 @@ Return sorted dotted leaf key paths from nested ``mapping``.
 ### `def get_first_present(mapping: 'Mapping[K, V]', keys: 'Iterable[K]', *, default: 'V | None' = None) -> 'V | None'`
 
 Return the value for the first key in ``keys`` found in ``mapping``, or ``default``.
+
+### `def get_nested_or(mapping: 'Mapping[str, Any]', path: 'str', default: 'Any' = None, *, sep: 'str' = '.') -> 'Any'`
+
+Safely look up dotted ``path`` in ``mapping``, returning ``default`` if missing.
 
 ### `def has_path(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'bool'`
 
@@ -2035,6 +2063,10 @@ Example:
 
 Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``.
 
+### `def clamp_non_negative(value: 'TNum') -> 'TNum'`
+
+Return ``value`` if ``>= 0``, otherwise zero of the same numeric type.
+
 ### `def clamp_unit(value: 'float') -> 'float'`
 
 Clamp ``value`` to the closed unit interval ``[0.0, 1.0]``.
@@ -2218,6 +2250,13 @@ Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
 Example:
     >>> is_prime(17)
     True
+
+### `def is_within_tolerance(actual: 'float', expected: 'float', tolerance: 'float') -> 'bool'`
+
+Return ``True`` if ``abs(actual - expected) <= tolerance``.
+
+Raises:
+    ValueError: If ``tolerance < 0``.
 
 ### `def lcm(*values: 'int') -> 'int'`
 
@@ -2526,6 +2565,10 @@ Create parent directories for ``file_path`` if missing and return ``Path(file_pa
 ### `def file_extension(path: 'str | Path', *, lowercase: 'bool' = True) -> 'str'`
 
 Return the final file extension (including leading dot) for ``path``.
+
+### `def file_name_without_ext(path: 'str | Path') -> 'str'`
+
+Return the filename stem with all compound extensions removed.
 
 ### `def file_sha256(path: 'str | Path', *, chunk_size: 'int' = 65536) -> 'str'`
 
@@ -2880,6 +2923,10 @@ Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
 Filter lines of ``text`` by substring containment and/or non-emptiness.
 
+### `def is_ascii_alnum(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is non-empty and contains only ASCII letters/digits.
+
 ### `def is_blank(text: 'str') -> 'bool'`
 
 Return ``True`` if ``text`` is empty or contains only whitespace.
@@ -2955,6 +3002,13 @@ Example:
 ### `def remove_digits(text: 'str') -> 'str'`
 
 Return ``text`` with all ASCII/Unicode decimal digits removed.
+
+### `def repeat_str(text: 'str', times: 'int', *, sep: 'str' = '') -> 'str'`
+
+Repeat ``text`` ``times`` times joined by ``sep``.
+
+Raises:
+    ValueError: If ``times < 0``.
 
 ### `def reverse_words(text: 'str') -> 'str'`
 
@@ -3361,6 +3415,10 @@ Return ``True`` if ``url`` uses ``http`` or ``https`` and has a host.
 
 Return ``True`` if ``url`` uses the ``https`` scheme and has a host.
 
+### `def is_localhost_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url``'s hostname is ``localhost``, ``127.0.0.1``, or ``::1``.
+
 ### `def is_relative_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` is non-empty and has no URL scheme.
@@ -3567,6 +3625,10 @@ Example:
 ### `def is_md5(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
+
+### `def is_non_empty_bytes(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``bytes`` instance.
 
 ### `def is_non_empty_dict(value: 'Any') -> 'bool'`
 
