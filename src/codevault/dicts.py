@@ -423,3 +423,23 @@ def select_by_prefix(
         raise ValueError("prefix must not be empty")
     offset = len(prefix) if strip_prefix else 0
     return {key[offset:]: value for key, value in mapping.items() if key.startswith(prefix)}
+
+
+def partition_dict(
+    mapping: Mapping[K, V],
+    predicate: Callable[[K, V], bool],
+) -> tuple[dict[K, V], dict[K, V]]:
+    """Split ``mapping`` into ``(matching, non_matching)`` dicts using ``predicate(key, value)``.
+
+    Example:
+        >>> partition_dict({"a": 1, "b": 10, "c": 2}, lambda _k, v: v >= 5)
+        ({'b': 10}, {'a': 1, 'c': 2})
+    """
+    truthy: dict[K, V] = {}
+    falsy: dict[K, V] = {}
+    for key, value in mapping.items():
+        if predicate(key, value):
+            truthy[key] = value
+        else:
+            falsy[key] = value
+    return truthy, falsy

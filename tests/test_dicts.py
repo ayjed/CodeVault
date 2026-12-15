@@ -18,6 +18,7 @@ from codevault.dicts import (
     map_keys,
     merge_dicts_with,
     omit,
+    partition_dict,
     pick,
     select_by_prefix,
     strip_none_values,
@@ -170,3 +171,10 @@ def test_select_by_prefix() -> None:
     assert select_by_prefix(cfg, "missing_") == {}
     with pytest.raises(ValueError, match="empty"):
         select_by_prefix(cfg, "")
+
+
+def test_partition_dict() -> None:
+    high, low = partition_dict({"a": 1, "b": 10, "c": 2}, lambda _k, v: v >= 5)
+    assert high == {"b": 10}
+    assert low == {"a": 1, "c": 2}
+    assert partition_dict({}, lambda _k, _v: True) == ({}, {})
