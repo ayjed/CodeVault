@@ -19,6 +19,7 @@ from codevault.collections import (
     count_by,
     count_distinct_by,
     count_falsy,
+    count_greater_than,
     count_matching,
     count_none,
     count_occurrences,
@@ -506,3 +507,8 @@ def test_is_strict_subset_list() -> None:
 def test_is_superset_list() -> None:
     assert is_superset_list([1, 2, 3], [2, 3])
     assert not is_superset_list([1, 2], [2, 3])
+
+
+def test_count_greater_than() -> None:
+    assert count_greater_than([1, 5, 10, 3], 3) == 2
+    assert count_greater_than([], 0) == 0

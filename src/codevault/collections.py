@@ -904,3 +904,8 @@ def is_strict_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
 def is_superset_list(superset: Iterable[K], subset: Iterable[K]) -> bool:
     """Return ``True`` if ``superset`` contains every unique element of ``subset``."""
     return set(superset).issuperset(subset)
+
+
+def count_greater_than(items: Iterable[float], threshold: float) -> int:
+    """Count numeric elements in ``items`` strictly greater than ``threshold``."""
+    return sum(1 for item in items if item > threshold)
