@@ -82,6 +82,7 @@ from codevault.numbers import (
     triangular_number,
     variance,
     weighted_average,
+    weighted_sum,
     wrap_int_range,
 )
 
@@ -584,3 +585,9 @@ def test_wrap_int_range() -> None:
     assert wrap_int_range(-1, 0, 9) == 9
     with pytest.raises(ValueError, match="exceed"):
         wrap_int_range(1, 5, 2)
+
+
+def test_weighted_sum() -> None:
+    assert weighted_sum([10, 20, 30], [0.5, 0.3, 0.2]) == pytest.approx(17.0)
+    with pytest.raises(ValueError, match="lengths must match"):
+        weighted_sum([1], [1, 2])

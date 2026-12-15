@@ -420,6 +420,7 @@ from codevault.numbers import (
     triangular_number,
     variance,
     weighted_average,
+    weighted_sum,
     wrap_int_range,
 )
 from codevault.paths import (
@@ -1306,6 +1307,7 @@ __all__ = [
     "week_of_year",
     "weekday_name",
     "weighted_average",
+    "weighted_sum",
     "window_iter",
     "word_count",
     "words_alnum",

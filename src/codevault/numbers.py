@@ -1013,3 +1013,13 @@ def wrap_int_range(value: int, low: int, high: int) -> int:
         raise ValueError("low must not exceed high")
     span = high - low + 1
     return low + ((value - low) % span)
+
+
+def weighted_sum(values: Sequence[float], weights: Sequence[float]) -> float:
+    """Compute the weighted sum of ``values`` and ``weights``.
+
+    Raises:
+        ValueError: If ``values`` and ``weights`` have different lengths.
+    """
+    _validate_same_length(values, weights)
+    return float(sum(v * w for v, w in zip(values, weights, strict=True)))
