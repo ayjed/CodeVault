@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import math
 import textwrap
 from collections.abc import Iterable, Mapping, Sequence
-from typing import Any
+from typing import Any, Literal
 
 
 def format_bytes(size: int, *, binary: bool = False, decimals: int = 2) -> str:
@@ -323,3 +324,68 @@ def format_list_oxford(items: Iterable[Any], *, conjunction: str = "and") -> str
     if len(strs) == 2:
         return f"{strs[0]} {conjunction} {strs[1]}"
     return f"{', '.join(strs[:-1])}, {conjunction} {strs[-1]}"
+
+
+def format_ratio(numerator: int, denominator: int, *, separator: str = ":") -> str:
+    """Format integers ``numerator`` and ``denominator`` as a simplified ratio (e.g. ``'16:9'``).
+
+    Raises:
+        ValueError: If either value is not positive.
+
+    Example:
+        >>> format_ratio(1920, 1080)
+        '16:9'
+    """
+    if numerator <= 0 or denominator <= 0:
+        raise ValueError("numerator and denominator must both be positive")
+    divisor = math.gcd(numerator, denominator)
+    return f"{numerator // divisor}{separator}{denominator // divisor}"
+
+
+_ALIGN_METHODS = {"left": str.ljust, "right": str.rjust, "center": str.center}
+
+
+def align_columns(
+    rows: Iterable[Sequence[Any]],
+    *,
+    alignments: Sequence[Literal["left", "right", "center"]] | None = None,
+    sep: str = "  ",
+) -> str:
+    """Render ``rows`` as space-padded aligned columns without borders.
+
+    Raises:
+        ValueError: If an unsupported alignment specifier is given.
+
+    Example:
+        >>> align_columns([["a", 1], ["longer", 20]], alignments=["left", "right"])
+        'a        1\\nlonger  20'
+    """
+    str_rows = [[str(cell) for cell in row] for row in rows]
+    if not str_rows:
+        return ""
+    col_count = max((len(r) for r in str_rows), default=0)
+    if col_count == 0:
+        return "\n".join("" for _ in str_rows)
+
+    widths = [
+        max((len(r[idx]) if idx < len(r) else 0) for r in str_rows)
+        for idx in range(col_count)
+    ]
+    align_specs: list[str] = []
+    for idx in range(col_count):
+        spec = alignments[idx] if alignments and idx < len(alignments) else "left"
+        if spec not in _ALIGN_METHODS:
+            raise ValueError(f"Unsupported alignment {spec!r}; expected left, right, or center")
+        align_specs.append(spec)
+
+    lines: list[str] = []
+    for row in str_rows:
+        padded = [
+            _ALIGN_METHODS[align_specs[idx]](
+                row[idx] if idx < len(row) else "",
+                widths[idx],
+            )
+            for idx in range(col_count)
+        ]
+        lines.append(sep.join(padded).rstrip())
+    return "\n".join(lines)

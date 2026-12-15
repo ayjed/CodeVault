@@ -136,6 +136,7 @@ from codevault.encoding import (
     verify_hmac_signature,
 )
 from codevault.formatting import (
+    align_columns,
     format_bytes,
     format_currency,
     format_kv_list,
@@ -143,6 +144,7 @@ from codevault.formatting import (
     format_number,
     format_ordinal,
     format_percentage,
+    format_ratio,
     format_table,
     format_tree,
     indent_lines,
@@ -364,6 +366,7 @@ __all__ = [
     "accumulate_iter",
     "add_business_days",
     "age_in_years",
+    "align_columns",
     "atomic_write_bytes",
     "atomic_write_text",
     "b64_decode",
@@ -453,6 +456,7 @@ __all__ = [
     "format_number",
     "format_ordinal",
     "format_percentage",
+    "format_ratio",
     "format_table",
     "format_tree",
     "frequency_map",

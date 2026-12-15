@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.formatting import (
+    align_columns,
     format_bytes,
     format_currency,
     format_kv_list,
@@ -10,6 +11,7 @@ from codevault.formatting import (
     format_number,
     format_ordinal,
     format_percentage,
+    format_ratio,
     format_table,
     format_tree,
     indent_lines,
@@ -140,3 +142,22 @@ def test_format_ordinal_and_oxford() -> None:
     assert format_list_oxford(["one"]) == "one"
     assert format_list_oxford(["one", "two"]) == "one and two"
     assert format_list_oxford(["a", "b", "c"], conjunction="or") == "a, b, or c"
+
+
+def test_format_ratio_and_align_columns() -> None:
+    assert format_ratio(1920, 1080) == "16:9"
+    assert format_ratio(4, 2, separator="/") == "2/1"
+    with pytest.raises(ValueError, match="positive"):
+        format_ratio(0, 5)
+    with pytest.raises(ValueError, match="positive"):
+        format_ratio(5, -1)
+
+    rendered = align_columns(
+        [["name", "qty", "tag"], ["tea", 5], ["coffee", 120, "hot"]],
+        alignments=["left", "right", "center"],
+    )
+    assert rendered == "name    qty  tag\ntea       5\ncoffee  120  hot"
+    assert align_columns([]) == ""
+    assert align_columns([[]]) == ""
+    with pytest.raises(ValueError, match="Unsupported alignment"):
+        align_columns([["a"]], alignments=["justify"])  # type: ignore[list-item]

@@ -1112,6 +1112,17 @@ Verify an HMAC-SHA256 hex ``signature`` in constant time.
 
 Human-friendly display formatting utilities.
 
+### `def align_columns(rows: 'Iterable[Sequence[Any]]', *, alignments: "Sequence[Literal['left', 'right', 'center']] | None" = None, sep: 'str' = '  ') -> 'str'`
+
+Render ``rows`` as space-padded aligned columns without borders.
+
+Raises:
+    ValueError: If an unsupported alignment specifier is given.
+
+Example:
+    >>> align_columns([["a", 1], ["longer", 20]], alignments=["left", "right"])
+    'a        1\nlonger  20'
+
 ### `def format_bytes(size: 'int', *, binary: 'bool' = False, decimals: 'int' = 2) -> 'str'`
 
 Format a byte count into human-readable units (SI ``KB/MB`` or IEC ``KiB/MiB``).
@@ -1165,6 +1176,17 @@ Raises:
 Example:
     >>> format_percentage(0.875)
     '87.5%'
+
+### `def format_ratio(numerator: 'int', denominator: 'int', *, separator: 'str' = ':') -> 'str'`
+
+Format integers ``numerator`` and ``denominator`` as a simplified ratio (e.g. ``'16:9'``).
+
+Raises:
+    ValueError: If either value is not positive.
+
+Example:
+    >>> format_ratio(1920, 1080)
+    '16:9'
 
 ### `def format_table(rows: 'Iterable[Sequence[Any]]', *, headers: 'Sequence[str] | None' = None, markdown: 'bool' = False) -> 'str'`
 
