@@ -679,3 +679,12 @@ def group_consecutive(
         else:
             groups[-1].append(item)
     return groups
+
+
+def dedupe_adjacent(items: Iterable[T]) -> list[T]:
+    """Collapse consecutive equal elements in ``items`` into a single element."""
+    result: list[T] = []
+    for item in items:
+        if not result or result[-1] != item:
+            result.append(item)
+    return result

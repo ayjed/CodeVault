@@ -13,6 +13,7 @@ from codevault.collections import (
     count_by,
     count_falsy,
     count_truthy,
+    dedupe_adjacent,
     drop_while_inclusive,
     find_duplicates,
     find_last_index,
@@ -324,3 +325,8 @@ def test_group_consecutive() -> None:
         ["ba"],
     ]
     assert group_consecutive([]) == []
+
+
+def test_dedupe_adjacent() -> None:
+    assert dedupe_adjacent([1, 1, 2, 3, 3, 3, 1]) == [1, 2, 3, 1]
+    assert dedupe_adjacent([]) == []
