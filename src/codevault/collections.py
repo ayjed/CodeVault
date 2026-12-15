@@ -569,3 +569,11 @@ def frequencies_percent(items: Iterable[K]) -> dict[K, float]:
     if total == 0:
         return {}
     return {key: (count / total) * 100.0 for key, count in counts.items()}
+
+
+def circular_pairs(items: Sequence[T]) -> list[tuple[T, T]]:
+    """Return consecutive pairs ``(items[i], items[(i + 1) % n])`` wrapping around."""
+    n = len(items)
+    if n == 0:
+        return []
+    return [(items[i], items[(i + 1) % n]) for i in range(n)]

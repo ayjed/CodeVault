@@ -8,6 +8,7 @@ from codevault.collections import (
     argmax,
     argmin,
     chunk,
+    circular_pairs,
     compact_truthy,
     count_by,
     find_duplicates,
@@ -247,3 +248,9 @@ def test_argmax_and_argmin() -> None:
 def test_frequencies_percent() -> None:
     assert frequencies_percent(["a", "b", "a", "a"]) == {"a": 75.0, "b": 25.0}
     assert frequencies_percent([]) == {}
+
+
+def test_circular_pairs() -> None:
+    assert circular_pairs([1, 2, 3]) == [(1, 2), (2, 3), (3, 1)]
+    assert circular_pairs([42]) == [(42, 42)]
+    assert circular_pairs([]) == []
