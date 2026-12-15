@@ -576,3 +576,8 @@ def is_valid_uuid_v4(value: str) -> bool:
 def is_non_empty_set_or_frozenset(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``set`` or ``frozenset``."""
     return isinstance(value, (set, frozenset)) and len(value) > 0
+
+
+def is_valid_sha1(value: str) -> bool:
+    """Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest."""
+    return _is_hex_digest(value, 40)
