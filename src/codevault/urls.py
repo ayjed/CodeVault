@@ -500,3 +500,9 @@ def replace_url_host(url: str, new_host: str) -> str:
             parsed.fragment,
         )
     )
+
+
+def is_mailto_url(url: str) -> bool:
+    """Return ``True`` if ``url`` uses the ``mailto:`` scheme with a recipient."""
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() == "mailto" and "@" in parsed.path

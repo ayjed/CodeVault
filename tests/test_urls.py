@@ -20,6 +20,7 @@ from codevault.urls import (
     is_http_url,
     is_https_url,
     is_localhost_url,
+    is_mailto_url,
     is_relative_url,
     is_same_origin,
     join_url_paths,
@@ -247,3 +248,9 @@ def test_replace_url_host() -> None:
         "https://u:p@new.org:8443/v1?a=1"
     )
     assert replace_url_host("http://old.com/a", "::1") == "http://[::1]/a"
+
+
+def test_is_mailto_url() -> None:
+    assert is_mailto_url("mailto:user@example.com")
+    assert not is_mailto_url("https://example.com")
+    assert not is_mailto_url("mailto:")
