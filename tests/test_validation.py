@@ -10,6 +10,7 @@ from codevault.validation import (
     is_cron_expr,
     is_email,
     is_hex_color,
+    is_hex_string,
     is_identifier,
     is_ipv4,
     is_ipv6,
@@ -228,3 +229,9 @@ def test_is_md5_and_is_sha256() -> None:
     assert is_sha256("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
     assert not is_sha256("a" * 63)
     assert not is_sha256("z" * 64)
+
+
+def test_is_hex_string() -> None:
+    assert is_hex_string("deadBEEF09")
+    assert not is_hex_string("")
+    assert not is_hex_string("0xdead")

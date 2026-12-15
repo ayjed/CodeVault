@@ -418,3 +418,8 @@ def is_md5(value: str) -> bool:
 def is_sha256(value: str) -> bool:
     """Return ``True`` if ``value`` is a 64-character hexadecimal SHA-256 digest."""
     return _is_hex_digest(value, 64)
+
+
+def is_hex_string(value: str) -> bool:
+    """Return ``True`` if ``value`` is a non-empty hexadecimal string."""
+    return bool(value) and all(ch in _HEX_CHARS for ch in value)
