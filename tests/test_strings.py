@@ -27,6 +27,7 @@ from codevault.strings import (
     is_blank,
     is_lowercase_ascii,
     is_palindrome,
+    is_single_line,
     is_uppercase_ascii,
     keep_digits,
     levenshtein_distance,
@@ -415,3 +416,9 @@ def test_repeat_str() -> None:
     assert repeat_str("x", 0, sep="-") == ""
     with pytest.raises(ValueError, match="non-negative"):
         repeat_str("x", -1)
+
+
+def test_is_single_line() -> None:
+    assert is_single_line("hello world")
+    assert not is_single_line("a\nb")
+    assert not is_single_line("a\rb")

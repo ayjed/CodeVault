@@ -827,3 +827,8 @@ def repeat_str(text: str, times: int, *, sep: str = "") -> str:
     if times < 0:
         raise ValueError("times must be non-negative")
     return sep.join([text] * times)
+
+
+def is_single_line(text: str) -> bool:
+    """Return ``True`` if ``text`` contains no line breaks (``\n`` or ``\r``)."""
+    return "\n" not in text and "\r" not in text
