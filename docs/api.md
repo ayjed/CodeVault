@@ -342,9 +342,17 @@ List and collection manipulation utilities.
 
 Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
 
+### `def all_truthy(items: 'Iterable[Any]') -> 'bool'`
+
+Return ``True`` if every item in ``items`` is truthy (or ``items`` is empty).
+
 ### `def all_unique(items: 'Iterable[Hashable]') -> 'bool'`
 
 Return ``True`` if all elements in ``items`` are distinct.
+
+### `def any_truthy(items: 'Iterable[Any]') -> 'bool'`
+
+Return ``True`` if at least one item in ``items`` is truthy.
 
 ### `def argmax(items: 'Sequence[Any]') -> 'int'`
 
@@ -596,6 +604,13 @@ Return a copy of ``items`` rotated by ``steps`` (right if positive, left if nega
 Example:
     >>> rotate_list([1, 2, 3, 4], 1)
     [4, 1, 2, 3]
+
+### `def slice_window(items: 'Sequence[T]', start: 'int', count: 'int') -> 'list[T]'`
+
+Return up to ``count`` elements from ``items`` starting at index ``start``.
+
+Raises:
+    ValueError: If ``start < 0`` or ``count < 0``.
 
 ### `def sliding_window(items: 'Iterable[T]', size: 'int') -> 'list[tuple[T, ...]]'`
 
@@ -870,6 +885,10 @@ Return ``True`` if ``a`` and ``b`` fall in the same calendar year.
 
 Return ``True`` if ``(year, month, day)`` forms a valid Gregorian calendar date.
 
+### `def is_valid_iso_date_str(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` parses as an ISO-8601 ``YYYY-MM-DD`` date.
+
 ### `def is_weekday(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on Monday through Friday.
@@ -947,6 +966,10 @@ Raises:
 Example:
     >>> parse_iso_datetime("2026-03-01T12:30:00Z").tzinfo
     datetime.timezone.utc
+
+### `def previous_month_start(day: 'date | datetime') -> 'date'`
+
+Return the first day of the calendar month preceding ``day``.
 
 ### `def previous_weekday(day: 'date | datetime', weekday: 'int', *, inclusive: 'bool' = False) -> 'date'`
 
@@ -1161,6 +1184,10 @@ Raises:
 
 Return environment variables whose names start with ``prefix``.
 
+### `def is_ci_env() -> 'bool'`
+
+Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) are set.
+
 ### `def is_env_set(name: 'str') -> 'bool'`
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
@@ -1265,6 +1292,14 @@ along the path are replaced with dictionaries.
 Example:
     >>> deep_set({"a": {"b": 1}}, "a.c", 2)
     {'a': {'b': 1, 'c': 2}}
+
+### `def dict_difference(left: 'Mapping[K, V]', right: 'Mapping[K, Any]') -> 'dict[K, V]'`
+
+Return entries from ``left`` whose keys are not present in ``right``.
+
+### `def dict_intersection(left: 'Mapping[K, V]', right: 'Mapping[K, Any]') -> 'dict[K, V]'`
+
+Return entries from ``left`` whose keys are also present in ``right``.
 
 ### `def dict_subset(subset: 'Mapping[Any, Any]', superset: 'Mapping[Any, Any]') -> 'bool'`
 
@@ -1989,6 +2024,10 @@ Skip items until ``predicate(item)`` becomes true, then yield that item and all 
 
 Return the first element of ``iterable`` matching ``predicate``, or ``default``.
 
+### `def first_where(iterable: 'Iterable[T]', predicate: 'Callable[[T], bool]', *, default: 'T | None' = None) -> 'T | None'`
+
+Return the first item in ``iterable`` matching ``predicate``, or ``default``.
+
 ### `def interleave(*iterables: 'Iterable[T]') -> 'Iterator[T]'`
 
 Yield elements from ``iterables`` in round-robin order until all are exhausted.
@@ -2133,6 +2172,10 @@ Example:
 ### `def clamp_angle_360(degrees: 'float') -> 'float'`
 
 Normalize any angle in degrees into the half-open interval ``[0.0, 360.0)``.
+
+### `def clamp_max(value: 'TNum', maximum: 'TNum') -> 'TNum'`
+
+Return ``value`` if ``value <= maximum``, otherwise ``maximum``.
 
 ### `def clamp_min(value: 'TNum', minimum: 'TNum') -> 'TNum'`
 
@@ -2301,6 +2344,10 @@ Return ``True`` if integer ``n`` is divisible by 2.
 ### `def is_finite_number(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a finite ``int`` or ``float`` (excluding ``bool``).
+
+### `def is_integer_value(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``.
 
 ### `def is_odd(n: 'int') -> 'bool'`
 
@@ -2681,6 +2728,10 @@ Args:
 ### `def has_extension(path: 'str | Path', *extensions: 'str') -> 'bool'`
 
 Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive).
+
+### `def has_parent_dir(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` includes an explicit parent directory component.
 
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
@@ -3167,6 +3218,10 @@ Example:
 
 Split ``text`` into ``(first_word, rest)`` stripped of leading/trailing spaces.
 
+### `def split_last_word(text: 'str') -> 'tuple[str, str]'`
+
+Split ``text`` into ``(prefix, last_word)`` stripped of outer whitespace.
+
 ### `def split_nonempty_lines(text: 'str', *, strip_lines: 'bool' = True) -> 'list[str]'`
 
 Split ``text`` into lines, dropping empty or whitespace-only entries.
@@ -3205,6 +3260,10 @@ Raises:
 Example:
     >>> strip_comments("host=localhost # local\n# full comment\nport=8080")
     'host=localhost\nport=8080'
+
+### `def strip_control_chars(text: 'str') -> 'str'`
+
+Remove ASCII control characters (``0x00..0x1f`` and ``0x7f``) from ``text``.
 
 ### `def strip_html_tags(html_text: 'str') -> 'str'`
 
@@ -3501,6 +3560,10 @@ Return the lowercase file extension from ``url``'s path, or ``''`` if none.
 Example:
     >>> get_url_extension("https://example.com/data/Report.CSV?v=1")
     '.csv'
+
+### `def get_url_host(url: 'str') -> 'str'`
+
+Return the lowercase hostname of ``url``, or ``''`` if absent.
 
 ### `def get_url_path(url: 'str') -> 'str'`
 
@@ -3873,6 +3936,10 @@ Return ``True`` if ``text`` is valid JSON decoding to a JSON object (``dict``).
 ### `def is_valid_port_range(start: 'int', end: 'int') -> 'bool'`
 
 Return ``True`` if ``1 <= start <= end <= 65535``.
+
+### `def is_valid_port_str(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``.
 
 ### `def require(value: 'T | None', message: 'str' = 'Value must not be None') -> 'T'`
 
