@@ -130,6 +130,7 @@ from codevault.numbers import (
 from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
+    backup_file,
     dir_size_bytes,
     ensure_dir,
     file_sha256,
@@ -219,6 +220,7 @@ __all__ = [
     "atomic_write_text",
     "b64_decode",
     "b64_encode",
+    "backup_file",
     "base32_decode",
     "base32_encode",
     "batched",

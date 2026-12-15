@@ -7,6 +7,7 @@ import pytest
 from codevault.paths import (
     atomic_write_bytes,
     atomic_write_text,
+    backup_file,
     dir_size_bytes,
     ensure_dir,
     file_sha256,
@@ -85,3 +86,22 @@ def test_text_lines_and_dir_size(tmp_path: Path) -> None:
     assert dir_size_bytes(tmp_path) == target.stat().st_size
     with pytest.raises(FileNotFoundError):
         dir_size_bytes(tmp_path / "missing")
+
+
+def test_backup_file(tmp_path: Path) -> None:
+    src = tmp_path / "config.toml"
+    src.write_text("v1", encoding="utf-8")
+
+    b1 = backup_file(src)
+    assert b1 == tmp_path / "config.toml.bak"
+    assert b1.read_text(encoding="utf-8") == "v1"
+
+    src.write_text("v2", encoding="utf-8")
+    b2 = backup_file(src)
+    assert b2 == tmp_path / "config.toml.bak.1"
+    assert b2.read_text(encoding="utf-8") == "v2"
+
+    with pytest.raises(FileNotFoundError):
+        backup_file(tmp_path / "missing.txt")
+    with pytest.raises(ValueError, match="suffix"):
+        backup_file(src, suffix="")

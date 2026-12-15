@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import shutil
 import tempfile
 from collections.abc import Iterable
 from pathlib import Path
@@ -184,3 +185,27 @@ def dir_size_bytes(root: str | Path, *, follow_symlinks: bool = False) -> int:
         if (follow_symlinks or not entry.is_symlink()) and entry.is_file():
             total += entry.stat().st_size
     return total
+
+
+def backup_file(path: str | Path, *, suffix: str = ".bak") -> Path:
+    """Create a collision-safe backup copy of ``path`` preserving metadata.
+
+    If ``<name><suffix>`` already exists, appends ``.1``, ``.2``, etc.
+
+    Raises:
+        FileNotFoundError: If ``path`` does not exist or is not a file.
+        ValueError: If ``suffix`` is empty.
+    """
+    if not suffix:
+        raise ValueError("suffix must not be empty")
+    source = Path(path)
+    if not source.is_file():
+        raise FileNotFoundError(f"Source file not found: {source}")
+
+    candidate = Path(f"{source}{suffix}")
+    counter = 1
+    while candidate.exists():
+        candidate = Path(f"{source}{suffix}.{counter}")
+        counter += 1
+    shutil.copy2(source, candidate)
+    return candidate

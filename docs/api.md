@@ -981,6 +981,16 @@ Write ``data`` atomically via a same-directory temp file and ``os.replace``.
 
 Write ``text`` atomically to ``path`` using UTF-8 (or specified encoding).
 
+### `def backup_file(path: 'str | Path', *, suffix: 'str' = '.bak') -> 'Path'`
+
+Create a collision-safe backup copy of ``path`` preserving metadata.
+
+If ``<name><suffix>`` already exists, appends ``.1``, ``.2``, etc.
+
+Raises:
+    FileNotFoundError: If ``path`` does not exist or is not a file.
+    ValueError: If ``suffix`` is empty.
+
 ### `def dir_size_bytes(root: 'str | Path', *, follow_symlinks: 'bool' = False) -> 'int'`
 
 Compute total byte size of all regular files recursively inside ``root``.
