@@ -455,3 +455,9 @@ def ensure_extension(path: str | Path, extension: str) -> Path:
 def is_same_path(a: str | Path, b: str | Path) -> bool:
     """Return ``True`` if ``a`` and ``b`` resolve to the same filesystem path."""
     return Path(a).resolve() == Path(b).resolve()
+
+
+def is_empty_file(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` exists as a regular file with 0 bytes."""
+    target = Path(path)
+    return target.is_file() and target.stat().st_size == 0

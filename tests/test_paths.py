@@ -23,6 +23,7 @@ from codevault.paths import (
     has_extension,
     has_parent_dir,
     is_empty_dir,
+    is_empty_file,
     is_existing_dir,
     is_existing_file,
     is_hidden_path,
@@ -317,3 +318,12 @@ def test_ensure_extension() -> None:
 def test_is_same_path(tmp_path: Path) -> None:
     assert is_same_path(tmp_path / "a" / ".." / "b", tmp_path / "b")
     assert not is_same_path(tmp_path / "a", tmp_path / "b")
+
+
+def test_is_empty_file(tmp_path: Path) -> None:
+    empty = touch_file(tmp_path / "empty.txt")
+    nonempty = tmp_path / "data.txt"
+    nonempty.write_text("x", encoding="utf-8")
+    assert is_empty_file(empty)
+    assert not is_empty_file(nonempty)
+    assert not is_empty_file(tmp_path / "missing.txt")
