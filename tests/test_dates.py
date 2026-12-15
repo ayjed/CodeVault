@@ -56,6 +56,7 @@ from codevault.dates import (
     utc_now,
     week_of_year,
     weekday_name,
+    year_bounds,
 )
 
 
@@ -400,3 +401,7 @@ def test_is_valid_iso_date_str() -> None:
     assert is_valid_iso_date_str("2024-02-29")
     assert not is_valid_iso_date_str("2026-02-29")
     assert not is_valid_iso_date_str("20261216")
+
+
+def test_year_bounds() -> None:
+    assert year_bounds(2026) == (date(2026, 1, 1), date(2026, 12, 31))

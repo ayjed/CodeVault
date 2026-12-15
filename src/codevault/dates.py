@@ -629,3 +629,8 @@ def is_valid_iso_date_str(value: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def year_bounds(year: int) -> tuple[date, date]:
+    """Return inclusive ``(Jan 1, Dec 31)`` dates for ``year``."""
+    return (date(year, 1, 1), date(year, 12, 31))

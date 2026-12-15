@@ -142,6 +142,7 @@ from codevault.dates import (
     utc_now,
     week_of_year,
     weekday_name,
+    year_bounds,
 )
 from codevault.devtools import (
     CapturedOutput,
@@ -1188,6 +1189,7 @@ __all__ = [
     "write_ndjson",
     "write_text_lines",
     "xor_bytes",
+    "year_bounds",
     "zip_dict",
     "zip_longest_fill",
     "zip_strict",
