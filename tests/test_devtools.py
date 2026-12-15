@@ -17,6 +17,7 @@ from codevault.devtools import (
     capture_output,
     deprecated,
     get_env,
+    get_env_prefix,
     suppress_and_log,
     timed,
 )
@@ -190,3 +191,15 @@ def test_json_log_formatter() -> None:
         )
     err_parsed = json.loads(formatter.format(err_rec))
     assert "RuntimeError: boom" in err_parsed["exception"]
+
+
+def test_get_env_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MYAPP_HOST", "localhost")
+    monkeypatch.setenv("MYAPP_PORT", "8080")
+    assert get_env_prefix("MYAPP_") == {"HOST": "localhost", "PORT": "8080"}
+    assert get_env_prefix("MYAPP_", strip_prefix=False, lowercase_keys=True) == {
+        "myapp_host": "localhost",
+        "myapp_port": "8080",
+    }
+    with pytest.raises(ValueError, match="empty"):
+        get_env_prefix("")

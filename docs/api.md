@@ -591,6 +591,10 @@ Raises:
     KeyError: If ``required`` is ``True`` and ``name`` is missing or empty.
     ValueError: If casting fails.
 
+### `def get_env_prefix(prefix: 'str', *, strip_prefix: 'bool' = True, lowercase_keys: 'bool' = False) -> 'dict[str, str]'`
+
+Return environment variables whose names start with ``prefix``.
+
 ### `def suppress_and_log(*exceptions: 'type[BaseException]', logger: 'logging.Logger | None' = None, message: 'str' = 'Suppressed exception') -> 'Iterator[list[BaseException]]'`
 
 Suppress matching exceptions while logging and capturing them into a returned list.

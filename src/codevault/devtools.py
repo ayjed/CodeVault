@@ -334,3 +334,22 @@ class JsonLogFormatter(logging.Formatter):
         if record.exc_info:
             payload["exception"] = self.formatException(record.exc_info)
         return json.dumps(payload, ensure_ascii=False)
+
+
+def get_env_prefix(
+    prefix: str,
+    *,
+    strip_prefix: bool = True,
+    lowercase_keys: bool = False,
+) -> dict[str, str]:
+    """Return environment variables whose names start with ``prefix``."""
+    if not prefix:
+        raise ValueError("prefix must not be empty")
+    result: dict[str, str] = {}
+    for key, value in sorted(os.environ.items()):
+        if key.startswith(prefix):
+            out_key = key[len(prefix) :] if strip_prefix else key
+            if lowercase_keys:
+                out_key = out_key.lower()
+            result[out_key] = value
+    return result

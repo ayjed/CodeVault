@@ -66,6 +66,7 @@ from codevault.devtools import (
     capture_output,
     deprecated,
     get_env,
+    get_env_prefix,
     suppress_and_log,
     timed,
 )
@@ -384,6 +385,7 @@ __all__ = [
     "from_unix_timestamp",
     "gcd",
     "get_env",
+    "get_env_prefix",
     "group_aggregate",
     "group_by",
     "has_path",
