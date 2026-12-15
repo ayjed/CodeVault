@@ -3,10 +3,12 @@ from __future__ import annotations
 import pytest
 
 from codevault.dicts import (
+    deep_delete,
     deep_get,
     deep_merge,
     deep_set,
     flatten_dict,
+    has_path,
     invert_dict,
     omit,
     pick,
@@ -77,3 +79,17 @@ def test_invert_dict() -> None:
     with pytest.raises(ValueError, match="Duplicate"):
         invert_dict({"a": 1, "b": 1})
     assert invert_dict({"a": 1, "b": 1}, allow_overwrite=True) == {1: "b"}
+
+
+def test_has_path_and_deep_delete() -> None:
+    data = {"a": {"b": None, "c": 2}, "x": 10}
+    assert has_path(data, "a.b") is True
+    assert has_path(data, ["a", "c"]) is True
+    assert has_path(data, "a.missing") is False
+    assert has_path(data, "x.nested") is False
+
+    deleted = deep_delete(data, "a.b")
+    assert deleted == {"a": {"c": 2}, "x": 10}
+    assert data == {"a": {"b": None, "c": 2}, "x": 10}
+    assert deep_delete(data, "a.missing.nested") == data
+    assert deep_delete(data, "x.nested") == data

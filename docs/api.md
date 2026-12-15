@@ -340,6 +340,14 @@ Measure execution duration and pass ``(func_name, elapsed_sec)`` to ``reporter``
 
 Dictionary inspection and transformation utilities.
 
+### `def deep_delete(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Return a deep copy of ``mapping`` with the key at ``path`` removed if present.
+
+Example:
+    >>> deep_delete({"a": {"b": 1, "c": 2}}, "a.b")
+    {'a': {'c': 2}}
+
 ### `def deep_get(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', default: 'Any' = None, *, sep: 'str' = '.') -> 'Any'`
 
 Retrieve a nested value from ``mapping`` via a delimited path or key sequence.
@@ -379,6 +387,14 @@ Empty nested mappings are preserved as ``{}`` under their prefix key.
 Example:
     >>> flatten_dict({"user": {"name": "Ada", "age": 30}})
     {'user.name': 'Ada', 'user.age': 30}
+
+### `def has_path(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'bool'`
+
+Return ``True`` if the nested ``path`` exists in ``mapping`` (even if its value is ``None``).
+
+Example:
+    >>> has_path({"a": {"b": None}}, "a.b")
+    True
 
 ### `def invert_dict(mapping: 'Mapping[K, VHash]', *, allow_overwrite: 'bool' = False) -> 'dict[VHash, K]'`
 

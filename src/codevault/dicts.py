@@ -199,3 +199,50 @@ def invert_dict(
             raise ValueError(f"Duplicate value {value!r} cannot be inverted unambiguously")
         result[value] = key
     return result
+
+
+def has_path(
+    mapping: Mapping[str, Any],
+    path: str | Sequence[str],
+    *,
+    sep: str = ".",
+) -> bool:
+    """Return ``True`` if the nested ``path`` exists in ``mapping`` (even if its value is ``None``).
+
+    Example:
+        >>> has_path({"a": {"b": None}}, "a.b")
+        True
+    """
+    keys = _resolve_path(path, sep)
+    current: Any = mapping
+    for key in keys:
+        if isinstance(current, Mapping) and key in current:
+            current = current[key]
+        else:
+            return False
+    return True
+
+
+def deep_delete(
+    mapping: Mapping[str, Any],
+    path: str | Sequence[str],
+    *,
+    sep: str = ".",
+) -> dict[str, Any]:
+    """Return a deep copy of ``mapping`` with the key at ``path`` removed if present.
+
+    Example:
+        >>> deep_delete({"a": {"b": 1, "c": 2}}, "a.b")
+        {'a': {'c': 2}}
+    """
+    keys = _resolve_path(path, sep)
+    root: dict[str, Any] = deepcopy(dict(mapping))
+    current: Any = root
+    for key in keys[:-1]:
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+        else:
+            return root
+    if isinstance(current, dict):
+        current.pop(keys[-1], None)
+    return root

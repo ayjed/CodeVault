@@ -41,10 +41,12 @@ from codevault.devtools import (
     timed,
 )
 from codevault.dicts import (
+    deep_delete,
     deep_get,
     deep_merge,
     deep_set,
     flatten_dict,
+    has_path,
     invert_dict,
     omit,
     pick,
@@ -193,6 +195,7 @@ __all__ = [
     "csv_to_dicts",
     "date_range",
     "dedent_strip",
+    "deep_delete",
     "deep_get",
     "deep_merge",
     "deep_set",
@@ -215,6 +218,7 @@ __all__ = [
     "gcd",
     "get_env",
     "group_by",
+    "has_path",
     "hex_decode",
     "hex_encode",
     "hmac_sign",
