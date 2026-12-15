@@ -6,6 +6,7 @@ import re
 import textwrap
 import unicodedata
 from collections.abc import Mapping
+from html.parser import HTMLParser
 from typing import Any
 
 _ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07]*\x07")
@@ -359,3 +360,33 @@ def similarity_ratio(source: str, target: str) -> float:
     if max_len == 0:
         return 1.0
     return 1.0 - (levenshtein_distance(source, target) / max_len)
+
+
+_MARKDOWN_SPECIAL_RE = re.compile(r"([\\`*_{}\[\]()#+\-.!|>~])")
+
+
+def escape_markdown(text: str) -> str:
+    """Escape Markdown formatting characters in ``text`` with backslashes."""
+    return _MARKDOWN_SPECIAL_RE.sub(r"\\\1", text)
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+
+def strip_html_tags(html_text: str) -> str:
+    """Strip HTML tags and decode HTML character entities into plain text.
+
+    Example:
+        >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
+        'Hello World & Co.'
+    """
+    parser = _TextExtractor()
+    parser.feed(html_text)
+    parser.close()
+    return "".join(parser.parts)

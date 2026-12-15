@@ -5,6 +5,7 @@ import pytest
 from codevault.strings import (
     dedent_strip,
     ensure_trailing_newline,
+    escape_markdown,
     extract_emails,
     extract_urls,
     levenshtein_distance,
@@ -16,6 +17,7 @@ from codevault.strings import (
     slugify,
     strip_accents,
     strip_ansi,
+    strip_html_tags,
     template_render,
     to_camel_case,
     to_kebab_case,
@@ -172,3 +174,9 @@ def test_similarity_ratio() -> None:
     assert similarity_ratio("abc", "abc") == 1.0
     assert similarity_ratio("code", "core") == 0.75
     assert similarity_ratio("abc", "xyz") == 0.0
+
+
+def test_escape_markdown_and_strip_html_tags() -> None:
+    assert escape_markdown("*bold* [link](url) #1") == r"\*bold\* \[link\]\(url\) \#1"
+    assert strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>") == "Hello World & Co."
+    assert strip_html_tags("plain text") == "plain text"

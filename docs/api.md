@@ -1259,6 +1259,10 @@ Example:
 
 Ensure non-empty ``text`` ends with ``newline`` without duplicating it.
 
+### `def escape_markdown(text: 'str') -> 'str'`
+
+Escape Markdown formatting characters in ``text`` with backslashes.
+
 ### `def extract_emails(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
 Extract email-like tokens from ``text``, preserving first-seen order.
@@ -1355,6 +1359,14 @@ Remove ANSI escape sequences (colors, cursor codes) from ``text``.
 Example:
     >>> strip_ansi("\x1b[31mError\x1b[0m")
     'Error'
+
+### `def strip_html_tags(html_text: 'str') -> 'str'`
+
+Strip HTML tags and decode HTML character entities into plain text.
+
+Example:
+    >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
+    'Hello World & Co.'
 
 ### `def template_render(template: 'str', context: 'Mapping[str, Any]', *, strict: 'bool' = True, default: 'str' = '') -> 'str'`
 
