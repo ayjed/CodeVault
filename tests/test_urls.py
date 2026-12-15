@@ -11,6 +11,7 @@ from codevault.urls import (
     get_url_port,
     has_query_param,
     is_absolute_url,
+    is_https_url,
     is_relative_url,
     is_same_origin,
     join_url_paths,
@@ -167,3 +168,9 @@ def test_get_url_port() -> None:
     assert get_url_port("https://example.com:8443/api") == 8443
     assert get_url_port("https://example.com/api") is None
     assert get_url_port("https://example.com:99999/api") is None
+
+
+def test_is_https_url() -> None:
+    assert is_https_url("HTTPS://example.com/path")
+    assert not is_https_url("http://example.com")
+    assert not is_https_url("https:///no-host")
