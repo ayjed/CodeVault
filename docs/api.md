@@ -535,6 +535,10 @@ Example:
     >>> intersperse([1, 2, 3], 0)
     [1, 0, 2, 0, 3]
 
+### `def is_disjoint_lists(a: 'Iterable[K]', b: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` share no common elements.
+
 ### `def is_sorted(items: 'Iterable[Any]', *, reverse: 'bool' = False, strict: 'bool' = False) -> 'bool'`
 
 Return ``True`` if ``items`` are sorted (optionally descending or strictly).
@@ -689,6 +693,10 @@ Preserves first-seen order (``left`` items followed by ``right`` items).
 Example:
     >>> symmetric_diff([1, 2, 3], [3, 4, 5])
     [1, 2, 4, 5]
+
+### `def symmetric_diff_count(a: 'Iterable[K]', b: 'Iterable[K]') -> 'int'`
+
+Return the number of unique elements present in either ``a`` or ``b`` but not both.
 
 ### `def tail(items: 'Sequence[T]', n: 'int' = 1) -> 'list[T]'`
 
@@ -870,6 +878,10 @@ Return ``True`` if ``day`` is a weekday and not in ``holidays``.
 ### `def is_dst_active(dt: 'datetime') -> 'bool'`
 
 Return ``True`` if Daylight Saving Time is active on ``dt``.
+
+### `def is_end_of_quarter(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` is the final calendar day of its quarter.
 
 ### `def is_first_day_of_month(day: 'date | datetime') -> 'bool'`
 
@@ -1240,6 +1252,10 @@ Return environment variables whose names start with ``prefix``.
 
 Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) are set.
 
+### `def is_debug_env() -> 'bool'`
+
+Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``debug``.
+
 ### `def is_env_set(name: 'str') -> 'bool'`
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
@@ -1299,6 +1315,10 @@ Return a copy of ``mapping`` with falsy values removed.
 ### `def count_value_types(mapping: 'Mapping[Any, Any]') -> 'dict[str, int]'`
 
 Count values in ``mapping`` grouped by their type name.
+
+### `def deep_count_keys(mapping: 'Mapping[str, Any]') -> 'int'`
+
+Count all keys recursively across ``mapping`` and any nested mappings.
 
 ### `def deep_count_leaves(mapping: 'Mapping[str, Any]') -> 'int'`
 
@@ -2369,6 +2389,13 @@ Example:
     >>> geometric_mean([4.0, 9.0])
     6.0
 
+### `def geometric_series_sum(first: 'float', ratio: 'float', terms: 'int') -> 'float'`
+
+Return the sum of the first ``terms`` of a geometric series.
+
+Raises:
+    ValueError: If ``terms < 0``.
+
 ### `def harmonic_mean(values: 'Iterable[float]') -> 'float'`
 
 Return the harmonic mean of non-negative numbers in ``values``.
@@ -2444,6 +2471,10 @@ Return ``True`` if integer ``n`` is a perfect cube (including negative cubes).
 ### `def is_perfect_square(n: 'int') -> 'bool'`
 
 Return ``True`` if ``n`` is a non-negative perfect square.
+
+### `def is_power_of_ten(n: 'int') -> 'bool'`
+
+Return ``True`` if positive integer ``n`` is an exact power of 10.
 
 ### `def is_power_of_two(n: 'int') -> 'bool'`
 
@@ -2860,6 +2891,10 @@ Return ``True`` if ``path`` exists and is a regular file.
 ### `def is_hidden_path(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``..``).
+
+### `def is_relative_path(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` is a relative filesystem path.
 
 ### `def is_subpath(child: 'str | Path', parent: 'str | Path') -> 'bool'`
 
@@ -3419,6 +3454,10 @@ Example:
 
 Remove ASCII control characters (``0x00..0x1f`` and ``0x7f``) from ``text``.
 
+### `def strip_empty_lines(text: 'str') -> 'str'`
+
+Remove empty or whitespace-only lines from ``text``.
+
 ### `def strip_html_tags(html_text: 'str') -> 'str'`
 
 Strip HTML tags and decode HTML character entities into plain text.
@@ -3542,6 +3581,10 @@ Raises:
 Example:
     >>> wrap_code_block("print(1)", language="python")
     '```python\nprint(1)\n```'
+
+### `def wrap_quotes(text: 'str', *, single: 'bool' = False) -> 'str'`
+
+Wrap ``text`` in double quotes (or single quotes when ``single=True``).
 
 ## `codevault.transforms`
 
@@ -3766,6 +3809,10 @@ Return ``True`` if ``url`` uses the ``https`` scheme and has a host.
 ### `def is_localhost_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url``'s hostname is ``localhost``, ``127.0.0.1``, or ``::1``.
+
+### `def is_mailto_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses the ``mailto:`` scheme with a recipient.
 
 ### `def is_relative_url(url: 'str') -> 'bool'`
 
@@ -4106,6 +4153,10 @@ Example:
 ### `def is_valid_ipv4_cidr(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a valid IPv4 CIDR network (e.g. ``10.0.0.0/8``).
+
+### `def is_valid_ipv6_cidr(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid IPv6 CIDR network (e.g. ``fe80::/64``).
 
 ### `def is_valid_json_object(text: 'str') -> 'bool'`
 
