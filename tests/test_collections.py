@@ -15,6 +15,7 @@ from codevault.collections import (
     partition,
     pluck_field,
     sliding_window,
+    sort_by_keys,
     symmetric_diff,
     transpose_matrix,
     unique_ordered,
@@ -125,3 +126,13 @@ def test_compact_truthy_and_pluck_field() -> None:
     rows = [{"id": 1, "name": "Ada"}, {"id": 2}]
     assert pluck_field(rows, "name", default="anon") == ["Ada", "anon"]
     assert pluck_field(rows, "name", skip_missing=True) == ["Ada"]
+
+
+def test_sort_by_keys() -> None:
+    rows = [{"g": "b", "n": 1}, {"g": "a", "n": 2}, {"g": "a", "n": 10}]
+    assert sort_by_keys(rows, ["g", ("n", True)]) == [
+        {"g": "a", "n": 10},
+        {"g": "a", "n": 2},
+        {"g": "b", "n": 1},
+    ]
+    assert sort_by_keys([], ["g"]) == []

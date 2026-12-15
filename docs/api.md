@@ -274,6 +274,15 @@ Example:
     >>> sliding_window([1, 2, 3, 4], 3)
     [(1, 2, 3), (2, 3, 4)]
 
+### `def sort_by_keys(records: 'Iterable[Mapping[str, Any]]', keys: 'Sequence[str | tuple[str, bool]]') -> 'list[dict[str, Any]]'`
+
+Stably sort mappings by multiple ``keys`` (field name or ``(field, descending)``).
+
+Example:
+    >>> rows = [{"g": "b", "n": 1}, {"g": "a", "n": 2}, {"g": "a", "n": 10}]
+    >>> sort_by_keys(rows, ["g", ("n", True)])
+    [{'g': 'a', 'n': 10}, {'g': 'a', 'n': 2}, {'g': 'b', 'n': 1}]
+
 ### `def symmetric_diff(left: 'Iterable[K]', right: 'Iterable[K]') -> 'list[K]'`
 
 Return unique elements present in either ``left`` or ``right`` but not both.

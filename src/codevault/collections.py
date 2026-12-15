@@ -310,3 +310,21 @@ def pluck_field(
     if skip_missing:
         return [rec[field] for rec in records if field in rec]
     return [rec.get(field, default) for rec in records]
+
+
+def sort_by_keys(
+    records: Iterable[Mapping[str, Any]],
+    keys: Sequence[str | tuple[str, bool]],
+) -> list[dict[str, Any]]:
+    """Stably sort mappings by multiple ``keys`` (field name or ``(field, descending)``).
+
+    Example:
+        >>> rows = [{"g": "b", "n": 1}, {"g": "a", "n": 2}, {"g": "a", "n": 10}]
+        >>> sort_by_keys(rows, ["g", ("n", True)])
+        [{'g': 'a', 'n': 10}, {'g': 'a', 'n': 2}, {'g': 'b', 'n': 1}]
+    """
+    result = [dict(r) for r in records]
+    for spec in reversed(keys):
+        field, reverse = (spec, False) if isinstance(spec, str) else spec
+        result.sort(key=lambda r, f=field: r[f], reverse=reverse)
+    return result
