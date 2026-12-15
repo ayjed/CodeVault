@@ -493,3 +493,13 @@ def format_bool(
 ) -> str:
     """Format a boolean ``value`` as human-readable text."""
     return true_text if value else false_text
+
+
+def wrap_parens(text: str) -> str:
+    """Wrap ``text`` in parentheses ``(...)``."""
+    return f"({text})"
+
+
+def wrap_brackets(text: str) -> str:
+    """Wrap ``text`` in square brackets ``[...]``."""
+    return f"[{text}]"

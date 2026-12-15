@@ -25,6 +25,8 @@ from codevault.formatting import (
     progress_bar,
     quote_str,
     truncate_middle,
+    wrap_brackets,
+    wrap_parens,
     wrap_text,
 )
 
@@ -222,3 +224,8 @@ def test_format_bool() -> None:
     assert format_bool(True) == "yes"
     assert format_bool(False) == "no"
     assert format_bool(True, true_text="enabled", false_text="disabled") == "enabled"
+
+
+def test_wrap_parens_and_brackets() -> None:
+    assert wrap_parens("abc") == "(abc)"
+    assert wrap_brackets("abc") == "[abc]"

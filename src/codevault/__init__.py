@@ -221,6 +221,8 @@ from codevault.formatting import (
     progress_bar,
     quote_str,
     truncate_middle,
+    wrap_brackets,
+    wrap_parens,
     wrap_text,
 )
 from codevault.functional import (
@@ -992,7 +994,9 @@ __all__ = [
     "window_iter",
     "word_count",
     "words_alnum",
+    "wrap_brackets",
     "wrap_code_block",
+    "wrap_parens",
     "wrap_text",
     "write_csv",
     "write_dotenv",
