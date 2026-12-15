@@ -8,6 +8,7 @@ from codevault.urls import (
     ensure_url_scheme,
     extract_domain,
     get_url_extension,
+    get_url_path,
     get_url_port,
     get_url_scheme,
     has_query_param,
@@ -214,3 +215,8 @@ def test_is_localhost_url() -> None:
 def test_has_query_string() -> None:
     assert has_query_string("https://example.com?a=1")
     assert not has_query_string("https://example.com")
+
+
+def test_get_url_path() -> None:
+    assert get_url_path("https://example.com/v1/users?x=1") == "/v1/users"
+    assert get_url_path("https://example.com") == ""

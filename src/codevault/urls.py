@@ -453,3 +453,8 @@ def is_localhost_url(url: str) -> bool:
 def has_query_string(url: str) -> bool:
     """Return ``True`` if ``url`` contains a non-empty query string."""
     return bool(urlparse(url).query)
+
+
+def get_url_path(url: str) -> str:
+    """Return the path component of ``url``."""
+    return urlparse(url).path
