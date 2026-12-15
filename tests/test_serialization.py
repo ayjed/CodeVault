@@ -10,8 +10,10 @@ import pytest
 from codevault.serialization import (
     csv_to_dicts,
     dicts_to_csv,
+    dump_dotenv,
     ndjson_dumps,
     ndjson_loads,
+    parse_dotenv,
     pretty_json,
     read_csv,
     read_json,
@@ -87,3 +89,24 @@ def test_read_and_write_ndjson(tmp_path: Path) -> None:
     records = [{"event": "start", "seq": 1}, {"event": "stop", "seq": 2}]
     write_ndjson(target, records)
     assert read_ndjson(target) == records
+
+
+def test_parse_and_dump_dotenv() -> None:
+    raw = (
+        "# comment\n"
+        "export PORT=8080\n"
+        'GREETING="hello world" # inline\n'
+        "SINGLE='abc'\n"
+        "PLAIN=ok # note\n"
+        "INVALID_LINE\n"
+        "=missing_key\n"
+    )
+    assert parse_dotenv(raw) == {
+        "PORT": "8080",
+        "GREETING": "hello world",
+        "SINGLE": "abc",
+        "PLAIN": "ok",
+    }
+    dumped = dump_dotenv({"PORT": 8080, "MSG": "hello world"})
+    assert dumped == 'MSG="hello world"\nPORT=8080\n'
+    assert dump_dotenv({}) == ""

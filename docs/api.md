@@ -1356,6 +1356,10 @@ Serialize a sequence of mappings into a CSV string.
 
 If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
 
+### `def dump_dotenv(values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True) -> 'str'`
+
+Serialize a key-value mapping into ``.env`` format.
+
 ### `def ndjson_dumps(items: 'Iterable[Any]', *, sort_keys: 'bool' = True) -> 'str'`
 
 Serialize ``items`` as newline-delimited JSON (NDJSON) text with trailing newline.
@@ -1367,6 +1371,16 @@ Parse newline-delimited JSON (NDJSON) text, skipping blank lines.
 Example:
     >>> ndjson_loads('{"id": 1}\n{"id": 2}\n')
     [{'id': 1}, {'id': 2}]
+
+### `def parse_dotenv(text: 'str') -> 'dict[str, str]'`
+
+Parse ``KEY=VALUE`` lines from a ``.env`` configuration string.
+
+Supports ``#`` comments, optional ``export `` prefixes, and quoted values.
+
+Example:
+    >>> parse_dotenv('APP_ENV=prod\nMSG="hello world" # comment')
+    {'APP_ENV': 'prod', 'MSG': 'hello world'}
 
 ### `def pretty_json(data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True) -> 'str'`
 

@@ -213,3 +213,52 @@ def write_ndjson(
     """Atomically write ``items`` to ``path`` in newline-delimited JSON format."""
     content = ndjson_dumps(items, sort_keys=sort_keys)
     return atomic_write_text(path, content, encoding=encoding)
+
+
+def parse_dotenv(text: str) -> dict[str, str]:
+    """Parse ``KEY=VALUE`` lines from a ``.env`` configuration string.
+
+    Supports ``#`` comments, optional ``export `` prefixes, and quoted values.
+
+    Example:
+        >>> parse_dotenv('APP_ENV=prod\\nMSG="hello world" # comment')
+        {'APP_ENV': 'prod', 'MSG': 'hello world'}
+    """
+    result: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].lstrip()
+        if "=" not in line:
+            continue
+        key, raw_val = line.split("=", 1)
+        key = key.strip()
+        if not key:
+            continue
+        val = raw_val.strip()
+        if val.startswith(('"', "'")):
+            quote = val[0]
+            end_idx = val.find(quote, 1)
+            if end_idx != -1:
+                val = val[1:end_idx]
+        elif " #" in val:
+            val = val.split(" #", 1)[0].rstrip()
+        result[key] = val
+    return result
+
+
+def dump_dotenv(values: Mapping[str, Any], *, sort_keys: bool = True) -> str:
+    """Serialize a key-value mapping into ``.env`` format."""
+    keys = sorted(values.keys()) if sort_keys else list(values.keys())
+    lines: list[str] = []
+    for key in keys:
+        text_val = str(values[key])
+        needs_quotes = any(ch.isspace() or ch in ('"', "'", "#") for ch in text_val)
+        if needs_quotes:
+            escaped = text_val.replace("\\", "\\\\").replace('"', '\\"')
+            lines.append(f'{key}="{escaped}"')
+        else:
+            lines.append(f"{key}={text_val}")
+    return "\n".join(lines) + ("\n" if lines else "")
