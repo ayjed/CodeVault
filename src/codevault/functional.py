@@ -1,0 +1,131 @@
+"""Functional programming and higher-order control-flow utilities."""
+
+from __future__ import annotations
+
+import functools
+import random
+import time
+from collections.abc import Callable
+from typing import Any, ParamSpec, TypeVar
+
+P = ParamSpec("P")
+R = TypeVar("R")
+T = TypeVar("T")
+
+
+def identity(value: T) -> T:
+    """Return ``value`` unchanged."""
+    return value
+
+
+def tap(value: T, side_effect: Callable[[T], Any]) -> T:
+    """Invoke ``side_effect(value)`` and return ``value`` for fluent pipelines."""
+    side_effect(value)
+    return value
+
+
+def pipe(value: Any, *functions: Callable[[Any], Any]) -> Any:
+    """Pass ``value`` sequentially through ``functions`` from left to right.
+
+    Example:
+        >>> pipe("  hello ", str.strip, str.upper)
+        'HELLO'
+    """
+    current = value
+    for fn in functions:
+        current = fn(current)
+    return current
+
+
+def compose(*functions: Callable[[Any], Any]) -> Callable[[Any], Any]:
+    """Compose ``functions`` from right to left: ``compose(f, g)(x) == f(g(x))``.
+
+    Example:
+        >>> compose(str.upper, str.strip)("  hello ")
+        'HELLO'
+    """
+
+    def _composed(value: Any) -> Any:
+        current = value
+        for fn in reversed(functions):
+            current = fn(current)
+        return current
+
+    return _composed
+
+
+def memoize(maxsize: int | None = 128) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Typed LRU memoization decorator wrapping ``functools.lru_cache``.
+
+    Example:
+        >>> @memoize(maxsize=64)
+        ... def fib(n: int) -> int:
+        ...     return n if n < 2 else fib(n - 1) + fib(n - 2)
+    """
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R]:
+        cached = functools.lru_cache(maxsize=maxsize)(func)
+        return cached  # type: ignore[return-value]
+
+    return _decorator
+
+
+def once(func: Callable[P, R]) -> Callable[P, R]:
+    """Ensure ``func`` runs at most once, caching and returning its first result."""
+    has_run = False
+    cached_result: R
+
+    @functools.wraps(func)
+    def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        nonlocal has_run, cached_result
+        if not has_run:
+            cached_result = func(*args, **kwargs)
+            has_run = True
+        return cached_result
+
+    return _wrapper
+
+
+def retry(
+    *,
+    max_attempts: int = 3,
+    delay: float = 0.1,
+    backoff: float = 2.0,
+    jitter: float = 0.0,
+    exceptions: type[BaseException] | tuple[type[BaseException], ...] = Exception,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Retry a callable on specified exceptions with exponential backoff and optional jitter.
+
+    Raises:
+        ValueError: If ``max_attempts < 1``, ``delay < 0``, ``backoff < 1``, or ``jitter < 0``.
+    """
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be at least 1")
+    if delay < 0:
+        raise ValueError("delay must be non-negative")
+    if backoff < 1:
+        raise ValueError("backoff must be at least 1")
+    if jitter < 0:
+        raise ValueError("jitter must be non-negative")
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(func)
+        def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            current_delay = delay
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == max_attempts:
+                        raise
+                    extra = random.uniform(0.0, jitter) if jitter > 0 else 0.0
+                    wait_time = current_delay + extra
+                    if wait_time > 0:
+                        sleep_fn(wait_time)
+                    current_delay *= backoff
+            raise AssertionError("unreachable")  # pragma: no cover
+
+        return _wrapper
+
+    return _decorator

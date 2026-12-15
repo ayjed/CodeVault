@@ -1,0 +1,157 @@
+"""Data transformation and normalization utilities."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any, TypeVar
+
+K = TypeVar("K", bound=Hashable)
+V = TypeVar("V")
+
+_WHITESPACE_RE = re.compile(r"\s+")
+_TRUTHY_STRINGS = frozenset({"1", "true", "t", "yes", "y", "on"})
+_FALSY_STRINGS = frozenset({"0", "false", "f", "no", "n", "off"})
+
+
+@dataclass(frozen=True, slots=True)
+class DictDiff:
+    """Structured difference between two mappings."""
+
+    added: dict[str, Any]
+    removed: dict[str, Any]
+    changed: dict[str, tuple[Any, Any]]
+
+
+def records_to_index(
+    records: Iterable[Mapping[str, Any]],
+    key_field: str,
+    *,
+    allow_overwrite: bool = False,
+) -> dict[Any, dict[str, Any]]:
+    """Index a sequence of record mappings by ``key_field``.
+
+    Raises:
+        KeyError: If a record is missing ``key_field``.
+        ValueError: If duplicate key values exist and ``allow_overwrite`` is ``False``.
+
+    Example:
+        >>> records_to_index([{"id": 1, "name": "Ada"}], "id")
+        {1: {'id': 1, 'name': 'Ada'}}
+    """
+    index: dict[Any, dict[str, Any]] = {}
+    for record in records:
+        if key_field not in record:
+            raise KeyError(f"Record is missing key field {key_field!r}")
+        key = record[key_field]
+        if key in index and not allow_overwrite:
+            raise ValueError(f"Duplicate key value {key!r} for field {key_field!r}")
+        index[key] = dict(record)
+    return index
+
+
+def pivot_records(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    index_key: str,
+    column_key: str,
+    value_key: str,
+    aggregator: Callable[[list[Any]], Any] | None = None,
+) -> dict[Any, dict[Any, Any]]:
+    """Pivot tabular records into ``{row_key: {col_key: value}}``.
+
+    When multiple records share ``(row_key, col_key)``, ``aggregator`` combines
+    the collected values (defaulting to keeping the last value).
+    """
+    buckets: dict[Any, dict[Any, list[Any]]] = {}
+    for record in records:
+        row_val = record[index_key]
+        col_val = record[column_key]
+        val = record[value_key]
+        buckets.setdefault(row_val, {}).setdefault(col_val, []).append(val)
+
+    agg = aggregator if aggregator is not None else (lambda vals: vals[-1])
+    return {
+        row_val: {col_val: agg(vals) for col_val, vals in cols.items()}
+        for row_val, cols in buckets.items()
+    }
+
+
+def rename_keys(
+    mapping: Mapping[str, V],
+    key_map: Mapping[str, str],
+) -> dict[str, V]:
+    """Return a copy of ``mapping`` with keys renamed according to ``key_map``.
+
+    Raises:
+        ValueError: If renaming creates a collision with an existing key.
+    """
+    result: dict[str, V] = {}
+    for key, value in mapping.items():
+        new_key = key_map.get(key, key)
+        if new_key in result:
+            raise ValueError(f"Key collision after renaming {key!r} -> {new_key!r}")
+        result[new_key] = value
+    return result
+
+
+def coerce_bool(value: object, *, default: bool | None = None) -> bool:
+    """Strictly parse common boolean representations (bool, int 0/1, yes/no, true/false, on/off).
+
+    Raises:
+        ValueError: If ``value`` cannot be interpreted as a boolean and ``default is None``.
+    """
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, int) and value in (0, 1):
+        return bool(value)
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in _TRUTHY_STRINGS:
+            return True
+        if normalized in _FALSY_STRINGS:
+            return False
+    if default is not None:
+        return default
+    raise ValueError(f"Cannot coerce {value!r} to bool")
+
+
+def normalize_whitespace(text: str) -> str:
+    """Trim outer whitespace and collapse internal runs of whitespace to a single space."""
+    return _WHITESPACE_RE.sub(" ", text).strip()
+
+
+def diff_dicts(
+    before: Mapping[str, Any],
+    after: Mapping[str, Any],
+) -> DictDiff:
+    """Compute added, removed, and changed keys between ``before`` and ``after``."""
+    before_keys = set(before.keys())
+    after_keys = set(after.keys())
+
+    added = {k: after[k] for k in sorted(after_keys - before_keys)}
+    removed = {k: before[k] for k in sorted(before_keys - after_keys)}
+    changed = {
+        k: (before[k], after[k])
+        for k in sorted(before_keys & after_keys)
+        if before[k] != after[k]
+    }
+    return DictDiff(added=added, removed=removed, changed=changed)
+
+
+def map_values(
+    mapping: Mapping[K, V],
+    transform: Callable[[V], Any],
+) -> dict[K, Any]:
+    """Return a new dict with ``transform`` applied to every value in ``mapping``."""
+    return {k: transform(v) for k, v in mapping.items()}
+
+
+def select_fields(
+    records: Sequence[Mapping[str, Any]],
+    fields: Iterable[str],
+) -> list[dict[str, Any]]:
+    """Project each mapping in ``records`` to only the specified ``fields``."""
+    field_list = list(fields)
+    return [{field: record[field] for field in field_list if field in record} for record in records]

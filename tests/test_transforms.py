@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import pytest
+
+from codevault.transforms import (
+    DictDiff,
+    coerce_bool,
+    diff_dicts,
+    map_values,
+    normalize_whitespace,
+    pivot_records,
+    records_to_index,
+    rename_keys,
+    select_fields,
+)
+
+
+def test_records_to_index() -> None:
+    rows = [{"id": 1, "name": "Ada"}, {"id": 2, "name": "Grace"}]
+    assert records_to_index(rows, "id") == {
+        1: {"id": 1, "name": "Ada"},
+        2: {"id": 2, "name": "Grace"},
+    }
+    with pytest.raises(KeyError, match="missing"):
+        records_to_index([{"name": "NoID"}], "id")
+    with pytest.raises(ValueError, match="Duplicate"):
+        records_to_index([{"id": 1}, {"id": 1}], "id")
+    assert records_to_index([{"id": 1, "v": 1}, {"id": 1, "v": 2}], "id", allow_overwrite=True) == {
+        1: {"id": 1, "v": 2}
+    }
+
+
+def test_pivot_records() -> None:
+    rows = [
+        {"team": "core", "env": "dev", "count": 2},
+        {"team": "core", "env": "prod", "count": 5},
+        {"team": "core", "env": "dev", "count": 3},
+    ]
+    assert pivot_records(rows, index_key="team", column_key="env", value_key="count") == {
+        "core": {"dev": 3, "prod": 5}
+    }
+    assert pivot_records(
+        rows,
+        index_key="team",
+        column_key="env",
+        value_key="count",
+        aggregator=sum,
+    ) == {"core": {"dev": 5, "prod": 5}}
+
+
+def test_rename_keys() -> None:
+    assert rename_keys({"old": 1, "keep": 2}, {"old": "new"}) == {"new": 1, "keep": 2}
+    with pytest.raises(ValueError, match="collision"):
+        rename_keys({"a": 1, "b": 2}, {"a": "b"})
+
+
+def test_coerce_bool() -> None:
+    for val in (True, 1, "true", "YES", "on", " 1 "):
+        assert coerce_bool(val) is True
+    for val in (False, 0, "false", "No", "OFF", " 0 "):
+        assert coerce_bool(val) is False
+    assert coerce_bool("maybe", default=False) is False
+    with pytest.raises(ValueError, match="Cannot coerce"):
+        coerce_bool("maybe")
+
+
+def test_normalize_whitespace() -> None:
+    assert normalize_whitespace("  hello \t  world \n ") == "hello world"
+
+
+def test_diff_dicts() -> None:
+    diff = diff_dicts({"a": 1, "b": 2, "same": 0}, {"b": 3, "c": 4, "same": 0})
+    assert diff == DictDiff(added={"c": 4}, removed={"a": 1}, changed={"b": (2, 3)})
+
+
+def test_map_values_and_select_fields() -> None:
+    assert map_values({"a": 1, "b": 2}, lambda x: x * 10) == {"a": 10, "b": 20}
+    assert select_fields([{"a": 1, "b": 2}, {"a": 3}], ["a", "c"]) == [{"a": 1}, {"a": 3}]

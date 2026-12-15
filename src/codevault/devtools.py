@@ -1,0 +1,231 @@
+"""Developer productivity, timing, configuration, and diagnostic utilities."""
+
+from __future__ import annotations
+
+import functools
+import logging
+import os
+import time
+import warnings
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from types import TracebackType
+from typing import Any, ParamSpec, TypeVar, overload
+
+P = ParamSpec("P")
+R = TypeVar("R")
+T = TypeVar("T")
+
+_TRUTHY = frozenset({"1", "true", "yes", "on"})
+_FALSY = frozenset({"0", "false", "no", "off"})
+
+
+class Stopwatch:
+    """High-resolution stopwatch usable manually or as a context manager.
+
+    Example:
+        >>> with Stopwatch() as sw:
+        ...     _ = sum(range(100))
+        >>> sw.elapsed >= 0
+        True
+    """
+
+    def __init__(self, *, clock: Callable[[], float] = time.perf_counter) -> None:
+        self._clock = clock
+        self._start: float | None = None
+        self._end: float | None = None
+
+    def start(self) -> Stopwatch:
+        """Start or restart the stopwatch."""
+        self._start = self._clock()
+        self._end = None
+        return self
+
+    def stop(self) -> float:
+        """Stop the stopwatch and return elapsed seconds."""
+        if self._start is None:
+            raise RuntimeError("Stopwatch has not been started")
+        if self._end is None:
+            self._end = self._clock()
+        return self._end - self._start
+
+    @property
+    def elapsed(self) -> float:
+        """Return elapsed seconds (live if still running, final if stopped)."""
+        if self._start is None:
+            return 0.0
+        end = self._end if self._end is not None else self._clock()
+        return end - self._start
+
+    def __enter__(self) -> Stopwatch:
+        return self.start()
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
+        self.stop()
+
+
+def timed(
+    reporter: Callable[[str, float], None] | None = None,
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Measure execution duration and pass ``(func_name, elapsed_sec)`` to ``reporter``."""
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(func)
+        def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            sw = Stopwatch().start()
+            try:
+                return func(*args, **kwargs)
+            finally:
+                elapsed = sw.stop()
+                if reporter is not None:
+                    reporter(func.__qualname__, elapsed)
+
+        return _wrapper
+
+    return _decorator
+
+
+class RateLimiter:
+    """Token-bucket rate limiter supporting deterministic clock injection.
+
+    Args:
+        max_calls: Maximum calls allowed per ``period`` seconds.
+        period: Time window in seconds.
+        clock: Monotonic clock callable returning seconds.
+    """
+
+    def __init__(
+        self,
+        max_calls: int,
+        period: float,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        if max_calls <= 0:
+            raise ValueError("max_calls must be positive")
+        if period <= 0:
+            raise ValueError("period must be positive")
+        self.max_calls = max_calls
+        self.period = period
+        self._clock = clock
+        self._timestamps: list[float] = []
+
+    def _prune(self, now: float) -> None:
+        cutoff = now - self.period
+        self._timestamps = [ts for ts in self._timestamps if ts > cutoff]
+
+    def allow(self) -> bool:
+        """Record a call if capacity remains and return ``True``, else ``False``."""
+        now = self._clock()
+        self._prune(now)
+        if len(self._timestamps) >= self.max_calls:
+            return False
+        self._timestamps.append(now)
+        return True
+
+    def remaining(self) -> int:
+        """Return remaining calls available in the current window."""
+        self._prune(self._clock())
+        return max(0, self.max_calls - len(self._timestamps))
+
+
+@overload
+def get_env(
+    name: str,
+    default: None = None,
+    *,
+    cast: type[T] = ...,
+    required: bool = ...,
+) -> T | None: ...
+
+
+@overload
+def get_env(
+    name: str,
+    default: T,
+    *,
+    cast: type[T] = ...,
+    required: bool = ...,
+) -> T: ...
+
+
+def get_env(
+    name: str,
+    default: Any = None,
+    *,
+    cast: type[Any] = str,
+    required: bool = False,
+) -> Any:
+    """Read an env var and cast it to ``str``, ``int``, ``float``, ``bool``, or ``list``.
+
+    Raises:
+        KeyError: If ``required`` is ``True`` and ``name`` is missing or empty.
+        ValueError: If casting fails.
+    """
+    raw = os.environ.get(name)
+    if raw is None or raw == "":
+        if required:
+            raise KeyError(f"Required environment variable {name!r} is not set")
+        return default
+
+    if cast is str:
+        return raw
+    if cast is int:
+        return int(raw)
+    if cast is float:
+        return float(raw)
+    if cast is bool:
+        lowered = raw.strip().lower()
+        if lowered in _TRUTHY:
+            return True
+        if lowered in _FALSY:
+            return False
+        raise ValueError(f"Cannot cast environment variable {name!r}={raw!r} to bool")
+    if cast is list:
+        return [item.strip() for item in raw.split(",") if item.strip()]
+    return cast(raw)
+
+
+@contextmanager
+def suppress_and_log(
+    *exceptions: type[BaseException],
+    logger: logging.Logger | None = None,
+    message: str = "Suppressed exception",
+) -> Iterator[list[BaseException]]:
+    """Suppress matching exceptions while logging and capturing them into a returned list."""
+    target_exceptions = exceptions or (Exception,)
+    captured: list[BaseException] = []
+    active_logger = logger or logging.getLogger("codevault")
+    try:
+        yield captured
+    except target_exceptions as exc:
+        captured.append(exc)
+        active_logger.warning("%s: %s", message, exc)
+
+
+def deprecated(
+    reason: str = "",
+    *,
+    replacement: str | None = None,
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call."""
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(func)
+        def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            parts = [f"{func.__qualname__} is deprecated."]
+            if reason:
+                parts.append(reason)
+            if replacement:
+                parts.append(f"Use {replacement} instead.")
+            warnings.warn(" ".join(parts), DeprecationWarning, stacklevel=2)
+            return func(*args, **kwargs)
+
+        return _wrapper
+
+    return _decorator

@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+import logging
+import warnings
+
+import pytest
+
+from codevault.devtools import RateLimiter, Stopwatch, deprecated, get_env, suppress_and_log, timed
+
+
+def test_stopwatch() -> None:
+    ticks = iter([10.0, 10.25, 10.5])
+    sw = Stopwatch(clock=lambda: next(ticks))
+    assert sw.elapsed == 0.0
+    with pytest.raises(RuntimeError, match="not been started"):
+        sw.stop()
+
+    with sw:
+        assert sw.elapsed == 0.25
+    assert sw.elapsed == 0.5
+
+
+def test_timed() -> None:
+    recorded: list[tuple[str, float]] = []
+
+    @timed(reporter=lambda name, elapsed: recorded.append((name, elapsed)))
+    def add(a: int, b: int) -> int:
+        return a + b
+
+    assert add(2, 3) == 5
+    assert len(recorded) == 1
+    assert recorded[0][0].endswith("add")
+    assert recorded[0][1] >= 0.0
+
+
+def test_rate_limiter() -> None:
+    now = 100.0
+    limiter = RateLimiter(max_calls=2, period=10.0, clock=lambda: now)
+    assert limiter.remaining() == 2
+    assert limiter.allow() is True
+    assert limiter.allow() is True
+    assert limiter.allow() is False
+    assert limiter.remaining() == 0
+
+    now = 111.0
+    assert limiter.remaining() == 2
+    assert limiter.allow() is True
+
+    with pytest.raises(ValueError, match="max_calls"):
+        RateLimiter(0, 1.0)
+    with pytest.raises(ValueError, match="period"):
+        RateLimiter(1, 0.0)
+
+
+def test_get_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CV_STR", "hello")
+    monkeypatch.setenv("CV_INT", "42")
+    monkeypatch.setenv("CV_FLOAT", "3.14")
+    monkeypatch.setenv("CV_BOOL_T", "yes")
+    monkeypatch.setenv("CV_BOOL_F", "off")
+    monkeypatch.setenv("CV_BOOL_BAD", "maybe")
+    monkeypatch.setenv("CV_LIST", "a, b, , c")
+
+    assert get_env("CV_STR") == "hello"
+    assert get_env("CV_MISSING", "fallback") == "fallback"
+    assert get_env("CV_INT", cast=int) == 42
+    assert get_env("CV_FLOAT", cast=float) == 3.14
+    assert get_env("CV_BOOL_T", cast=bool) is True
+    assert get_env("CV_BOOL_F", cast=bool) is False
+    assert get_env("CV_LIST", cast=list) == ["a", "b", "c"]
+
+    with pytest.raises(ValueError, match="bool"):
+        get_env("CV_BOOL_BAD", cast=bool)
+    with pytest.raises(KeyError, match="Required"):
+        get_env("CV_MISSING", required=True)
+
+
+def test_suppress_and_log(caplog: pytest.LogCaptureFixture) -> None:
+    def _boom() -> None:
+        raise ValueError("boom")
+
+    with (
+        caplog.at_level(logging.WARNING),
+        suppress_and_log(ValueError, message="Ignored") as errors,
+    ):
+        _boom()
+    assert len(errors) == 1
+    assert "Ignored: boom" in caplog.text
+
+
+def test_deprecated() -> None:
+    @deprecated("Will be removed in v1.0.", replacement="new_fn")
+    def old_fn(x: int) -> int:
+        return x + 1
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        assert old_fn(1) == 2
+    assert len(caught) == 1
+    assert issubclass(caught[0].category, DeprecationWarning)
+    assert "Use new_fn instead." in str(caught[0].message)
