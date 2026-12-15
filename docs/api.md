@@ -1265,6 +1265,10 @@ Example:
     >>> levenshtein_distance("kitten", "sitting")
     3
 
+### `def line_count(text: 'str', *, skip_empty: 'bool' = False) -> 'int'`
+
+Count lines in ``text``, optionally excluding blank/whitespace-only lines.
+
 ### `def mask_sensitive(text: 'str', *, visible_start: 'int' = 2, visible_end: 'int' = 2, mask_char: 'str' = '*') -> 'str'`
 
 Mask sensitive characters while optionally keeping prefix/suffix characters visible.
@@ -1392,6 +1396,14 @@ Raises:
 Example:
     >>> truncate("The quick brown fox", 12, preserve_words=True)
     'The quick...'
+
+### `def word_count(text: 'str') -> 'int'`
+
+Count whitespace-delimited words in ``text``.
+
+Example:
+    >>> word_count("Hello,   world!\nNew line")
+    4
 
 ## `codevault.transforms`
 

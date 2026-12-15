@@ -5,6 +5,7 @@ import pytest
 from codevault.strings import (
     dedent_strip,
     levenshtein_distance,
+    line_count,
     mask_sensitive,
     remove_affixes,
     slugify,
@@ -15,6 +16,7 @@ from codevault.strings import (
     to_kebab_case,
     to_snake_case,
     truncate,
+    word_count,
 )
 
 
@@ -128,3 +130,11 @@ def test_template_render() -> None:
     )
     with pytest.raises(KeyError, match="missing"):
         template_render("Hi {{ missing }}!", {})
+
+
+def test_word_and_line_count() -> None:
+    assert word_count("") == 0
+    assert word_count("  hello   world\tfoo\nbar  ") == 4
+    assert line_count("") == 0
+    assert line_count("a\n\nb\n") == 3
+    assert line_count("a\n \nb\n", skip_empty=True) == 2

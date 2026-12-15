@@ -170,6 +170,7 @@ from codevault.serialization import (
 from codevault.strings import (
     dedent_strip,
     levenshtein_distance,
+    line_count,
     mask_sensitive,
     remove_affixes,
     slugify,
@@ -180,6 +181,7 @@ from codevault.strings import (
     to_kebab_case,
     to_snake_case,
     truncate,
+    word_count,
 )
 from codevault.transforms import (
     DictDiff,
@@ -326,6 +328,7 @@ __all__ = [
     "lcm",
     "lerp",
     "levenshtein_distance",
+    "line_count",
     "lower_bound",
     "map_keys",
     "map_values",
@@ -405,6 +408,7 @@ __all__ = [
     "url_encode",
     "utc_now",
     "window_iter",
+    "word_count",
     "wrap_text",
     "write_csv",
     "write_json",

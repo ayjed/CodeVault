@@ -298,3 +298,23 @@ def template_render(
         return default
 
     return _PLACEHOLDER_RE.sub(_replace, template)
+
+
+def word_count(text: str) -> int:
+    """Count whitespace-delimited words in ``text``.
+
+    Example:
+        >>> word_count("Hello,   world!\\nNew line")
+        4
+    """
+    return len(text.split())
+
+
+def line_count(text: str, *, skip_empty: bool = False) -> int:
+    """Count lines in ``text``, optionally excluding blank/whitespace-only lines."""
+    if not text:
+        return 0
+    lines = text.splitlines()
+    if skip_empty:
+        return sum(1 for line in lines if line.strip())
+    return len(lines)
