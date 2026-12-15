@@ -82,6 +82,7 @@ from codevault.numbers import (
     triangular_number,
     variance,
     weighted_average,
+    wrap_int_range,
 )
 
 
@@ -576,3 +577,10 @@ def test_is_within_percent() -> None:
     assert not is_within_percent(106.0, 100.0, 5.0)
     with pytest.raises(ValueError, match="non-negative"):
         is_within_percent(1.0, 1.0, -1.0)
+
+
+def test_wrap_int_range() -> None:
+    assert wrap_int_range(12, 0, 9) == 2
+    assert wrap_int_range(-1, 0, 9) == 9
+    with pytest.raises(ValueError, match="exceed"):
+        wrap_int_range(1, 5, 2)

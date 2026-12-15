@@ -415,6 +415,7 @@ from codevault.numbers import (
     triangular_number,
     variance,
     weighted_average,
+    wrap_int_range,
 )
 from codevault.paths import (
     atomic_write_bytes,
@@ -1290,6 +1291,7 @@ __all__ = [
     "words_alnum",
     "wrap_brackets",
     "wrap_code_block",
+    "wrap_int_range",
     "wrap_parens",
     "wrap_quotes",
     "wrap_text",

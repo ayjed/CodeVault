@@ -1001,3 +1001,15 @@ def is_within_percent(actual: float, expected: float, percent: float) -> bool:
     if percent < 0:
         raise ValueError("percent must be non-negative")
     return abs(actual - expected) <= abs(expected) * (percent / 100.0)
+
+
+def wrap_int_range(value: int, low: int, high: int) -> int:
+    """Wrap integer ``value`` modularly into the inclusive interval ``[low, high]``.
+
+    Raises:
+        ValueError: If ``low > high``.
+    """
+    if low > high:
+        raise ValueError("low must not exceed high")
+    span = high - low + 1
+    return low + ((value - low) % span)
