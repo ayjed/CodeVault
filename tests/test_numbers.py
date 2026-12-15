@@ -51,6 +51,7 @@ from codevault.numbers import (
     next_power_of_two,
     normalize_range,
     parse_human_number,
+    percent_change,
     percentage,
     percentile,
     permutations_count,
@@ -489,3 +490,10 @@ def test_is_integer_value() -> None:
     assert not is_integer_value(5.5)
     assert not is_integer_value(True)
     assert not is_integer_value(float("inf"))
+
+
+def test_percent_change() -> None:
+    assert percent_change(100.0, 125.0) == 25.0
+    assert percent_change(100.0, 75.0) == -25.0
+    with pytest.raises(ValueError, match="old == 0"):
+        percent_change(0.0, 10.0)

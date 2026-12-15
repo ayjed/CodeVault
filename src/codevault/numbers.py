@@ -884,3 +884,14 @@ def is_integer_value(value: object) -> bool:
     if isinstance(value, float):
         return math.isfinite(value) and value.is_integer()
     return False
+
+
+def percent_change(old: float, new: float) -> float:
+    """Return percentage change ``((new - old) / abs(old)) * 100``.
+
+    Raises:
+        ValueError: If ``old == 0``.
+    """
+    if old == 0:
+        raise ValueError("percent_change is undefined when old == 0")
+    return ((new - old) / abs(old)) * 100.0
