@@ -4,6 +4,7 @@ import pytest
 
 from codevault.formatting import (
     align_columns,
+    bullet_list,
     format_bytes,
     format_currency,
     format_duration_ms,
@@ -183,3 +184,11 @@ def test_format_duration_ms() -> None:
     assert format_duration_ms(90_000) == "1.50m"
     with pytest.raises(ValueError, match="non-negative"):
         format_duration_ms(-1)
+
+
+def test_bullet_list() -> None:
+    assert bullet_list(["a", "b"]) == "- a\n- b"
+    assert bullet_list([1, 2], bullet="*", indent=2) == "  * 1\n  * 2"
+    assert bullet_list([]) == ""
+    with pytest.raises(ValueError, match="non-negative"):
+        bullet_list(["a"], indent=-1)

@@ -435,3 +435,19 @@ def format_duration_ms(milliseconds: float) -> str:
     if milliseconds < 60_000:
         return f"{milliseconds / 1000:.2f}s"
     return f"{milliseconds / 60_000:.2f}m"
+
+
+def bullet_list(items: Iterable[Any], *, bullet: str = "-", indent: int = 0) -> str:
+    """Format ``items`` as a bulleted list with optional leading ``indent`` spaces.
+
+    Raises:
+        ValueError: If ``indent < 0``.
+
+    Example:
+        >>> bullet_list(["one", "two"])
+        '- one\\n- two'
+    """
+    if indent < 0:
+        raise ValueError("indent must be non-negative")
+    prefix = " " * indent
+    return "\n".join(f"{prefix}{bullet} {item}" for item in items)

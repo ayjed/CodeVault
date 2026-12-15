@@ -151,6 +151,7 @@ from codevault.encoding import (
 )
 from codevault.formatting import (
     align_columns,
+    bullet_list,
     format_bytes,
     format_currency,
     format_duration_ms,
@@ -428,6 +429,7 @@ __all__ = [
     "blake2b_hash",
     "bottom_k",
     "build_url",
+    "bullet_list",
     "business_days_between",
     "canonicalize_query",
     "capture_output",
