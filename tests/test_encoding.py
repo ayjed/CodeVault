@@ -13,7 +13,10 @@ from codevault.encoding import (
     hmac_sign,
     html_escape,
     html_unescape,
+    rot13,
     sha256_hash,
+    url_decode,
+    url_encode,
 )
 
 
@@ -56,3 +59,13 @@ def test_html_escape_unescape() -> None:
     escaped = html_escape('<script>alert("x")</script>')
     assert escaped == "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;"
     assert html_unescape(escaped) == '<script>alert("x")</script>'
+
+
+def test_url_encode_decode_and_rot13() -> None:
+    assert url_encode("hello world/a") == "hello%20world%2Fa"
+    assert url_encode("hello world", plus_spaces=True) == "hello+world"
+    assert url_decode("hello%20world%2Fa") == "hello world/a"
+    assert url_decode("hello+world", plus_spaces=True) == "hello world"
+
+    assert rot13("Hello, World! 123") == "Uryyb, Jbeyq! 123"
+    assert rot13(rot13("CodeVault")) == "CodeVault"

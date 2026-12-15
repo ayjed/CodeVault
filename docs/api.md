@@ -538,9 +538,21 @@ Escape HTML special characters (``&``, ``<``, ``>``, quotes).
 
 Unescape HTML character references back into Unicode text.
 
+### `def rot13(text: 'str') -> 'str'`
+
+Apply symmetric ROT13 letter substitution to ASCII alphabetic characters.
+
 ### `def sha256_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
 
 Compute the lowercase hexadecimal SHA-256 digest of ``data``.
+
+### `def url_decode(text: 'str', *, plus_spaces: 'bool' = False) -> 'str'`
+
+Decode percent-encoded URL text (or ``+`` as space when ``plus_spaces=True``).
+
+### `def url_encode(text: 'str', *, plus_spaces: 'bool' = False, safe: 'str' = '') -> 'str'`
+
+Percent-encode ``text`` for URLs (or form query strings when ``plus_spaces=True``).
 
 ## `codevault.formatting`
 

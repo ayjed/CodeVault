@@ -68,7 +68,10 @@ from codevault.encoding import (
     hmac_sign,
     html_escape,
     html_unescape,
+    rot13,
     sha256_hash,
+    url_decode,
+    url_encode,
 )
 from codevault.formatting import (
     format_bytes,
@@ -316,6 +319,7 @@ __all__ = [
     "rename_keys",
     "require",
     "retry",
+    "rot13",
     "round_half_up",
     "safe_divide",
     "safe_join",
@@ -345,6 +349,8 @@ __all__ = [
     "unflatten_dict",
     "unique_ordered",
     "update_query_params",
+    "url_decode",
+    "url_encode",
     "utc_now",
     "window_iter",
     "wrap_text",

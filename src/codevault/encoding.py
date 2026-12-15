@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import base64
+import codecs
 import hashlib
 import hmac
 import html
+from urllib.parse import quote, quote_plus, unquote, unquote_plus
 
 
 def b64_encode(data: str | bytes, *, urlsafe: bool = False, encoding: str = "utf-8") -> str:
@@ -87,3 +89,18 @@ def html_escape(text: str, *, quote: bool = True) -> str:
 def html_unescape(text: str) -> str:
     """Unescape HTML character references back into Unicode text."""
     return html.unescape(text)
+
+
+def url_encode(text: str, *, plus_spaces: bool = False, safe: str = "") -> str:
+    """Percent-encode ``text`` for URLs (or form query strings when ``plus_spaces=True``)."""
+    return quote_plus(text, safe=safe) if plus_spaces else quote(text, safe=safe)
+
+
+def url_decode(text: str, *, plus_spaces: bool = False) -> str:
+    """Decode percent-encoded URL text (or ``+`` as space when ``plus_spaces=True``)."""
+    return unquote_plus(text) if plus_spaces else unquote(text)
+
+
+def rot13(text: str) -> str:
+    """Apply symmetric ROT13 letter substitution to ASCII alphabetic characters."""
+    return codecs.encode(text, "rot_13")
