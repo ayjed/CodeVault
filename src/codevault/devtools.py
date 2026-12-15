@@ -438,3 +438,16 @@ def require_env(name: str) -> str:
     if value is None or not value.strip():
         raise RuntimeError(f"Required environment variable {name!r} is missing or empty")
     return value
+
+
+def env_flag(name: str, *, default: bool = False) -> bool:
+    """Parse boolean environment variable ``name``, returning ``default`` if unset."""
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    normalized = raw.strip().lower()
+    if normalized in _TRUTHY:
+        return True
+    if normalized in _FALSY:
+        return False
+    raise ValueError(f"Invalid boolean value for {name!r}: {raw!r}")

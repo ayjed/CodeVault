@@ -17,6 +17,7 @@ from codevault.devtools import (
     Stopwatch,
     capture_output,
     deprecated,
+    env_flag,
     get_env,
     get_env_prefix,
     memory_size_bytes,
@@ -261,3 +262,16 @@ def test_require_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("CV_MISSING", raising=False)
     with pytest.raises(RuntimeError, match="missing or empty"):
         require_env("CV_MISSING")
+
+
+def test_env_flag(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CV_FLAG", raising=False)
+    assert env_flag("CV_FLAG") is False
+    assert env_flag("CV_FLAG", default=True) is True
+    monkeypatch.setenv("CV_FLAG", "YES")
+    assert env_flag("CV_FLAG") is True
+    monkeypatch.setenv("CV_FLAG", "off")
+    assert env_flag("CV_FLAG") is False
+    monkeypatch.setenv("CV_FLAG", "maybe")
+    with pytest.raises(ValueError, match="Invalid boolean"):
+        env_flag("CV_FLAG")
