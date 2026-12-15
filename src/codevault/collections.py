@@ -876,3 +876,8 @@ def first_index_of(items: Sequence[T], target: T) -> int:
         if item == target:
             return idx
     return -1
+
+
+def count_distinct_by(items: Iterable[T], key: Callable[[T], Hashable]) -> int:
+    """Count distinct elements in ``items`` using projection ``key``."""
+    return len({key(item) for item in items})

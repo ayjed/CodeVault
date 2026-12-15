@@ -17,6 +17,7 @@ from codevault.collections import (
     circular_pairs,
     compact_truthy,
     count_by,
+    count_distinct_by,
     count_falsy,
     count_matching,
     count_none,
@@ -482,3 +483,8 @@ def test_none_matching() -> None:
 def test_first_index_of() -> None:
     assert first_index_of(["a", "b", "a"], "a") == 0
     assert first_index_of(["a", "b"], "z") == -1
+
+
+def test_count_distinct_by() -> None:
+    assert count_distinct_by(["A", "a", "B"], str.lower) == 2
+    assert count_distinct_by([], str.lower) == 0
