@@ -7,9 +7,11 @@ from codevault.algorithms import (
     binary_search,
     connected_components,
     dijkstra_shortest_path,
+    equal_range,
     lower_bound,
     merge_intervals,
     topological_sort,
+    upper_bound,
 )
 from codevault.collections import (
     chunk,
@@ -267,6 +269,7 @@ __all__ = [
     "dir_size_bytes",
     "end_of_day",
     "ensure_dir",
+    "equal_range",
     "extract_domain",
     "file_sha256",
     "filter_dict",
@@ -391,6 +394,7 @@ __all__ = [
     "unflatten_dict",
     "unique_ordered",
     "update_query_params",
+    "upper_bound",
     "url_decode",
     "url_encode",
     "utc_now",

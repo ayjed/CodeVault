@@ -7,9 +7,11 @@ from codevault.algorithms import (
     binary_search,
     connected_components,
     dijkstra_shortest_path,
+    equal_range,
     lower_bound,
     merge_intervals,
     topological_sort,
+    upper_bound,
 )
 
 
@@ -86,3 +88,15 @@ def test_merge_intervals() -> None:
     assert merge_intervals([(1, 10), (2, 4)]) == [(1, 10)]
     with pytest.raises(ValueError, match="Invalid interval"):
         merge_intervals([(5, 2)])
+
+
+def test_upper_bound_and_equal_range() -> None:
+    data = [10, 20, 20, 20, 30]
+    assert upper_bound(data, 5) == 0
+    assert upper_bound(data, 20) == 4
+    assert upper_bound(data, 30) == 5
+    assert equal_range(data, 20) == (1, 4)
+    assert equal_range(data, 25) == (4, 4)
+
+    records = [{"k": 1}, {"k": 2}, {"k": 2}, {"k": 5}]
+    assert equal_range(records, 2, key=lambda r: r["k"]) == (1, 3)

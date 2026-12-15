@@ -70,6 +70,14 @@ Example:
     >>> dijkstra_shortest_path({"A": [("B", 2), ("C", 5)], "B": [("C", 1)]}, "A", "C")
     (3.0, ['A', 'B', 'C'])
 
+### `def equal_range(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'tuple[int, int]'`
+
+Return ``(start, stop)`` slice indices for all occurrences of ``target`` in sorted ``items``.
+
+Example:
+    >>> equal_range([10, 20, 20, 30], 20)
+    (1, 3)
+
 ### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
 Return the first index in sorted ``items`` whose value is ``>= target``.
@@ -104,6 +112,14 @@ Raises:
 Example:
     >>> topological_sort({"deploy": ["build", "test"], "test": ["build"], "build": []})
     ['build', 'test', 'deploy']
+
+### `def upper_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
+
+Return the first index in sorted ``items`` whose value is strictly ``> target``.
+
+Example:
+    >>> upper_bound([10, 20, 20, 30], 20)
+    3
 
 ## `codevault.collections`
 

@@ -269,3 +269,42 @@ def merge_intervals(
         else:
             merged.append((start, end))
     return merged
+
+
+def upper_bound(
+    items: Sequence[T],
+    target: C,
+    *,
+    key: Callable[[T], C] | None = None,
+) -> int:
+    """Return the first index in sorted ``items`` whose value is strictly ``> target``.
+
+    Example:
+        >>> upper_bound([10, 20, 20, 30], 20)
+        3
+    """
+    low = 0
+    high = len(items)
+    while low < high:
+        mid = (low + high) // 2
+        val: object = key(items[mid]) if key is not None else items[mid]
+        if target < val:  # type: ignore[operator]
+            high = mid
+        else:
+            low = mid + 1
+    return low
+
+
+def equal_range(
+    items: Sequence[T],
+    target: C,
+    *,
+    key: Callable[[T], C] | None = None,
+) -> tuple[int, int]:
+    """Return ``(start, stop)`` slice indices for all occurrences of ``target`` in sorted ``items``.
+
+    Example:
+        >>> equal_range([10, 20, 20, 30], 20)
+        (1, 3)
+    """
+    return lower_bound(items, target, key=key), upper_bound(items, target, key=key)
