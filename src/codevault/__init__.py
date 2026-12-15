@@ -130,6 +130,7 @@ from codevault.functional import (
     pipe,
     retry,
     tap,
+    throttle,
 )
 from codevault.iterators import (
     batched,
@@ -505,6 +506,7 @@ __all__ = [
     "tap",
     "temp_directory",
     "template_render",
+    "throttle",
     "timed",
     "to_camel_case",
     "to_kebab_case",

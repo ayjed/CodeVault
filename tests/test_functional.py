@@ -12,6 +12,7 @@ from codevault.functional import (
     pipe,
     retry,
     tap,
+    throttle,
 )
 
 
@@ -100,3 +101,20 @@ def test_negate_and_partial_right() -> None:
     pair_with_ten = partial_right(format_pair, 10, sep=":")
     assert pair_with_ten(5) == "5:10"
     assert pair_with_ten(5, sep="/") == "5/10"
+
+
+def test_throttle() -> None:
+    now = 10.0
+
+    @throttle(2.0, clock=lambda: now)
+    def ping(x: int) -> int:
+        return x * 2
+
+    assert ping(3) == 6
+    now = 11.0
+    assert ping(4) is None
+    now = 12.0
+    assert ping(5) == 10
+
+    with pytest.raises(ValueError, match="positive"):
+        throttle(0.0)

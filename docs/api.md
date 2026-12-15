@@ -954,6 +954,13 @@ Raises:
 
 Invoke ``side_effect(value)`` and return ``value`` for fluent pipelines.
 
+### `def throttle(min_interval: 'float', *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'Callable[[Callable[P, R]], Callable[P, R | None]]'`
+
+Limit calls to at most once per ``min_interval`` seconds, returning ``None`` if skipped.
+
+Raises:
+    ValueError: If ``min_interval <= 0``.
+
 ## `codevault.iterators`
 
 Lazy iterator and stream processing utilities.

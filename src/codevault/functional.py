@@ -166,3 +166,33 @@ def partial_right(
         return func(*args, *right_args, **merged_kwargs)
 
     return _bound
+
+
+def throttle(
+    min_interval: float,
+    *,
+    clock: Callable[[], float] = time.monotonic,
+) -> Callable[[Callable[P, R]], Callable[P, R | None]]:
+    """Limit calls to at most once per ``min_interval`` seconds, returning ``None`` if skipped.
+
+    Raises:
+        ValueError: If ``min_interval <= 0``.
+    """
+    if min_interval <= 0:
+        raise ValueError("min_interval must be positive")
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R | None]:
+        last_called: float | None = None
+
+        @functools.wraps(func)
+        def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R | None:
+            nonlocal last_called
+            now = clock()
+            if last_called is not None and (now - last_called) < min_interval:
+                return None
+            last_called = now
+            return func(*args, **kwargs)
+
+        return _wrapper
+
+    return _decorator
