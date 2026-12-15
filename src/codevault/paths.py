@@ -404,3 +404,8 @@ def file_size_bytes(path: str | Path) -> int:
     if not target.is_file():
         raise FileNotFoundError(f"File not found: {target}")
     return target.stat().st_size
+
+
+def has_parent_dir(path: str | Path) -> bool:
+    """Return ``True`` if ``path`` includes an explicit parent directory component."""
+    return Path(path).parent != Path(".")

@@ -20,6 +20,7 @@ from codevault.paths import (
     file_stem,
     find_files,
     has_extension,
+    has_parent_dir,
     is_empty_dir,
     is_hidden_path,
     is_subpath,
@@ -266,3 +267,8 @@ def test_file_size_bytes(tmp_path: Path) -> None:
     assert file_size_bytes(f) == 5
     with pytest.raises(FileNotFoundError):
         file_size_bytes(tmp_path / "missing.bin")
+
+
+def test_has_parent_dir() -> None:
+    assert has_parent_dir("dir/file.txt")
+    assert not has_parent_dir("file.txt")
