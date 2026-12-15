@@ -536,3 +536,33 @@ def harmonic_mean(values: Iterable[float]) -> float:
     if 0.0 in items:
         return 0.0
     return float(statistics.harmonic_mean(items))
+
+
+def combinations_count(n: int, k: int) -> int:
+    """Return the binomial coefficient ``n choose k``.
+
+    Raises:
+        ValueError: If ``n < 0`` or ``k < 0``.
+
+    Example:
+        >>> combinations_count(5, 2)
+        10
+    """
+    if n < 0 or k < 0:
+        raise ValueError("n and k must be non-negative")
+    return math.comb(n, k)
+
+
+def permutations_count(n: int, k: int) -> int:
+    """Return the number of ``k``-permutations of ``n`` items.
+
+    Raises:
+        ValueError: If ``n < 0`` or ``k < 0``.
+
+    Example:
+        >>> permutations_count(5, 2)
+        20
+    """
+    if n < 0 or k < 0:
+        raise ValueError("n and k must be non-negative")
+    return math.perm(n, k)

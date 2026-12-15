@@ -7,6 +7,7 @@ import pytest
 from codevault.numbers import (
     clamp,
     clamp_unit,
+    combinations_count,
     delta_series,
     factorial,
     fibonacci,
@@ -28,6 +29,7 @@ from codevault.numbers import (
     parse_human_number,
     percentage,
     percentile,
+    permutations_count,
     prime_factors,
     remap_range,
     round_half_up,
@@ -243,3 +245,14 @@ def test_geometric_and_harmonic_mean() -> None:
         harmonic_mean([])
     with pytest.raises(ValueError):
         harmonic_mean([-1, 2])
+
+
+def test_combinations_and_permutations_count() -> None:
+    assert combinations_count(5, 2) == 10
+    assert combinations_count(5, 6) == 0
+    assert permutations_count(5, 2) == 20
+    assert permutations_count(5, 6) == 0
+    with pytest.raises(ValueError, match="non-negative"):
+        combinations_count(-1, 2)
+    with pytest.raises(ValueError, match="non-negative"):
+        permutations_count(5, -1)
