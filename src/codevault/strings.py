@@ -902,3 +902,11 @@ def strip_leading_zeros(text: str) -> str:
         return ""
     stripped = text.lstrip("0")
     return stripped if stripped else "0"
+
+
+_QUOTED_STR_RE = re.compile(r'"([^"]*)"' + r"|'([^']*)'")
+
+
+def extract_quoted_strings(text: str) -> list[str]:
+    """Extract substrings enclosed in matching double or single quotes."""
+    return [d or s for d, s in _QUOTED_STR_RE.findall(text)]

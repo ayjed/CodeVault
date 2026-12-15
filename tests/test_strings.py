@@ -25,6 +25,7 @@ from codevault.strings import (
     extract_emails,
     extract_integers,
     extract_numbers,
+    extract_quoted_strings,
     extract_urls,
     filter_lines,
     is_ascii_alnum,
@@ -480,3 +481,8 @@ def test_strip_leading_zeros() -> None:
     assert strip_leading_zeros("00042") == "42"
     assert strip_leading_zeros("000") == "0"
     assert strip_leading_zeros("") == ""
+
+
+def test_extract_quoted_strings() -> None:
+    assert extract_quoted_strings('say "hello" and \'world\'') == ["hello", "world"]
+    assert extract_quoted_strings("plain text") == []
