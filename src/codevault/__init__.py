@@ -297,6 +297,7 @@ from codevault.iterators import (
     split_after,
     split_before,
     take,
+    take_every_n,
     window_iter,
     zip_longest_fill,
 )
@@ -1088,6 +1089,7 @@ __all__ = [
     "tail",
     "take",
     "take_every",
+    "take_every_n",
     "take_while_inclusive",
     "tap",
     "temp_directory",

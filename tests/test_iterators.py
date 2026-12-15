@@ -24,6 +24,7 @@ from codevault.iterators import (
     split_after,
     split_before,
     take,
+    take_every_n,
     window_iter,
     zip_longest_fill,
 )
@@ -184,3 +185,9 @@ def test_iter_non_empty_lines() -> None:
 def test_count_true() -> None:
     assert count_true([0, 1, "", "ok", None, True]) == 3
     assert count_true([]) == 0
+
+
+def test_take_every_n() -> None:
+    assert list(take_every_n(range(7), 2)) == [0, 2, 4, 6]
+    with pytest.raises(ValueError, match="at least 1"):
+        list(take_every_n([1, 2], 0))

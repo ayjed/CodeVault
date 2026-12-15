@@ -410,3 +410,16 @@ def iter_non_empty_lines(lines: Iterable[str], *, strip: bool = True) -> Iterato
 def count_true(iterable: Iterable[Any]) -> int:
     """Count truthy items in ``iterable`` in constant memory."""
     return sum(1 for item in iterable if item)
+
+
+def take_every_n(iterable: Iterable[T], n: int) -> Iterator[T]:
+    """Lazily yield every ``n``-th item from ``iterable`` starting at index 0.
+
+    Raises:
+        ValueError: If ``n < 1``.
+    """
+    if n < 1:
+        raise ValueError("n must be at least 1")
+    for idx, item in enumerate(iterable):
+        if idx % n == 0:
+            yield item
