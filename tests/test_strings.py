@@ -6,7 +6,9 @@ from codevault.strings import (
     collapse_blank_lines,
     common_prefix,
     common_suffix,
+    count_consonants,
     count_substring,
+    count_vowels,
     dedent_strip,
     diff_text,
     ellipsize_lines,
@@ -316,3 +318,9 @@ def test_strip_affixes_ci() -> None:
     assert strip_prefix_ci("example.com", "https://") == "example.com"
     assert strip_suffix_ci("Report.PDF", ".pdf") == "Report"
     assert strip_suffix_ci("Report.txt", ".pdf") == "Report.txt"
+
+
+def test_count_vowels_and_consonants() -> None:
+    assert count_vowels("CodeVault!") == 4
+    assert count_consonants("CodeVault!") == 5
+    assert count_vowels("") == 0

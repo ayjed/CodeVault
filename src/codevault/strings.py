@@ -700,3 +700,16 @@ def strip_suffix_ci(text: str, suffix: str) -> str:
     if suffix and text.casefold().endswith(suffix.casefold()):
         return text[: -len(suffix)]
     return text
+
+
+_VOWELS = frozenset("aeiouAEIOU")
+
+
+def count_vowels(text: str) -> int:
+    """Count ASCII vowels (a, e, i, o, u) in ``text``."""
+    return sum(1 for ch in text if ch in _VOWELS)
+
+
+def count_consonants(text: str) -> int:
+    """Count ASCII alphabetic consonants in ``text``."""
+    return sum(1 for ch in text if ch.isascii() and ch.isalpha() and ch not in _VOWELS)
