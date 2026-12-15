@@ -533,3 +533,9 @@ def is_windows_os() -> bool:
 def is_posix_os() -> bool:
     """Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``)."""
     return os.name == "posix"
+
+
+def python_major_minor() -> tuple[int, int]:
+    """Return the running Python interpreter ``(major, minor)`` version tuple."""
+    info = sys.version_info
+    return (info.major, info.minor)

@@ -30,6 +30,7 @@ from codevault.devtools import (
     is_posix_os,
     is_windows_os,
     memory_size_bytes,
+    python_major_minor,
     python_version_tuple,
     require_env,
     suppress_and_log,
@@ -358,3 +359,9 @@ def test_os_predicates() -> None:
     assert isinstance(is_windows_os(), bool)
     assert isinstance(is_posix_os(), bool)
     assert is_windows_os() != is_posix_os()
+
+
+def test_python_major_minor() -> None:
+    major, minor = python_major_minor()
+    assert major == 3
+    assert minor >= 10
