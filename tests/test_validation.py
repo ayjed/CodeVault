@@ -25,6 +25,7 @@ from codevault.validation import (
     is_non_empty_bytes,
     is_non_empty_bytes_or_str,
     is_non_empty_dict,
+    is_non_empty_frozenset,
     is_non_empty_list,
     is_non_empty_mapping,
     is_non_empty_sequence,
@@ -379,3 +380,9 @@ def test_is_valid_ipv6_cidr() -> None:
     assert is_valid_ipv6_cidr("fe80::/64")
     assert not is_valid_ipv6_cidr("192.168.1.0/24")
     assert not is_valid_ipv6_cidr("invalid")
+
+
+def test_is_non_empty_frozenset() -> None:
+    assert is_non_empty_frozenset(frozenset({1}))
+    assert not is_non_empty_frozenset(frozenset())
+    assert not is_non_empty_frozenset({1})

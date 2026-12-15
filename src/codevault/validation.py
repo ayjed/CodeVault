@@ -552,3 +552,8 @@ def is_valid_ipv6_cidr(value: str) -> bool:
         return isinstance(net, ipaddress.IPv6Network)
     except ValueError:
         return False
+
+
+def is_non_empty_frozenset(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``frozenset``."""
+    return isinstance(value, frozenset) and len(value) > 0
