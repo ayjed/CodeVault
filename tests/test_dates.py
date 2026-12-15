@@ -24,6 +24,12 @@ def test_parse_iso_datetime() -> None:
     dt_z = parse_iso_datetime("2026-03-01T12:30:00Z")
     assert dt_z == datetime(2026, 3, 1, 12, 30, 0, tzinfo=timezone.utc)
 
+    dt_frac = parse_iso_datetime("2026-03-01t12:30:00.5z")
+    assert dt_frac == datetime(2026, 3, 1, 12, 30, 0, 500_000, tzinfo=timezone.utc)
+
+    dt_date_only = parse_iso_datetime("2026-03-01", assume_utc=True)
+    assert dt_date_only == datetime(2026, 3, 1, 0, 0, 0, tzinfo=timezone.utc)
+
     dt_naive = parse_iso_datetime("2026-03-01T12:30:00")
     assert dt_naive.tzinfo is None
 
@@ -38,18 +44,27 @@ def test_format_duration() -> None:
     assert format_duration(0) == "0s"
     assert format_duration(0, compact=False) == "0 seconds"
     assert format_duration(0.25) == "250ms"
+    assert format_duration(0.9999) == "1s"
+    assert format_duration(1.9999) == "2s"
     assert format_duration(0.001, compact=False) == "1 millisecond"
+    assert format_duration(1.001, compact=False) == "1 second 1 millisecond"
+    assert format_duration(1.25, compact=False) == "1 second 250 milliseconds"
     assert format_duration(3665) == "1h 1m 5s"
     assert format_duration(3665, compact=False) == "1 hour 1 minute 5 seconds"
     assert format_duration(90061) == "1d 1h 1m 1s"
     assert format_duration(1.5) == "1s 500ms"
     with pytest.raises(ValueError, match="non-negative"):
         format_duration(-1)
+    with pytest.raises(ValueError, match="finite"):
+        format_duration(float("nan"))
+    with pytest.raises(ValueError, match="finite"):
+        format_duration(float("inf"))
 
 
 def test_humanize_timedelta() -> None:
     assert humanize_timedelta(timedelta(seconds=2)) == "just now"
     assert humanize_timedelta(timedelta(seconds=-4)) == "just now"
+    assert humanize_timedelta(timedelta(seconds=10)) == "in 10 seconds"
     assert humanize_timedelta(timedelta(minutes=-5)) == "5 minutes ago"
     assert humanize_timedelta(timedelta(hours=1)) == "in 1 hour"
     assert humanize_timedelta(timedelta(days=2)) == "in 2 days"

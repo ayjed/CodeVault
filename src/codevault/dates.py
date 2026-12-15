@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import math
+import re
 from datetime import date, datetime, timedelta, timezone
+
+_DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ISO_FRAC_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2})\.(\d+)(.*)$")
 
 
 def utc_now() -> datetime:
@@ -33,8 +38,19 @@ def parse_iso_datetime(value: str, *, assume_utc: bool = False) -> datetime:
     cleaned = value.strip()
     if not cleaned:
         raise ValueError("ISO datetime string must not be empty")
+    if _DATE_ONLY_RE.match(cleaned):
+        parsed_date = date.fromisoformat(cleaned)
+        dt = datetime(parsed_date.year, parsed_date.month, parsed_date.day)
+        return dt.replace(tzinfo=timezone.utc) if assume_utc else dt
+
     if cleaned.endswith(("Z", "z")):
         cleaned = f"{cleaned[:-1]}+00:00"
+    if len(cleaned) > 10 and cleaned[10] == "t":
+        cleaned = f"{cleaned[:10]}T{cleaned[11:]}"
+    if frac_match := _ISO_FRAC_RE.match(cleaned):
+        prefix, frac, suffix = frac_match.groups()
+        cleaned = f"{prefix}.{(frac + '000000')[:6]}{suffix}"
+
     dt = datetime.fromisoformat(cleaned)
     if dt.tzinfo is None and assume_utc:
         return dt.replace(tzinfo=timezone.utc)
@@ -55,19 +71,19 @@ def format_duration(seconds: float, *, compact: bool = True) -> str:
         >>> format_duration(3665)
         '1h 1m 5s'
     """
-    if seconds < 0:
-        raise ValueError("seconds must be non-negative")
-    if seconds == 0:
-        return "0s" if compact else "0 seconds"
-    if seconds < 1:
-        ms = round(seconds * 1000)
-        if compact:
-            return f"{ms}ms"
-        unit = "millisecond" if ms == 1 else "milliseconds"
-        return f"{ms} {unit}"
+    if not math.isfinite(seconds) or seconds < 0:
+        raise ValueError("seconds must be finite and non-negative")
 
-    total_seconds = int(seconds)
-    remainder_ms = round((seconds - total_seconds) * 1000)
+    total_millis = round(seconds * 1000)
+    if total_millis == 0:
+        return "0s" if compact else "0 seconds"
+
+    total_seconds, remainder_ms = divmod(total_millis, 1000)
+    if total_seconds == 0:
+        if compact:
+            return f"{remainder_ms}ms"
+        unit = "millisecond" if remainder_ms == 1 else "milliseconds"
+        return f"{remainder_ms} {unit}"
 
     days, rem = divmod(total_seconds, 86_400)
     hours, rem = divmod(rem, 3_600)
@@ -112,23 +128,23 @@ def humanize_timedelta(delta: timedelta) -> str:
     if abs_seconds < 5:
         return "just now"
 
-    thresholds: list[tuple[int, str]] = [
+    thresholds: tuple[tuple[int, str], ...] = (
         (31_536_000, "year"),
         (2_592_000, "month"),
         (604_800, "week"),
         (86_400, "day"),
         (3_600, "hour"),
         (60, "minute"),
-        (1, "second"),
-    ]
+    )
 
-    unit_name = "second"
-    count = int(abs_seconds)
     for unit_seconds, label in thresholds:
         if abs_seconds >= unit_seconds:
             count = int(abs_seconds // unit_seconds)
             unit_name = label
             break
+    else:
+        count = int(abs_seconds)
+        unit_name = "second"
 
     plural = "" if count == 1 else "s"
     phrase = f"{count} {unit_name}{plural}"
