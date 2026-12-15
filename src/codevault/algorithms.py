@@ -966,7 +966,7 @@ def quickselect(items: Sequence[C], k: int) -> C:
                 arr[lt], arr[i] = arr[i], arr[lt]
                 lt += 1
                 i += 1
-            elif arr[i] > pivot:  # type: ignore[operator]
+            elif arr[i] > pivot:
                 arr[i], arr[gt] = arr[gt], arr[i]
                 gt -= 1
             else:
