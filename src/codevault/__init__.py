@@ -115,6 +115,7 @@ from codevault.dates import (
     start_of_week,
     to_unix_timestamp,
     utc_now,
+    week_of_year,
     weekday_name,
 )
 from codevault.devtools import (
@@ -979,6 +980,7 @@ __all__ = [
     "variance",
     "verify_hmac_signature",
     "warn_once",
+    "week_of_year",
     "weekday_name",
     "weighted_average",
     "window_iter",

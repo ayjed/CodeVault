@@ -550,3 +550,8 @@ def is_morning(dt: datetime) -> bool:
 def is_afternoon(dt: datetime) -> bool:
     """Return ``True`` if ``dt``'s hour is 12:00 or later."""
     return dt.hour >= 12
+
+
+def week_of_year(day: date | datetime) -> int:
+    """Return the ISO-8601 week number (1..53) for ``day``."""
+    return _to_date(day).isocalendar().week

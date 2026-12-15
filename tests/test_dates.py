@@ -44,6 +44,7 @@ from codevault.dates import (
     start_of_week,
     to_unix_timestamp,
     utc_now,
+    week_of_year,
     weekday_name,
 )
 
@@ -331,3 +332,8 @@ def test_is_morning_and_afternoon() -> None:
     assert not is_morning(datetime(2026, 1, 1, 12, 0))
     assert is_afternoon(datetime(2026, 1, 1, 12, 0))
     assert not is_afternoon(datetime(2026, 1, 1, 11, 59))
+
+
+def test_week_of_year() -> None:
+    assert week_of_year(date(2026, 1, 1)) == 1
+    assert week_of_year(date(2026, 12, 31)) == 53
