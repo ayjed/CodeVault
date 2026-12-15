@@ -505,6 +505,10 @@ Example:
     >>> is_sorted([1, 2, 2, 3]), is_sorted([1, 2, 2, 3], strict=True)
     (True, False)
 
+### `def is_subset_list(subset: 'Iterable[K]', superset: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if every unique element in ``subset`` appears in ``superset``.
+
 ### `def last_or_default(items: 'Sequence[T]', default: 'V | None' = None) -> 'T | V | None'`
 
 Return the last element of ``items``, or ``default`` if ``items`` is empty.
@@ -572,6 +576,10 @@ Return a copy of ``items`` with elements at 0-based ``indices`` removed.
 ### `def replace_where(items: 'Iterable[T]', predicate: 'Callable[[T], bool]', replacement: 'T') -> 'list[T]'`
 
 Return a list replacing every item matching ``predicate`` with ``replacement``.
+
+### `def rotate_left(items: 'Sequence[T]', steps: 'int' = 1) -> 'list[T]'`
+
+Return a copy of ``items`` rotated left by ``steps`` positions.
 
 ### `def rotate_list(items: 'Sequence[T]', steps: 'int' = 1) -> 'list[T]'`
 
@@ -745,6 +753,10 @@ Return the number of days in ``month`` (1-12) of ``year``.
 
 Return ``366`` for leap years and ``365`` for common years.
 
+### `def days_since(past: 'date', *, reference: 'date | None' = None) -> 'int'`
+
+Return signed day count from ``past`` to ``reference`` (default today UTC).
+
 ### `def days_until(target: 'date', *, reference: 'date | None' = None) -> 'int'`
 
 Return signed day count from ``reference`` (default today UTC) to ``target``.
@@ -837,6 +849,10 @@ Return ``True`` if ``a`` and ``b`` fall on the same calendar date.
 ### `def is_same_month(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
+
+### `def is_same_quarter(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter.
 
 ### `def is_same_year(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
@@ -1105,6 +1121,10 @@ Raises:
     RuntimeError: If ``name`` is unset and ``default is None``.
     ValueError: If the environment value is not a valid base-10 integer.
 
+### `def env_list(name: 'str', *, sep: 'str' = ',', default: 'list[str] | None' = None) -> 'list[str]'`
+
+Parse delimited environment variable ``name`` into stripped non-empty strings.
+
 ### `def format_exception_short(exc: 'BaseException') -> 'str'`
 
 Format ``exc`` concisely as ``'ExceptionType: message'`` (or just type name).
@@ -1271,6 +1291,14 @@ Return the value for the first key in ``keys`` found in ``mapping``, or ``defaul
 ### `def get_nested_or(mapping: 'Mapping[str, Any]', path: 'str', default: 'Any' = None, *, sep: 'str' = '.') -> 'Any'`
 
 Safely look up dotted ``path`` in ``mapping``, returning ``default`` if missing.
+
+### `def has_all_keys(mapping: 'Mapping[K, Any]', keys: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if every key in ``keys`` is present in ``mapping``.
+
+### `def has_any_key(mapping: 'Mapping[K, Any]', keys: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if at least one key in ``keys`` is present in ``mapping``.
 
 ### `def has_path(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'bool'`
 
@@ -1902,6 +1930,10 @@ Example:
     >>> count_iter(range(10), lambda x: x % 2 == 0)
     5
 
+### `def count_true(iterable: 'Iterable[Any]') -> 'int'`
+
+Count truthy items in ``iterable`` in constant memory.
+
 ### `def cycle_n(iterable: 'Iterable[T]', n: 'int') -> 'Iterator[T]'`
 
 Lazily repeat ``iterable`` ``n`` times (works safely on single-use generators).
@@ -2410,6 +2442,10 @@ Return the product of all numbers in ``values`` (``1.0`` for empty).
 
 Convert an angle from radians to degrees.
 
+### `def reciprocal(value: 'float') -> 'float'`
+
+Return ``1.0 / value``, raising ``ValueError`` if ``value == 0``.
+
 ### `def remap_range(value: 'float', in_min: 'float', in_max: 'float', out_min: 'float', out_max: 'float', *, clamped: 'bool' = False) -> 'float'`
 
 Linearly map ``value`` from ``[in_min, in_max]`` to ``[out_min, out_max]``.
@@ -2493,6 +2529,10 @@ Example:
 ### `def sum_of_squares(values: 'Iterable[float]') -> 'float'`
 
 Return the sum of squares of all numbers in ``values``.
+
+### `def sum_positives(values: 'Iterable[float]') -> 'float'`
+
+Return the sum of all strictly positive numbers in ``values``.
 
 ### `def triangular_number(n: 'int') -> 'int'`
 
@@ -2619,6 +2659,10 @@ Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a 
 ### `def parent_dir_name(path: 'str | Path') -> 'str'`
 
 Return the name of the immediate parent directory of ``path``.
+
+### `def path_depth(path: 'str | Path') -> 'int'`
+
+Return the number of components in ``path``.
 
 ### `def read_bytes_range(path: 'str | Path', start: 'int', length: 'int') -> 'bytes'`
 
@@ -2832,6 +2876,10 @@ Example:
 
 Count ASCII alphabetic consonants in ``text``.
 
+### `def count_lowercase(text: 'str') -> 'int'`
+
+Count lowercase characters in ``text``.
+
 ### `def count_substring(text: 'str', substring: 'str', *, overlapping: 'bool' = False) -> 'int'`
 
 Count occurrences of ``substring`` in ``text``.
@@ -2844,6 +2892,10 @@ Raises:
 Example:
     >>> count_substring("aaaa", "aa", overlapping=True)
     3
+
+### `def count_uppercase(text: 'str') -> 'int'`
+
+Count uppercase characters in ``text``.
 
 ### `def count_vowels(text: 'str') -> 'int'`
 
@@ -2938,6 +2990,11 @@ Return ``True`` if ``text`` is non-empty, ASCII, and all cased chars are lowerca
 ### `def is_palindrome(text: 'str', *, ignore_case: 'bool' = True, alnum_only: 'bool' = False) -> 'bool'`
 
 Return ``True`` if ``text`` reads the same forwards and backwards.
+
+### `def is_single_line(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` contains no line breaks (``
+`` or ````).
 
 ### `def is_uppercase_ascii(text: 'str') -> 'bool'`
 
@@ -3399,6 +3456,10 @@ Return the lowercase URL scheme of ``url`` (or ``''`` if absent).
 
 Return ``True`` if query parameter ``name`` is present in ``url``.
 
+### `def has_query_string(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` contains a non-empty query string.
+
 ### `def has_url_fragment(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` contains a non-empty ``#fragment``.
@@ -3637,6 +3698,10 @@ Return ``True`` if ``value`` is a non-empty ``dict``.
 ### `def is_non_empty_list(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty ``list``.
+
+### `def is_non_empty_sequence(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty list or tuple (excluding strings/bytes).
 
 ### `def is_non_empty_set(value: 'Any') -> 'bool'`
 
