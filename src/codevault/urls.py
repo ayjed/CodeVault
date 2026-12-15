@@ -437,3 +437,8 @@ def strip_url_port(url: str) -> str:
     return urlunparse(
         (parsed.scheme, f"{auth}{host}", parsed.path, parsed.params, parsed.query, parsed.fragment)
     )
+
+
+def has_url_fragment(url: str) -> bool:
+    """Return ``True`` if ``url`` contains a non-empty ``#fragment``."""
+    return bool(urlparse(url).fragment)

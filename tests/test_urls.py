@@ -11,6 +11,7 @@ from codevault.urls import (
     get_url_port,
     get_url_scheme,
     has_query_param,
+    has_url_fragment,
     is_absolute_url,
     is_http_url,
     is_https_url,
@@ -194,3 +195,8 @@ def test_strip_url_port() -> None:
     assert strip_url_port("https://example.com:8443/api?x=1") == "https://example.com/api?x=1"
     assert strip_url_port("http://u:p@[::1]:8080/x") == "http://u:p@[::1]/x"
     assert strip_url_port("https://example.com/api") == "https://example.com/api"
+
+
+def test_has_url_fragment() -> None:
+    assert has_url_fragment("https://example.com/docs#intro")
+    assert not has_url_fragment("https://example.com/docs")
