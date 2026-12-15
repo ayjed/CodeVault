@@ -543,3 +543,8 @@ def filter_keys(mapping: Mapping[K, V], predicate: Callable[[K], bool]) -> dict[
 def filter_values(mapping: Mapping[K, V], predicate: Callable[[V], bool]) -> dict[K, V]:
     """Return a copy of ``mapping`` keeping entries whose values satisfy ``predicate``."""
     return {k: v for k, v in mapping.items() if predicate(v)}
+
+
+def flatten_keys_list(mapping: Mapping[str, Any], *, sep: str = ".") -> list[str]:
+    """Return sorted dotted leaf key paths from nested ``mapping``."""
+    return sorted(flatten_dict(mapping, sep=sep).keys())

@@ -17,6 +17,7 @@ from codevault.dicts import (
     filter_keys,
     filter_values,
     flatten_dict,
+    flatten_keys_list,
     get_first_present,
     has_path,
     invert_dict,
@@ -242,3 +243,8 @@ def test_filter_keys_and_values() -> None:
     data = {"a": 1, "bb": 10, "ccc": 2}
     assert filter_keys(data, lambda k: len(k) > 1) == {"bb": 10, "ccc": 2}
     assert filter_values(data, lambda v: v >= 5) == {"bb": 10}
+
+
+def test_flatten_keys_list() -> None:
+    assert flatten_keys_list({"b": 1, "a": {"y": 2, "x": 3}}) == ["a.x", "a.y", "b"]
+    assert flatten_keys_list({}) == []
