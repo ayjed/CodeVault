@@ -793,3 +793,21 @@ def abbreviate_words(text: str, *, max_words: int, suffix: str = "...") -> str:
     if max_words == 0:
         return suffix if words else ""
     return f"{' '.join(words[:max_words])}{suffix}"
+
+
+def filter_lines(
+    text: str,
+    *,
+    contains: str | None = None,
+    exclude_empty: bool = False,
+) -> str:
+    """Filter lines of ``text`` by substring containment and/or non-emptiness."""
+    lines = text.splitlines()
+    out: list[str] = []
+    for line in lines:
+        if exclude_empty and not line.strip():
+            continue
+        if contains is not None and contains not in line:
+            continue
+        out.append(line)
+    return "\n".join(out)

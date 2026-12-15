@@ -22,6 +22,7 @@ from codevault.strings import (
     extract_integers,
     extract_numbers,
     extract_urls,
+    filter_lines,
     is_blank,
     is_lowercase_ascii,
     is_palindrome,
@@ -392,3 +393,9 @@ def test_abbreviate_words() -> None:
     assert abbreviate_words("one two", max_words=0) == "..."
     with pytest.raises(ValueError, match="non-negative"):
         abbreviate_words("a", max_words=-1)
+
+
+def test_filter_lines() -> None:
+    raw = "INFO ok\n\nERROR fail\nINFO done"
+    assert filter_lines(raw, contains="INFO") == "INFO ok\nINFO done"
+    assert filter_lines(raw, exclude_empty=True) == "INFO ok\nERROR fail\nINFO done"
