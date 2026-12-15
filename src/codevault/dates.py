@@ -535,3 +535,8 @@ def is_leap_day(day: date | datetime) -> bool:
     """Return ``True`` if ``day`` is February 29."""
     base = _to_date(day)
     return base.month == 2 and base.day == 29
+
+
+def days_in_year(year: int) -> int:
+    """Return ``366`` for leap years and ``365`` for common years."""
+    return 366 if is_leap_year(year) else 365

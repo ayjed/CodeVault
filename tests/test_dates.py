@@ -11,6 +11,7 @@ from codevault.dates import (
     business_days_between,
     date_range,
     days_in_month,
+    days_in_year,
     days_until,
     end_of_day,
     end_of_month,
@@ -316,3 +317,8 @@ def test_start_and_end_of_month() -> None:
 def test_is_leap_day() -> None:
     assert is_leap_day(date(2024, 2, 29))
     assert not is_leap_day(date(2024, 2, 28))
+
+
+def test_days_in_year() -> None:
+    assert days_in_year(2024) == 366
+    assert days_in_year(2026) == 365
