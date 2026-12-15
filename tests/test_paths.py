@@ -17,6 +17,7 @@ from codevault.paths import (
     file_sha256,
     find_files,
     is_empty_dir,
+    is_hidden_path,
     is_subpath,
     list_subdirs,
     read_bytes_range,
@@ -210,3 +211,11 @@ def test_file_extension() -> None:
     assert file_extension("archive/Report.PDF") == ".pdf"
     assert file_extension("archive/Report.PDF", lowercase=False) == ".PDF"
     assert file_extension("README") == ""
+
+
+def test_is_hidden_path() -> None:
+    assert is_hidden_path(".gitignore")
+    assert is_hidden_path("/tmp/.env")
+    assert not is_hidden_path("notes.txt")
+    assert not is_hidden_path(".")
+    assert not is_hidden_path("..")

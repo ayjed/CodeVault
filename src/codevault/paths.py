@@ -352,3 +352,9 @@ def file_extension(path: str | Path, *, lowercase: bool = True) -> str:
     """Return the final file extension (including leading dot) for ``path``."""
     suffix = Path(path).suffix
     return suffix.lower() if lowercase else suffix
+
+
+def is_hidden_path(path: str | Path) -> bool:
+    """Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``..``)."""
+    name = Path(path).name
+    return name.startswith(".") and name not in {".", ".."}
