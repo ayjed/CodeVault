@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.dicts import (
+    compact_dict,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -201,3 +202,8 @@ def test_dict_subset() -> None:
     assert dict_subset({}, {"a": 1})
     assert not dict_subset({"a": 2}, {"a": 1, "b": 2})
     assert not dict_subset({"c": 1}, {"a": 1})
+
+
+def test_compact_dict() -> None:
+    assert compact_dict({"a": 1, "b": 0, "c": "", "d": None, "e": "ok"}) == {"a": 1, "e": "ok"}
+    assert compact_dict({}) == {}

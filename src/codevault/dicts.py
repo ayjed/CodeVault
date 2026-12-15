@@ -485,3 +485,8 @@ def pop_keys(mapping: dict[K, V], keys: Iterable[K]) -> dict[K, V]:
 def dict_subset(subset: Mapping[Any, Any], superset: Mapping[Any, Any]) -> bool:
     """Return ``True`` if every key-value pair in ``subset`` matches ``superset``."""
     return all(key in superset and superset[key] == val for key, val in subset.items())
+
+
+def compact_dict(mapping: Mapping[K, Any]) -> dict[K, Any]:
+    """Return a copy of ``mapping`` with falsy values removed."""
+    return {key: value for key, value in mapping.items() if value}

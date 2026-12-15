@@ -116,6 +116,7 @@ from codevault.devtools import (
     warn_once,
 )
 from codevault.dicts import (
+    compact_dict,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -491,6 +492,7 @@ __all__ = [
     "combinations_count",
     "common_prefix",
     "common_suffix",
+    "compact_dict",
     "compact_truthy",
     "compose",
     "connected_components",
