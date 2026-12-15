@@ -11,6 +11,7 @@ from codevault.transforms import (
     coerce_int,
     deduplicate_records,
     diff_dicts,
+    drop_null_fields,
     flatten_records,
     group_aggregate,
     map_values,
@@ -178,3 +179,9 @@ def test_pivot_counts_and_normalize_record_keys() -> None:
         normalize_record_keys(rows, case="camel")  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="collision"):
         normalize_record_keys([{"userId": 1, "user_id": 2}])
+
+
+def test_drop_null_fields() -> None:
+    rows = [{"a": 1, "b": None}, {"a": 0, "b": ""}]
+    assert drop_null_fields(rows) == [{"a": 1}, {"a": 0, "b": ""}]
+    assert drop_null_fields([]) == []

@@ -354,3 +354,8 @@ def normalize_record_keys(
         return out
 
     return [_norm(record) for record in records]
+
+
+def drop_null_fields(records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Return copies of each mapping in ``records`` with ``None`` values removed."""
+    return [{k: v for k, v in record.items() if v is not None} for record in records]
