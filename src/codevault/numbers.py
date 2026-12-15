@@ -868,3 +868,8 @@ def average_or_zero(values: Iterable[float]) -> float:
 def clamp_min(value: TNum, minimum: TNum) -> TNum:
     """Return ``value`` if ``value >= minimum``, otherwise ``minimum``."""
     return value if value >= minimum else minimum
+
+
+def clamp_max(value: TNum, maximum: TNum) -> TNum:
+    """Return ``value`` if ``value <= maximum``, otherwise ``maximum``."""
+    return value if value <= maximum else maximum

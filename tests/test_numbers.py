@@ -10,6 +10,7 @@ from codevault.numbers import (
     chebyshev_distance,
     clamp,
     clamp_angle_360,
+    clamp_max,
     clamp_min,
     clamp_non_negative,
     clamp_unit,
@@ -474,3 +475,8 @@ def test_average_or_zero() -> None:
 def test_clamp_min() -> None:
     assert clamp_min(3, 5) == 5
     assert clamp_min(7, 5) == 7
+
+
+def test_clamp_max() -> None:
+    assert clamp_max(10, 5) == 5
+    assert clamp_max(3, 5) == 3
