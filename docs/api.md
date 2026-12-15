@@ -342,6 +342,10 @@ List and collection manipulation utilities.
 
 Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
 
+### `def all_indices_where(items: 'Sequence[T]', predicate: 'Callable[[T], bool]') -> 'list[int]'`
+
+Return all 0-based indices in *items* where *predicate* holds.
+
 ### `def all_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
 
 Return ``True`` if every element in ``items`` satisfies ``predicate``.
@@ -586,6 +590,10 @@ Return ``True`` if ``superset`` contains every unique element of ``subset``.
 ### `def last_index_of(items: 'Sequence[T]', target: 'T') -> 'int'`
 
 Return the last 0-based index of ``target`` in ``items``, or ``-1`` if absent.
+
+### `def last_index_where(items: 'Sequence[T]', predicate: 'Callable[[T], bool]') -> 'int | None'`
+
+Return the last index matching *predicate*, or None.
 
 ### `def last_or_default(items: 'Sequence[T]', default: 'V | None' = None) -> 'T | V | None'`
 
@@ -926,6 +934,10 @@ Return ``True`` if ``day`` is the final calendar day of its quarter.
 ### `def is_first_day_of_month(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on the 1st of its month.
+
+### `def is_first_day_of_year(d: 'date') -> 'bool'`
+
+Return True if *d* is January 1st.
 
 ### `def is_future_date(day: 'date', *, reference: 'date | None' = None) -> 'bool'`
 
@@ -1324,6 +1336,10 @@ Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) 
 
 Return ``True`` if ``DEBUG`` is truthy or ``ENV`` is ``dev``/``development``/``debug``.
 
+### `def is_debugger_attached() -> 'bool'`
+
+Return True if a Python trace function (debugger) is currently active.
+
 ### `def is_env_set(name: 'str') -> 'bool'`
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
@@ -1637,6 +1653,10 @@ Example:
     >>> d = {"a": 1, "b": 2, "c": 3}
     >>> pop_keys(d, ["a", "c", "missing"])
     {'a': 1, 'c': 3}
+
+### `def pop_many(mapping: 'dict[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Remove and return a dict of *keys* present in *mapping*.
 
 ### `def rename_dict_keys(mapping: 'Mapping[K, V]', key_map: 'Mapping[K, K2]') -> 'dict[K | K2, V]'`
 
@@ -2562,6 +2582,10 @@ Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``)
 
 Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
 
+### `def is_divisible_by_all(value: 'int', divisors: 'Iterable[int]') -> 'bool'`
+
+Return True if *value* is divisible by every divisor in *divisors*.
+
 ### `def is_even(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is divisible by 2.
@@ -2577,6 +2601,10 @@ Return ``True`` if ``value`` is a finite ``int`` or ``float`` (excluding ``bool`
 ### `def is_integer_value(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``.
+
+### `def is_multiple_of_any(value: 'int', divisors: 'Iterable[int]') -> 'bool'`
+
+Return True if *value* is divisible by any non-zero divisor in *divisors*.
 
 ### `def is_non_positive(value: 'object') -> 'bool'`
 
@@ -3066,6 +3094,10 @@ Return ``True`` if ``path``'s filename starts with a dot (excluding ``.`` and ``
 
 Return ``True`` if ``path`` is a relative filesystem path.
 
+### `def is_relative_subpath(path: 'str | Path', base: 'str | Path') -> 'bool'`
+
+Return True if *path* is located inside *base*.
+
 ### `def is_same_path(a: 'str | Path', b: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` resolve to the same filesystem path.
@@ -3451,6 +3483,10 @@ Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
 Filter lines of ``text`` by substring containment and/or non-emptiness.
 
+### `def has_mixed_case(text: 'str') -> 'bool'`
+
+Return True if *text* contains both uppercase and lowercase letters.
+
 ### `def indent_nonempty(text: 'str', spaces: 'int' = 4) -> 'str'`
 
 Indent non-blank lines in ``text`` by ``spaces`` spaces, leaving blank lines empty.
@@ -3652,6 +3688,10 @@ Remove ANSI escape sequences (colors, cursor codes) from ``text``.
 Example:
     >>> strip_ansi("\x1b[31mError\x1b[0m")
     'Error'
+
+### `def strip_ansi_codes(text: 'str') -> 'str'`
+
+Remove ANSI escape sequences from *text*.
 
 ### `def strip_bom(text: 'str') -> 'str'`
 
@@ -4068,6 +4108,10 @@ Example:
     >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
     True
 
+### `def is_ssh_url(url: 'str') -> 'bool'`
+
+Return True if *url* uses the ``ssh`` scheme.
+
 ### `def is_tel_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` uses the ``tel:`` scheme with a non-empty number.
@@ -4439,6 +4483,10 @@ Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``.
 ### `def is_valid_sha1(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest.
+
+### `def is_valid_sha256(value: 'str') -> 'bool'`
+
+Return True if *value* is a 64-character hexadecimal SHA-256 digest.
 
 ### `def is_valid_uuid_v4(value: 'str') -> 'bool'`
 
