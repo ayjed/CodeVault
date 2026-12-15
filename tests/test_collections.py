@@ -14,6 +14,7 @@ from codevault.collections import (
     count_falsy,
     count_occurrences,
     count_truthy,
+    count_unique,
     dedupe_adjacent,
     drop_while_inclusive,
     find_duplicates,
@@ -374,3 +375,8 @@ def test_rotate_left() -> None:
 def test_last_index_of() -> None:
     assert last_index_of(["a", "b", "a", "c"], "a") == 2
     assert last_index_of(["a", "b"], "z") == -1
+
+
+def test_count_unique() -> None:
+    assert count_unique([1, 2, 2, 3, 1]) == 3
+    assert count_unique([]) == 0

@@ -740,3 +740,8 @@ def last_index_of(items: Sequence[T], target: T) -> int:
         if items[idx] == target:
             return idx
     return -1
+
+
+def count_unique(items: Iterable[K]) -> int:
+    """Return the number of distinct hashable elements in ``items``."""
+    return len(set(items))
