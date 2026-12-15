@@ -30,6 +30,7 @@ from codevault.collections import (
     partition,
     pluck_field,
     remove_at_indices,
+    replace_where,
     rotate_list,
     sliding_window,
     sort_by_keys,
@@ -295,3 +296,8 @@ def test_head_and_tail() -> None:
         head([1], -1)
     with pytest.raises(ValueError, match="non-negative"):
         tail([1], -1)
+
+
+def test_replace_where() -> None:
+    assert replace_where([1, -2, 3, -4], lambda x: x < 0, 0) == [1, 0, 3, 0]
+    assert replace_where([], lambda _: True, 1) == []

@@ -638,3 +638,12 @@ def tail(items: Sequence[T], n: int = 1) -> list[T]:
     if n == 0:
         return []
     return list(items[-n:])
+
+
+def replace_where(
+    items: Iterable[T],
+    predicate: Callable[[T], bool],
+    replacement: T,
+) -> list[T]:
+    """Return a list replacing every item matching ``predicate`` with ``replacement``."""
+    return [replacement if predicate(item) else item for item in items]
