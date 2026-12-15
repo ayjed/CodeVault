@@ -182,6 +182,7 @@ from codevault.devtools import (
 from codevault.dicts import (
     compact_dict,
     count_value_types,
+    deep_count_leaves,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -752,6 +753,7 @@ __all__ = [
     "dedupe_adjacent",
     "deduplicate_iter",
     "deduplicate_records",
+    "deep_count_leaves",
     "deep_delete",
     "deep_diff",
     "deep_freeze",

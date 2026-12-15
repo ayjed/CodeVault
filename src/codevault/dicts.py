@@ -617,3 +617,14 @@ def deep_has_all(
 ) -> bool:
     """Return ``True`` if every dotted path in ``paths`` exists in ``mapping``."""
     return all(has_path(mapping, path, sep=sep) for path in paths)
+
+
+def deep_count_leaves(mapping: Mapping[str, Any]) -> int:
+    """Count all non-mapping leaf values recursively in ``mapping``."""
+    total = 0
+    for value in mapping.values():
+        if isinstance(value, Mapping):
+            total += deep_count_leaves(value)
+        else:
+            total += 1
+    return total

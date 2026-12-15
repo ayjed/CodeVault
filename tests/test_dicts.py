@@ -5,6 +5,7 @@ import pytest
 from codevault.dicts import (
     compact_dict,
     count_value_types,
+    deep_count_leaves,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -308,3 +309,8 @@ def test_deep_has_all() -> None:
     cfg = {"db": {"host": "localhost", "port": 5432}}
     assert deep_has_all(cfg, ["db.host", "db.port"])
     assert not deep_has_all(cfg, ["db.host", "db.user"])
+
+
+def test_deep_count_leaves() -> None:
+    assert deep_count_leaves({"a": 1, "b": {"c": 2, "d": {"e": 3}}}) == 3
+    assert deep_count_leaves({}) == 0
