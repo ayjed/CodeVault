@@ -22,6 +22,7 @@ from codevault.numbers import (
     gcd,
     geometric_mean,
     harmonic_mean,
+    harmonic_series,
     human_int,
     iqr,
     is_coprime,
@@ -413,3 +414,11 @@ def test_moving_median() -> None:
     assert moving_median([1, 10, 2, 8, 3], 3) == [2.0, 8.0, 3.0]
     with pytest.raises(ValueError, match="between 1"):
         moving_median([1, 2], 3)
+
+
+def test_harmonic_series() -> None:
+    assert harmonic_series(0) == 0.0
+    assert harmonic_series(1) == 1.0
+    assert harmonic_series(4) == pytest.approx(25.0 / 12.0)
+    with pytest.raises(ValueError, match="non-negative"):
+        harmonic_series(-1)

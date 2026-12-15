@@ -810,3 +810,14 @@ def moving_median(values: Sequence[float], window: int) -> list[float]:
         float(statistics.median(values[i : i + window]))
         for i in range(len(values) - window + 1)
     ]
+
+
+def harmonic_series(n: int) -> float:
+    """Return the ``n``-th harmonic number ``sum(1 / k for k in 1..n)``.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    return float(sum(1.0 / k for k in range(1, n + 1)))
