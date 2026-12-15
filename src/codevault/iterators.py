@@ -357,3 +357,20 @@ def count_iter(
     if predicate is None:
         return sum(1 for _ in iterable)
     return sum(1 for item in iterable if predicate(item))
+
+
+def repeat_each(iterable: Iterable[T], times: int) -> Iterator[T]:
+    """Lazily yield each item from ``iterable`` repeated ``times`` times.
+
+    Raises:
+        ValueError: If ``times < 0``.
+
+    Example:
+        >>> list(repeat_each(["a", "b"], 2))
+        ['a', 'a', 'b', 'b']
+    """
+    if times < 0:
+        raise ValueError(f"times must be non-negative, got {times}")
+    for item in iterable:
+        for _ in range(times):
+            yield item

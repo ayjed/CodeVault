@@ -16,6 +16,7 @@ from codevault.iterators import (
     pad_iter,
     pairwise_iter,
     peekable,
+    repeat_each,
     split_after,
     split_before,
     take,
@@ -149,3 +150,10 @@ def test_accumulate_iter_and_count_iter() -> None:
     assert count_iter(x for x in range(5)) == 5
     assert count_iter([1, 2, 3, 4, 5], lambda x: x > 3) == 2
     assert count_iter([]) == 0
+
+
+def test_repeat_each() -> None:
+    assert list(repeat_each(["a", "b"], 2)) == ["a", "a", "b", "b"]
+    assert list(repeat_each(["a", "b"], 0)) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        list(repeat_each([1], -1))
