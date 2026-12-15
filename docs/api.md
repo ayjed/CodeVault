@@ -913,6 +913,14 @@ Example:
     >>> invert_dict({"a": 1, "b": 2})
     {1: 'a', 2: 'b'}
 
+### `def invert_multi_dict(mapping: 'Mapping[K, VHash]') -> 'dict[VHash, list[K]]'`
+
+Invert ``mapping`` into ``{value: [keys...]}``, preserving insertion order.
+
+Example:
+    >>> invert_multi_dict({"a": 1, "b": 2, "c": 1})
+    {1: ['a', 'c'], 2: ['b']}
+
 ### `def map_keys(mapping: 'Mapping[K, V]', transform: 'Callable[[K], K2]') -> 'dict[K2, V]'`
 
 Return a new dictionary with ``transform`` applied to every key.

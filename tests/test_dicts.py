@@ -14,6 +14,7 @@ from codevault.dicts import (
     flatten_dict,
     has_path,
     invert_dict,
+    invert_multi_dict,
     map_keys,
     merge_dicts_with,
     omit,
@@ -154,3 +155,8 @@ def test_merge_dicts_with() -> None:
     )
     assert merged == {"a": [1], "b": [2, 3, 5], "c": [4]}
     assert merge_dicts_with([], lambda x, y: x) == {}
+
+
+def test_invert_multi_dict() -> None:
+    assert invert_multi_dict({"a": 1, "b": 2, "c": 1}) == {1: ["a", "c"], 2: ["b"]}
+    assert invert_multi_dict({}) == {}

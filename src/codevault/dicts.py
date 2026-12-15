@@ -389,3 +389,16 @@ def merge_dicts_with(
             else:
                 result[key] = value
     return result
+
+
+def invert_multi_dict(mapping: Mapping[K, VHash]) -> dict[VHash, list[K]]:
+    """Invert ``mapping`` into ``{value: [keys...]}``, preserving insertion order.
+
+    Example:
+        >>> invert_multi_dict({"a": 1, "b": 2, "c": 1})
+        {1: ['a', 'c'], 2: ['b']}
+    """
+    inverted: dict[VHash, list[K]] = {}
+    for key, value in mapping.items():
+        inverted.setdefault(value, []).append(key)
+    return inverted
