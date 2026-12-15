@@ -372,3 +372,8 @@ def has_extension(path: str | Path, *extensions: str) -> bool:
         return False
     normalized = {ext.lower() if ext.startswith(".") else f".{ext.lower()}" for ext in extensions}
     return suffix in normalized
+
+
+def parent_dir_name(path: str | Path) -> str:
+    """Return the name of the immediate parent directory of ``path``."""
+    return Path(path).parent.name

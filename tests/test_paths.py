@@ -22,6 +22,7 @@ from codevault.paths import (
     is_hidden_path,
     is_subpath,
     list_subdirs,
+    parent_dir_name,
     read_bytes_range,
     read_text_lines,
     remove_empty_dirs,
@@ -232,3 +233,8 @@ def test_has_extension() -> None:
     assert has_extension("Report.PDF", "pdf", ".txt")
     assert not has_extension("README", "md")
     assert not has_extension("data.csv", "json")
+
+
+def test_parent_dir_name() -> None:
+    assert parent_dir_name("a/b/c.txt") == "b"
+    assert parent_dir_name("file.txt") == ""
