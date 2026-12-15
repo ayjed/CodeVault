@@ -13,6 +13,7 @@ from codevault.collections import (
     count_by,
     count_falsy,
     count_truthy,
+    drop_while_inclusive,
     find_duplicates,
     find_last_index,
     flatten,
@@ -308,3 +309,8 @@ def test_zip_strict() -> None:
     assert zip_strict([1, 2], ["a", "b"]) == [(1, "a"), (2, "b")]
     with pytest.raises(ValueError):
         zip_strict([1, 2], ["a"])
+
+
+def test_drop_while_inclusive() -> None:
+    assert drop_while_inclusive([1, 2, 0, 3, 4], lambda x: x > 0) == [3, 4]
+    assert drop_while_inclusive([1, 2], lambda x: x > 0) == []

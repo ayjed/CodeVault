@@ -652,3 +652,12 @@ def replace_where(
 def zip_strict(left: Iterable[T], right: Iterable[V]) -> list[tuple[T, V]]:
     """Zip ``left`` and ``right`` into pairs, raising ``ValueError`` on length mismatch."""
     return list(zip(left, right, strict=True))
+
+
+def drop_while_inclusive(items: Iterable[T], predicate: Callable[[T], bool]) -> list[T]:
+    """Drop items while ``predicate(item)`` holds and also drop the first failing item."""
+    iterator = iter(items)
+    for item in iterator:
+        if not predicate(item):
+            return list(iterator)
+    return []
