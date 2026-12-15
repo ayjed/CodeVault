@@ -22,6 +22,7 @@ from codevault.devtools import (
     env_int,
     env_list,
     env_or_default,
+    format_elapsed,
     format_exception_short,
     get_env,
     get_env_prefix,
@@ -365,3 +366,11 @@ def test_python_major_minor() -> None:
     major, minor = python_major_minor()
     assert major == 3
     assert minor >= 10
+
+
+def test_format_elapsed() -> None:
+    assert format_elapsed(0.25) == "250ms"
+    assert format_elapsed(3.5) == "3.50s"
+    assert format_elapsed(125.0) == "2m 5s"
+    with pytest.raises(ValueError, match="non-negative"):
+        format_elapsed(-0.1)

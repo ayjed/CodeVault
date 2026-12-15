@@ -539,3 +539,19 @@ def python_major_minor() -> tuple[int, int]:
     """Return the running Python interpreter ``(major, minor)`` version tuple."""
     info = sys.version_info
     return (info.major, info.minor)
+
+
+def format_elapsed(seconds: float) -> str:
+    """Format elapsed ``seconds`` concisely as ``ms``, ``s``, or ``Xm Ys``.
+
+    Raises:
+        ValueError: If ``seconds < 0``.
+    """
+    if seconds < 0:
+        raise ValueError("seconds must be non-negative")
+    if seconds < 1.0:
+        return f"{seconds * 1000:.0f}ms"
+    if seconds < 60.0:
+        return f"{seconds:.2f}s"
+    mins, rem = divmod(int(seconds), 60)
+    return f"{mins}m {rem}s"
