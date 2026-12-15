@@ -28,6 +28,7 @@ from codevault.dicts import (
     rename_dict_keys,
     select_by_prefix,
     strip_none_values,
+    swap_dict_keys,
     unflatten_dict,
     update_if_present,
 )
@@ -227,3 +228,9 @@ def test_update_if_present() -> None:
     base = {"a": 1, "b": 2}
     assert update_if_present(base, {"b": 20, "c": 30}) == {"a": 1, "b": 20}
     assert base == {"a": 1, "b": 2}
+
+
+def test_swap_dict_keys() -> None:
+    assert swap_dict_keys({"a": 1, "b": 2, "c": 3}, "a", "b") == {"a": 2, "b": 1, "c": 3}
+    with pytest.raises(KeyError):
+        swap_dict_keys({"a": 1}, "a", "missing")

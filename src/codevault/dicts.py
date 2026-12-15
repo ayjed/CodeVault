@@ -520,3 +520,16 @@ def update_if_present(
 ) -> dict[K, V]:
     """Return a copy of ``mapping`` updating only keys that already exist in ``mapping``."""
     return {key: updates.get(key, val) for key, val in mapping.items()}
+
+
+def swap_dict_keys(mapping: Mapping[K, V], a: K, b: K) -> dict[K, V]:
+    """Return a copy of ``mapping`` with the values at keys ``a`` and ``b`` swapped.
+
+    Raises:
+        KeyError: If either ``a`` or ``b`` is not in ``mapping``.
+    """
+    if a not in mapping or b not in mapping:
+        raise KeyError(a if a not in mapping else b)
+    result = dict(mapping)
+    result[a], result[b] = result[b], result[a]
+    return result

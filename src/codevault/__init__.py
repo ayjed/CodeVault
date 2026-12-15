@@ -157,6 +157,7 @@ from codevault.dicts import (
     rename_dict_keys,
     select_by_prefix,
     strip_none_values,
+    swap_dict_keys,
     unflatten_dict,
     update_if_present,
 )
@@ -887,6 +888,7 @@ __all__ = [
     "sum_of_squares",
     "suppress_and_log",
     "surround",
+    "swap_dict_keys",
     "swap_elements",
     "symmetric_diff",
     "tail",
