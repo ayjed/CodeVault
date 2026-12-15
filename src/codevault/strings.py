@@ -1004,3 +1004,8 @@ def count_digits(text: str) -> int:
 def count_alphabetic(text: str) -> int:
     """Count alphabetic characters in ``text``."""
     return sum(1 for ch in text if ch.isalpha())
+
+
+def strip_trailing_digits(text: str) -> str:
+    """Remove trailing ASCII digits ``0-9`` from ``text``."""
+    return text.rstrip("0123456789")

@@ -72,6 +72,7 @@ from codevault.strings import (
     strip_prefixes,
     strip_suffix_ci,
     strip_suffixes,
+    strip_trailing_digits,
     surround,
     template_render,
     title_words,
@@ -563,3 +564,8 @@ def test_count_digits() -> None:
 def test_count_alphabetic() -> None:
     assert count_alphabetic("CodeVault 2026!") == 9
     assert count_alphabetic("123") == 0
+
+
+def test_strip_trailing_digits() -> None:
+    assert strip_trailing_digits("item_042") == "item_"
+    assert strip_trailing_digits("abc") == "abc"
