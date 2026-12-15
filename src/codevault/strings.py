@@ -816,3 +816,14 @@ def filter_lines(
 def is_ascii_alnum(text: str) -> bool:
     """Return ``True`` if ``text`` is non-empty and contains only ASCII letters/digits."""
     return bool(text) and text.isascii() and text.isalnum()
+
+
+def repeat_str(text: str, times: int, *, sep: str = "") -> str:
+    """Repeat ``text`` ``times`` times joined by ``sep``.
+
+    Raises:
+        ValueError: If ``times < 0``.
+    """
+    if times < 0:
+        raise ValueError("times must be non-negative")
+    return sep.join([text] * times)

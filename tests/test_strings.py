@@ -36,6 +36,7 @@ from codevault.strings import (
     normalize_newlines,
     remove_affixes,
     remove_digits,
+    repeat_str,
     reverse_words,
     similarity_ratio,
     slugify,
@@ -406,3 +407,11 @@ def test_is_ascii_alnum() -> None:
     assert is_ascii_alnum("abc123")
     assert not is_ascii_alnum("abc_123")
     assert not is_ascii_alnum("")
+
+
+def test_repeat_str() -> None:
+    assert repeat_str("ha", 3) == "hahaha"
+    assert repeat_str("x", 3, sep="-") == "x-x-x"
+    assert repeat_str("x", 0, sep="-") == ""
+    with pytest.raises(ValueError, match="non-negative"):
+        repeat_str("x", -1)
