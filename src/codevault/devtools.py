@@ -523,3 +523,13 @@ def env_or_default(name: str, default: str = "") -> str:
 def is_ci_env() -> bool:
     """Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) are set."""
     return is_env_set("CI") or is_env_set("GITHUB_ACTIONS")
+
+
+def is_windows_os() -> bool:
+    """Return ``True`` if running on Windows (``sys.platform == 'win32'``)."""
+    return sys.platform == "win32"
+
+
+def is_posix_os() -> bool:
+    """Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``)."""
+    return os.name == "posix"

@@ -27,6 +27,8 @@ from codevault.devtools import (
     get_env_prefix,
     is_ci_env,
     is_env_set,
+    is_posix_os,
+    is_windows_os,
     memory_size_bytes,
     python_version_tuple,
     require_env,
@@ -350,3 +352,9 @@ def test_is_ci_env(monkeypatch: pytest.MonkeyPatch) -> None:
     assert not is_ci_env()
     monkeypatch.setenv("CI", "true")
     assert is_ci_env()
+
+
+def test_os_predicates() -> None:
+    assert isinstance(is_windows_os(), bool)
+    assert isinstance(is_posix_os(), bool)
+    assert is_windows_os() != is_posix_os()
