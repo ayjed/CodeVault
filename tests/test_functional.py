@@ -8,6 +8,7 @@ from codevault.functional import (
     fan_out,
     identity,
     memoize,
+    memoize_ttl,
     negate,
     once,
     partial_right,
@@ -155,3 +156,24 @@ def test_pipe_funcs_and_coalesce_calls() -> None:
     assert coalesce_calls(p1, p2, p3) == "found"
     assert calls == [1, 2]
     assert coalesce_calls(lambda: None) is None
+
+
+def test_memoize_ttl() -> None:
+    now = 100.0
+    counter = 0
+
+    @memoize_ttl(5.0, clock=lambda: now)
+    def compute(x: int, *, scale: int = 1) -> int:
+        nonlocal counter
+        counter += 1
+        return x * scale + counter
+
+    assert compute(2, scale=10) == 21
+    now = 104.0
+    assert compute(2, scale=10) == 21
+    now = 105.0
+    assert compute(2, scale=10) == 22
+    compute.cache_clear()  # type: ignore[attr-defined]
+    assert compute(2, scale=10) == 23
+    with pytest.raises(ValueError, match="positive"):
+        memoize_ttl(0.0)

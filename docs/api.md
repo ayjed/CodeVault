@@ -1314,6 +1314,13 @@ Example:
     ... def fib(n: int) -> int:
     ...     return n if n < 2 else fib(n - 1) + fib(n - 2)
 
+### `def memoize_ttl(ttl_seconds: 'float', *, clock: 'Callable[[], float]' = <built-in function monotonic>) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
+
+Cache hashable function calls for ``ttl_seconds`` seconds.
+
+Raises:
+    ValueError: If ``ttl_seconds <= 0``.
+
 ### `def negate(predicate: 'Callable[P, bool]') -> 'Callable[P, bool]'`
 
 Return a predicate returning the logical negation of ``predicate(*args, **kwargs)``.

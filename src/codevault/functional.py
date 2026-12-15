@@ -254,3 +254,36 @@ def coalesce_calls(*callables: Callable[[], T | None]) -> T | None:
         if result is not None:
             return result
     return None
+
+
+def memoize_ttl(
+    ttl_seconds: float,
+    *,
+    clock: Callable[[], float] = time.monotonic,
+) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """Cache hashable function calls for ``ttl_seconds`` seconds.
+
+    Raises:
+        ValueError: If ``ttl_seconds <= 0``.
+    """
+    if ttl_seconds <= 0:
+        raise ValueError("ttl_seconds must be positive")
+
+    def _decorator(func: Callable[P, R]) -> Callable[P, R]:
+        cache: dict[tuple[Any, ...], tuple[float, R]] = {}
+
+        @functools.wraps(func)
+        def _wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+            key = (*args, tuple(sorted(kwargs.items())))
+            now = clock()
+            entry = cache.get(key)
+            if entry is not None and now < entry[0]:
+                return entry[1]
+            value = func(*args, **kwargs)
+            cache[key] = (now + ttl_seconds, value)
+            return value
+
+        _wrapper.cache_clear = cache.clear  # type: ignore[attr-defined]
+        return _wrapper
+
+    return _decorator
