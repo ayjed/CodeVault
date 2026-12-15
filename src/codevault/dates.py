@@ -339,3 +339,13 @@ def to_unix_timestamp(dt: datetime, *, assume_utc: bool = True) -> float:
 def from_unix_timestamp(timestamp: float) -> datetime:
     """Convert a Unix timestamp in seconds into a timezone-aware UTC ``datetime``."""
     return datetime.fromtimestamp(timestamp, tz=timezone.utc)
+
+
+def is_leap_year(year: int) -> bool:
+    """Return ``True`` if ``year`` is a Gregorian leap year."""
+    return calendar.isleap(year)
+
+
+def days_in_month(year: int, month: int) -> int:
+    """Return the number of days in ``month`` (1-12) of ``year``."""
+    return calendar.monthrange(year, month)[1]

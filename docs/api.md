@@ -360,6 +360,10 @@ Example:
     >>> date_range(date(2026, 1, 1), date(2026, 1, 3))
     [datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), datetime.date(2026, 1, 3)]
 
+### `def days_in_month(year: 'int', month: 'int') -> 'int'`
+
+Return the number of days in ``month`` (1-12) of ``year``.
+
 ### `def end_of_day(value: 'date | datetime') -> 'datetime'`
 
 Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone.
@@ -396,6 +400,10 @@ Positive deltas represent future intervals; negative deltas represent past inter
 Example:
     >>> humanize_timedelta(timedelta(minutes=-5))
     '5 minutes ago'
+
+### `def is_leap_year(year: 'int') -> 'bool'`
+
+Return ``True`` if ``year`` is a Gregorian leap year.
 
 ### `def is_weekend(day: 'date | datetime') -> 'bool'`
 

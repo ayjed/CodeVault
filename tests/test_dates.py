@@ -8,11 +8,13 @@ from codevault.dates import (
     add_business_days,
     business_days_between,
     date_range,
+    days_in_month,
     end_of_day,
     end_of_week,
     format_duration,
     from_unix_timestamp,
     humanize_timedelta,
+    is_leap_year,
     is_weekend,
     month_bounds,
     parse_duration,
@@ -182,3 +184,15 @@ def test_unix_timestamp_roundtrip() -> None:
     assert to_unix_timestamp(datetime(2026, 1, 1, 0, 0, 0)) == ts
     with pytest.raises(ValueError, match="Naive"):
         to_unix_timestamp(datetime(2026, 1, 1, 0, 0, 0), assume_utc=False)
+
+
+def test_leap_year_and_days_in_month() -> None:
+    assert is_leap_year(2024)
+    assert not is_leap_year(2026)
+    assert not is_leap_year(1900)
+    assert is_leap_year(2000)
+    assert days_in_month(2024, 2) == 29
+    assert days_in_month(2026, 2) == 28
+    assert days_in_month(2026, 12) == 31
+    with pytest.raises(ValueError):
+        days_in_month(2026, 13)
