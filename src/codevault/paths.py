@@ -450,3 +450,8 @@ def ensure_extension(path: str | Path, extension: str) -> Path:
     if target.suffix.lower() == ext.lower():
         return target
     return Path(f"{target}{ext}")
+
+
+def is_same_path(a: str | Path, b: str | Path) -> bool:
+    """Return ``True`` if ``a`` and ``b`` resolve to the same filesystem path."""
+    return Path(a).resolve() == Path(b).resolve()
