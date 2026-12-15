@@ -126,6 +126,7 @@ from codevault.devtools import (
 )
 from codevault.dicts import (
     compact_dict,
+    count_value_types,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -544,6 +545,7 @@ __all__ = [
     "count_missing_fields",
     "count_substring",
     "count_truthy",
+    "count_value_types",
     "count_vowels",
     "crc32_checksum",
     "csv_to_dicts",

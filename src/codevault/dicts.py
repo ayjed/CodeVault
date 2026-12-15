@@ -503,3 +503,12 @@ def get_first_present(
         if key in mapping:
             return mapping[key]
     return default
+
+
+def count_value_types(mapping: Mapping[Any, Any]) -> dict[str, int]:
+    """Count values in ``mapping`` grouped by their type name."""
+    counts: dict[str, int] = {}
+    for value in mapping.values():
+        tname = type(value).__name__
+        counts[tname] = counts.get(tname, 0) + 1
+    return counts

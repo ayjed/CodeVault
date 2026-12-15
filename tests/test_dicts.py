@@ -4,6 +4,7 @@ import pytest
 
 from codevault.dicts import (
     compact_dict,
+    count_value_types,
     deep_delete,
     deep_diff,
     deep_freeze,
@@ -214,3 +215,8 @@ def test_get_first_present() -> None:
     cfg = {"port": 8080, "host": "localhost"}
     assert get_first_present(cfg, ["missing", "port", "host"]) == 8080
     assert get_first_present(cfg, ["x", "y"], default=0) == 0
+
+
+def test_count_value_types() -> None:
+    assert count_value_types({"a": 1, "b": "x", "c": 2}) == {"int": 2, "str": 1}
+    assert count_value_types({}) == {}
