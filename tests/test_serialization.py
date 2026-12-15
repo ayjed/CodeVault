@@ -12,6 +12,8 @@ from codevault.serialization import (
     dicts_to_csv,
     dump_dotenv,
     dump_ini_str,
+    iter_csv_dicts,
+    iter_ndjson,
     ndjson_dumps,
     ndjson_loads,
     parse_dotenv,
@@ -119,3 +121,16 @@ def test_parse_and_dump_ini_str() -> None:
     ini_text = dump_ini_str(sections)
     assert parse_ini_str(ini_text) == sections
     assert parse_ini_str("") == {}
+
+
+def test_iter_ndjson_and_iter_csv_dicts(tmp_path: Path) -> None:
+    ndjson_file = tmp_path / "stream.ndjson"
+    ndjson_file.write_text('{"id": 1}\n\n{"id": 2}\n', encoding="utf-8")
+    assert list(iter_ndjson(ndjson_file)) == [{"id": 1}, {"id": 2}]
+
+    csv_file = tmp_path / "users.csv"
+    csv_file.write_text("name;role\nAda;admin\nGrace;eng\n", encoding="utf-8")
+    assert list(iter_csv_dicts(csv_file, delimiter=";")) == [
+        {"name": "Ada", "role": "admin"},
+        {"name": "Grace", "role": "eng"},
+    ]

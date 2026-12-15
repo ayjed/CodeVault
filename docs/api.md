@@ -1902,6 +1902,14 @@ Serialize a key-value mapping into ``.env`` format.
 
 Serialize ``{section: {key: value}}`` into INI configuration text.
 
+### `def iter_csv_dicts(path: 'str | Path', *, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Iterator[dict[str, str]]'`
+
+Lazily yield rows from a CSV file as dictionaries using the header row.
+
+### `def iter_ndjson(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Iterator[Any]'`
+
+Lazily yield parsed JSON values line-by-line from a newline-delimited JSON file.
+
 ### `def ndjson_dumps(items: 'Iterable[Any]', *, sort_keys: 'bool' = True) -> 'str'`
 
 Serialize ``items`` as newline-delimited JSON (NDJSON) text with trailing newline.

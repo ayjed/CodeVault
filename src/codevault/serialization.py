@@ -6,7 +6,7 @@ import configparser
 import csv
 import io
 import json
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -282,3 +282,25 @@ def dump_ini_str(sections: Mapping[str, Mapping[str, Any]]) -> str:
     buf = io.StringIO()
     parser.write(buf)
     return buf.getvalue()
+
+
+def iter_ndjson(path: str | Path, *, encoding: str = "utf-8") -> Iterator[Any]:
+    """Lazily yield parsed JSON values line-by-line from a newline-delimited JSON file."""
+    with Path(path).open("r", encoding=encoding) as handle:
+        for line in handle:
+            stripped = line.strip()
+            if stripped:
+                yield json.loads(stripped)
+
+
+def iter_csv_dicts(
+    path: str | Path,
+    *,
+    delimiter: str = ",",
+    encoding: str = "utf-8",
+) -> Iterator[dict[str, str]]:
+    """Lazily yield rows from a CSV file as dictionaries using the header row."""
+    with Path(path).open("r", encoding=encoding, newline="") as handle:
+        reader = csv.DictReader(handle, delimiter=delimiter)
+        for row in reader:
+            yield dict(row)
