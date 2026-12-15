@@ -1205,6 +1205,19 @@ Render a nested mapping into an ASCII/Unicode directory-style tree.
 Leaf nodes use ``None`` or empty mappings as values; any non-mapping value
 is displayed inline as ``key: value``.
 
+### `def highlight_matches(text: 'str', query: 'str', *, before: 'str' = '[', after: 'str' = ']', ignore_case: 'bool' = True) -> 'str'`
+
+Wrap all occurrences of ``query`` in ``text`` with ``before`` and ``after`` markers.
+
+Preserves the original casing of matched substrings.
+
+Raises:
+    ValueError: If ``query`` is empty.
+
+Example:
+    >>> highlight_matches("CodeVault vault", "vault")
+    'Code[Vault] [vault]'
+
 ### `def indent_lines(text: 'str', prefix: 'str' = '    ', *, skip_empty: 'bool' = True) -> 'str'`
 
 Indent lines of ``text`` with ``prefix``.

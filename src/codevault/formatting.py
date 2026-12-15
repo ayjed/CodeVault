@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 import textwrap
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any, Literal
@@ -389,3 +390,29 @@ def align_columns(
         ]
         lines.append(sep.join(padded).rstrip())
     return "\n".join(lines)
+
+
+def highlight_matches(
+    text: str,
+    query: str,
+    *,
+    before: str = "[",
+    after: str = "]",
+    ignore_case: bool = True,
+) -> str:
+    """Wrap all occurrences of ``query`` in ``text`` with ``before`` and ``after`` markers.
+
+    Preserves the original casing of matched substrings.
+
+    Raises:
+        ValueError: If ``query`` is empty.
+
+    Example:
+        >>> highlight_matches("CodeVault vault", "vault")
+        'Code[Vault] [vault]'
+    """
+    if not query:
+        raise ValueError("query must not be empty")
+    flags = re.IGNORECASE if ignore_case else 0
+    pattern = re.compile(re.escape(query), flags)
+    return pattern.sub(lambda match: f"{before}{match.group(0)}{after}", text)

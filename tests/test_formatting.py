@@ -14,6 +14,7 @@ from codevault.formatting import (
     format_ratio,
     format_table,
     format_tree,
+    highlight_matches,
     indent_lines,
     pluralize,
     progress_bar,
@@ -161,3 +162,14 @@ def test_format_ratio_and_align_columns() -> None:
     assert align_columns([[]]) == ""
     with pytest.raises(ValueError, match="Unsupported alignment"):
         align_columns([["a"]], alignments=["justify"])  # type: ignore[list-item]
+
+
+def test_highlight_matches() -> None:
+    assert highlight_matches("Hello hello", "hello") == "[Hello] [hello]"
+    assert (
+        highlight_matches("Hello hello", "hello", before="**", after="**", ignore_case=False)
+        == "Hello **hello**"
+    )
+    assert highlight_matches("a+b=c", "a+b") == "[a+b]=c"
+    with pytest.raises(ValueError, match="must not be empty"):
+        highlight_matches("abc", "")
