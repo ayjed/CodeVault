@@ -420,3 +420,20 @@ def intersperse(items: Iterable[T], separator: V) -> list[T | V]:
             result.append(separator)
         result.append(item)
     return result
+
+
+def take_every(items: Iterable[T], step: int, *, offset: int = 0) -> list[T]:
+    """Return every ``step``-th element from ``items`` starting at index ``offset``.
+
+    Raises:
+        ValueError: If ``step < 1`` or ``offset < 0``.
+
+    Example:
+        >>> take_every([10, 20, 30, 40, 50], 2, offset=1)
+        [20, 40]
+    """
+    if step < 1:
+        raise ValueError(f"step must be at least 1, got {step}")
+    if offset < 0:
+        raise ValueError(f"offset must be non-negative, got {offset}")
+    return [item for idx, item in enumerate(items) if idx >= offset and (idx - offset) % step == 0]

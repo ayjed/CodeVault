@@ -21,6 +21,7 @@ from codevault.collections import (
     sliding_window,
     sort_by_keys,
     symmetric_diff,
+    take_every,
     transpose_matrix,
     unique_ordered,
     zip_dict,
@@ -170,3 +171,13 @@ def test_intersperse() -> None:
     assert intersperse(["only"], "-") == ["only"]
     assert intersperse([], "-") == []
     assert intersperse(("a", "b"), 0) == ["a", 0, "b"]
+
+
+def test_take_every() -> None:
+    assert take_every(range(6), 2) == [0, 2, 4]
+    assert take_every(range(6), 2, offset=1) == [1, 3, 5]
+    assert take_every([], 3) == []
+    with pytest.raises(ValueError, match="at least 1"):
+        take_every([1, 2], 0)
+    with pytest.raises(ValueError, match="non-negative"):
+        take_every([1, 2], 2, offset=-1)
