@@ -525,3 +525,16 @@ def swap_elements(items: Sequence[T], i: int, j: int) -> list[T]:
     result = list(items)
     result[i], result[j] = result[j], result[i]
     return result
+
+
+def find_last_index(items: Sequence[T], predicate: Callable[[T], bool]) -> int:
+    """Return the last 0-based index in ``items`` satisfying ``predicate``, or ``-1``.
+
+    Example:
+        >>> find_last_index([1, 4, 2, 4, 3], lambda x: x == 4)
+        3
+    """
+    for idx in range(len(items) - 1, -1, -1):
+        if predicate(items[idx]):
+            return idx
+    return -1

@@ -9,6 +9,7 @@ from codevault.collections import (
     compact_truthy,
     count_by,
     find_duplicates,
+    find_last_index,
     flatten,
     frequency_map,
     group_by,
@@ -223,3 +224,9 @@ def test_swap_elements() -> None:
         swap_elements([1, 2], 5, 0)
     with pytest.raises(IndexError):
         swap_elements([1, 2], 0, -5)
+
+
+def test_find_last_index() -> None:
+    assert find_last_index([1, 4, 2, 4, 3], lambda x: x == 4) == 3
+    assert find_last_index([1, 2, 3], lambda x: x > 10) == -1
+    assert find_last_index([], lambda _: True) == -1
