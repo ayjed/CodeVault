@@ -1767,6 +1767,10 @@ Example:
     >>> build_url("https://api.example.com/v1/", "/items", params={"page": 2, "tag": "a"})
     'https://api.example.com/v1/items?page=2&tag=a'
 
+### `def ensure_url_scheme(url: 'str', *, scheme: 'str' = 'https') -> 'str'`
+
+Ensure ``url`` includes an explicit scheme (defaulting to ``https``).
+
 ### `def extract_domain(url: 'str', *, strip_www: 'bool' = False) -> 'str'`
 
 Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``.
@@ -1786,6 +1790,14 @@ Join URL path segments without creating duplicate or missing slashes.
 Example:
     >>> join_url_paths("/api/", "/v1/", "users/42/")
     '/api/v1/users/42/'
+
+### `def mask_url_credentials(url: 'str', *, mask: 'str' = '***') -> 'str'`
+
+Redact username and password credentials from ``url`` for safe logging.
+
+Example:
+    >>> mask_url_credentials("https://admin:s3cr3t@db.example.com/app")
+    'https://***@db.example.com/app'
 
 ### `def normalize_url(url: 'str', *, sort_query: 'bool' = True, strip_trailing_slash: 'bool' = False, strip_fragment: 'bool' = False) -> 'str'`
 

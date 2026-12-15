@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import pytest
+
 from codevault.urls import (
     build_url,
+    ensure_url_scheme,
     extract_domain,
     is_same_origin,
     join_url_paths,
+    mask_url_credentials,
     normalize_url,
     parse_query_params,
     strip_url_params,
@@ -79,3 +83,17 @@ def test_is_same_origin_and_normalize_url() -> None:
     assert normalize_url("http://example.com:8080/", strip_trailing_slash=True) == (
         "http://example.com:8080/"
     )
+
+
+def test_ensure_url_scheme_and_mask_credentials() -> None:
+    assert ensure_url_scheme("example.com/api") == "https://example.com/api"
+    assert ensure_url_scheme("//example.com/api", scheme="http") == "http://example.com/api"
+    assert ensure_url_scheme("http://example.com") == "http://example.com"
+    with pytest.raises(ValueError, match="empty"):
+        ensure_url_scheme("   ")
+
+    assert mask_url_credentials("https://admin:s3cr3t@db.example.com:5432/app?ssl=1") == (
+        "https://***@db.example.com:5432/app?ssl=1"
+    )
+    assert mask_url_credentials("https://[::1]:8080") == "https://[::1]:8080"
+    assert mask_url_credentials("http://u:p@[::1]:8080/x") == "http://***@[::1]:8080/x"

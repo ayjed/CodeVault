@@ -229,3 +229,35 @@ def normalize_url(
 
     fragment = "" if strip_fragment else parsed.fragment
     return urlunparse((scheme, netloc, path, parsed.params, query, fragment))
+
+
+def ensure_url_scheme(url: str, *, scheme: str = "https") -> str:
+    """Ensure ``url`` includes an explicit scheme (defaulting to ``https``)."""
+    stripped = url.strip()
+    if not stripped:
+        raise ValueError("url must not be empty")
+    parsed = urlparse(stripped)
+    if parsed.scheme:
+        return stripped
+    cleaned_body = stripped.lstrip("/")
+    return f"{scheme}://{cleaned_body}"
+
+
+def mask_url_credentials(url: str, *, mask: str = "***") -> str:
+    """Redact username and password credentials from ``url`` for safe logging.
+
+    Example:
+        >>> mask_url_credentials("https://admin:s3cr3t@db.example.com/app")
+        'https://***@db.example.com/app'
+    """
+    parsed = urlparse(url)
+    if parsed.username is None and parsed.password is None:
+        return url
+    host = parsed.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
+    port_part = f":{parsed.port}" if parsed.port is not None else ""
+    new_netloc = f"{mask}@{host}{port_part}"
+    return urlunparse(
+        (parsed.scheme, new_netloc, parsed.path, parsed.params, parsed.query, parsed.fragment)
+    )

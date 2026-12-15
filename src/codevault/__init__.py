@@ -245,9 +245,11 @@ from codevault.transforms import (
 )
 from codevault.urls import (
     build_url,
+    ensure_url_scheme,
     extract_domain,
     is_same_origin,
     join_url_paths,
+    mask_url_credentials,
     normalize_url,
     parse_query_params,
     strip_url_params,
@@ -342,6 +344,7 @@ __all__ = [
     "ensure_defaults",
     "ensure_dir",
     "ensure_trailing_newline",
+    "ensure_url_scheme",
     "equal_range",
     "escape_markdown",
     "extract_domain",
@@ -414,6 +417,7 @@ __all__ = [
     "map_keys",
     "map_values",
     "mask_sensitive",
+    "mask_url_credentials",
     "mean",
     "median",
     "memoize",
