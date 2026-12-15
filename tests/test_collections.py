@@ -20,6 +20,7 @@ from codevault.collections import (
     frequency_map,
     group_by,
     has_duplicates,
+    head,
     index_where,
     intersperse,
     is_sorted,
@@ -35,6 +36,7 @@ from codevault.collections import (
     split_at_indices,
     swap_elements,
     symmetric_diff,
+    tail,
     take_every,
     take_while_inclusive,
     transpose_matrix,
@@ -282,3 +284,14 @@ def test_has_duplicates() -> None:
     assert has_duplicates([1, 2, 1])
     assert not has_duplicates([1, 2, 3])
     assert not has_duplicates([])
+
+
+def test_head_and_tail() -> None:
+    assert head([1, 2, 3, 4], 2) == [1, 2]
+    assert head([1, 2], 0) == []
+    assert tail([1, 2, 3, 4], 2) == [3, 4]
+    assert tail([1, 2], 0) == []
+    with pytest.raises(ValueError, match="non-negative"):
+        head([1], -1)
+    with pytest.raises(ValueError, match="non-negative"):
+        tail([1], -1)

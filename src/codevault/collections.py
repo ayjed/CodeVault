@@ -609,3 +609,32 @@ def take_while_inclusive(items: Iterable[T], predicate: Callable[[T], bool]) -> 
 def has_duplicates(items: Iterable[Hashable]) -> bool:
     """Return ``True`` if ``items`` contains any repeated element."""
     return not all_unique(items)
+
+
+def head(items: Iterable[T], n: int = 1) -> list[T]:
+    """Return the first ``n`` elements of ``items``.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    out: list[T] = []
+    for idx, item in enumerate(items):
+        if idx >= n:
+            break
+        out.append(item)
+    return out
+
+
+def tail(items: Sequence[T], n: int = 1) -> list[T]:
+    """Return the last ``n`` elements of ``items``.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n == 0:
+        return []
+    return list(items[-n:])
