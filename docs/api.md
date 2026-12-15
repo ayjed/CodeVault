@@ -177,6 +177,14 @@ Example:
     >>> chunk([1, 2, 3, 4, 5], 2)
     [[1, 2], [3, 4], [5]]
 
+### `def compact_truthy(items: 'Iterable[T | None]', *, none_only: 'bool' = False) -> 'list[T]'`
+
+Filter out falsy values (or only ``None`` when ``none_only=True``).
+
+Example:
+    >>> compact_truthy([0, 1, None, "", "ok", False])
+    [1, 'ok']
+
 ### `def count_by(items: 'Iterable[T]', key: 'Callable[[T], K]') -> 'dict[K, int]'`
 
 Count items grouped by ``key(item)`` preserving first-seen key order.
@@ -250,6 +258,10 @@ Split ``items`` into ``(matching, non_matching)`` based on ``predicate``.
 Example:
     >>> partition([1, 2, 3, 4], lambda x: x % 2 == 0)
     ([2, 4], [1, 3])
+
+### `def pluck_field(records: 'Iterable[Mapping[str, Any]]', field: 'str', *, default: 'Any' = None, skip_missing: 'bool' = False) -> 'list[Any]'`
+
+Extract ``field`` from each mapping in ``records``.
 
 ### `def sliding_window(items: 'Iterable[T]', size: 'int') -> 'list[tuple[T, ...]]'`
 

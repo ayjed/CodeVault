@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter, deque
-from collections.abc import Callable, Hashable, Iterable, Sequence
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from typing import Any, TypeVar
 
 T = TypeVar("T")
@@ -281,3 +281,32 @@ def count_by(items: Iterable[T], key: Callable[[T], K]) -> dict[K, int]:
         bucket = key(item)
         counts[bucket] = counts.get(bucket, 0) + 1
     return counts
+
+
+def compact_truthy(
+    items: Iterable[T | None],
+    *,
+    none_only: bool = False,
+) -> list[T]:
+    """Filter out falsy values (or only ``None`` when ``none_only=True``).
+
+    Example:
+        >>> compact_truthy([0, 1, None, "", "ok", False])
+        [1, 'ok']
+    """
+    if none_only:
+        return [item for item in items if item is not None]
+    return [item for item in items if item]
+
+
+def pluck_field(
+    records: Iterable[Mapping[str, Any]],
+    field: str,
+    *,
+    default: Any = None,
+    skip_missing: bool = False,
+) -> list[Any]:
+    """Extract ``field`` from each mapping in ``records``."""
+    if skip_missing:
+        return [rec[field] for rec in records if field in rec]
+    return [rec.get(field, default) for rec in records]

@@ -18,6 +18,7 @@ from codevault.algorithms import (
 )
 from codevault.collections import (
     chunk,
+    compact_truthy,
     count_by,
     find_duplicates,
     flatten,
@@ -26,6 +27,7 @@ from codevault.collections import (
     index_where,
     most_common,
     partition,
+    pluck_field,
     sliding_window,
     symmetric_diff,
     transpose_matrix,
@@ -277,6 +279,7 @@ __all__ = [
     "coerce_bool",
     "coerce_float",
     "coerce_int",
+    "compact_truthy",
     "compose",
     "connected_components",
     "constant_time_compare",
@@ -397,6 +400,7 @@ __all__ = [
     "pick",
     "pipe",
     "pivot_records",
+    "pluck_field",
     "pluralize",
     "pretty_json",
     "prime_factors",
