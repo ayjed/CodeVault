@@ -458,3 +458,10 @@ def is_non_empty_list(value: Any) -> bool:
 def is_non_empty_dict(value: Any) -> bool:
     """Return ``True`` if ``value`` is a non-empty ``dict``."""
     return isinstance(value, dict) and len(value) > 0
+
+
+def is_percentage(value: float) -> bool:
+    """Return ``True`` if ``value`` is a finite number in ``[0.0, 100.0]``."""
+    import math
+
+    return math.isfinite(value) and 0.0 <= value <= 100.0

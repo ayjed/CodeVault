@@ -27,6 +27,7 @@ from codevault.validation import (
     is_non_empty_str,
     is_non_negative_int,
     is_numeric_str,
+    is_percentage,
     is_port,
     is_positive_int,
     is_printable_ascii,
@@ -275,3 +276,11 @@ def test_non_empty_container_validators() -> None:
     assert not is_non_empty_list((1,))
     assert is_non_empty_dict({"a": 1})
     assert not is_non_empty_dict({})
+
+
+def test_is_percentage() -> None:
+    assert is_percentage(0.0)
+    assert is_percentage(99.5)
+    assert not is_percentage(-0.1)
+    assert not is_percentage(100.1)
+    assert not is_percentage(float("nan"))
