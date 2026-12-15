@@ -16,6 +16,7 @@ from codevault.strings import (
     extract_integers,
     extract_numbers,
     extract_urls,
+    is_palindrome,
     levenshtein_distance,
     line_count,
     mask_email,
@@ -293,3 +294,10 @@ def test_collapse_blank_lines() -> None:
     assert collapse_blank_lines("a\n\n\nb", max_consecutive=0) == "a\nb"
     with pytest.raises(ValueError, match="non-negative"):
         collapse_blank_lines("a", max_consecutive=-1)
+
+
+def test_is_palindrome() -> None:
+    assert is_palindrome("Racecar")
+    assert not is_palindrome("Racecar", ignore_case=False)
+    assert is_palindrome("A man, a plan, a canal: Panama!", alnum_only=True)
+    assert is_palindrome("")

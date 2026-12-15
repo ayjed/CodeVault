@@ -668,3 +668,16 @@ def collapse_blank_lines(text: str, *, max_consecutive: int = 1) -> str:
             blank_run = 0
             result.append(line)
     return "\n".join(result)
+
+
+def is_palindrome(
+    text: str,
+    *,
+    ignore_case: bool = True,
+    alnum_only: bool = False,
+) -> bool:
+    """Return ``True`` if ``text`` reads the same forwards and backwards."""
+    cleaned = "".join(ch for ch in text if ch.isalnum()) if alnum_only else text
+    if ignore_case:
+        cleaned = cleaned.casefold()
+    return cleaned == cleaned[::-1]
