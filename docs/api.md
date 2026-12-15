@@ -1277,6 +1277,14 @@ Raises:
 
 Functional programming and higher-order control-flow utilities.
 
+### `def coalesce_calls(*callables: 'Callable[[], T | None]') -> 'T | None'`
+
+Invoke zero-argument ``callables`` lazily in order and return the first non-``None`` result.
+
+Example:
+    >>> coalesce_calls(lambda: None, lambda: "fallback", lambda: "ignored")
+    'fallback'
+
 ### `def compose(*functions: 'Callable[[Any], Any]') -> 'Callable[[Any], Any]'`
 
 Compose ``functions`` from right to left: ``compose(f, g)(x) == f(g(x))``.
@@ -1335,6 +1343,15 @@ Pass ``value`` sequentially through ``functions`` from left to right.
 Example:
     >>> pipe("  hello ", str.strip, str.upper)
     'HELLO'
+
+### `def pipe_funcs(*functions: 'Callable[[Any], Any]') -> 'Callable[[Any], Any]'`
+
+Return a reusable callable passing a value through ``functions`` left to right.
+
+Example:
+    >>> clean = pipe_funcs(str.strip, str.lower)
+    >>> clean("  CodeVault  ")
+    'codevault'
 
 ### `def retry(*, max_attempts: 'int' = 3, delay: 'float' = 0.1, backoff: 'float' = 2.0, jitter: 'float' = 0.0, exceptions: 'type[BaseException] | tuple[type[BaseException], ...]' = <class 'Exception'>, sleep_fn: 'Callable[[float], None]' = <built-in function sleep>) -> 'Callable[[Callable[P, R]], Callable[P, R]]'`
 

@@ -156,6 +156,7 @@ from codevault.formatting import (
     wrap_text,
 )
 from codevault.functional import (
+    coalesce_calls,
     compose,
     fan_out,
     identity,
@@ -164,6 +165,7 @@ from codevault.functional import (
     once,
     partial_right,
     pipe,
+    pipe_funcs,
     retry,
     safe_call,
     tap,
@@ -402,6 +404,7 @@ __all__ = [
     "chunk",
     "clamp",
     "clamp_unit",
+    "coalesce_calls",
     "coerce_bool",
     "coerce_float",
     "coerce_int",
@@ -590,6 +593,7 @@ __all__ = [
     "percentile",
     "pick",
     "pipe",
+    "pipe_funcs",
     "pivot_counts",
     "pivot_records",
     "pluck_field",

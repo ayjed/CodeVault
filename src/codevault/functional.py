@@ -224,3 +224,33 @@ def fan_out(value: T, *functions: Callable[[T], Any]) -> list[Any]:
         ['ada', 'ADA', 3]
     """
     return [fn(value) for fn in functions]
+
+
+def pipe_funcs(*functions: Callable[[Any], Any]) -> Callable[[Any], Any]:
+    """Return a reusable callable passing a value through ``functions`` left to right.
+
+    Example:
+        >>> clean = pipe_funcs(str.strip, str.lower)
+        >>> clean("  CodeVault  ")
+        'codevault'
+    """
+    fns = list(functions)
+
+    def _pipeline(value: Any) -> Any:
+        return pipe(value, *fns)
+
+    return _pipeline
+
+
+def coalesce_calls(*callables: Callable[[], T | None]) -> T | None:
+    """Invoke zero-argument ``callables`` lazily in order and return the first non-``None`` result.
+
+    Example:
+        >>> coalesce_calls(lambda: None, lambda: "fallback", lambda: "ignored")
+        'fallback'
+    """
+    for fn in callables:
+        result = fn()
+        if result is not None:
+            return result
+    return None

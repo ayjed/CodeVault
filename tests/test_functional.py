@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.functional import (
+    coalesce_calls,
     compose,
     fan_out,
     identity,
@@ -11,6 +12,7 @@ from codevault.functional import (
     once,
     partial_right,
     pipe,
+    pipe_funcs,
     retry,
     safe_call,
     tap,
@@ -129,3 +131,27 @@ def test_safe_call_and_fan_out() -> None:
 
     assert fan_out("Ada", str.lower, str.upper, len) == ["ada", "ADA", 3]
     assert fan_out(10) == []
+
+
+def test_pipe_funcs_and_coalesce_calls() -> None:
+    normalize = pipe_funcs(str.strip, str.upper, lambda s: f"[{s}]")
+    assert normalize("  hi  ") == "[HI]"
+    assert pipe_funcs()(42) == 42
+
+    calls: list[int] = []
+
+    def p1() -> str | None:
+        calls.append(1)
+        return None
+
+    def p2() -> str | None:
+        calls.append(2)
+        return "found"
+
+    def p3() -> str | None:
+        calls.append(3)
+        return "never"
+
+    assert coalesce_calls(p1, p2, p3) == "found"
+    assert calls == [1, 2]
+    assert coalesce_calls(lambda: None) is None
