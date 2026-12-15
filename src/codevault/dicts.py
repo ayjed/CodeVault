@@ -402,3 +402,24 @@ def invert_multi_dict(mapping: Mapping[K, VHash]) -> dict[VHash, list[K]]:
     for key, value in mapping.items():
         inverted.setdefault(value, []).append(key)
     return inverted
+
+
+def select_by_prefix(
+    mapping: Mapping[str, V],
+    prefix: str,
+    *,
+    strip_prefix: bool = False,
+) -> dict[str, V]:
+    """Return a dict of entries whose keys start with ``prefix``.
+
+    Raises:
+        ValueError: If ``prefix`` is empty.
+
+    Example:
+        >>> select_by_prefix({"db_host": "localhost", "api_port": 80}, "db_", strip_prefix=True)
+        {'host': 'localhost'}
+    """
+    if not prefix:
+        raise ValueError("prefix must not be empty")
+    offset = len(prefix) if strip_prefix else 0
+    return {key[offset:]: value for key, value in mapping.items() if key.startswith(prefix)}

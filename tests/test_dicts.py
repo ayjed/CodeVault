@@ -19,6 +19,7 @@ from codevault.dicts import (
     merge_dicts_with,
     omit,
     pick,
+    select_by_prefix,
     strip_none_values,
     unflatten_dict,
 )
@@ -160,3 +161,12 @@ def test_merge_dicts_with() -> None:
 def test_invert_multi_dict() -> None:
     assert invert_multi_dict({"a": 1, "b": 2, "c": 1}) == {1: ["a", "c"], 2: ["b"]}
     assert invert_multi_dict({}) == {}
+
+
+def test_select_by_prefix() -> None:
+    cfg = {"app_host": "0.0.0.0", "app_port": 8000, "db_url": "sqlite://"}
+    assert select_by_prefix(cfg, "app_") == {"app_host": "0.0.0.0", "app_port": 8000}
+    assert select_by_prefix(cfg, "app_", strip_prefix=True) == {"host": "0.0.0.0", "port": 8000}
+    assert select_by_prefix(cfg, "missing_") == {}
+    with pytest.raises(ValueError, match="empty"):
+        select_by_prefix(cfg, "")

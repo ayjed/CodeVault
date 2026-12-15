@@ -116,6 +116,7 @@ from codevault.dicts import (
     merge_dicts_with,
     omit,
     pick,
+    select_by_prefix,
     strip_none_values,
     unflatten_dict,
 )
@@ -657,6 +658,7 @@ __all__ = [
     "safe_json_loads",
     "sanitize_filename",
     "sanitize_record_strings",
+    "select_by_prefix",
     "select_fields",
     "sha256_hash",
     "sign",
