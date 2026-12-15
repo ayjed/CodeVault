@@ -4,6 +4,7 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 
 ## Modules
 
+- [`codevault.algorithms`](#codevaultalgorithms): Classic searching, ordering, and graph algorithms.
 - [`codevault.collections`](#codevaultcollections): List and collection manipulation utilities.
 - [`codevault.dates`](#codevaultdates): Date, time, and duration helper utilities.
 - [`codevault.devtools`](#codevaultdevtools): Developer productivity, timing, configuration, and diagnostic utilities.
@@ -19,6 +20,30 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 - [`codevault.transforms`](#codevaulttransforms): Data transformation and normalization utilities.
 - [`codevault.urls`](#codevaulturls): URL construction, inspection, and query-parameter utilities.
 - [`codevault.validation`](#codevaultvalidation): Input and data validation utilities.
+
+## `codevault.algorithms`
+
+Classic searching, ordering, and graph algorithms.
+
+### `def binary_search(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
+
+Search sorted ``items`` for ``target`` and return its index, or ``-1`` if absent.
+
+Example:
+    >>> binary_search([1, 3, 5, 7, 9], 5)
+    2
+    >>> binary_search([1, 3, 5, 7, 9], 4)
+    -1
+
+### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
+
+Return the first index in sorted ``items`` whose value is ``>= target``.
+
+Returns ``len(items)`` if all elements are strictly less than ``target``.
+
+Example:
+    >>> lower_bound([10, 20, 20, 30], 20)
+    1
 
 ## `codevault.collections`
 

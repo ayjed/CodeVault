@@ -1,0 +1,62 @@
+"""Classic searching, ordering, and graph algorithms."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from typing import Any, Protocol, TypeVar
+
+
+class _Comparable(Protocol):
+    def __lt__(self, other: Any, /) -> bool: ...
+
+
+T = TypeVar("T")
+C = TypeVar("C", bound=_Comparable)
+
+
+def lower_bound(
+    items: Sequence[T],
+    target: C,
+    *,
+    key: Callable[[T], C] | None = None,
+) -> int:
+    """Return the first index in sorted ``items`` whose value is ``>= target``.
+
+    Returns ``len(items)`` if all elements are strictly less than ``target``.
+
+    Example:
+        >>> lower_bound([10, 20, 20, 30], 20)
+        1
+    """
+    low = 0
+    high = len(items)
+    while low < high:
+        mid = (low + high) // 2
+        val: object = key(items[mid]) if key is not None else items[mid]
+        if val < target:  # type: ignore[operator]
+            low = mid + 1
+        else:
+            high = mid
+    return low
+
+
+def binary_search(
+    items: Sequence[T],
+    target: C,
+    *,
+    key: Callable[[T], C] | None = None,
+) -> int:
+    """Search sorted ``items`` for ``target`` and return its index, or ``-1`` if absent.
+
+    Example:
+        >>> binary_search([1, 3, 5, 7, 9], 5)
+        2
+        >>> binary_search([1, 3, 5, 7, 9], 4)
+        -1
+    """
+    idx = lower_bound(items, target, key=key)
+    if idx < len(items):
+        val: object = key(items[idx]) if key is not None else items[idx]
+        if val == target:
+            return idx
+    return -1

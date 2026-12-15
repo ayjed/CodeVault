@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from codevault.algorithms import binary_search, lower_bound
 from codevault.collections import (
     chunk,
     flatten,
@@ -167,6 +168,7 @@ __all__ = [
     "b64_decode",
     "b64_encode",
     "batched",
+    "binary_search",
     "build_url",
     "chunk",
     "clamp",
@@ -222,6 +224,7 @@ __all__ = [
     "lcm",
     "lerp",
     "levenshtein_distance",
+    "lower_bound",
     "map_values",
     "mask_sensitive",
     "mean",
