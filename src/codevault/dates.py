@@ -681,3 +681,8 @@ def is_same_week(a: date | datetime, b: date | datetime) -> bool:
     iso_a = _to_date(a).isocalendar()
     iso_b = _to_date(b).isocalendar()
     return iso_a.year == iso_b.year and iso_a.week == iso_b.week
+
+
+def is_same_decade(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall in the same 10-year calendar decade."""
+    return (_to_date(a).year // 10) == (_to_date(b).year // 10)
