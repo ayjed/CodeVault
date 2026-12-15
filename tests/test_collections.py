@@ -43,6 +43,7 @@ from codevault.collections import (
     intersperse,
     is_disjoint_lists,
     is_sorted,
+    is_strict_subset_list,
     is_subset_list,
     last_index_of,
     last_or_default,
@@ -494,3 +495,8 @@ def test_count_distinct_by() -> None:
 def test_last_where() -> None:
     assert last_where([1, 4, 2, 6, 3], lambda x: x % 2 == 0) == 6
     assert last_where([1, 3], lambda x: x % 2 == 0, default=-1) == -1
+
+
+def test_is_strict_subset_list() -> None:
+    assert is_strict_subset_list([1, 2], [1, 2, 3])
+    assert not is_strict_subset_list([1, 2], [1, 2])

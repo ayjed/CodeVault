@@ -894,3 +894,8 @@ def last_where(
         if predicate(items[idx]):
             return items[idx]
     return default
+
+
+def is_strict_subset_list(subset: Iterable[K], superset: Iterable[K]) -> bool:
+    """Return ``True`` if unique elements of ``subset`` form a strict subset of ``superset``."""
+    return set(subset) < set(superset)
