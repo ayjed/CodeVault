@@ -44,6 +44,7 @@ from codevault.numbers import (
     is_within_tolerance,
     lcm,
     lerp,
+    linear_interpolate_series,
     manhattan_distance,
     mean,
     median,
@@ -519,3 +520,10 @@ def test_is_between_exclusive() -> None:
     assert is_between_exclusive(5.0, 1.0, 10.0)
     assert not is_between_exclusive(1.0, 1.0, 10.0)
     assert not is_between_exclusive(10.0, 1.0, 10.0)
+
+
+def test_linear_interpolate_series() -> None:
+    assert linear_interpolate_series([0.0, 10.0], 1) == [0.0, 5.0, 10.0]
+    assert linear_interpolate_series([5.0], 2) == [5.0]
+    with pytest.raises(ValueError, match="non-negative"):
+        linear_interpolate_series([1.0, 2.0], -1)

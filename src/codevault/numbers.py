@@ -916,3 +916,23 @@ def clamp_unit_signed(value: float) -> float:
 def is_between_exclusive(value: float, low: float, high: float) -> bool:
     """Return ``True`` if ``low < value < high``."""
     return low < value < high
+
+
+def linear_interpolate_series(values: Sequence[float], steps: int) -> list[float]:
+    """Insert ``steps`` evenly spaced points between each consecutive pair in ``values``.
+
+    Raises:
+        ValueError: If ``steps < 0``.
+    """
+    if steps < 0:
+        raise ValueError("steps must be non-negative")
+    if len(values) < 2 or steps == 0:
+        return [float(v) for v in values]
+    out: list[float] = []
+    for i in range(len(values) - 1):
+        start, end = float(values[i]), float(values[i + 1])
+        out.append(start)
+        for s in range(1, steps + 1):
+            out.append(lerp(start, end, s / (steps + 1)))
+    out.append(float(values[-1]))
+    return out
