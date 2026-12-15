@@ -42,6 +42,7 @@ from codevault.dates import (
     end_of_day,
     end_of_week,
     format_duration,
+    from_unix_timestamp,
     humanize_timedelta,
     is_weekend,
     month_bounds,
@@ -50,6 +51,7 @@ from codevault.dates import (
     quarter_of_date,
     start_of_day,
     start_of_week,
+    to_unix_timestamp,
     utc_now,
 )
 from codevault.devtools import (
@@ -344,6 +346,7 @@ __all__ = [
     "format_percentage",
     "format_table",
     "frequency_map",
+    "from_unix_timestamp",
     "gcd",
     "get_env",
     "group_aggregate",
@@ -468,6 +471,7 @@ __all__ = [
     "to_camel_case",
     "to_kebab_case",
     "to_snake_case",
+    "to_unix_timestamp",
     "topological_sort",
     "transpose_matrix",
     "truncate",

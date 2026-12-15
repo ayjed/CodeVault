@@ -322,3 +322,20 @@ def end_of_week(day: date | datetime, *, week_start: int = 0) -> date:
 def quarter_of_date(day: date | datetime) -> int:
     """Return the calendar quarter (``1`` to ``4``) for ``day``."""
     return ((day.month - 1) // 3) + 1
+
+
+def to_unix_timestamp(dt: datetime, *, assume_utc: bool = True) -> float:
+    """Convert ``dt`` to a UTC Unix timestamp in seconds.
+
+    If ``dt`` is naive and ``assume_utc=True``, treats ``dt`` as UTC rather than local time.
+    """
+    if dt.tzinfo is None:
+        if not assume_utc:
+            raise ValueError("Naive datetime requires assume_utc=True")
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).timestamp()
+
+
+def from_unix_timestamp(timestamp: float) -> datetime:
+    """Convert a Unix timestamp in seconds into a timezone-aware UTC ``datetime``."""
+    return datetime.fromtimestamp(timestamp, tz=timezone.utc)

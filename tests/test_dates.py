@@ -11,6 +11,7 @@ from codevault.dates import (
     end_of_day,
     end_of_week,
     format_duration,
+    from_unix_timestamp,
     humanize_timedelta,
     is_weekend,
     month_bounds,
@@ -19,6 +20,7 @@ from codevault.dates import (
     quarter_of_date,
     start_of_day,
     start_of_week,
+    to_unix_timestamp,
     utc_now,
 )
 
@@ -171,3 +173,12 @@ def test_week_bounds_and_quarter() -> None:
     assert quarter_of_date(wed) == 4
     with pytest.raises(ValueError, match="week_start"):
         start_of_week(wed, week_start=7)
+
+
+def test_unix_timestamp_roundtrip() -> None:
+    dt = datetime(2026, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    ts = to_unix_timestamp(dt)
+    assert from_unix_timestamp(ts) == dt
+    assert to_unix_timestamp(datetime(2026, 1, 1, 0, 0, 0)) == ts
+    with pytest.raises(ValueError, match="Naive"):
+        to_unix_timestamp(datetime(2026, 1, 1, 0, 0, 0), assume_utc=False)

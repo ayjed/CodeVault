@@ -383,6 +383,10 @@ Example:
     >>> format_duration(3665)
     '1h 1m 5s'
 
+### `def from_unix_timestamp(timestamp: 'float') -> 'datetime'`
+
+Convert a Unix timestamp in seconds into a timezone-aware UTC ``datetime``.
+
 ### `def humanize_timedelta(delta: 'timedelta') -> 'str'`
 
 Convert a ``timedelta`` into a relative phrase (e.g. ``'5 minutes ago'``).
@@ -448,6 +452,12 @@ Return midnight (``00:00:00``) for ``value``, preserving timezone if ``datetime`
 ### `def start_of_week(day: 'date | datetime', *, week_start: 'int' = 0) -> 'date'`
 
 Return the first ``date`` of the week containing ``day`` (``0=Monday .. 6=Sunday``).
+
+### `def to_unix_timestamp(dt: 'datetime', *, assume_utc: 'bool' = True) -> 'float'`
+
+Convert ``dt`` to a UTC Unix timestamp in seconds.
+
+If ``dt`` is naive and ``assume_utc=True``, treats ``dt`` as UTC rather than local time.
 
 ### `def utc_now() -> 'datetime'`
 
