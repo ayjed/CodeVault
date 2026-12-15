@@ -5,7 +5,9 @@ import pytest
 from codevault.collections import (
     chunk,
     flatten,
+    frequency_map,
     group_by,
+    most_common,
     partition,
     sliding_window,
     unique_ordered,
@@ -59,3 +61,13 @@ def test_sliding_window() -> None:
     assert sliding_window((x for x in range(3)), 1) == [(0,), (1,), (2,)]
     with pytest.raises(ValueError, match="positive"):
         sliding_window([1, 2], 0)
+
+
+def test_frequency_map_and_most_common() -> None:
+    assert frequency_map(["a", "b", "a", "c", "a"]) == {"a": 3, "b": 1, "c": 1}
+    assert frequency_map([]) == {}
+    assert most_common(["x", "y", "x", "z", "x", "y"], 2) == [("x", 3), ("y", 2)]
+    assert most_common(["a", "b"], 0) == []
+    assert most_common(["a", "b", "a"]) == [("a", 2), ("b", 1)]
+    with pytest.raises(ValueError, match="non-negative"):
+        most_common(["a"], -1)

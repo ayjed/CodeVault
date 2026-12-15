@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import deque
+from collections import Counter, deque
 from collections.abc import Callable, Hashable, Iterable
 from typing import Any, TypeVar
 
@@ -143,3 +143,31 @@ def sliding_window(items: Iterable[T], size: int) -> list[tuple[T, ...]]:
         if len(window) == size:
             result.append(tuple(window))
     return result
+
+
+def frequency_map(items: Iterable[K]) -> dict[K, int]:
+    """Count occurrences of each hashable item in ``items`` preserving first-seen key order.
+
+    Example:
+        >>> frequency_map(["a", "b", "a", "c", "a"])
+        {'a': 3, 'b': 1, 'c': 1}
+    """
+    counts: dict[K, int] = {}
+    for item in items:
+        counts[item] = counts.get(item, 0) + 1
+    return counts
+
+
+def most_common(items: Iterable[K], n: int | None = None) -> list[tuple[K, int]]:
+    """Return the ``n`` most frequent items as ``(item, count)`` tuples in descending order.
+
+    Raises:
+        ValueError: If ``n`` is negative.
+
+    Example:
+        >>> most_common(["x", "y", "x", "z", "x", "y"], 2)
+        [('x', 3), ('y', 2)]
+    """
+    if n is not None and n < 0:
+        raise ValueError("n must be non-negative")
+    return Counter(items).most_common(n)

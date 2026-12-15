@@ -110,6 +110,14 @@ Example:
     >>> flatten([1, [2, [3, 4]], 5])
     [1, 2, 3, 4, 5]
 
+### `def frequency_map(items: 'Iterable[K]') -> 'dict[K, int]'`
+
+Count occurrences of each hashable item in ``items`` preserving first-seen key order.
+
+Example:
+    >>> frequency_map(["a", "b", "a", "c", "a"])
+    {'a': 3, 'b': 1, 'c': 1}
+
 ### `def group_by(items: 'Iterable[T]', key: 'Callable[[T], K]') -> 'dict[K, list[T]]'`
 
 Group elements of ``items`` into a dictionary keyed by ``key(item)``.
@@ -117,6 +125,17 @@ Group elements of ``items`` into a dictionary keyed by ``key(item)``.
 Example:
     >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
     {'a': ['apple', 'apricot'], 'b': ['banana']}
+
+### `def most_common(items: 'Iterable[K]', n: 'int | None' = None) -> 'list[tuple[K, int]]'`
+
+Return the ``n`` most frequent items as ``(item, count)`` tuples in descending order.
+
+Raises:
+    ValueError: If ``n`` is negative.
+
+Example:
+    >>> most_common(["x", "y", "x", "z", "x", "y"], 2)
+    [('x', 3), ('y', 2)]
 
 ### `def partition(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'tuple[list[T], list[T]]'`
 
