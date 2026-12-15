@@ -7,9 +7,11 @@ from codevault.dicts import (
     deep_get,
     deep_merge,
     deep_set,
+    filter_dict,
     flatten_dict,
     has_path,
     invert_dict,
+    map_keys,
     omit,
     pick,
     unflatten_dict,
@@ -93,3 +95,11 @@ def test_has_path_and_deep_delete() -> None:
     assert data == {"a": {"b": None, "c": 2}, "x": 10}
     assert deep_delete(data, "a.missing.nested") == data
     assert deep_delete(data, "x.nested") == data
+
+
+def test_map_keys_and_filter_dict() -> None:
+    assert map_keys({"a": 1, "b": 2}, str.upper) == {"A": 1, "B": 2}
+    with pytest.raises(ValueError, match="collision"):
+        map_keys({"a": 1, "A": 2}, str.lower)
+
+    assert filter_dict({"a": 1, "b": 10, "c": 3}, lambda k, v: v >= 3 and k != "c") == {"b": 10}

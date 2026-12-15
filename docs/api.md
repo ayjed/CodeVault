@@ -378,6 +378,14 @@ Example:
     >>> deep_set({"a": {"b": 1}}, "a.c", 2)
     {'a': {'b': 1, 'c': 2}}
 
+### `def filter_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'dict[K, V]'`
+
+Return a new dictionary containing items for which ``predicate(key, value)`` is true.
+
+Example:
+    >>> filter_dict({"a": 1, "b": 10, "c": 3}, lambda _k, v: v >= 3)
+    {'b': 10, 'c': 3}
+
 ### `def flatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.', prefix: 'str' = '') -> 'dict[str, Any]'`
 
 Flatten a nested mapping into a single-level dict with delimited keys.
@@ -406,6 +414,17 @@ Raises:
 Example:
     >>> invert_dict({"a": 1, "b": 2})
     {1: 'a', 2: 'b'}
+
+### `def map_keys(mapping: 'Mapping[K, V]', transform: 'Callable[[K], K2]') -> 'dict[K2, V]'`
+
+Return a new dictionary with ``transform`` applied to every key.
+
+Raises:
+    ValueError: If two distinct keys map to the same transformed key.
+
+Example:
+    >>> map_keys({"a": 1, "b": 2}, str.upper)
+    {'A': 1, 'B': 2}
 
 ### `def omit(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
 

@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Hashable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from copy import deepcopy
 from typing import Any, TypeVar
 
 K = TypeVar("K", bound=Hashable)
+K2 = TypeVar("K2", bound=Hashable)
 V = TypeVar("V")
 VHash = TypeVar("VHash", bound=Hashable)
 
@@ -246,3 +247,38 @@ def deep_delete(
     if isinstance(current, dict):
         current.pop(keys[-1], None)
     return root
+
+
+def map_keys(
+    mapping: Mapping[K, V],
+    transform: Callable[[K], K2],
+) -> dict[K2, V]:
+    """Return a new dictionary with ``transform`` applied to every key.
+
+    Raises:
+        ValueError: If two distinct keys map to the same transformed key.
+
+    Example:
+        >>> map_keys({"a": 1, "b": 2}, str.upper)
+        {'A': 1, 'B': 2}
+    """
+    result: dict[K2, V] = {}
+    for key, value in mapping.items():
+        new_key = transform(key)
+        if new_key in result:
+            raise ValueError(f"Transformed key collision at {new_key!r}")
+        result[new_key] = value
+    return result
+
+
+def filter_dict(
+    mapping: Mapping[K, V],
+    predicate: Callable[[K, V], bool],
+) -> dict[K, V]:
+    """Return a new dictionary containing items for which ``predicate(key, value)`` is true.
+
+    Example:
+        >>> filter_dict({"a": 1, "b": 10, "c": 3}, lambda _k, v: v >= 3)
+        {'b': 10, 'c': 3}
+    """
+    return {k: v for k, v in mapping.items() if predicate(k, v)}
