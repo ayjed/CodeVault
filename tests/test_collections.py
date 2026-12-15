@@ -11,6 +11,7 @@ from codevault.collections import (
     argmax,
     argmin,
     chunk,
+    chunk_by_size_bytes,
     circular_pairs,
     compact_truthy,
     count_by,
@@ -422,3 +423,12 @@ def test_all_same_type() -> None:
     assert all_same_type([1, 2, 3])
     assert not all_same_type([1, True])
     assert all_same_type([])
+
+
+def test_chunk_by_size_bytes() -> None:
+    assert chunk_by_size_bytes(["aa", "bb", "cc"], 4) == [["aa", "bb"], ["cc"]]
+    assert chunk_by_size_bytes([], 4) == []
+    with pytest.raises(ValueError, match="positive"):
+        chunk_by_size_bytes(["a"], 0)
+    with pytest.raises(ValueError, match="exceeds"):
+        chunk_by_size_bytes(["toolong"], 3)

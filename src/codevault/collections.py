@@ -793,3 +793,35 @@ def all_same_type(items: Iterable[Any]) -> bool:
     except StopIteration:
         return True
     return all(type(item) is first_type for item in iterator)
+
+
+def chunk_by_size_bytes(
+    items: Iterable[str],
+    max_bytes: int,
+    *,
+    encoding: str = "utf-8",
+) -> list[list[str]]:
+    """Group strings into batches whose total encoded byte length is ``<= max_bytes``.
+
+    Raises:
+        ValueError: If ``max_bytes <= 0`` or a single item exceeds ``max_bytes``.
+    """
+    if max_bytes <= 0:
+        raise ValueError("max_bytes must be positive")
+    batches: list[list[str]] = []
+    current: list[str] = []
+    current_bytes = 0
+    for item in items:
+        size = len(item.encode(encoding))
+        if size > max_bytes:
+            raise ValueError(f"Item byte size {size} exceeds max_bytes={max_bytes}")
+        if current and current_bytes + size > max_bytes:
+            batches.append(current)
+            current = [item]
+            current_bytes = size
+        else:
+            current.append(item)
+            current_bytes += size
+    if current:
+        batches.append(current)
+    return batches
