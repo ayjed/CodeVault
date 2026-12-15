@@ -757,3 +757,8 @@ def chebyshev_distance(a: Sequence[float], b: Sequence[float]) -> float:
     if not a:
         return 0.0
     return float(max(abs(x - y) for x, y in zip(a, b, strict=True)))
+
+
+def is_coprime(a: int, b: int) -> bool:
+    """Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``)."""
+    return math.gcd(a, b) == 1

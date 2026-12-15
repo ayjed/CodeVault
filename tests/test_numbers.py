@@ -23,6 +23,7 @@ from codevault.numbers import (
     harmonic_mean,
     human_int,
     iqr,
+    is_coprime,
     is_divisible,
     is_even,
     is_odd,
@@ -371,3 +372,9 @@ def test_chebyshev_distance() -> None:
     assert chebyshev_distance([], []) == 0.0
     with pytest.raises(ValueError, match="lengths must match"):
         chebyshev_distance([1], [1, 2])
+
+
+def test_is_coprime() -> None:
+    assert is_coprime(14, 15)
+    assert not is_coprime(14, 21)
+    assert is_coprime(1, 0)
