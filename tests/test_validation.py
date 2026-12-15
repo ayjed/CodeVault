@@ -3,13 +3,16 @@ from __future__ import annotations
 import pytest
 
 from codevault.validation import (
+    in_closed_range,
     is_email,
     is_hex_color,
     is_ipv4,
     is_ipv6,
     is_json,
     is_non_empty_str,
+    is_port,
     is_semver,
+    is_slug,
     is_url,
     is_uuid,
     require,
@@ -84,3 +87,27 @@ def test_is_semver_and_hex_color() -> None:
     assert not is_hex_color("#12345678", allow_alpha=False)
     assert not is_hex_color("123456")
     assert not is_hex_color("#12345")
+
+
+def test_is_slug_port_and_range() -> None:
+    assert is_slug("hello-world-2026")
+    assert is_slug("hello_world", separator="_")
+    assert not is_slug("-leading")
+    assert not is_slug("Upper-Case")
+    assert not is_slug("")
+    with pytest.raises(ValueError, match="separator"):
+        is_slug("abc", separator="")
+
+    assert is_port(80)
+    assert is_port(65535)
+    assert not is_port(80, allow_privileged=False)
+    assert is_port(8080, allow_privileged=False)
+    assert not is_port(0)
+    assert not is_port(65536)
+    assert not is_port(True)
+    assert not is_port("80")
+
+    assert in_closed_range(5, 1, 5)
+    assert not in_closed_range(0, 1, 5)
+    with pytest.raises(ValueError, match="min_value"):
+        in_closed_range(5, 10, 1)

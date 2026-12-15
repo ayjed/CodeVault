@@ -1299,6 +1299,13 @@ Keys mapped to ``None`` in ``updates`` or listed in ``remove`` are deleted.
 
 Input and data validation utilities.
 
+### `def in_closed_range(value: 'TNum', min_value: 'TNum', max_value: 'TNum') -> 'bool'`
+
+Return ``True`` if ``min_value <= value <= max_value``.
+
+Raises:
+    ValueError: If ``min_value > max_value``.
+
 ### `def is_email(value: 'str') -> 'bool'`
 
 Validate whether ``value`` looks like a well-formed email address.
@@ -1331,12 +1338,29 @@ Return ``True`` if ``value`` parses cleanly as JSON.
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
 
+### `def is_port(value: 'object', *, allow_privileged: 'bool' = True) -> 'bool'`
+
+Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
+
+Rejects booleans and non-integer inputs.
+
 ### `def is_semver(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` conforms to Semantic Versioning 2.0.0.
 
 Example:
     >>> is_semver("1.2.3-alpha.1+build.42")
+    True
+
+### `def is_slug(value: 'str', *, separator: 'str' = '-') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid lowercase ASCII slug.
+
+Raises:
+    ValueError: If ``separator`` is empty.
+
+Example:
+    >>> is_slug("hello-world-2026")
     True
 
 ### `def is_url(value: 'str', *, schemes: 'Iterable[str]' = ('http', 'https')) -> 'bool'`

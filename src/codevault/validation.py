@@ -7,10 +7,12 @@ import json
 import re
 import uuid
 from collections.abc import Iterable
+from decimal import Decimal
 from typing import TypeVar
 from urllib.parse import urlparse
 
 T = TypeVar("T")
+TNum = TypeVar("TNum", int, float, Decimal)
 
 _EMAIL_RE = re.compile(
     r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$"
@@ -139,3 +141,43 @@ def is_hex_color(value: str, *, allow_alpha: bool = True) -> bool:
     if not isinstance(value, str) or not _HEX_COLOR_RE.match(value):
         return False
     return allow_alpha or len(value) not in (5, 9)
+
+
+def is_slug(value: str, *, separator: str = "-") -> bool:
+    """Return ``True`` if ``value`` is a valid lowercase ASCII slug.
+
+    Raises:
+        ValueError: If ``separator`` is empty.
+
+    Example:
+        >>> is_slug("hello-world-2026")
+        True
+    """
+    if not separator:
+        raise ValueError("separator must be non-empty")
+    if not isinstance(value, str) or not value:
+        return False
+    escaped = re.escape(separator)
+    return bool(re.match(rf"^[a-z0-9]+(?:{escaped}[a-z0-9]+)*$", value))
+
+
+def is_port(value: object, *, allow_privileged: bool = True) -> bool:
+    """Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
+
+    Rejects booleans and non-integer inputs.
+    """
+    if isinstance(value, bool) or not isinstance(value, int):
+        return False
+    min_port = 1 if allow_privileged else 1024
+    return min_port <= value <= 65535
+
+
+def in_closed_range(value: TNum, min_value: TNum, max_value: TNum) -> bool:
+    """Return ``True`` if ``min_value <= value <= max_value``.
+
+    Raises:
+        ValueError: If ``min_value > max_value``.
+    """
+    if min_value > max_value:
+        raise ValueError("min_value must not exceed max_value")
+    return min_value <= value <= max_value
