@@ -21,6 +21,7 @@ from codevault.encoding import (
     html_unescape,
     md5_hash,
     rot13,
+    rot47,
     sha256_hash,
     sha512_hash,
     url_decode,
@@ -130,3 +131,10 @@ def test_sha512_hash() -> None:
 def test_md5_hash() -> None:
     assert md5_hash("") == "d41d8cd98f00b204e9800998ecf8427e"
     assert md5_hash(b"") == "d41d8cd98f00b204e9800998ecf8427e"
+
+
+def test_rot47() -> None:
+    encoded = rot47("Hello, 123!")
+    assert encoded != "Hello, 123!"
+    assert rot47(encoded) == "Hello, 123!"
+    assert rot47(" \n") == " \n"

@@ -204,3 +204,15 @@ def md5_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
     """Return the lowercase hexadecimal MD5 digest of ``data`` (non-cryptographic)."""
     raw = data.encode(encoding) if isinstance(data, str) else data
     return hashlib.md5(raw, usedforsecurity=False).hexdigest()
+
+
+def rot47(text: str) -> str:
+    """Apply symmetric ROT47 substitution to printable ASCII characters (33..126)."""
+    chars: list[str] = []
+    for ch in text:
+        code = ord(ch)
+        if 33 <= code <= 126:
+            chars.append(chr(33 + ((code - 33 + 47) % 94)))
+        else:
+            chars.append(ch)
+    return "".join(chars)
