@@ -604,3 +604,8 @@ def take_while_inclusive(items: Iterable[T], predicate: Callable[[T], bool]) -> 
         if not predicate(item):
             break
     return result
+
+
+def has_duplicates(items: Iterable[Hashable]) -> bool:
+    """Return ``True`` if ``items`` contains any repeated element."""
+    return not all_unique(items)

@@ -19,6 +19,7 @@ from codevault.collections import (
     frequencies_percent,
     frequency_map,
     group_by,
+    has_duplicates,
     index_where,
     intersperse,
     is_sorted,
@@ -275,3 +276,9 @@ def test_take_while_inclusive() -> None:
     assert take_while_inclusive([1, 2, 5, 3], lambda x: x < 4) == [1, 2, 5]
     assert take_while_inclusive([1, 2], lambda x: x < 10) == [1, 2]
     assert take_while_inclusive([], lambda _: True) == []
+
+
+def test_has_duplicates() -> None:
+    assert has_duplicates([1, 2, 1])
+    assert not has_duplicates([1, 2, 3])
+    assert not has_duplicates([])
