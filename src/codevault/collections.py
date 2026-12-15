@@ -693,3 +693,22 @@ def dedupe_adjacent(items: Iterable[T]) -> list[T]:
 def count_occurrences(items: Iterable[T], target: T) -> int:
     """Count how many elements in ``items`` equal ``target`` (works on unhashable items)."""
     return sum(1 for item in items if item == target)
+
+
+def pad_list(
+    items: Sequence[T],
+    length: int,
+    *,
+    fillvalue: V | None = None,
+) -> list[T | V | None]:
+    """Return a copy of ``items`` padded with ``fillvalue`` to at least ``length``.
+
+    Raises:
+        ValueError: If ``length < 0``.
+    """
+    if length < 0:
+        raise ValueError("length must be non-negative")
+    out: list[T | V | None] = list(items)
+    if len(out) < length:
+        out.extend([fillvalue] * (length - len(out)))
+    return out

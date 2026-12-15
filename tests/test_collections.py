@@ -31,6 +31,7 @@ from codevault.collections import (
     min_max_by,
     most_common,
     move_item,
+    pad_list,
     partition,
     pluck_field,
     remove_at_indices,
@@ -336,3 +337,10 @@ def test_dedupe_adjacent() -> None:
 def test_count_occurrences() -> None:
     assert count_occurrences([{"a": 1}, {"a": 2}, {"a": 1}], {"a": 1}) == 2
     assert count_occurrences([], 1) == 0
+
+
+def test_pad_list() -> None:
+    assert pad_list([1, 2], 4, fillvalue=0) == [1, 2, 0, 0]
+    assert pad_list([1, 2, 3], 2, fillvalue=0) == [1, 2, 3]
+    with pytest.raises(ValueError, match="non-negative"):
+        pad_list([1], -1)
