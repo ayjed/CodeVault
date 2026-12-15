@@ -26,6 +26,7 @@ from codevault.numbers import (
     fibonacci,
     gcd,
     geometric_mean,
+    geometric_series_sum,
     harmonic_mean,
     harmonic_series,
     human_int,
@@ -544,3 +545,11 @@ def test_is_power_of_ten() -> None:
     assert is_power_of_ten(1000)
     assert not is_power_of_ten(0)
     assert not is_power_of_ten(20)
+
+
+def test_geometric_series_sum() -> None:
+    assert geometric_series_sum(1.0, 2.0, 4) == 15.0
+    assert geometric_series_sum(3.0, 1.0, 5) == 15.0
+    assert geometric_series_sum(2.0, 0.5, 0) == 0.0
+    with pytest.raises(ValueError, match="non-negative"):
+        geometric_series_sum(1.0, 2.0, -1)

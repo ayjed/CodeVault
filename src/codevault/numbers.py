@@ -959,3 +959,18 @@ def is_power_of_ten(n: int) -> bool:
     while n % 10 == 0:
         n //= 10
     return n == 1
+
+
+def geometric_series_sum(first: float, ratio: float, terms: int) -> float:
+    """Return the sum of the first ``terms`` of a geometric series.
+
+    Raises:
+        ValueError: If ``terms < 0``.
+    """
+    if terms < 0:
+        raise ValueError("terms must be non-negative")
+    if terms == 0:
+        return 0.0
+    if ratio == 1.0:
+        return float(first * terms)
+    return float(first * (1.0 - ratio**terms) / (1.0 - ratio))
