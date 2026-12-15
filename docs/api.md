@@ -1046,6 +1046,10 @@ Return environment variables whose names start with ``prefix``.
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
 
+### `def python_version_tuple() -> 'tuple[int, int, int]'`
+
+Return the running Python interpreter version as ``(major, minor, micro)``.
+
 ### `def require_env(name: 'str') -> 'str'`
 
 Return non-empty environment variable ``name`` or raise ``RuntimeError``.
@@ -1389,6 +1393,10 @@ Return the lowercase hexadecimal SHA-1 digest of ``data`` (non-cryptographic).
 
 Compute the lowercase hexadecimal SHA-256 digest of ``data``.
 
+### `def sha384_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
+
+Return the lowercase hexadecimal SHA-384 digest of ``data``.
+
 ### `def sha512_hash(data: 'str | bytes', *, encoding: 'str' = 'utf-8') -> 'str'`
 
 Return the lowercase hexadecimal SHA-512 digest of ``data``.
@@ -1441,6 +1449,10 @@ Raises:
 Example:
     >>> bullet_list(["one", "two"])
     '- one\n- two'
+
+### `def format_bool(value: 'bool', *, true_text: 'str' = 'yes', false_text: 'str' = 'no') -> 'str'`
+
+Format a boolean ``value`` as human-readable text.
 
 ### `def format_bytes(size: 'int', *, binary: 'bool' = False, decimals: 'int' = 2) -> 'str'`
 
@@ -1591,6 +1603,10 @@ Example:
     >>> progress_bar(3, 10, width=10)
     '[###-------] 30.0%'
 
+### `def quote_str(text: 'str', *, quote: 'str' = '"') -> 'str'`
+
+Wrap ``text`` in ``quote`` characters, escaping internal occurrences.
+
 ### `def truncate_middle(text: 'str', max_length: 'int', *, placeholder: 'str' = '...') -> 'str'`
 
 Truncate the middle of ``text`` while preserving both prefix and suffix.
@@ -1622,6 +1638,10 @@ Example:
 ### `def apply_if(value: 'T', condition: 'bool | Callable[[T], bool]', func: 'Callable[[T], T]') -> 'T'`
 
 Apply ``func(value)`` if ``condition`` is true (or ``condition(value)`` is true).
+
+### `def call_with(value: 'T', func: 'Callable[[T], R]') -> 'R'`
+
+Invoke ``func(value)`` and return its result.
 
 ### `def coalesce_calls(*callables: 'Callable[[], T | None]') -> 'T | None'`
 
@@ -1801,6 +1821,10 @@ Yield elements from ``iterables`` in round-robin order until all are exhausted.
 Example:
     >>> list(interleave([1, 2, 3], [10, 20]))
     [1, 10, 2, 20, 3]
+
+### `def iter_non_empty_lines(lines: 'Iterable[str]', *, strip: 'bool' = True) -> 'Iterator[str]'`
+
+Lazily yield non-empty lines from ``lines``, optionally stripping whitespace.
 
 ### `def nth_item(iterable: 'Iterable[T]', n: 'int', *, default: 'T | None' = None) -> 'T | None'`
 
@@ -2383,6 +2407,10 @@ Return the final file extension (including leading dot) for ``path``.
 
 Compute the hexadecimal SHA-256 digest of a file using streaming reads.
 
+### `def file_stem(path: 'str | Path') -> 'str'`
+
+Return the final path component without its last suffix.
+
 ### `def find_files(root: 'str | Path', *, pattern: 'str' = '*', extensions: 'Iterable[str] | None' = None, recursive: 'bool' = True) -> 'list[Path]'`
 
 Find files under ``root`` matching ``pattern`` and optional ``extensions`` sorted by path.
@@ -2392,6 +2420,10 @@ Args:
     pattern: Glob pattern (e.g. ``"*"``, ``"test_*.py"``).
     extensions: Optional case-insensitive extensions (with or without leading dot).
     recursive: Whether to search subdirectories recursively.
+
+### `def has_extension(path: 'str | Path', *extensions: 'str') -> 'bool'`
+
+Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive).
 
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
@@ -3146,6 +3178,10 @@ Example:
 
 Return the explicit port number from ``url``, or ``None`` if absent or invalid.
 
+### `def get_url_scheme(url: 'str') -> 'str'`
+
+Return the lowercase URL scheme of ``url`` (or ``''`` if absent).
+
 ### `def has_query_param(url: 'str', name: 'str') -> 'bool'`
 
 Return ``True`` if query parameter ``name`` is present in ``url``.
@@ -3153,6 +3189,10 @@ Return ``True`` if query parameter ``name`` is present in ``url``.
 ### `def is_absolute_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` has both a scheme and network location.
+
+### `def is_http_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses ``http`` or ``https`` and has a host.
 
 ### `def is_https_url(url: 'str') -> 'bool'`
 
