@@ -486,3 +486,13 @@ def is_positive_float(value: Any) -> bool:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
     return math.isfinite(value) and value > 0.0
+
+
+def is_non_empty_tuple(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``tuple``."""
+    return isinstance(value, tuple) and len(value) > 0
+
+
+def is_non_empty_set(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``set``."""
+    return isinstance(value, set) and len(value) > 0

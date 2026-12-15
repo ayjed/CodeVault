@@ -24,7 +24,9 @@ from codevault.validation import (
     is_md5,
     is_non_empty_dict,
     is_non_empty_list,
+    is_non_empty_set,
     is_non_empty_str,
+    is_non_empty_tuple,
     is_non_negative_int,
     is_numeric_str,
     is_percentage,
@@ -302,3 +304,10 @@ def test_is_positive_float() -> None:
     assert not is_positive_float(0.0)
     assert not is_positive_float(True)
     assert not is_positive_float(float("inf"))
+
+
+def test_non_empty_tuple_and_set() -> None:
+    assert is_non_empty_tuple((1,))
+    assert not is_non_empty_tuple(())
+    assert is_non_empty_set({1})
+    assert not is_non_empty_set(set())
