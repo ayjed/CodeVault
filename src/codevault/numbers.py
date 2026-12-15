@@ -477,3 +477,28 @@ def remap_range(
     if clamped:
         t = clamp_unit(t)
     return out_min + t * (out_max - out_min)
+
+
+def is_even(n: int) -> bool:
+    """Return ``True`` if integer ``n`` is divisible by 2."""
+    return n % 2 == 0
+
+
+def is_odd(n: int) -> bool:
+    """Return ``True`` if integer ``n`` is not divisible by 2."""
+    return n % 2 != 0
+
+
+def factorial(n: int) -> int:
+    """Compute ``n!`` for a non-negative integer ``n``.
+
+    Raises:
+        ValueError: If ``n`` is negative.
+
+    Example:
+        >>> factorial(5)
+        120
+    """
+    if n < 0:
+        raise ValueError(f"factorial requires a non-negative integer, got {n}")
+    return math.factorial(n)

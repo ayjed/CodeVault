@@ -8,9 +8,12 @@ from codevault.numbers import (
     clamp,
     clamp_unit,
     delta_series,
+    factorial,
     fibonacci,
     gcd,
     human_int,
+    is_even,
+    is_odd,
     is_power_of_two,
     is_prime,
     lcm,
@@ -210,3 +213,17 @@ def test_clamp_unit_and_remap_range() -> None:
     assert remap_range(15, 0, 10, 100, 0, clamped=True) == 0.0
     with pytest.raises(ValueError, match="non-zero"):
         remap_range(1, 5, 5, 0, 10)
+
+
+def test_parity_and_factorial() -> None:
+    assert is_even(0)
+    assert is_even(-4)
+    assert not is_even(3)
+    assert is_odd(3)
+    assert is_odd(-5)
+    assert not is_odd(8)
+
+    assert factorial(0) == 1
+    assert factorial(6) == 720
+    with pytest.raises(ValueError, match="non-negative"):
+        factorial(-1)

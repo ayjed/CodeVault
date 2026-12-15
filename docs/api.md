@@ -1342,6 +1342,17 @@ Example:
     >>> delta_series([10, 15, 12, 20])
     [5.0, -3.0, 8.0]
 
+### `def factorial(n: 'int') -> 'int'`
+
+Compute ``n!`` for a non-negative integer ``n``.
+
+Raises:
+    ValueError: If ``n`` is negative.
+
+Example:
+    >>> factorial(5)
+    120
+
 ### `def fibonacci(n: 'int') -> 'int'`
 
 Return the ``n``-th Fibonacci number iteratively (``fibonacci(0) == 0``).
@@ -1370,6 +1381,14 @@ Raises:
 Example:
     >>> human_int(1500)
     '1.5K'
+
+### `def is_even(n: 'int') -> 'bool'`
+
+Return ``True`` if integer ``n`` is divisible by 2.
+
+### `def is_odd(n: 'int') -> 'bool'`
+
+Return ``True`` if integer ``n`` is not divisible by 2.
 
 ### `def is_power_of_two(n: 'int') -> 'bool'`
 
