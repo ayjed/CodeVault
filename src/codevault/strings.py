@@ -894,3 +894,11 @@ def pad_center(text: str, width: int, *, fillchar: str = " ") -> str:
 def count_lines_nonempty(text: str) -> int:
     """Count lines in ``text`` that contain at least one non-whitespace character."""
     return sum(1 for line in text.splitlines() if line.strip())
+
+
+def strip_leading_zeros(text: str) -> str:
+    """Strip leading ``'0'`` characters, preserving a single ``'0'`` if all zeros."""
+    if not text:
+        return ""
+    stripped = text.lstrip("0")
+    return stripped if stripped else "0"

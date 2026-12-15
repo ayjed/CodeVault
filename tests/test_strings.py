@@ -56,6 +56,7 @@ from codevault.strings import (
     strip_comments,
     strip_control_chars,
     strip_html_tags,
+    strip_leading_zeros,
     strip_non_ascii,
     strip_prefix_ci,
     strip_suffix_ci,
@@ -473,3 +474,9 @@ def test_pad_center() -> None:
 def test_count_lines_nonempty() -> None:
     assert count_lines_nonempty("a\n\n  \nb\n") == 2
     assert count_lines_nonempty("") == 0
+
+
+def test_strip_leading_zeros() -> None:
+    assert strip_leading_zeros("00042") == "42"
+    assert strip_leading_zeros("000") == "0"
+    assert strip_leading_zeros("") == ""
