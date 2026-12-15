@@ -15,10 +15,12 @@ from codevault.validation import (
     is_iso_date,
     is_iso_datetime,
     is_json,
+    is_loopback_ip,
     is_luhn,
     is_mac_address,
     is_non_empty_str,
     is_port,
+    is_private_ip,
     is_semver,
     is_slug,
     is_url,
@@ -188,3 +190,16 @@ def test_is_luhn() -> None:
     assert not is_luhn("79927398714")
     assert not is_luhn("0")
     assert not is_luhn("7992a398713")
+
+
+def test_is_private_and_loopback_ip() -> None:
+    assert is_private_ip("10.0.0.1")
+    assert is_private_ip("192.168.0.1")
+    assert is_private_ip("fc00::1")
+    assert not is_private_ip("8.8.8.8")
+    assert not is_private_ip("not-an-ip")
+
+    assert is_loopback_ip("127.0.0.1")
+    assert is_loopback_ip("::1")
+    assert not is_loopback_ip("10.0.0.1")
+    assert not is_loopback_ip("invalid")

@@ -2254,6 +2254,14 @@ Return ``True`` if ``value`` is a valid ISO-8601 datetime string.
 
 Return ``True`` if ``value`` parses cleanly as JSON.
 
+### `def is_loopback_ip(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid loopback IPv4 or IPv6 address.
+
+Example:
+    >>> is_loopback_ip("127.0.0.1"), is_loopback_ip("::1")
+    (True, True)
+
 ### `def is_luhn(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` passes the Luhn mod-10 checksum.
@@ -2282,6 +2290,14 @@ Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
 Return ``True`` if ``value`` is a valid TCP/UDP port number (1-65535).
 
 Rejects booleans and non-integer inputs.
+
+### `def is_private_ip(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid private IPv4 or IPv6 address.
+
+Example:
+    >>> is_private_ip("192.168.1.10"), is_private_ip("8.8.8.8")
+    (True, False)
 
 ### `def is_semver(value: 'str') -> 'bool'`
 

@@ -362,3 +362,32 @@ def is_luhn(value: str) -> bool:
                 digit -= 9
         total += digit
     return total % 10 == 0
+
+
+def _parse_ip(value: str) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    try:
+        return ipaddress.ip_address(value)
+    except ValueError:
+        return None
+
+
+def is_private_ip(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid private IPv4 or IPv6 address.
+
+    Example:
+        >>> is_private_ip("192.168.1.10"), is_private_ip("8.8.8.8")
+        (True, False)
+    """
+    addr = _parse_ip(value)
+    return addr is not None and addr.is_private
+
+
+def is_loopback_ip(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid loopback IPv4 or IPv6 address.
+
+    Example:
+        >>> is_loopback_ip("127.0.0.1"), is_loopback_ip("::1")
+        (True, True)
+    """
+    addr = _parse_ip(value)
+    return addr is not None and addr.is_loopback
