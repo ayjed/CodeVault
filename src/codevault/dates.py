@@ -5,6 +5,7 @@ from __future__ import annotations
 import calendar
 import math
 import re
+from collections.abc import Iterable
 from datetime import date, datetime, time, timedelta, timezone
 
 _DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -349,3 +350,22 @@ def is_leap_year(year: int) -> bool:
 def days_in_month(year: int, month: int) -> int:
     """Return the number of days in ``month`` (1-12) of ``year``."""
     return calendar.monthrange(year, month)[1]
+
+
+def is_business_day(day: date | datetime, *, holidays: Iterable[date] = ()) -> bool:
+    """Return ``True`` if ``day`` is a weekday and not in ``holidays``."""
+    base = day.date() if isinstance(day, datetime) else day
+    return not is_weekend(base) and base not in set(holidays)
+
+
+def age_in_years(birth_date: date, *, reference: date | None = None) -> int:
+    """Calculate completed whole years from ``birth_date`` to ``reference`` (default today UTC).
+
+    Raises:
+        ValueError: If ``birth_date`` is after ``reference``.
+    """
+    ref = reference if reference is not None else utc_now().date()
+    if birth_date > ref:
+        raise ValueError("birth_date must not be in the future relative to reference")
+    before_birthday = (ref.month, ref.day) < (birth_date.month, birth_date.day)
+    return (ref.year - birth_date.year) - (1 if before_birthday else 0)

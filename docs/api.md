@@ -359,6 +359,13 @@ Example:
     >>> add_business_days(date(2026, 12, 18), 1)
     datetime.date(2026, 12, 21)
 
+### `def age_in_years(birth_date: 'date', *, reference: 'date | None' = None) -> 'int'`
+
+Calculate completed whole years from ``birth_date`` to ``reference`` (default today UTC).
+
+Raises:
+    ValueError: If ``birth_date`` is after ``reference``.
+
 ### `def business_days_between(start: 'date', end: 'date', *, inclusive: 'bool' = False) -> 'int'`
 
 Count Monday-through-Friday business days between ``start`` and ``end`` in O(1) time.
@@ -422,6 +429,10 @@ Positive deltas represent future intervals; negative deltas represent past inter
 Example:
     >>> humanize_timedelta(timedelta(minutes=-5))
     '5 minutes ago'
+
+### `def is_business_day(day: 'date | datetime', *, holidays: 'Iterable[date]' = ()) -> 'bool'`
+
+Return ``True`` if ``day`` is a weekday and not in ``holidays``.
 
 ### `def is_leap_year(year: 'int') -> 'bool'`
 

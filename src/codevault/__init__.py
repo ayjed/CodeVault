@@ -40,6 +40,7 @@ from codevault.collections import (
 )
 from codevault.dates import (
     add_business_days,
+    age_in_years,
     business_days_between,
     date_range,
     days_in_month,
@@ -48,6 +49,7 @@ from codevault.dates import (
     format_duration,
     from_unix_timestamp,
     humanize_timedelta,
+    is_business_day,
     is_leap_year,
     is_weekend,
     month_bounds,
@@ -315,6 +317,7 @@ __all__ = [
     "TTLCache",
     "__version__",
     "add_business_days",
+    "age_in_years",
     "atomic_write_bytes",
     "atomic_write_text",
     "b64_decode",
@@ -421,6 +424,7 @@ __all__ = [
     "invert_dict",
     "is_absolute_url",
     "is_base64",
+    "is_business_day",
     "is_cidr",
     "is_cron_expr",
     "is_email",

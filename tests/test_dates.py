@@ -6,6 +6,7 @@ import pytest
 
 from codevault.dates import (
     add_business_days,
+    age_in_years,
     business_days_between,
     date_range,
     days_in_month,
@@ -14,6 +15,7 @@ from codevault.dates import (
     format_duration,
     from_unix_timestamp,
     humanize_timedelta,
+    is_business_day,
     is_leap_year,
     is_weekend,
     month_bounds,
@@ -196,3 +198,18 @@ def test_leap_year_and_days_in_month() -> None:
     assert days_in_month(2026, 12) == 31
     with pytest.raises(ValueError):
         days_in_month(2026, 13)
+
+
+def test_is_business_day_and_age_in_years() -> None:
+    mon = date(2026, 12, 21)
+    sat = date(2026, 12, 19)
+    assert is_business_day(mon)
+    assert not is_business_day(mon, holidays=[mon])
+    assert not is_business_day(sat)
+
+    assert age_in_years(date(2000, 6, 15), reference=date(2026, 6, 14)) == 25
+    assert age_in_years(date(2000, 6, 15), reference=date(2026, 6, 15)) == 26
+    assert age_in_years(date(2000, 2, 29), reference=date(2026, 2, 28)) == 25
+    assert age_in_years(date(2000, 2, 29), reference=date(2026, 3, 1)) == 26
+    with pytest.raises(ValueError, match="future"):
+        age_in_years(date(2030, 1, 1), reference=date(2026, 1, 1))
