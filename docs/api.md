@@ -403,6 +403,10 @@ Example:
 
 Count elements in ``items`` that evaluate to ``False``.
 
+### `def count_none(items: 'Iterable[Any]') -> 'int'`
+
+Count how many elements in ``items`` are ``None``.
+
 ### `def count_occurrences(items: 'Iterable[T]', target: 'T') -> 'int'`
 
 Count how many elements in ``items`` equal ``target`` (works on unhashable items).
@@ -422,6 +426,10 @@ Collapse consecutive equal elements in ``items`` into a single element.
 ### `def drop_while_inclusive(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'list[T]'`
 
 Drop items while ``predicate(item)`` holds and also drop the first failing item.
+
+### `def filter_not_none(items: 'Iterable[T | None]') -> 'list[T]'`
+
+Return a list of all elements in ``items`` that are not ``None``.
 
 ### `def find_duplicates(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
 
@@ -1032,6 +1040,10 @@ Return the ISO-8601 week number (1..53) for ``day``.
 
 Return the English weekday name for ``day`` (full or 3-letter abbreviation).
 
+### `def year_bounds(year: 'int') -> 'tuple[date, date]'`
+
+Return inclusive ``(Jan 1, Dec 31)`` dates for ``year``.
+
 ## `codevault.devtools`
 
 Developer productivity, timing, configuration, and diagnostic utilities.
@@ -1192,6 +1204,14 @@ Return ``True`` if common CI environment variables (``CI``, ``GITHUB_ACTIONS``) 
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
 
+### `def is_posix_os() -> 'bool'`
+
+Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``).
+
+### `def is_windows_os() -> 'bool'`
+
+Return ``True`` if running on Windows (``sys.platform == 'win32'``).
+
 ### `def memory_size_bytes(obj: 'object') -> 'int'`
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
@@ -1296,6 +1316,10 @@ Example:
 ### `def dict_difference(left: 'Mapping[K, V]', right: 'Mapping[K, Any]') -> 'dict[K, V]'`
 
 Return entries from ``left`` whose keys are not present in ``right``.
+
+### `def dict_has_only_keys(mapping: 'Mapping[Any, Any]', allowed: 'Iterable[Any]') -> 'bool'`
+
+Return ``True`` if every key in ``mapping`` is contained in ``allowed``.
 
 ### `def dict_intersection(left: 'Mapping[K, V]', right: 'Mapping[K, Any]') -> 'dict[K, V]'`
 
@@ -2481,6 +2505,13 @@ Example:
     >>> parse_human_number("2.5M")
     2500000.0
 
+### `def percent_change(old: 'float', new: 'float') -> 'float'`
+
+Return percentage change ``((new - old) / abs(old)) * 100``.
+
+Raises:
+    ValueError: If ``old == 0``.
+
 ### `def percentage(part: 'float', whole: 'float', *, decimals: 'int' = 2, default: 'float' = 0.0) -> 'float'`
 
 Calculate ``(part / whole) * 100`` rounded to ``decimals`` places.
@@ -2567,6 +2598,13 @@ Args:
 Example:
     >>> round_half_up(2.345, 2)
     Decimal('2.35')
+
+### `def round_to_nearest(value: 'float', step: 'float') -> 'float'`
+
+Round ``value`` to the nearest multiple of positive ``step``.
+
+Raises:
+    ValueError: If ``step <= 0``.
 
 ### `def running_total(values: 'Iterable[float]') -> 'list[float]'`
 
@@ -2736,6 +2774,14 @@ Return ``True`` if ``path`` includes an explicit parent directory component.
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` is an existing directory containing no entries.
+
+### `def is_existing_dir(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` exists and is a directory.
+
+### `def is_existing_file(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` exists and is a regular file.
 
 ### `def is_hidden_path(path: 'str | Path') -> 'bool'`
 
@@ -3002,6 +3048,10 @@ Count uppercase characters in ``text``.
 
 Count ASCII vowels (a, e, i, o, u) in ``text``.
 
+### `def count_words_unique(text: 'str', *, ignore_case: 'bool' = True) -> 'int'`
+
+Count distinct whitespace-separated words in ``text``.
+
 ### `def dedent_strip(text: 'str') -> 'str'`
 
 Remove common leading indentation and strip outer whitespace/blank lines.
@@ -3148,6 +3198,13 @@ Example:
 ### `def normalize_newlines(text: 'str', *, newline: 'str' = '\n') -> 'str'`
 
 Normalize CRLF (``\r\n``) and CR (``\r``) line endings to ``newline``.
+
+### `def pad_center(text: 'str', width: 'int', *, fillchar: 'str' = ' ') -> 'str'`
+
+Center ``text`` within ``width`` characters using ``fillchar``.
+
+Raises:
+    ValueError: If ``len(fillchar) != 1``.
 
 ### `def remove_affixes(text: 'str', *, prefix: 'str | None' = None, suffix: 'str | None' = None) -> 'str'`
 
@@ -3585,6 +3642,10 @@ Return ``True`` if query parameter ``name`` is present in ``url``.
 
 Return ``True`` if ``url`` contains a non-empty query string.
 
+### `def has_url_credentials(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` contains a username or password.
+
 ### `def has_url_fragment(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` contains a non-empty ``#fragment``.
@@ -3932,6 +3993,10 @@ Example:
 ### `def is_valid_json_object(text: 'str') -> 'bool'`
 
 Return ``True`` if ``text`` is valid JSON decoding to a JSON object (``dict``).
+
+### `def is_valid_port_or_zero(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is an ``int`` (non-bool) in ``0..65535``.
 
 ### `def is_valid_port_range(start: 'int', end: 'int') -> 'bool'`
 
