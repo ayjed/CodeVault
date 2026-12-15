@@ -562,3 +562,12 @@ def is_non_empty_frozenset(value: Any) -> bool:
 def is_valid_email_list(values: Iterable[str]) -> bool:
     """Return ``True`` if every string in ``values`` is a valid email address."""
     return all(is_email(v) for v in values)
+
+
+def is_valid_uuid_v4(value: str) -> bool:
+    """Return ``True`` if ``value`` is a valid version-4 UUID string."""
+    try:
+        parsed = uuid.UUID(value)
+        return parsed.version == 4
+    except (ValueError, AttributeError):
+        return False

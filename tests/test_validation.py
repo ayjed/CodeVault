@@ -54,6 +54,7 @@ from codevault.validation import (
     is_valid_port_or_zero,
     is_valid_port_range,
     is_valid_port_str,
+    is_valid_uuid_v4,
     require,
     validate_keys,
 )
@@ -392,3 +393,9 @@ def test_is_non_empty_frozenset() -> None:
 def test_is_valid_email_list() -> None:
     assert is_valid_email_list(["a@b.com", "c@d.org"])
     assert not is_valid_email_list(["a@b.com", "invalid"])
+
+
+def test_is_valid_uuid_v4() -> None:
+    assert is_valid_uuid_v4("550e8400-e29b-41d4-a716-446655440000")
+    assert not is_valid_uuid_v4("550e8400-e29b-11d4-a716-446655440000")
+    assert not is_valid_uuid_v4("not-a-uuid")

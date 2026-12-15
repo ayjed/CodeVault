@@ -682,6 +682,7 @@ from codevault.validation import (
     is_valid_port_or_zero,
     is_valid_port_range,
     is_valid_port_str,
+    is_valid_uuid_v4,
     require,
     validate_keys,
 )
@@ -1071,6 +1072,7 @@ __all__ = [
     "is_valid_port_or_zero",
     "is_valid_port_range",
     "is_valid_port_str",
+    "is_valid_uuid_v4",
     "is_weekday",
     "is_weekend",
     "is_weekend_or_holiday",
