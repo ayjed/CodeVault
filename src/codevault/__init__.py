@@ -18,6 +18,8 @@ from codevault.algorithms import (
 )
 from codevault.collections import (
     chunk,
+    count_by,
+    find_duplicates,
     flatten,
     frequency_map,
     group_by,
@@ -279,6 +281,7 @@ __all__ = [
     "connected_components",
     "constant_time_compare",
     "consume",
+    "count_by",
     "crc32_checksum",
     "csv_to_dicts",
     "cycle_n",
@@ -305,6 +308,7 @@ __all__ = [
     "fibonacci",
     "file_sha256",
     "filter_dict",
+    "find_duplicates",
     "find_files",
     "first",
     "flatten",

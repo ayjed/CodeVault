@@ -4,6 +4,8 @@ import pytest
 
 from codevault.collections import (
     chunk,
+    count_by,
+    find_duplicates,
     flatten,
     frequency_map,
     group_by,
@@ -103,3 +105,12 @@ def test_index_where_and_symmetric_diff() -> None:
 
     assert symmetric_diff([1, 2, 2, 3], [3, 4, 4, 5]) == [1, 2, 4, 5]
     assert symmetric_diff([1, 2], [1, 2]) == []
+
+
+def test_find_duplicates_and_count_by() -> None:
+    assert find_duplicates([1, 2, 1, 3, 2, 1]) == [1, 2]
+    assert find_duplicates(["a", "A", "b"], key=str.lower) == ["A"]
+    assert find_duplicates([1, 2, 3]) == []
+
+    assert count_by(["ant", "ape", "bat"], lambda s: s[0]) == {"a": 2, "b": 1}
+    assert count_by([], lambda x: x) == {}

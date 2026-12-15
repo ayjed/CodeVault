@@ -242,3 +242,42 @@ def symmetric_diff(left: Iterable[K], right: Iterable[K]) -> list[K]:
         y for y in right_list if y not in left_set
     ]
     return unique_ordered(combined)
+
+
+def find_duplicates(
+    items: Iterable[T],
+    *,
+    key: Callable[[T], Hashable] | None = None,
+) -> list[T]:
+    """Return the first repeated element for each duplicated item/key in order.
+
+    Example:
+        >>> find_duplicates([1, 2, 1, 3, 2, 1])
+        [1, 2]
+    """
+    seen: set[Hashable] = set()
+    reported: set[Hashable] = set()
+    dups: list[T] = []
+    for item in items:
+        marker: Hashable = key(item) if key is not None else item
+        if marker in seen:
+            if marker not in reported:
+                reported.add(marker)
+                dups.append(item)
+        else:
+            seen.add(marker)
+    return dups
+
+
+def count_by(items: Iterable[T], key: Callable[[T], K]) -> dict[K, int]:
+    """Count items grouped by ``key(item)`` preserving first-seen key order.
+
+    Example:
+        >>> count_by(["ant", "ape", "bat"], lambda s: s[0])
+        {'a': 2, 'b': 1}
+    """
+    counts: dict[K, int] = {}
+    for item in items:
+        bucket = key(item)
+        counts[bucket] = counts.get(bucket, 0) + 1
+    return counts

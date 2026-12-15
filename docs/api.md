@@ -177,6 +177,22 @@ Example:
     >>> chunk([1, 2, 3, 4, 5], 2)
     [[1, 2], [3, 4], [5]]
 
+### `def count_by(items: 'Iterable[T]', key: 'Callable[[T], K]') -> 'dict[K, int]'`
+
+Count items grouped by ``key(item)`` preserving first-seen key order.
+
+Example:
+    >>> count_by(["ant", "ape", "bat"], lambda s: s[0])
+    {'a': 2, 'b': 1}
+
+### `def find_duplicates(items: 'Iterable[T]', *, key: 'Callable[[T], Hashable] | None' = None) -> 'list[T]'`
+
+Return the first repeated element for each duplicated item/key in order.
+
+Example:
+    >>> find_duplicates([1, 2, 1, 3, 2, 1])
+    [1, 2]
+
 ### `def flatten(items: 'Iterable[Any]', *, depth: 'int | None' = None) -> 'list[Any]'`
 
 Flatten nested iterables up to ``depth`` levels (strings/bytes are treated as atoms).
