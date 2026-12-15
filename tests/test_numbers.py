@@ -46,6 +46,7 @@ from codevault.numbers import (
     sign,
     sign_changes,
     stddev,
+    triangular_number,
     variance,
     weighted_average,
 )
@@ -318,3 +319,9 @@ def test_is_perfect_square() -> None:
     assert is_perfect_square(144)
     assert not is_perfect_square(145)
     assert not is_perfect_square(-4)
+
+
+def test_triangular_number() -> None:
+    assert [triangular_number(i) for i in range(5)] == [0, 1, 3, 6, 10]
+    with pytest.raises(ValueError, match="non-negative"):
+        triangular_number(-1)

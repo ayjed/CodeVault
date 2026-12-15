@@ -689,3 +689,14 @@ def is_perfect_square(n: int) -> bool:
         return False
     root = math.isqrt(n)
     return root * root == n
+
+
+def triangular_number(n: int) -> int:
+    """Return the ``n``-th triangular number ``n * (n + 1) // 2``.
+
+    Raises:
+        ValueError: If ``n < 0``.
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    return n * (n + 1) // 2

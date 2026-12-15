@@ -261,6 +261,7 @@ from codevault.numbers import (
     sign,
     sign_changes,
     stddev,
+    triangular_number,
     variance,
     weighted_average,
 )
@@ -783,6 +784,7 @@ __all__ = [
     "topological_sort",
     "touch_file",
     "transpose_matrix",
+    "triangular_number",
     "truncate",
     "truncate_middle",
     "unflatten_dict",
