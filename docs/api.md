@@ -1756,6 +1756,17 @@ Example:
     ... """)
     'line one\nline two'
 
+### `def diff_text(before: 'str', after: 'str', *, fromfile: 'str' = 'before', tofile: 'str' = 'after', context_lines: 'int' = 3) -> 'str'`
+
+Return a unified diff between ``before`` and ``after`` (empty string if identical).
+
+Raises:
+    ValueError: If ``context_lines`` is negative.
+
+Example:
+    >>> "-old" in diff_text("old\n", "new\n")
+    True
+
 ### `def ensure_trailing_newline(text: 'str', *, newline: 'str' = '\n') -> 'str'`
 
 Ensure non-empty ``text`` ends with ``newline`` without duplicating it.

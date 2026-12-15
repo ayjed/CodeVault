@@ -6,6 +6,7 @@ from codevault.strings import (
     common_prefix,
     common_suffix,
     dedent_strip,
+    diff_text,
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
@@ -194,3 +195,14 @@ def test_common_prefix_and_suffix() -> None:
     assert common_suffix(["same", "same"]) == "same"
     assert common_suffix([]) == ""
     assert common_suffix(["abc", "xyz"]) == ""
+
+
+def test_diff_text() -> None:
+    assert diff_text("same\nline", "same\nline") == ""
+    diff = diff_text("alpha\nbeta\n", "alpha\ngamma\n", fromfile="a.txt", tofile="b.txt")
+    assert "--- a.txt" in diff
+    assert "+++ b.txt" in diff
+    assert "-beta" in diff
+    assert "+gamma" in diff
+    with pytest.raises(ValueError, match="non-negative"):
+        diff_text("a", "b", context_lines=-1)

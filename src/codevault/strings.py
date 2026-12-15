@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import re
 import textwrap
 import unicodedata
@@ -425,3 +426,32 @@ def common_suffix(strings: Iterable[str]) -> str:
         if any(s[-offset] != ch for s in items):
             return shortest[len(shortest) - offset + 1 :]
     return shortest
+
+
+def diff_text(
+    before: str,
+    after: str,
+    *,
+    fromfile: str = "before",
+    tofile: str = "after",
+    context_lines: int = 3,
+) -> str:
+    """Return a unified diff between ``before`` and ``after`` (empty string if identical).
+
+    Raises:
+        ValueError: If ``context_lines`` is negative.
+
+    Example:
+        >>> "-old" in diff_text("old\\n", "new\\n")
+        True
+    """
+    if context_lines < 0:
+        raise ValueError(f"context_lines must be non-negative, got {context_lines}")
+    diff_lines = difflib.unified_diff(
+        before.splitlines(keepends=True),
+        after.splitlines(keepends=True),
+        fromfile=fromfile,
+        tofile=tofile,
+        n=context_lines,
+    )
+    return "".join(diff_lines)
