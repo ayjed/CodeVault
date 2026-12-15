@@ -46,6 +46,7 @@ from codevault.validation import (
     is_url,
     is_uuid,
     is_valid_json_object,
+    is_valid_port_or_zero,
     is_valid_port_range,
     is_valid_port_str,
     require,
@@ -348,3 +349,10 @@ def test_is_valid_port_str() -> None:
     assert is_valid_port_str("8080")
     assert not is_valid_port_str("0")
     assert not is_valid_port_str("abc")
+
+
+def test_is_valid_port_or_zero() -> None:
+    assert is_valid_port_or_zero(0)
+    assert is_valid_port_or_zero(65535)
+    assert not is_valid_port_or_zero(-1)
+    assert not is_valid_port_or_zero(True)

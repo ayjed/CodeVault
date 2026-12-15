@@ -524,3 +524,8 @@ def is_non_empty_mapping(value: Any) -> bool:
 def is_valid_port_str(value: str) -> bool:
     """Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``."""
     return is_numeric_str(value) and is_port(int(value))
+
+
+def is_valid_port_or_zero(value: Any) -> bool:
+    """Return ``True`` if ``value`` is an ``int`` (non-bool) in ``0..65535``."""
+    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 65535
