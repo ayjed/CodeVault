@@ -465,3 +465,15 @@ def format_duration_hms(seconds: float) -> str:
     hours, rem = divmod(total, 3600)
     minutes, secs = divmod(rem, 60)
     return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+
+def numbered_list(items: Iterable[Any], *, start: int = 1, indent: int = 0) -> str:
+    """Format ``items`` as a numbered list starting at ``start``.
+
+    Raises:
+        ValueError: If ``indent < 0``.
+    """
+    if indent < 0:
+        raise ValueError("indent must be non-negative")
+    prefix = " " * indent
+    return "\n".join(f"{prefix}{idx}. {item}" for idx, item in enumerate(items, start=start))

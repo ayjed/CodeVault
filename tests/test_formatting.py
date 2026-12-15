@@ -19,6 +19,7 @@ from codevault.formatting import (
     format_tree,
     highlight_matches,
     indent_lines,
+    numbered_list,
     pluralize,
     progress_bar,
     truncate_middle,
@@ -200,3 +201,11 @@ def test_format_duration_hms() -> None:
     assert format_duration_hms(3661.9) == "01:01:01"
     with pytest.raises(ValueError, match="non-negative"):
         format_duration_hms(-1)
+
+
+def test_numbered_list() -> None:
+    assert numbered_list(["a", "b"]) == "1. a\n2. b"
+    assert numbered_list(["x"], start=3, indent=2) == "  3. x"
+    assert numbered_list([]) == ""
+    with pytest.raises(ValueError, match="non-negative"):
+        numbered_list(["a"], indent=-1)
