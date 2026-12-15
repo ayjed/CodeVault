@@ -346,6 +346,20 @@ Return ``True`` if all elements in ``items`` are equal (or ``items`` is empty).
 
 Return ``True`` if all elements in ``items`` are distinct.
 
+### `def argmax(items: 'Sequence[Any]') -> 'int'`
+
+Return the index of the maximum element in non-empty ``items``.
+
+Raises:
+    ValueError: If ``items`` is empty.
+
+### `def argmin(items: 'Sequence[Any]') -> 'int'`
+
+Return the index of the minimum element in non-empty ``items``.
+
+Raises:
+    ValueError: If ``items`` is empty.
+
 ### `def chunk(items: 'Iterable[T]', size: 'int') -> 'list[list[T]]'`
 
 Split ``items`` into consecutive lists of up to ``size`` elements.
@@ -356,6 +370,10 @@ Raises:
 Example:
     >>> chunk([1, 2, 3, 4, 5], 2)
     [[1, 2], [3, 4], [5]]
+
+### `def circular_pairs(items: 'Sequence[T]') -> 'list[tuple[T, T]]'`
+
+Return consecutive pairs ``(items[i], items[(i + 1) % n])`` wrapping around.
 
 ### `def compact_truthy(items: 'Iterable[T | None]', *, none_only: 'bool' = False) -> 'list[T]'`
 
@@ -403,6 +421,10 @@ Raises:
 Example:
     >>> flatten([1, [2, [3, 4]], 5])
     [1, 2, 3, 4, 5]
+
+### `def frequencies_percent(items: 'Iterable[K]') -> 'dict[K, float]'`
+
+Return percentage share (0..100) for each distinct item in ``items``.
 
 ### `def frequency_map(items: 'Iterable[K]') -> 'dict[K, int]'`
 
@@ -646,6 +668,10 @@ Example:
 
 Return the number of days in ``month`` (1-12) of ``year``.
 
+### `def days_until(target: 'date', *, reference: 'date | None' = None) -> 'int'`
+
+Return signed day count from ``reference`` (default today UTC) to ``target``.
+
 ### `def end_of_day(value: 'date | datetime') -> 'datetime'`
 
 Return the last microsecond (``23:59:59.999999``) for ``value``, preserving timezone.
@@ -706,6 +732,10 @@ Return ``True`` if ``a`` and ``b`` fall on the same calendar date.
 ### `def is_same_month(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
+
+### `def is_weekday(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` falls on Monday through Friday.
 
 ### `def is_weekend(day: 'date | datetime') -> 'bool'`
 
@@ -821,6 +851,10 @@ Example:
     >>> dt = utc_now()
     >>> dt.tzinfo is timezone.utc
     True
+
+### `def weekday_name(day: 'date | datetime', *, short: 'bool' = False) -> 'str'`
+
+Return the English weekday name for ``day`` (full or 3-letter abbreviation).
 
 ## `codevault.devtools`
 
@@ -974,6 +1008,10 @@ Returns ``True`` when the warning is emitted and ``False`` when suppressed.
 
 Dictionary inspection and transformation utilities.
 
+### `def compact_dict(mapping: 'Mapping[K, Any]') -> 'dict[K, Any]'`
+
+Return a copy of ``mapping`` with falsy values removed.
+
 ### `def deep_delete(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
 
 Return a deep copy of ``mapping`` with the key at ``path`` removed if present.
@@ -1030,6 +1068,10 @@ along the path are replaced with dictionaries.
 Example:
     >>> deep_set({"a": {"b": 1}}, "a.c", 2)
     {'a': {'b': 1, 'c': 2}}
+
+### `def dict_subset(subset: 'Mapping[Any, Any]', superset: 'Mapping[Any, Any]') -> 'bool'`
+
+Return ``True`` if every key-value pair in ``subset`` matches ``superset``.
 
 ### `def ensure_defaults(mapping: 'Mapping[str, Any]', defaults: 'Mapping[str, Any]') -> 'dict[str, Any]'`
 
@@ -1783,6 +1825,13 @@ Example:
     >>> delta_series([10, 15, 12, 20])
     [5.0, -3.0, 8.0]
 
+### `def digital_root(n: 'int') -> 'int'`
+
+Return the single-digit digital root of non-negative integer ``n``.
+
+Raises:
+    ValueError: If ``n < 0``.
+
 ### `def dot_product(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
 
 Compute the dot product of two equal-length numeric sequences.
@@ -1889,6 +1938,10 @@ Return ``True`` if integer ``n`` is divisible by 2.
 ### `def is_odd(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is not divisible by 2.
+
+### `def is_perfect_square(n: 'int') -> 'bool'`
+
+Return ``True`` if ``n`` is a non-negative perfect square.
 
 ### `def is_power_of_two(n: 'int') -> 'bool'`
 
@@ -2101,6 +2154,13 @@ Raises:
 Example:
     >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
     2.0
+
+### `def triangular_number(n: 'int') -> 'int'`
+
+Return the ``n``-th triangular number ``n * (n + 1) // 2``.
+
+Raises:
+    ValueError: If ``n < 0``.
 
 ### `def variance(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
@@ -2462,6 +2522,10 @@ Example:
 
 Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
+### `def is_palindrome(text: 'str', *, ignore_case: 'bool' = True, alnum_only: 'bool' = False) -> 'bool'`
+
+Return ``True`` if ``text`` reads the same forwards and backwards.
+
 ### `def levenshtein_distance(source: 'str', target: 'str') -> 'int'`
 
 Compute the Levenshtein edit distance between ``source`` and ``target``.
@@ -2513,6 +2577,10 @@ Remove an optional leading ``prefix`` and/or trailing ``suffix`` if present.
 Example:
     >>> remove_affixes("v0.1.0-alpha", prefix="v", suffix="-alpha")
     '0.1.0'
+
+### `def reverse_words(text: 'str') -> 'str'`
+
+Reverse the order of whitespace-separated words in ``text``.
 
 ### `def similarity_ratio(source: 'str', target: 'str') -> 'float'`
 
@@ -2598,6 +2666,14 @@ Strip HTML tags and decode HTML character entities into plain text.
 Example:
     >>> strip_html_tags("<p>Hello <b>World</b> &amp; Co.</p>")
     'Hello World & Co.'
+
+### `def strip_prefix_ci(text: 'str', prefix: 'str') -> 'str'`
+
+Remove ``prefix`` from ``text`` case-insensitively if present.
+
+### `def strip_suffix_ci(text: 'str', suffix: 'str') -> 'str'`
+
+Remove ``suffix`` from ``text`` case-insensitively if present.
 
 ### `def surround(text: 'str', prefix: 'str', suffix: 'str | None' = None) -> 'str'`
 
@@ -2967,6 +3043,10 @@ Return ``True`` if ``min_value <= value <= max_value``.
 Raises:
     ValueError: If ``min_value > max_value``.
 
+### `def is_alnum_underscore(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is non-empty and contains only ASCII alphanumerics or ``_``.
+
 ### `def is_ascii(value: 'str') -> 'bool'`
 
 Return ``True`` if all characters in ``value`` are ASCII (U+0000..U+007F).
@@ -3069,6 +3149,10 @@ Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
+
+### `def is_numeric_str(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty string of ASCII digits.
 
 ### `def is_port(value: 'object', *, allow_privileged: 'bool' = True) -> 'bool'`
 
