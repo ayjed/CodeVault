@@ -9,6 +9,7 @@ from codevault.dicts import (
     deep_get,
     deep_merge,
     deep_set,
+    dict_subset,
     ensure_defaults,
     filter_dict,
     flatten_dict,
@@ -193,3 +194,10 @@ def test_pop_keys() -> None:
     removed = pop_keys(data, ["a", "c", "z"])
     assert removed == {"a": 1, "c": 3}
     assert data == {"b": 2}
+
+
+def test_dict_subset() -> None:
+    assert dict_subset({"a": 1}, {"a": 1, "b": 2})
+    assert dict_subset({}, {"a": 1})
+    assert not dict_subset({"a": 2}, {"a": 1, "b": 2})
+    assert not dict_subset({"c": 1}, {"a": 1})

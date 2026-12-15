@@ -480,3 +480,8 @@ def pop_keys(mapping: dict[K, V], keys: Iterable[K]) -> dict[K, V]:
         if key in mapping:
             popped[key] = mapping.pop(key)
     return popped
+
+
+def dict_subset(subset: Mapping[Any, Any], superset: Mapping[Any, Any]) -> bool:
+    """Return ``True`` if every key-value pair in ``subset`` matches ``superset``."""
+    return all(key in superset and superset[key] == val for key, val in subset.items())
