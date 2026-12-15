@@ -567,6 +567,10 @@ Example:
     >>> is_sorted([1, 2, 2, 3]), is_sorted([1, 2, 2, 3], strict=True)
     (True, False)
 
+### `def is_strict_subset_list(subset: 'Iterable[K]', superset: 'Iterable[K]') -> 'bool'`
+
+Return ``True`` if unique elements of ``subset`` form a strict subset of ``superset``.
+
 ### `def is_subset_list(subset: 'Iterable[K]', superset: 'Iterable[K]') -> 'bool'`
 
 Return ``True`` if every unique element in ``subset`` appears in ``superset``.
@@ -578,6 +582,10 @@ Return the last 0-based index of ``target`` in ``items``, or ``-1`` if absent.
 ### `def last_or_default(items: 'Sequence[T]', default: 'V | None' = None) -> 'T | V | None'`
 
 Return the last element of ``items``, or ``default`` if ``items`` is empty.
+
+### `def last_where(items: 'Sequence[T]', predicate: 'Callable[[T], bool]', *, default: 'T | None' = None) -> 'T | None'`
+
+Return the last element in ``items`` matching ``predicate``, or ``default``.
 
 ### `def min_max_by(items: 'Iterable[T]', key: 'Callable[[T], Any] | None' = None) -> 'tuple[T, T]'`
 
@@ -943,6 +951,10 @@ Return ``True`` if ``day`` is strictly before ``reference`` (default today UTC).
 
 Return ``True`` if ``a`` and ``b`` fall on the same calendar date.
 
+### `def is_same_decade(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall in the same 10-year calendar decade.
+
 ### `def is_same_month(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
@@ -1233,6 +1245,10 @@ Capture ``sys.stdout`` and ``sys.stderr`` inside a ``with`` block.
 
 Mark a function as deprecated, emitting a ``DeprecationWarning`` on each call.
 
+### `def env_bool_or_none(name: 'str') -> 'bool | None'`
+
+Parse boolean environment variable ``name``, returning ``None`` if unset.
+
 ### `def env_flag(name: 'str', *, default: 'bool' = False) -> 'bool'`
 
 Parse boolean environment variable ``name``, returning ``default`` if unset.
@@ -1440,6 +1456,10 @@ along the path are replaced with dictionaries.
 Example:
     >>> deep_set({"a": {"b": 1}}, "a.c", 2)
     {'a': {'b': 1, 'c': 2}}
+
+### `def deep_set_default(mapping: 'Mapping[str, Any]', path: 'str | Sequence[str]', default: 'Any', *, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Return a copy of ``mapping`` setting ``path`` to ``default`` only if missing.
 
 ### `def dict_difference(left: 'Mapping[K, V]', right: 'Mapping[K, Any]') -> 'dict[K, V]'`
 
@@ -2527,6 +2547,10 @@ Return ``True`` if ``value`` is a finite ``int`` or ``float`` (excluding ``bool`
 
 Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``.
 
+### `def is_non_positive(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is a finite ``int`` or ``float`` <= 0 (excluding ``bool``).
+
 ### `def is_odd(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is not divisible by 2.
@@ -2620,6 +2644,13 @@ Raises:
 Example:
     >>> mean([2, 4, 6])
     4.0
+
+### `def mean_absolute_deviation(values: 'Iterable[float]') -> 'float'`
+
+Return the mean absolute deviation around the arithmetic mean.
+
+Raises:
+    ValueError: If ``values`` is empty.
 
 ### `def median(values: 'Sequence[float]') -> 'float'`
 
@@ -2906,6 +2937,10 @@ If ``<name><suffix>`` already exists, appends ``.1``, ``.2``, etc.
 Raises:
     FileNotFoundError: If ``path`` does not exist or is not a file.
     ValueError: If ``suffix`` is empty.
+
+### `def change_extension(path: 'str | Path', new_extension: 'str') -> 'Path'`
+
+Return ``Path(path)`` with its final suffix replaced by ``new_extension``.
 
 ### `def copy_file_atomic(src: 'str | Path', dst: 'str | Path', *, overwrite: 'bool' = True) -> 'Path'`
 
@@ -3262,6 +3297,10 @@ Raises:
 
 Count ASCII alphabetic consonants in ``text``.
 
+### `def count_digits(text: 'str') -> 'int'`
+
+Count digit characters in ``text``.
+
 ### `def count_lines_nonempty(text: 'str') -> 'int'`
 
 Count lines in ``text`` that contain at least one non-whitespace character.
@@ -3383,6 +3422,10 @@ Raises:
 ### `def is_ascii_alnum(text: 'str') -> 'bool'`
 
 Return ``True`` if ``text`` is non-empty and contains only ASCII letters/digits.
+
+### `def is_ascii_alpha(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is non-empty and contains only ASCII letters.
 
 ### `def is_blank(text: 'str') -> 'bool'`
 
@@ -3982,6 +4025,10 @@ Example:
     >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
     True
 
+### `def is_urn(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses the ``urn:`` scheme with a non-empty identifier.
+
 ### `def is_ws_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` uses ``ws`` or ``wss`` and has a host.
@@ -4216,6 +4263,10 @@ Return ``True`` if ``value`` is a non-empty list or tuple (excluding strings/byt
 ### `def is_non_empty_set(value: 'Any') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty ``set``.
+
+### `def is_non_empty_set_or_frozenset(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``set`` or ``frozenset``.
 
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
