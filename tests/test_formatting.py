@@ -6,6 +6,7 @@ from codevault.formatting import (
     align_columns,
     format_bytes,
     format_currency,
+    format_duration_ms,
     format_kv_list,
     format_list_oxford,
     format_number,
@@ -173,3 +174,12 @@ def test_highlight_matches() -> None:
     assert highlight_matches("a+b=c", "a+b") == "[a+b]=c"
     with pytest.raises(ValueError, match="must not be empty"):
         highlight_matches("abc", "")
+
+
+def test_format_duration_ms() -> None:
+    assert format_duration_ms(0) == "0ms"
+    assert format_duration_ms(450) == "450ms"
+    assert format_duration_ms(1250) == "1.25s"
+    assert format_duration_ms(90_000) == "1.50m"
+    with pytest.raises(ValueError, match="non-negative"):
+        format_duration_ms(-1)

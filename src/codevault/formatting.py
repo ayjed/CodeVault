@@ -416,3 +416,22 @@ def highlight_matches(
     flags = re.IGNORECASE if ignore_case else 0
     pattern = re.compile(re.escape(query), flags)
     return pattern.sub(lambda match: f"{before}{match.group(0)}{after}", text)
+
+
+def format_duration_ms(milliseconds: float) -> str:
+    """Format a non-negative duration in milliseconds into ``ms``, ``s``, or ``m``.
+
+    Raises:
+        ValueError: If ``milliseconds < 0``.
+
+    Example:
+        >>> format_duration_ms(450), format_duration_ms(1250)
+        ('450ms', '1.25s')
+    """
+    if milliseconds < 0:
+        raise ValueError("milliseconds must be non-negative")
+    if milliseconds < 1000:
+        return f"{milliseconds:.0f}ms"
+    if milliseconds < 60_000:
+        return f"{milliseconds / 1000:.2f}s"
+    return f"{milliseconds / 60_000:.2f}m"
