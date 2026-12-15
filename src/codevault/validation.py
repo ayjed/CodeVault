@@ -571,3 +571,8 @@ def is_valid_uuid_v4(value: str) -> bool:
         return parsed.version == 4
     except (ValueError, AttributeError):
         return False
+
+
+def is_non_empty_set_or_frozenset(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a non-empty ``set`` or ``frozenset``."""
+    return isinstance(value, (set, frozenset)) and len(value) > 0

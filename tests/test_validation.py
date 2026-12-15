@@ -30,6 +30,7 @@ from codevault.validation import (
     is_non_empty_mapping,
     is_non_empty_sequence,
     is_non_empty_set,
+    is_non_empty_set_or_frozenset,
     is_non_empty_str,
     is_non_empty_tuple,
     is_non_negative_int,
@@ -399,3 +400,9 @@ def test_is_valid_uuid_v4() -> None:
     assert is_valid_uuid_v4("550e8400-e29b-41d4-a716-446655440000")
     assert not is_valid_uuid_v4("550e8400-e29b-11d4-a716-446655440000")
     assert not is_valid_uuid_v4("not-a-uuid")
+
+
+def test_is_non_empty_set_or_frozenset() -> None:
+    assert is_non_empty_set_or_frozenset({1})
+    assert is_non_empty_set_or_frozenset(frozenset({1}))
+    assert not is_non_empty_set_or_frozenset(set())
