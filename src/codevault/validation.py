@@ -423,3 +423,13 @@ def is_sha256(value: str) -> bool:
 def is_hex_string(value: str) -> bool:
     """Return ``True`` if ``value`` is a non-empty hexadecimal string."""
     return bool(value) and all(ch in _HEX_CHARS for ch in value)
+
+
+def is_alnum_underscore(value: str) -> bool:
+    """Return ``True`` if ``value`` is non-empty and contains only ASCII alphanumerics or ``_``."""
+    return bool(value) and value.isascii() and all(ch.isalnum() or ch == "_" for ch in value)
+
+
+def is_numeric_str(value: str) -> bool:
+    """Return ``True`` if ``value`` is a non-empty string of ASCII digits."""
+    return bool(value) and value.isascii() and value.isdigit()

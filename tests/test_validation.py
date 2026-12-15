@@ -4,6 +4,7 @@ import pytest
 
 from codevault.validation import (
     in_closed_range,
+    is_alnum_underscore,
     is_ascii,
     is_base64,
     is_cidr,
@@ -22,6 +23,7 @@ from codevault.validation import (
     is_mac_address,
     is_md5,
     is_non_empty_str,
+    is_numeric_str,
     is_port,
     is_printable_ascii,
     is_private_ip,
@@ -235,3 +237,12 @@ def test_is_hex_string() -> None:
     assert is_hex_string("deadBEEF09")
     assert not is_hex_string("")
     assert not is_hex_string("0xdead")
+
+
+def test_is_alnum_underscore_and_is_numeric_str() -> None:
+    assert is_alnum_underscore("user_123")
+    assert not is_alnum_underscore("user-123")
+    assert not is_alnum_underscore("")
+    assert is_numeric_str("012345")
+    assert not is_numeric_str("-12")
+    assert not is_numeric_str("")

@@ -406,6 +406,7 @@ from codevault.urls import (
 )
 from codevault.validation import (
     in_closed_range,
+    is_alnum_underscore,
     is_ascii,
     is_base64,
     is_cidr,
@@ -424,6 +425,7 @@ from codevault.validation import (
     is_mac_address,
     is_md5,
     is_non_empty_str,
+    is_numeric_str,
     is_port,
     is_printable_ascii,
     is_private_ip,
@@ -608,6 +610,7 @@ __all__ = [
     "invert_multi_dict",
     "iqr",
     "is_absolute_url",
+    "is_alnum_underscore",
     "is_ascii",
     "is_base64",
     "is_business_day",
@@ -633,6 +636,7 @@ __all__ = [
     "is_mac_address",
     "is_md5",
     "is_non_empty_str",
+    "is_numeric_str",
     "is_odd",
     "is_palindrome",
     "is_perfect_square",
