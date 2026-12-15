@@ -529,3 +529,9 @@ def end_of_month(day: date | datetime) -> date:
     """Return the last calendar date of ``day``'s month."""
     base = _to_date(day)
     return date(base.year, base.month, days_in_month(base.year, base.month))
+
+
+def is_leap_day(day: date | datetime) -> bool:
+    """Return ``True`` if ``day`` is February 29."""
+    base = _to_date(day)
+    return base.month == 2 and base.day == 29

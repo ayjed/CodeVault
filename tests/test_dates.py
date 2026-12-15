@@ -21,6 +21,7 @@ from codevault.dates import (
     is_business_day,
     is_first_day_of_month,
     is_last_day_of_month,
+    is_leap_day,
     is_leap_year,
     is_same_day,
     is_same_month,
@@ -310,3 +311,8 @@ def test_start_and_end_of_month() -> None:
     assert start_of_month(date(2024, 2, 15)) == date(2024, 2, 1)
     assert end_of_month(date(2024, 2, 15)) == date(2024, 2, 29)
     assert end_of_month(datetime(2026, 4, 3, 10, 0)) == date(2026, 4, 30)
+
+
+def test_is_leap_day() -> None:
+    assert is_leap_day(date(2024, 2, 29))
+    assert not is_leap_day(date(2024, 2, 28))
