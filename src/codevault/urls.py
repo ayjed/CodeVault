@@ -261,3 +261,20 @@ def mask_url_credentials(url: str, *, mask: str = "***") -> str:
     return urlunparse(
         (parsed.scheme, new_netloc, parsed.path, parsed.params, parsed.query, parsed.fragment)
     )
+
+
+def is_absolute_url(url: str) -> bool:
+    """Return ``True`` if ``url`` has both a scheme and network location."""
+    parsed = urlparse(url.strip())
+    return bool(parsed.scheme and parsed.netloc)
+
+
+def replace_url_path(url: str, *segments: str) -> str:
+    """Replace the path component of ``url`` with joined ``segments``."""
+    parsed = urlparse(url)
+    joined = join_url_paths(*segments)
+    if parsed.netloc and joined and not joined.startswith("/"):
+        joined = f"/{joined}"
+    return urlunparse(
+        (parsed.scheme, parsed.netloc, joined, parsed.params, parsed.query, parsed.fragment)
+    )

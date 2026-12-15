@@ -6,11 +6,13 @@ from codevault.urls import (
     build_url,
     ensure_url_scheme,
     extract_domain,
+    is_absolute_url,
     is_same_origin,
     join_url_paths,
     mask_url_credentials,
     normalize_url,
     parse_query_params,
+    replace_url_path,
     strip_url_params,
     update_query_params,
 )
@@ -97,3 +99,14 @@ def test_ensure_url_scheme_and_mask_credentials() -> None:
     )
     assert mask_url_credentials("https://[::1]:8080") == "https://[::1]:8080"
     assert mask_url_credentials("http://u:p@[::1]:8080/x") == "http://***@[::1]:8080/x"
+
+
+def test_is_absolute_url_and_replace_path() -> None:
+    assert is_absolute_url("https://example.com/path")
+    assert not is_absolute_url("/relative/path")
+    assert not is_absolute_url("mailto:ada@example.com")
+
+    assert replace_url_path("https://example.com/old?x=1#top", "v2", "users") == (
+        "https://example.com/v2/users?x=1#top"
+    )
+    assert replace_url_path("https://example.com/old", "") == "https://example.com"

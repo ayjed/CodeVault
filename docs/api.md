@@ -1775,6 +1775,10 @@ Ensure ``url`` includes an explicit scheme (defaulting to ``https``).
 
 Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``.
 
+### `def is_absolute_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` has both a scheme and network location.
+
 ### `def is_same_origin(url_a: 'str', url_b: 'str') -> 'bool'`
 
 Return ``True`` if ``url_a`` and ``url_b`` share scheme, host, and effective port.
@@ -1814,6 +1818,10 @@ Parse query parameters from a full URL or raw query string.
 Args:
     url_or_query: Full URL (e.g. ``https://x.com?a=1``) or query string (``a=1&b=2``).
     multi: If ``True``, return ``dict[str, list[str]]``; otherwise return last value per key.
+
+### `def replace_url_path(url: 'str', *segments: 'str') -> 'str'`
+
+Replace the path component of ``url`` with joined ``segments``.
 
 ### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
 
