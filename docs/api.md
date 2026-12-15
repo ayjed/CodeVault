@@ -1310,6 +1310,10 @@ Compute total byte size of all regular files recursively inside ``root``.
 
 Create directory ``path`` and any missing parents idempotently, returning a ``Path``.
 
+### `def ensure_parent_dir(file_path: 'str | Path') -> 'Path'`
+
+Create parent directories for ``file_path`` if missing and return ``Path(file_path)``.
+
 ### `def file_sha256(path: 'str | Path', *, chunk_size: 'int' = 65536) -> 'str'`
 
 Compute the hexadecimal SHA-256 digest of a file using streaming reads.
@@ -1345,6 +1349,10 @@ Sanitize a filename by replacing unsafe characters and avoiding Windows reserved
 
 Raises:
     ValueError: If ``max_length <= 0``.
+
+### `def temp_directory(*, prefix: 'str' = 'codevault-') -> 'Iterator[Path]'`
+
+Create a temporary directory as a ``Path`` and remove it on context exit.
 
 ### `def write_text_lines(path: 'str | Path', lines: 'Iterable[str]', *, encoding: 'str' = 'utf-8') -> 'Path'`
 

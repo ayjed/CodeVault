@@ -7,7 +7,8 @@ import os
 import re
 import shutil
 import tempfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 _UNSAFE_FILENAME_RE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
@@ -209,3 +210,17 @@ def backup_file(path: str | Path, *, suffix: str = ".bak") -> Path:
         counter += 1
     shutil.copy2(source, candidate)
     return candidate
+
+
+def ensure_parent_dir(file_path: str | Path) -> Path:
+    """Create parent directories for ``file_path`` if missing and return ``Path(file_path)``."""
+    target = Path(file_path)
+    ensure_dir(target.parent)
+    return target
+
+
+@contextmanager
+def temp_directory(*, prefix: str = "codevault-") -> Iterator[Path]:
+    """Create a temporary directory as a ``Path`` and remove it on context exit."""
+    with tempfile.TemporaryDirectory(prefix=prefix) as tmp:
+        yield Path(tmp)

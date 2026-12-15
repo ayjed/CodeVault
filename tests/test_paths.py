@@ -10,11 +10,13 @@ from codevault.paths import (
     backup_file,
     dir_size_bytes,
     ensure_dir,
+    ensure_parent_dir,
     file_sha256,
     find_files,
     read_text_lines,
     safe_join,
     sanitize_filename,
+    temp_directory,
     write_text_lines,
 )
 
@@ -105,3 +107,16 @@ def test_backup_file(tmp_path: Path) -> None:
         backup_file(tmp_path / "missing.txt")
     with pytest.raises(ValueError, match="suffix"):
         backup_file(src, suffix="")
+
+
+def test_ensure_parent_dir_and_temp_directory(tmp_path: Path) -> None:
+    target = ensure_parent_dir(tmp_path / "a" / "b" / "file.txt")
+    assert target.parent.is_dir()
+    assert target == tmp_path / "a" / "b" / "file.txt"
+
+    with temp_directory() as tmp:
+        assert tmp.is_dir()
+        probe = tmp / "sample.txt"
+        probe.write_text("ok", encoding="utf-8")
+        assert probe.is_file()
+    assert not tmp.exists()
