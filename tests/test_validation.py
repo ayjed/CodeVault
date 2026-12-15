@@ -29,6 +29,7 @@ from codevault.validation import (
     is_numeric_str,
     is_percentage,
     is_port,
+    is_positive_float,
     is_positive_int,
     is_printable_ascii,
     is_private_ip,
@@ -293,3 +294,11 @@ def test_monotonic_validators() -> None:
     assert not is_strictly_increasing([1, 2, 2])
     assert is_strictly_decreasing([3, 2, 1])
     assert not is_strictly_decreasing([3, 3, 1])
+
+
+def test_is_positive_float() -> None:
+    assert is_positive_float(0.5)
+    assert is_positive_float(2)
+    assert not is_positive_float(0.0)
+    assert not is_positive_float(True)
+    assert not is_positive_float(float("inf"))

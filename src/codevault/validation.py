@@ -477,3 +477,12 @@ def is_strictly_decreasing(values: Iterable[float]) -> bool:
     """Return ``True`` if each element in ``values`` is strictly less than the previous."""
     items = list(values)
     return all(items[i] > items[i + 1] for i in range(len(items) - 1))
+
+
+def is_positive_float(value: Any) -> bool:
+    """Return ``True`` if ``value`` is a finite int/float strictly greater than 0."""
+    import math
+
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    return math.isfinite(value) and value > 0.0
