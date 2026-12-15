@@ -914,3 +914,11 @@ def count_greater_than(items: Iterable[float], threshold: float) -> int:
 def all_indices_where(items: Sequence[T], predicate: Callable[[T], bool]) -> list[int]:
     """Return all 0-based indices in *items* where *predicate* holds."""
     return [idx for idx, item in enumerate(items) if predicate(item)]
+
+
+def last_index_where(items: Sequence[T], predicate: Callable[[T], bool]) -> int | None:
+    """Return the last index matching *predicate*, or None."""
+    for idx in range(len(items) - 1, -1, -1):
+        if predicate(items[idx]):
+            return idx
+    return None

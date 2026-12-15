@@ -49,6 +49,7 @@ from codevault.collections import (
     is_subset_list,
     is_superset_list,
     last_index_of,
+    last_index_where,
     last_or_default,
     last_where,
     min_max_by,
@@ -518,3 +519,8 @@ def test_count_greater_than() -> None:
 def test_all_indices_where() -> None:
     assert all_indices_where([1, 4, 2, 6], lambda x: x > 3) == [1, 3]
     assert all_indices_where([1, 2], lambda x: x > 5) == []
+
+
+def test_last_index_where() -> None:
+    assert last_index_where([1, 4, 6, 2], lambda x: x > 3) == 2
+    assert last_index_where([1, 2], lambda x: x > 5) is None
