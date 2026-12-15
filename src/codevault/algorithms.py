@@ -308,3 +308,80 @@ def equal_range(
         (1, 3)
     """
     return lower_bound(items, target, key=key), upper_bound(items, target, key=key)
+
+
+class _TrieNode:
+    __slots__ = ("children", "is_end")
+
+    def __init__(self) -> None:
+        self.children: dict[str, _TrieNode] = {}
+        self.is_end: bool = False
+
+
+class PrefixTrie:
+    """In-memory prefix tree (trie) supporting exact lookup and sorted autocomplete.
+
+    Example:
+        >>> trie = PrefixTrie(["code", "coder", "vault"])
+        >>> trie.autocomplete("cod")
+        ['code', 'coder']
+    """
+
+    def __init__(self, words: Iterable[str] = ()) -> None:
+        self._root = _TrieNode()
+        self._size = 0
+        for word in words:
+            self.insert(word)
+
+    def __len__(self) -> int:
+        return self._size
+
+    def __contains__(self, word: object) -> bool:
+        return isinstance(word, str) and self.contains(word)
+
+    def insert(self, word: str) -> None:
+        """Insert ``word`` into the trie."""
+        node = self._root
+        for ch in word:
+            node = node.children.setdefault(ch, _TrieNode())
+        if not node.is_end:
+            node.is_end = True
+            self._size += 1
+
+    def _find_node(self, text: str) -> _TrieNode | None:
+        node = self._root
+        for ch in text:
+            child = node.children.get(ch)
+            if child is None:
+                return None
+            node = child
+        return node
+
+    def contains(self, word: str) -> bool:
+        """Return ``True`` if ``word`` was inserted as a complete entry."""
+        node = self._find_node(word)
+        return node is not None and node.is_end
+
+    def starts_with(self, prefix: str) -> bool:
+        """Return ``True`` if at least one stored word starts with ``prefix``."""
+        return self._find_node(prefix) is not None
+
+    def autocomplete(self, prefix: str, *, limit: int | None = None) -> list[str]:
+        """Return stored words starting with ``prefix`` in lexicographical order."""
+        if limit is not None and limit < 0:
+            raise ValueError("limit must be non-negative")
+        start_node = self._find_node(prefix)
+        if start_node is None or limit == 0:
+            return []
+
+        results: list[str] = []
+        stack: list[tuple[_TrieNode, str]] = [(start_node, prefix)]
+        while stack:
+            node, current = stack.pop()
+            if node.is_end:
+                results.append(current)
+                if limit is not None and len(results) >= limit:
+                    break
+            for ch in sorted(node.children.keys(), reverse=True):
+                stack.append((node.children[ch], f"{current}{ch}"))
+        return results

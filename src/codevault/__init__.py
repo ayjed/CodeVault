@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from codevault.algorithms import (
+    PrefixTrie,
     bfs_shortest_path,
     binary_search,
     connected_components,
@@ -225,6 +226,7 @@ __all__ = [
     "CircuitBreaker",
     "CircuitOpenError",
     "DictDiff",
+    "PrefixTrie",
     "RateLimiter",
     "Stopwatch",
     "__version__",

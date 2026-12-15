@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from codevault.algorithms import (
+    PrefixTrie,
     bfs_shortest_path,
     binary_search,
     connected_components,
@@ -100,3 +101,18 @@ def test_upper_bound_and_equal_range() -> None:
 
     records = [{"k": 1}, {"k": 2}, {"k": 2}, {"k": 5}]
     assert equal_range(records, 2, key=lambda r: r["k"]) == (1, 3)
+
+
+def test_prefix_trie() -> None:
+    trie = PrefixTrie(["coder", "code", "cat", "code", "vault"])
+    assert len(trie) == 4
+    assert "code" in trie
+    assert "cod" not in trie
+    assert trie.starts_with("cod")
+    assert not trie.starts_with("xyz")
+    assert trie.autocomplete("c") == ["cat", "code", "coder"]
+    assert trie.autocomplete("c", limit=2) == ["cat", "code"]
+    assert trie.autocomplete("c", limit=0) == []
+    assert trie.autocomplete("missing") == []
+    with pytest.raises(ValueError, match="non-negative"):
+        trie.autocomplete("c", limit=-1)

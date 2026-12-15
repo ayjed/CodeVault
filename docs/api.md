@@ -25,6 +25,20 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 
 Classic searching, ordering, and graph algorithms.
 
+### `class PrefixTrie(words: 'Iterable[str]' = ()) -> 'None'`
+
+In-memory prefix tree (trie) supporting exact lookup and sorted autocomplete.
+
+Example:
+    >>> trie = PrefixTrie(["code", "coder", "vault"])
+    >>> trie.autocomplete("cod")
+    ['code', 'coder']
+
+- **`autocomplete(self, prefix: 'str', *, limit: 'int | None' = None) -> 'list[str]'`**: Return stored words starting with ``prefix`` in lexicographical order.
+- **`contains(self, word: 'str') -> 'bool'`**: Return ``True`` if ``word`` was inserted as a complete entry.
+- **`insert(self, word: 'str') -> 'None'`**: Insert ``word`` into the trie.
+- **`starts_with(self, prefix: 'str') -> 'bool'`**: Return ``True`` if at least one stored word starts with ``prefix``.
+
 ### `def bfs_shortest_path(graph: 'Mapping[K, Iterable[K]]', start: 'K', goal: 'K') -> 'list[K] | None'`
 
 Find a shortest unweighted path from ``start`` to ``goal`` using BFS.
