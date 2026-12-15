@@ -450,6 +450,17 @@ Example:
     >>> group_by(["apple", "apricot", "banana"], lambda s: s[0])
     {'a': ['apple', 'apricot'], 'b': ['banana']}
 
+### `def has_duplicates(items: 'Iterable[Hashable]') -> 'bool'`
+
+Return ``True`` if ``items`` contains any repeated element.
+
+### `def head(items: 'Iterable[T]', n: 'int' = 1) -> 'list[T]'`
+
+Return the first ``n`` elements of ``items``.
+
+Raises:
+    ValueError: If ``n < 0``.
+
 ### `def index_where(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'int'`
 
 Return the 0-based index of the first item satisfying ``predicate``, or ``-1``.
@@ -527,6 +538,10 @@ Extract ``field`` from each mapping in ``records``.
 
 Return a copy of ``items`` with elements at 0-based ``indices`` removed.
 
+### `def replace_where(items: 'Iterable[T]', predicate: 'Callable[[T], bool]', replacement: 'T') -> 'list[T]'`
+
+Return a list replacing every item matching ``predicate`` with ``replacement``.
+
 ### `def rotate_list(items: 'Sequence[T]', steps: 'int' = 1) -> 'list[T]'`
 
 Return a copy of ``items`` rotated by ``steps`` (right if positive, left if negative).
@@ -582,6 +597,13 @@ Preserves first-seen order (``left`` items followed by ``right`` items).
 Example:
     >>> symmetric_diff([1, 2, 3], [3, 4, 5])
     [1, 2, 4, 5]
+
+### `def tail(items: 'Sequence[T]', n: 'int' = 1) -> 'list[T]'`
+
+Return the last ``n`` elements of ``items``.
+
+Raises:
+    ValueError: If ``n < 0``.
 
 ### `def take_every(items: 'Iterable[T]', step: 'int', *, offset: 'int' = 0) -> 'list[T]'`
 
@@ -684,6 +706,10 @@ Example:
 
 Return the number of days in ``month`` (1-12) of ``year``.
 
+### `def days_in_year(year: 'int') -> 'int'`
+
+Return ``366`` for leap years and ``365`` for common years.
+
 ### `def days_until(target: 'date', *, reference: 'date | None' = None) -> 'int'`
 
 Return signed day count from ``reference`` (default today UTC) to ``target``.
@@ -740,6 +766,10 @@ Return ``True`` if ``day`` falls on the 1st of its month.
 ### `def is_last_day_of_month(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` falls on the final day of its month.
+
+### `def is_leap_day(day: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``day`` is February 29.
 
 ### `def is_leap_year(year: 'int') -> 'bool'`
 
@@ -1246,6 +1276,13 @@ Return a copy of ``mapping`` with ``None`` values removed.
 
 When ``recursive=True``, nested mappings are also stripped recursively.
 
+### `def swap_dict_keys(mapping: 'Mapping[K, V]', a: 'K', b: 'K') -> 'dict[K, V]'`
+
+Return a copy of ``mapping`` with the values at keys ``a`` and ``b`` swapped.
+
+Raises:
+    KeyError: If either ``a`` or ``b`` is not in ``mapping``.
+
 ### `def unflatten_dict(mapping: 'Mapping[str, Any]', *, sep: 'str' = '.') -> 'dict[str, Any]'`
 
 Reconstruct a nested dictionary from a flattened key-value mapping.
@@ -1256,6 +1293,10 @@ Raises:
 Example:
     >>> unflatten_dict({"user.name": "Ada", "user.age": 30})
     {'user': {'name': 'Ada', 'age': 30}}
+
+### `def update_if_present(mapping: 'Mapping[K, V]', updates: 'Mapping[K, V]') -> 'dict[K, V]'`
+
+Return a copy of ``mapping`` updating only keys that already exist in ``mapping``.
 
 ## `codevault.encoding`
 
@@ -1861,6 +1902,13 @@ Numeric and mathematical helper utilities.
 
 Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
 
+### `def chebyshev_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Compute the L-infinity (Chebyshev) distance between two equal-length sequences.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths.
+
 ### `def clamp(value: 'TNum', min_value: 'TNum', max_value: 'TNum') -> 'TNum'`
 
 Clamp ``value`` to the inclusive interval ``[min_value, max_value]``.
@@ -2009,6 +2057,10 @@ Example:
     >>> iqr([1, 2, 3, 4, 5])
     2.0
 
+### `def is_coprime(a: 'int', b: 'int') -> 'bool'`
+
+Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``).
+
 ### `def is_divisible(n: 'int', divisor: 'int') -> 'bool'`
 
 Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
@@ -2055,6 +2107,13 @@ Linearly interpolate between ``start`` and ``end`` at factor ``t``.
 Example:
     >>> lerp(10.0, 20.0, 0.25)
     12.5
+
+### `def manhattan_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Compute the L1 (Manhattan) distance between two equal-length numeric sequences.
+
+Raises:
+    ValueError: If ``a`` and ``b`` have different lengths.
 
 ### `def mean(values: 'Sequence[float]') -> 'float'`
 
@@ -2606,6 +2665,14 @@ Example:
     >>> ellipsize_lines("short\nvery long line", 8)
     'short\nvery ...'
 
+### `def ensure_prefix(text: 'str', prefix: 'str') -> 'str'`
+
+Return ``text`` with ``prefix`` prepended if not already present.
+
+### `def ensure_suffix(text: 'str', suffix: 'str') -> 'str'`
+
+Return ``text`` with ``suffix`` appended if not already present.
+
 ### `def ensure_trailing_newline(text: 'str', *, newline: 'str' = '\n') -> 'str'`
 
 Ensure non-empty ``text`` ends with ``newline`` without duplicating it.
@@ -2637,6 +2704,10 @@ Example:
 ### `def extract_urls(text: 'str', *, unique: 'bool' = True) -> 'list[str]'`
 
 Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
+
+### `def is_blank(text: 'str') -> 'bool'`
+
+Return ``True`` if ``text`` is empty or contains only whitespace.
 
 ### `def is_lowercase_ascii(text: 'str') -> 'bool'`
 
@@ -2879,6 +2950,10 @@ Count whitespace-delimited words in ``text``.
 Example:
     >>> word_count("Hello,   world!\nNew line")
     4
+
+### `def words_alnum(text: 'str') -> 'list[str]'`
+
+Extract contiguous ASCII alphanumeric word tokens from ``text``.
 
 ### `def wrap_code_block(code: 'str', *, language: 'str' = '', fence: 'str' = '```') -> 'str'`
 
@@ -3286,6 +3361,14 @@ Example:
 
 Return ``True`` if ``value`` is a 32-character hexadecimal MD5 digest.
 
+### `def is_non_empty_dict(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``dict``.
+
+### `def is_non_empty_list(value: 'Any') -> 'bool'`
+
+Return ``True`` if ``value`` is a non-empty ``list``.
+
 ### `def is_non_empty_str(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a ``str`` containing non-whitespace characters.
@@ -3297,6 +3380,10 @@ Return ``True`` if ``value`` is a non-negative ``int`` (excluding ``bool``).
 ### `def is_numeric_str(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a non-empty string of ASCII digits.
+
+### `def is_percentage(value: 'float') -> 'bool'`
+
+Return ``True`` if ``value`` is a finite number in ``[0.0, 100.0]``.
 
 ### `def is_port(value: 'object', *, allow_privileged: 'bool' = True) -> 'bool'`
 
