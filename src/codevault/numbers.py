@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 import statistics
 from collections.abc import Sequence
 from decimal import ROUND_HALF_UP, Decimal
@@ -272,3 +273,55 @@ def stddev(values: Sequence[float], *, sample: bool = True) -> float:
             raise ValueError("sample standard deviation requires at least two values")
         return float(statistics.stdev(values))
     return float(statistics.pstdev(values))
+
+
+_COMPACT_SUFFIXES = ("", "K", "M", "B", "T")
+_HUMAN_NUM_RE = re.compile(r"^\s*([+-]?\d+(?:\.\d+)?)\s*([KMBT]?)\s*$", re.IGNORECASE)
+_SUFFIX_MULTIPLIERS = {
+    "": 1,
+    "K": 1_000,
+    "M": 1_000_000,
+    "B": 1_000_000_000,
+    "T": 1_000_000_000_000,
+}
+
+
+def human_int(value: int, *, decimals: int = 1) -> str:
+    """Format an integer in compact notation (e.g. ``1500 -> '1.5K'``).
+
+    Raises:
+        ValueError: If ``decimals < 0``.
+
+    Example:
+        >>> human_int(1500)
+        '1.5K'
+    """
+    if decimals < 0:
+        raise ValueError("decimals must be non-negative")
+    sign = "-" if value < 0 else ""
+    num = float(abs(value))
+    if num < 1000:
+        return f"{value}"
+    idx = 0
+    while num >= 1000 and idx < len(_COMPACT_SUFFIXES) - 1:
+        num /= 1000.0
+        idx += 1
+    formatted = f"{num:.{decimals}f}".rstrip("0").rstrip(".")
+    return f"{sign}{formatted}{_COMPACT_SUFFIXES[idx]}"
+
+
+def parse_human_number(text: str) -> float:
+    """Parse a compact number string such as ``'1.5K'`` or ``'2M'`` into a float.
+
+    Raises:
+        ValueError: If ``text`` does not match a valid compact number format.
+
+    Example:
+        >>> parse_human_number("2.5M")
+        2500000.0
+    """
+    match = _HUMAN_NUM_RE.match(text)
+    if not match:
+        raise ValueError(f"Invalid compact number format: {text!r}")
+    base_str, suffix = match.groups()
+    return float(base_str) * _SUFFIX_MULTIPLIERS[suffix.upper()]

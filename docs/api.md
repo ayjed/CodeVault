@@ -529,6 +529,17 @@ Example:
     >>> gcd(24, 36, 60)
     12
 
+### `def human_int(value: 'int', *, decimals: 'int' = 1) -> 'str'`
+
+Format an integer in compact notation (e.g. ``1500 -> '1.5K'``).
+
+Raises:
+    ValueError: If ``decimals < 0``.
+
+Example:
+    >>> human_int(1500)
+    '1.5K'
+
 ### `def is_prime(n: 'int') -> 'bool'`
 
 Return ``True`` if integer ``n`` is prime, ``False`` otherwise.
@@ -588,6 +599,17 @@ Raises:
 Example:
     >>> moving_average([1, 2, 3, 4, 5], 3)
     [2.0, 3.0, 4.0]
+
+### `def parse_human_number(text: 'str') -> 'float'`
+
+Parse a compact number string such as ``'1.5K'`` or ``'2M'`` into a float.
+
+Raises:
+    ValueError: If ``text`` does not match a valid compact number format.
+
+Example:
+    >>> parse_human_number("2.5M")
+    2500000.0
 
 ### `def percentage(part: 'float', whole: 'float', *, decimals: 'int' = 2, default: 'float' = 0.0) -> 'float'`
 

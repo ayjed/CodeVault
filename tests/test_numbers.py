@@ -7,12 +7,14 @@ import pytest
 from codevault.numbers import (
     clamp,
     gcd,
+    human_int,
     is_prime,
     lcm,
     lerp,
     mean,
     median,
     moving_average,
+    parse_human_number,
     percentage,
     percentile,
     prime_factors,
@@ -120,3 +122,18 @@ def test_summary_statistics() -> None:
         stddev([])
     with pytest.raises(ValueError, match="at least two"):
         stddev([5])
+
+
+def test_human_int_and_parse_human_number() -> None:
+    assert human_int(999) == "999"
+    assert human_int(1500) == "1.5K"
+    assert human_int(2_000_000) == "2M"
+    assert human_int(-3_500_000_000) == "-3.5B"
+    with pytest.raises(ValueError, match="decimals"):
+        human_int(1000, decimals=-1)
+
+    assert parse_human_number("42") == 42.0
+    assert parse_human_number("1.5k") == 1500.0
+    assert parse_human_number(" -2.5M ") == -2_500_000.0
+    with pytest.raises(ValueError, match="Invalid"):
+        parse_human_number("12X")
