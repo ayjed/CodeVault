@@ -32,6 +32,7 @@ from codevault.dates import (
     is_same_year,
     is_weekday,
     is_weekend,
+    is_weekend_or_holiday,
     iter_months,
     month_bounds,
     next_weekday,
@@ -343,3 +344,11 @@ def test_week_of_year() -> None:
 def test_is_dst_active() -> None:
     assert not is_dst_active(datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc))
     assert not is_dst_active(datetime(2026, 1, 1, 12, 0))
+
+
+def test_is_weekend_or_holiday() -> None:
+    mon = date(2026, 12, 21)
+    sat = date(2026, 12, 19)
+    assert is_weekend_or_holiday(sat)
+    assert is_weekend_or_holiday(mon, holidays=[mon])
+    assert not is_weekend_or_holiday(mon)

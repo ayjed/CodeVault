@@ -560,3 +560,12 @@ def week_of_year(day: date | datetime) -> int:
 def is_dst_active(dt: datetime) -> bool:
     """Return ``True`` if Daylight Saving Time is active on ``dt``."""
     return bool(dt.dst())
+
+
+def is_weekend_or_holiday(
+    day: date | datetime,
+    *,
+    holidays: Iterable[date] = (),
+) -> bool:
+    """Return ``True`` if ``day`` is a weekend or appears in ``holidays``."""
+    return not is_business_day(day, holidays=holidays)
