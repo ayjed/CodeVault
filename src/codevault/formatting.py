@@ -295,3 +295,31 @@ def format_tree(tree: Mapping[str, Any], *, root_label: str | None = None) -> st
 
     _walk(tree, "")
     return "\n".join(lines)
+
+
+def format_ordinal(n: int) -> str:
+    """Format an integer with its English ordinal suffix (e.g. ``1 -> '1st'``, ``11 -> '11th'``)."""
+    abs_n = abs(n)
+    suffix = (
+        "th"
+        if 11 <= (abs_n % 100) <= 13
+        else {1: "st", 2: "nd", 3: "rd"}.get(abs_n % 10, "th")
+    )
+    return f"{n}{suffix}"
+
+
+def format_list_oxford(items: Iterable[Any], *, conjunction: str = "and") -> str:
+    """Join ``items`` with commas and an Oxford comma before ``conjunction``.
+
+    Example:
+        >>> format_list_oxford(["apples", "bananas", "cherries"])
+        'apples, bananas, and cherries'
+    """
+    strs = [str(item) for item in items]
+    if not strs:
+        return ""
+    if len(strs) == 1:
+        return strs[0]
+    if len(strs) == 2:
+        return f"{strs[0]} {conjunction} {strs[1]}"
+    return f"{', '.join(strs[:-1])}, {conjunction} {strs[-1]}"

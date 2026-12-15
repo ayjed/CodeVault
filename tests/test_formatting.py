@@ -6,7 +6,9 @@ from codevault.formatting import (
     format_bytes,
     format_currency,
     format_kv_list,
+    format_list_oxford,
     format_number,
+    format_ordinal,
     format_percentage,
     format_table,
     format_tree,
@@ -120,3 +122,21 @@ def test_format_tree() -> None:
         "└── README.md"
     )
     assert format_tree({}) == ""
+
+
+def test_format_ordinal_and_oxford() -> None:
+    assert [format_ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, -2)] == [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th",
+        "11th",
+        "12th",
+        "13th",
+        "21st",
+        "-2nd",
+    ]
+    assert format_list_oxford([]) == ""
+    assert format_list_oxford(["one"]) == "one"
+    assert format_list_oxford(["one", "two"]) == "one and two"
+    assert format_list_oxford(["a", "b", "c"], conjunction="or") == "a, b, or c"

@@ -883,6 +883,14 @@ Example:
 
 Format a key-value mapping into aligned ``key: value`` lines.
 
+### `def format_list_oxford(items: 'Iterable[Any]', *, conjunction: 'str' = 'and') -> 'str'`
+
+Join ``items`` with commas and an Oxford comma before ``conjunction``.
+
+Example:
+    >>> format_list_oxford(["apples", "bananas", "cherries"])
+    'apples, bananas, and cherries'
+
 ### `def format_number(value: 'int | float', *, decimals: 'int | None' = None, thousands_sep: 'str' = ',') -> 'str'`
 
 Format a number with a custom thousands separator and optional decimal places.
@@ -890,6 +898,10 @@ Format a number with a custom thousands separator and optional decimal places.
 Example:
     >>> format_number(1234567.891, decimals=2)
     '1,234,567.89'
+
+### `def format_ordinal(n: 'int') -> 'str'`
+
+Format an integer with its English ordinal suffix (e.g. ``1 -> '1st'``, ``11 -> '11th'``).
 
 ### `def format_percentage(value: 'float', *, decimals: 'int' = 1, is_fraction: 'bool' = True) -> 'str'`
 
