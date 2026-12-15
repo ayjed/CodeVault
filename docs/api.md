@@ -1141,6 +1141,15 @@ Raises:
 
 Compute added, removed, and changed keys between ``before`` and ``after``.
 
+### `def group_aggregate(records: 'Iterable[Mapping[str, Any]]', *, group_key: 'str', value_key: 'str', aggregator: 'Callable[[list[Any]], Any]' = <built-in function sum>) -> 'dict[Any, Any]'`
+
+Group records by ``group_key`` and aggregate ``value_key`` values per group.
+
+Example:
+    >>> rows = [{"dept": "eng", "cost": 10}, {"dept": "eng", "cost": 15}]
+    >>> group_aggregate(rows, group_key="dept", value_key="cost")
+    {'eng': 25}
+
 ### `def map_values(mapping: 'Mapping[K, V]', transform: 'Callable[[V], Any]') -> 'dict[K, Any]'`
 
 Return a new dict with ``transform`` applied to every value in ``mapping``.

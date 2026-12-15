@@ -155,3 +155,23 @@ def select_fields(
     """Project each mapping in ``records`` to only the specified ``fields``."""
     field_list = list(fields)
     return [{field: record[field] for field in field_list if field in record} for record in records]
+
+
+def group_aggregate(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    group_key: str,
+    value_key: str,
+    aggregator: Callable[[list[Any]], Any] = sum,
+) -> dict[Any, Any]:
+    """Group records by ``group_key`` and aggregate ``value_key`` values per group.
+
+    Example:
+        >>> rows = [{"dept": "eng", "cost": 10}, {"dept": "eng", "cost": 15}]
+        >>> group_aggregate(rows, group_key="dept", value_key="cost")
+        {'eng': 25}
+    """
+    buckets: dict[Any, list[Any]] = {}
+    for record in records:
+        buckets.setdefault(record[group_key], []).append(record[value_key])
+    return {key: aggregator(values) for key, values in buckets.items()}

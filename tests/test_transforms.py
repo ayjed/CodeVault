@@ -6,6 +6,7 @@ from codevault.transforms import (
     DictDiff,
     coerce_bool,
     diff_dicts,
+    group_aggregate,
     map_values,
     normalize_whitespace,
     pivot_records,
@@ -76,3 +77,17 @@ def test_diff_dicts() -> None:
 def test_map_values_and_select_fields() -> None:
     assert map_values({"a": 1, "b": 2}, lambda x: x * 10) == {"a": 10, "b": 20}
     assert select_fields([{"a": 1, "b": 2}, {"a": 3}], ["a", "c"]) == [{"a": 1}, {"a": 3}]
+
+
+def test_group_aggregate() -> None:
+    rows = [
+        {"dept": "eng", "cost": 10},
+        {"dept": "ops", "cost": 5},
+        {"dept": "eng", "cost": 15},
+    ]
+    assert group_aggregate(rows, group_key="dept", value_key="cost") == {"eng": 25, "ops": 5}
+    assert group_aggregate(rows, group_key="dept", value_key="cost", aggregator=len) == {
+        "eng": 2,
+        "ops": 1,
+    }
+    assert group_aggregate([], group_key="dept", value_key="cost") == {}
