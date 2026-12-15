@@ -24,6 +24,7 @@ from codevault.encoding import (
     url_decode,
     url_encode,
     verify_hmac_signature,
+    xor_bytes,
 )
 
 
@@ -107,3 +108,12 @@ def test_base85_and_verify_hmac() -> None:
     assert verify_hmac_signature("k", "msg", sig)
     assert verify_hmac_signature("k", "msg", sig.upper())
     assert not verify_hmac_signature("k", "tampered", sig)
+
+
+def test_xor_bytes() -> None:
+    encrypted = xor_bytes(b"CodeVault", b"\x13\x37")
+    assert encrypted != b"CodeVault"
+    assert xor_bytes(encrypted, b"\x13\x37") == b"CodeVault"
+    assert xor_bytes(b"", b"k") == b""
+    with pytest.raises(ValueError, match="empty"):
+        xor_bytes(b"abc", b"")

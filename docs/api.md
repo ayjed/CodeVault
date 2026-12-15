@@ -1108,6 +1108,17 @@ Percent-encode ``text`` for URLs (or form query strings when ``plus_spaces=True`
 
 Verify an HMAC-SHA256 hex ``signature`` in constant time.
 
+### `def xor_bytes(data: 'bytes | bytearray', key: 'bytes | bytearray') -> 'bytes'`
+
+XOR ``data`` with repeating ``key`` bytes.
+
+Raises:
+    ValueError: If ``key`` is empty.
+
+Example:
+    >>> xor_bytes(b"hello", b"\x00")
+    b'hello'
+
 ## `codevault.formatting`
 
 Human-friendly display formatting utilities.

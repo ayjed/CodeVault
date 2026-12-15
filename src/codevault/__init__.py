@@ -134,6 +134,7 @@ from codevault.encoding import (
     url_decode,
     url_encode,
     verify_hmac_signature,
+    xor_bytes,
 )
 from codevault.formatting import (
     align_columns,
@@ -669,6 +670,7 @@ __all__ = [
     "write_json",
     "write_ndjson",
     "write_text_lines",
+    "xor_bytes",
     "zip_dict",
     "zip_longest_fill",
 ]

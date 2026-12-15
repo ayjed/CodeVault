@@ -176,3 +176,19 @@ def verify_hmac_signature(
     """Verify an HMAC-SHA256 hex ``signature`` in constant time."""
     expected = hmac_sign(key, message, encoding=encoding)
     return constant_time_compare(expected, signature.lower())
+
+
+def xor_bytes(data: bytes | bytearray, key: bytes | bytearray) -> bytes:
+    """XOR ``data`` with repeating ``key`` bytes.
+
+    Raises:
+        ValueError: If ``key`` is empty.
+
+    Example:
+        >>> xor_bytes(b"hello", b"\\x00")
+        b'hello'
+    """
+    if not key:
+        raise ValueError("key must not be empty")
+    key_len = len(key)
+    return bytes(byte ^ key[idx % key_len] for idx, byte in enumerate(data))
