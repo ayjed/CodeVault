@@ -5,6 +5,7 @@ import random
 import pytest
 
 from codevault.algorithms import (
+    DisjointSet,
     LRUCache,
     PrefixTrie,
     TTLCache,
@@ -190,3 +191,19 @@ def test_reservoir_sample() -> None:
     assert reservoir_sample([1, 2, 3], 0) == []
     with pytest.raises(ValueError, match="non-negative"):
         reservoir_sample([1, 2], -1)
+
+
+def test_disjoint_set() -> None:
+    ds = DisjointSet(["a", "b", "c"])
+    assert len(ds) == 3
+    assert "a" in ds
+    assert ds.union("a", "b") is True
+    assert ds.union("a", "b") is False
+    assert ds.connected("a", "b") is True
+    assert ds.connected("a", "c") is False
+    assert ds.union("c", "d") is True
+    assert ds.union("b", "d") is True
+    assert ds.connected("a", "d") is True
+    assert ds.groups() == [{"a", "b", "c", "d"}]
+    with pytest.raises(KeyError):
+        ds.find("missing")

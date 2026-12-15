@@ -561,3 +561,73 @@ def reservoir_sample(
             if slot < k:
                 reservoir[slot] = item
     return reservoir
+
+
+class DisjointSet(Generic[K]):
+    """Union-Find (Disjoint Set Union) with path compression and union by rank.
+
+    Example:
+        >>> ds = DisjointSet(["a", "b", "c"])
+        >>> ds.union("a", "b")
+        True
+        >>> ds.connected("a", "b")
+        True
+    """
+
+    def __init__(self, items: Iterable[K] = ()) -> None:
+        self._parent: dict[K, K] = {}
+        self._rank: dict[K, int] = {}
+        for item in items:
+            self.add(item)
+
+    def __len__(self) -> int:
+        return len(self._parent)
+
+    def __contains__(self, item: object) -> bool:
+        return item in self._parent
+
+    def add(self, item: K) -> None:
+        """Register ``item`` as its own singleton set if not already present."""
+        if item not in self._parent:
+            self._parent[item] = item
+            self._rank[item] = 0
+
+    def find(self, item: K) -> K:
+        """Return the canonical representative for ``item`` with path compression."""
+        if item not in self._parent:
+            raise KeyError(item)
+        root = item
+        while self._parent[root] != root:
+            root = self._parent[root]
+        curr = item
+        while curr != root:
+            nxt = self._parent[curr]
+            self._parent[curr] = root
+            curr = nxt
+        return root
+
+    def union(self, a: K, b: K) -> bool:
+        """Merge the sets containing ``a`` and ``b``, returning ``True`` if merged."""
+        self.add(a)
+        self.add(b)
+        root_a = self.find(a)
+        root_b = self.find(b)
+        if root_a == root_b:
+            return False
+        if self._rank[root_a] < self._rank[root_b]:
+            root_a, root_b = root_b, root_a
+        self._parent[root_b] = root_a
+        if self._rank[root_a] == self._rank[root_b]:
+            self._rank[root_a] += 1
+        return True
+
+    def connected(self, a: K, b: K) -> bool:
+        """Return ``True`` if ``a`` and ``b`` belong to the same set."""
+        return a in self._parent and b in self._parent and self.find(a) == self.find(b)
+
+    def groups(self) -> list[set[K]]:
+        """Return all disjoint sets as a list of sets."""
+        buckets: dict[K, set[K]] = {}
+        for item in self._parent:
+            buckets.setdefault(self.find(item), set()).add(item)
+        return list(buckets.values())

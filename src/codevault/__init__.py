@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from codevault.algorithms import (
+    DisjointSet,
     LRUCache,
     PrefixTrie,
     TTLCache,
@@ -309,6 +310,7 @@ __all__ = [
     "CircuitBreaker",
     "CircuitOpenError",
     "DictDiff",
+    "DisjointSet",
     "JsonLogFormatter",
     "LRUCache",
     "PrefixTrie",

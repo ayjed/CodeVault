@@ -25,6 +25,23 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 
 Classic searching, ordering, and graph algorithms.
 
+### `class DisjointSet(items: 'Iterable[K]' = ()) -> 'None'`
+
+Union-Find (Disjoint Set Union) with path compression and union by rank.
+
+Example:
+    >>> ds = DisjointSet(["a", "b", "c"])
+    >>> ds.union("a", "b")
+    True
+    >>> ds.connected("a", "b")
+    True
+
+- **`add(self, item: 'K') -> 'None'`**: Register ``item`` as its own singleton set if not already present.
+- **`connected(self, a: 'K', b: 'K') -> 'bool'`**: Return ``True`` if ``a`` and ``b`` belong to the same set.
+- **`find(self, item: 'K') -> 'K'`**: Return the canonical representative for ``item`` with path compression.
+- **`groups(self) -> 'list[set[K]]'`**: Return all disjoint sets as a list of sets.
+- **`union(self, a: 'K', b: 'K') -> 'bool'`**: Merge the sets containing ``a`` and ``b``, returning ``True`` if merged.
+
 ### `class LRUCache(capacity: 'int') -> 'None'`
 
 Capacity-bounded Least Recently Used (LRU) cache container.
