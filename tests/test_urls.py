@@ -3,7 +3,9 @@ from __future__ import annotations
 from codevault.urls import (
     build_url,
     extract_domain,
+    is_same_origin,
     join_url_paths,
+    normalize_url,
     parse_query_params,
     strip_url_params,
     update_query_params,
@@ -58,3 +60,22 @@ def test_extract_domain() -> None:
     assert extract_domain("https://WWW.GitHub.com/ayjed/CodeVault") == "www.github.com"
     assert extract_domain("https://www.github.com/ayjed", strip_www=True) == "github.com"
     assert extract_domain("docs.python.org/3/", strip_www=True) == "docs.python.org"
+
+
+def test_is_same_origin_and_normalize_url() -> None:
+    assert is_same_origin("https://Example.COM:443/a", "https://example.com/b")
+    assert not is_same_origin("http://example.com/a", "https://example.com/a")
+    assert not is_same_origin("https://example.com:8443/a", "https://example.com/a")
+    assert not is_same_origin("/relative", "https://example.com")
+
+    assert (
+        normalize_url(
+            "HTTPS://User:Pass@Example.COM:443/docs/?b=2&a=1#frag",
+            strip_trailing_slash=True,
+            strip_fragment=True,
+        )
+        == "https://User:Pass@example.com/docs?a=1&b=2"
+    )
+    assert normalize_url("http://example.com:8080/", strip_trailing_slash=True) == (
+        "http://example.com:8080/"
+    )

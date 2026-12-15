@@ -156,3 +156,76 @@ def extract_domain(url: str, *, strip_www: bool = False) -> str:
     if strip_www and host.startswith("www."):
         return host[4:]
     return host
+
+
+_DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def _effective_port(scheme: str, port: int | None) -> int | None:
+    if port is not None:
+        return port
+    return _DEFAULT_PORTS.get(scheme)
+
+
+def is_same_origin(url_a: str, url_b: str) -> bool:
+    """Return ``True`` if ``url_a`` and ``url_b`` share scheme, host, and effective port.
+
+    Example:
+        >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
+        True
+    """
+    a = urlparse(url_a)
+    b = urlparse(url_b)
+    scheme_a = a.scheme.lower()
+    scheme_b = b.scheme.lower()
+    host_a = (a.hostname or "").lower()
+    host_b = (b.hostname or "").lower()
+    if not scheme_a or not host_a or not scheme_b or not host_b:
+        return False
+    return (
+        scheme_a == scheme_b
+        and host_a == host_b
+        and _effective_port(scheme_a, a.port) == _effective_port(scheme_b, b.port)
+    )
+
+
+def normalize_url(
+    url: str,
+    *,
+    sort_query: bool = True,
+    strip_trailing_slash: bool = False,
+    strip_fragment: bool = False,
+) -> str:
+    """Normalize scheme/host casing, remove default ports, and optionally canonicalize query/path.
+
+    Example:
+        >>> normalize_url("HTTPS://Example.COM:443/docs/?b=2&a=1", strip_trailing_slash=True)
+        'https://example.com/docs?a=1&b=2'
+    """
+    parsed = urlparse(url)
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    port = parsed.port
+    if port is not None and _DEFAULT_PORTS.get(scheme) == port:
+        port = None
+
+    netloc = f"{host}:{port}" if port is not None else host
+    if parsed.username:
+        auth = f"{parsed.username}:{parsed.password}" if parsed.password else parsed.username
+        netloc = f"{auth}@{netloc}"
+
+    path = parsed.path
+    if strip_trailing_slash and path != "/":
+        path = path.rstrip("/")
+
+    query = parsed.query
+    if sort_query and query:
+        pairs = sorted(
+            (k, v)
+            for k, vals in parse_qs(query, keep_blank_values=True).items()
+            for v in vals
+        )
+        query = urlencode(pairs)
+
+    fragment = "" if strip_fragment else parsed.fragment
+    return urlunparse((scheme, netloc, path, parsed.params, query, fragment))

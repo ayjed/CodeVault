@@ -1349,6 +1349,14 @@ Example:
 
 Extract the lowercase hostname from ``url``, optionally stripping a leading ``www.``.
 
+### `def is_same_origin(url_a: 'str', url_b: 'str') -> 'bool'`
+
+Return ``True`` if ``url_a`` and ``url_b`` share scheme, host, and effective port.
+
+Example:
+    >>> is_same_origin("https://Example.COM:443/a", "https://example.com/b")
+    True
+
 ### `def join_url_paths(*segments: 'str') -> 'str'`
 
 Join URL path segments without creating duplicate or missing slashes.
@@ -1356,6 +1364,14 @@ Join URL path segments without creating duplicate or missing slashes.
 Example:
     >>> join_url_paths("/api/", "/v1/", "users/42/")
     '/api/v1/users/42/'
+
+### `def normalize_url(url: 'str', *, sort_query: 'bool' = True, strip_trailing_slash: 'bool' = False, strip_fragment: 'bool' = False) -> 'str'`
+
+Normalize scheme/host casing, remove default ports, and optionally canonicalize query/path.
+
+Example:
+    >>> normalize_url("HTTPS://Example.COM:443/docs/?b=2&a=1", strip_trailing_slash=True)
+    'https://example.com/docs?a=1&b=2'
 
 ### `def parse_query_params(url_or_query: 'str', *, multi: 'bool' = False) -> 'dict[str, str] | dict[str, list[str]]'`
 
