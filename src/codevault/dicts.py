@@ -601,3 +601,9 @@ def dict_difference(left: Mapping[K, V], right: Mapping[K, Any]) -> dict[K, V]:
 def dict_intersection(left: Mapping[K, V], right: Mapping[K, Any]) -> dict[K, V]:
     """Return entries from ``left`` whose keys are also present in ``right``."""
     return {k: v for k, v in left.items() if k in right}
+
+
+def dict_has_only_keys(mapping: Mapping[Any, Any], allowed: Iterable[Any]) -> bool:
+    """Return ``True`` if every key in ``mapping`` is contained in ``allowed``."""
+    allowed_set = set(allowed)
+    return all(key in allowed_set for key in mapping)

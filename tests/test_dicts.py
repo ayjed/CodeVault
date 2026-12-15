@@ -12,6 +12,7 @@ from codevault.dicts import (
     deep_merge,
     deep_set,
     dict_difference,
+    dict_has_only_keys,
     dict_intersection,
     dict_subset,
     ensure_defaults,
@@ -295,3 +296,8 @@ def test_dict_difference() -> None:
 
 def test_dict_intersection() -> None:
     assert dict_intersection({"a": 1, "b": 2}, {"b": 9, "c": 3}) == {"b": 2}
+
+
+def test_dict_has_only_keys() -> None:
+    assert dict_has_only_keys({"a": 1}, ["a", "b"])
+    assert not dict_has_only_keys({"a": 1, "c": 2}, ["a", "b"])
