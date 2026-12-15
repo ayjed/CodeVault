@@ -9,6 +9,8 @@ from codevault.numbers import (
     clamp_unit,
     combinations_count,
     delta_series,
+    dot_product,
+    euclidean_distance,
     factorial,
     fibonacci,
     gcd,
@@ -272,3 +274,14 @@ def test_iqr_and_sign() -> None:
     assert sign(3.14) == 1
     with pytest.raises(ValueError, match="NaN"):
         sign(float("nan"))
+
+
+def test_dot_product_and_euclidean_distance() -> None:
+    assert dot_product([1, 2, 3], [4, 5, 6]) == 32.0
+    assert dot_product([], []) == 0.0
+    assert euclidean_distance([0, 0], [3, 4]) == 5.0
+    assert euclidean_distance([], []) == 0.0
+    with pytest.raises(ValueError, match="lengths must match"):
+        dot_product([1], [1, 2])
+    with pytest.raises(ValueError, match="lengths must match"):
+        euclidean_distance([1, 2], [1])

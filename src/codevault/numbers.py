@@ -601,3 +601,36 @@ def sign(value: float) -> int:
     if value < 0:
         return -1
     return 0
+
+
+def _validate_same_length(a: Sequence[float], b: Sequence[float]) -> None:
+    if len(a) != len(b):
+        raise ValueError(f"Vector lengths must match, got {len(a)} and {len(b)}")
+
+
+def dot_product(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute the dot product of two equal-length numeric sequences.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths.
+
+    Example:
+        >>> dot_product([1, 2, 3], [4, 5, 6])
+        32.0
+    """
+    _validate_same_length(a, b)
+    return float(sum(x * y for x, y in zip(a, b, strict=True)))
+
+
+def euclidean_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute the Euclidean distance between two equal-length numeric sequences.
+
+    Raises:
+        ValueError: If ``a`` and ``b`` have different lengths.
+
+    Example:
+        >>> euclidean_distance([0, 0], [3, 4])
+        5.0
+    """
+    _validate_same_length(a, b)
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b, strict=True)))
