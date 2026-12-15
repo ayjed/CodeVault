@@ -19,6 +19,7 @@ from codevault.dicts import (
     flatten_dict,
     flatten_keys_list,
     get_first_present,
+    get_nested_or,
     has_path,
     invert_dict,
     invert_multi_dict,
@@ -255,3 +256,8 @@ def test_keys_sorted_by_value() -> None:
     scores = {"bob": 20, "alice": 50, "carol": 30}
     assert keys_sorted_by_value(scores) == ["bob", "carol", "alice"]
     assert keys_sorted_by_value(scores, reverse=True) == ["alice", "carol", "bob"]
+
+
+def test_get_nested_or() -> None:
+    assert get_nested_or({"a": {"b": 42}}, "a.b") == 42
+    assert get_nested_or({"a": 1}, "a.b", default="fallback") == "fallback"

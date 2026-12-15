@@ -557,3 +557,14 @@ def keys_sorted_by_value(
 ) -> list[K]:
     """Return keys from ``mapping`` sorted by their corresponding values."""
     return [k for k, _ in sorted(mapping.items(), key=lambda pair: pair[1], reverse=reverse)]
+
+
+def get_nested_or(
+    mapping: Mapping[str, Any],
+    path: str,
+    default: Any = None,
+    *,
+    sep: str = ".",
+) -> Any:
+    """Safely look up dotted ``path`` in ``mapping``, returning ``default`` if missing."""
+    return deep_get(mapping, path, default=default, sep=sep)
