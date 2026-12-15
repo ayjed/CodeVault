@@ -762,3 +762,11 @@ def chebyshev_distance(a: Sequence[float], b: Sequence[float]) -> float:
 def is_coprime(a: int, b: int) -> bool:
     """Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``)."""
     return math.gcd(a, b) == 1
+
+
+def is_perfect_cube(n: int) -> bool:
+    """Return ``True`` if integer ``n`` is a perfect cube (including negative cubes)."""
+    root = round(abs(n) ** (1.0 / 3.0))
+    if n < 0:
+        root = -root
+    return root * root * root == n

@@ -27,6 +27,7 @@ from codevault.numbers import (
     is_divisible,
     is_even,
     is_odd,
+    is_perfect_cube,
     is_perfect_square,
     is_power_of_two,
     is_prime,
@@ -378,3 +379,10 @@ def test_is_coprime() -> None:
     assert is_coprime(14, 15)
     assert not is_coprime(14, 21)
     assert is_coprime(1, 0)
+
+
+def test_is_perfect_cube() -> None:
+    assert is_perfect_cube(0)
+    assert is_perfect_cube(27)
+    assert is_perfect_cube(-8)
+    assert not is_perfect_cube(28)
