@@ -1360,6 +1360,10 @@ If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
 
 Serialize a key-value mapping into ``.env`` format.
 
+### `def dump_ini_str(sections: 'Mapping[str, Mapping[str, Any]]') -> 'str'`
+
+Serialize ``{section: {key: value}}`` into INI configuration text.
+
 ### `def ndjson_dumps(items: 'Iterable[Any]', *, sort_keys: 'bool' = True) -> 'str'`
 
 Serialize ``items`` as newline-delimited JSON (NDJSON) text with trailing newline.
@@ -1381,6 +1385,10 @@ Supports ``#`` comments, optional ``export `` prefixes, and quoted values.
 Example:
     >>> parse_dotenv('APP_ENV=prod\nMSG="hello world" # comment')
     {'APP_ENV': 'prod', 'MSG': 'hello world'}
+
+### `def parse_ini_str(text: 'str') -> 'dict[str, dict[str, str]]'`
+
+Parse INI configuration text into ``{section: {key: value}}`` preserving key case.
 
 ### `def pretty_json(data: 'Any', *, indent: 'int' = 2, sort_keys: 'bool' = True) -> 'str'`
 

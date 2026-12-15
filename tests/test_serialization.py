@@ -11,9 +11,11 @@ from codevault.serialization import (
     csv_to_dicts,
     dicts_to_csv,
     dump_dotenv,
+    dump_ini_str,
     ndjson_dumps,
     ndjson_loads,
     parse_dotenv,
+    parse_ini_str,
     pretty_json,
     read_csv,
     read_json,
@@ -110,3 +112,10 @@ def test_parse_and_dump_dotenv() -> None:
     dumped = dump_dotenv({"PORT": 8080, "MSG": "hello world"})
     assert dumped == 'MSG="hello world"\nPORT=8080\n'
     assert dump_dotenv({}) == ""
+
+
+def test_parse_and_dump_ini_str() -> None:
+    sections = {"Server": {"Host": "127.0.0.1", "Port": "8080", "FMT": "%s"}}
+    ini_text = dump_ini_str(sections)
+    assert parse_ini_str(ini_text) == sections
+    assert parse_ini_str("") == {}

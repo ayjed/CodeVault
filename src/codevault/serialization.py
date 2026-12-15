@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import configparser
 import csv
 import io
 import json
@@ -262,3 +263,22 @@ def dump_dotenv(values: Mapping[str, Any], *, sort_keys: bool = True) -> str:
         else:
             lines.append(f"{key}={text_val}")
     return "\n".join(lines) + ("\n" if lines else "")
+
+
+def parse_ini_str(text: str) -> dict[str, dict[str, str]]:
+    """Parse INI configuration text into ``{section: {key: value}}`` preserving key case."""
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.optionxform = str  # type: ignore[assignment,method-assign]
+    parser.read_string(text)
+    return {section: dict(parser.items(section)) for section in parser.sections()}
+
+
+def dump_ini_str(sections: Mapping[str, Mapping[str, Any]]) -> str:
+    """Serialize ``{section: {key: value}}`` into INI configuration text."""
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.optionxform = str  # type: ignore[assignment,method-assign]
+    for section, mapping in sections.items():
+        parser[section] = {str(k): str(v) for k, v in mapping.items()}
+    buf = io.StringIO()
+    parser.write(buf)
+    return buf.getvalue()
