@@ -639,6 +639,14 @@ Example:
     >>> list(interleave([1, 2, 3], [10, 20]))
     [1, 10, 2, 20, 3]
 
+### `def pairwise_iter(iterable: 'Iterable[T]') -> 'Iterator[tuple[T, T]]'`
+
+Yield successive overlapping pairs ``(a, b), (b, c), ...`` from ``iterable``.
+
+Example:
+    >>> list(pairwise_iter([1, 2, 3, 4]))
+    [(1, 2), (2, 3), (3, 4)]
+
 ### `class peekable(iterable: 'Iterable[T]') -> 'None'`
 
 Iterator wrapper allowing single-step or multi-step lookahead without advancing.
@@ -658,6 +666,17 @@ Return the first ``n`` items from ``iterable`` as a list.
 
 Raises:
     ValueError: If ``n < 0``.
+
+### `def window_iter(iterable: 'Iterable[T]', size: 'int', *, step: 'int' = 1) -> 'Iterator[tuple[T, ...]]'`
+
+Lazily yield overlapping or strided tuples of ``size`` elements with stride ``step``.
+
+Raises:
+    ValueError: If ``size < 1`` or ``step < 1``.
+
+Example:
+    >>> list(window_iter([1, 2, 3, 4, 5], 3, step=2))
+    [(1, 2, 3), (3, 4, 5)]
 
 ## `codevault.numbers`
 

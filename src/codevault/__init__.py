@@ -87,8 +87,10 @@ from codevault.iterators import (
     consume,
     first,
     interleave,
+    pairwise_iter,
     peekable,
     take,
+    window_iter,
 )
 from codevault.numbers import (
     clamp,
@@ -259,6 +261,7 @@ __all__ = [
     "normalize_whitespace",
     "omit",
     "once",
+    "pairwise_iter",
     "parse_human_number",
     "parse_iso_datetime",
     "parse_query_params",
@@ -308,6 +311,7 @@ __all__ = [
     "unique_ordered",
     "update_query_params",
     "utc_now",
+    "window_iter",
     "write_csv",
     "write_json",
     "zip_dict",

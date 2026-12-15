@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Callable, Iterable, Iterator
-from itertools import islice
+from itertools import islice, pairwise
 from typing import Generic, TypeVar, overload
 
 T = TypeVar("T")
@@ -135,3 +135,50 @@ class peekable(Generic[T]):
                     raise StopIteration("peekable iterator is exhausted") from exc
                 return default
         return self._buffer[0]
+
+
+def pairwise_iter(iterable: Iterable[T]) -> Iterator[tuple[T, T]]:
+    """Yield successive overlapping pairs ``(a, b), (b, c), ...`` from ``iterable``.
+
+    Example:
+        >>> list(pairwise_iter([1, 2, 3, 4]))
+        [(1, 2), (2, 3), (3, 4)]
+    """
+    return pairwise(iterable)
+
+
+def window_iter(
+    iterable: Iterable[T],
+    size: int,
+    *,
+    step: int = 1,
+) -> Iterator[tuple[T, ...]]:
+    """Lazily yield overlapping or strided tuples of ``size`` elements with stride ``step``.
+
+    Raises:
+        ValueError: If ``size < 1`` or ``step < 1``.
+
+    Example:
+        >>> list(window_iter([1, 2, 3, 4, 5], 3, step=2))
+        [(1, 2, 3), (3, 4, 5)]
+    """
+    if size < 1:
+        raise ValueError("size must be at least one")
+    if step < 1:
+        raise ValueError("step must be at least one")
+
+    window: deque[T] = deque()
+    skip = 0
+    for item in iterable:
+        if skip > 0:
+            skip -= 1
+            continue
+        window.append(item)
+        if len(window) == size:
+            yield tuple(window)
+            if step >= size:
+                window.clear()
+                skip = step - size
+            else:
+                for _ in range(step):
+                    window.popleft()

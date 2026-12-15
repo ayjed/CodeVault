@@ -2,7 +2,16 @@ from __future__ import annotations
 
 import pytest
 
-from codevault.iterators import batched, consume, first, interleave, peekable, take
+from codevault.iterators import (
+    batched,
+    consume,
+    first,
+    interleave,
+    pairwise_iter,
+    peekable,
+    take,
+    window_iter,
+)
 
 
 def test_batched() -> None:
@@ -57,3 +66,17 @@ def test_peekable() -> None:
     assert it.peek(default="end") == "end"
     with pytest.raises(StopIteration):
         it.peek()
+
+
+def test_pairwise_iter_and_window_iter() -> None:
+    assert list(pairwise_iter([1, 2, 3, 4])) == [(1, 2), (2, 3), (3, 4)]
+    assert list(pairwise_iter([1])) == []
+
+    assert list(window_iter([1, 2, 3, 4], 2)) == [(1, 2), (2, 3), (3, 4)]
+    assert list(window_iter([1, 2, 3, 4, 5], 3, step=2)) == [(1, 2, 3), (3, 4, 5)]
+    assert list(window_iter([1, 2, 3, 4, 5, 6], 2, step=3)) == [(1, 2), (4, 5)]
+    assert list(window_iter([1], 3)) == []
+    with pytest.raises(ValueError, match="size"):
+        list(window_iter([1, 2], 0))
+    with pytest.raises(ValueError, match="step"):
+        list(window_iter([1, 2], 2, step=0))
