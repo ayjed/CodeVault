@@ -407,3 +407,9 @@ def is_https_url(url: str) -> bool:
     """Return ``True`` if ``url`` uses the ``https`` scheme and has a host."""
     parsed = urlparse(url.strip())
     return parsed.scheme.lower() == "https" and bool(parsed.netloc)
+
+
+def is_http_url(url: str) -> bool:
+    """Return ``True`` if ``url`` uses ``http`` or ``https`` and has a host."""
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc)
