@@ -129,3 +129,40 @@ def retry(
         return _wrapper
 
     return _decorator
+
+
+def negate(predicate: Callable[P, bool]) -> Callable[P, bool]:
+    """Return a predicate returning the logical negation of ``predicate(*args, **kwargs)``.
+
+    Example:
+        >>> is_odd = negate(lambda x: x % 2 == 0)
+        >>> is_odd(3)
+        True
+    """
+
+    @functools.wraps(predicate)
+    def _negated(*args: P.args, **kwargs: P.kwargs) -> bool:
+        return not predicate(*args, **kwargs)
+
+    return _negated
+
+
+def partial_right(
+    func: Callable[..., R],
+    *right_args: Any,
+    **right_kwargs: Any,
+) -> Callable[..., R]:
+    """Bind trailing positional arguments and keyword arguments to ``func``.
+
+    Example:
+        >>> sub_from = partial_right(lambda a, b: a - b, 3)
+        >>> sub_from(10)
+        7
+    """
+
+    @functools.wraps(func)
+    def _bound(*args: Any, **kwargs: Any) -> R:
+        merged_kwargs = {**right_kwargs, **kwargs}
+        return func(*args, *right_args, **merged_kwargs)
+
+    return _bound

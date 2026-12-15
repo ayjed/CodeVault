@@ -686,9 +686,27 @@ Example:
     ... def fib(n: int) -> int:
     ...     return n if n < 2 else fib(n - 1) + fib(n - 2)
 
+### `def negate(predicate: 'Callable[P, bool]') -> 'Callable[P, bool]'`
+
+Return a predicate returning the logical negation of ``predicate(*args, **kwargs)``.
+
+Example:
+    >>> is_odd = negate(lambda x: x % 2 == 0)
+    >>> is_odd(3)
+    True
+
 ### `def once(func: 'Callable[P, R]') -> 'Callable[P, R]'`
 
 Ensure ``func`` runs at most once, caching and returning its first result.
+
+### `def partial_right(func: 'Callable[..., R]', *right_args: 'Any', **right_kwargs: 'Any') -> 'Callable[..., R]'`
+
+Bind trailing positional arguments and keyword arguments to ``func``.
+
+Example:
+    >>> sub_from = partial_right(lambda a, b: a - b, 3)
+    >>> sub_from(10)
+    7
 
 ### `def pipe(value: 'Any', *functions: 'Callable[[Any], Any]') -> 'Any'`
 

@@ -2,7 +2,17 @@ from __future__ import annotations
 
 import pytest
 
-from codevault.functional import compose, identity, memoize, once, pipe, retry, tap
+from codevault.functional import (
+    compose,
+    identity,
+    memoize,
+    negate,
+    once,
+    partial_right,
+    pipe,
+    retry,
+    tap,
+)
 
 
 def test_identity_and_tap() -> None:
@@ -77,3 +87,16 @@ def test_retry_invalid_args() -> None:
         retry(backoff=0.5)
     with pytest.raises(ValueError, match="jitter"):
         retry(jitter=-0.1)
+
+
+def test_negate_and_partial_right() -> None:
+    is_non_empty = negate(lambda s: len(s) == 0)
+    assert is_non_empty("hi") is True
+    assert is_non_empty("") is False
+
+    def format_pair(a: int, b: int, sep: str = "-") -> str:
+        return f"{a}{sep}{b}"
+
+    pair_with_ten = partial_right(format_pair, 10, sep=":")
+    assert pair_with_ten(5) == "5:10"
+    assert pair_with_ten(5, sep="/") == "5/10"
