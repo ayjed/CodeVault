@@ -418,6 +418,10 @@ Example:
     >>> count_by(["ant", "ape", "bat"], lambda s: s[0])
     {'a': 2, 'b': 1}
 
+### `def count_distinct_by(items: 'Iterable[T]', key: 'Callable[[T], Hashable]') -> 'int'`
+
+Count distinct elements in ``items`` using projection ``key``.
+
 ### `def count_falsy(items: 'Iterable[Any]') -> 'int'`
 
 Count elements in ``items`` that evaluate to ``False``.
@@ -469,6 +473,10 @@ Return the last 0-based index in ``items`` satisfying ``predicate``, or ``-1``.
 Example:
     >>> find_last_index([1, 4, 2, 4, 3], lambda x: x == 4)
     3
+
+### `def first_index_of(items: 'Sequence[T]', target: 'T') -> 'int'`
+
+Return the first 0-based index of ``target`` in ``items``, or ``-1`` if absent.
 
 ### `def first_or_default(items: 'Iterable[T]', default: 'V | None' = None) -> 'T | V | None'`
 
@@ -943,6 +951,10 @@ Return ``True`` if ``a`` and ``b`` fall in the same ``(year, month)``.
 
 Return ``True`` if ``a`` and ``b`` fall in the same calendar year and quarter.
 
+### `def is_same_week(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
+
+Return ``True`` if ``a`` and ``b`` fall in the same ISO-8601 week.
+
 ### `def is_same_year(a: 'date | datetime', b: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` fall in the same calendar year.
@@ -1249,6 +1261,10 @@ Parse delimited environment variable ``name`` into stripped non-empty strings.
 
 Return environment variable ``name`` if set and non-empty, else ``default``.
 
+### `def env_or_none(name: 'str') -> 'str | None'`
+
+Return stripped environment variable ``name`` if non-empty, else ``None``.
+
 ### `def format_elapsed(seconds: 'float') -> 'str'`
 
 Format elapsed ``seconds`` concisely as ``ms``, ``s``, or ``Xm Ys``.
@@ -1390,6 +1406,10 @@ Retrieve a nested value from ``mapping`` via a delimited path or key sequence.
 Example:
     >>> deep_get({"a": {"b": {"c": 42}}}, "a.b.c")
     42
+
+### `def deep_get_many(mapping: 'Mapping[str, Any]', paths: 'Iterable[str]', *, default: 'Any' = None, sep: 'str' = '.') -> 'dict[str, Any]'`
+
+Extract a dict mapping each dotted path in ``paths`` to its value or ``default``.
 
 ### `def deep_has_all(mapping: 'Mapping[str, Any]', paths: 'Iterable[str]', *, sep: 'str' = '.') -> 'bool'`
 
@@ -2539,6 +2559,10 @@ Example:
     >>> is_prime(17)
     True
 
+### `def is_strictly_positive(value: 'object') -> 'bool'`
+
+Return ``True`` if ``value`` is a finite ``int`` or ``float`` > 0 (excluding ``bool``).
+
 ### `def is_within_percent(actual: 'float', expected: 'float', percent: 'float') -> 'bool'`
 
 Return ``True`` if ``actual`` is within ``percent``% of ``expected``.
@@ -2847,6 +2871,13 @@ Example:
     >>> weighted_average([80, 90], [0.25, 0.75])
     87.5
 
+### `def weighted_sum(values: 'Sequence[float]', weights: 'Sequence[float]') -> 'float'`
+
+Compute the weighted sum of ``values`` and ``weights``.
+
+Raises:
+    ValueError: If ``values`` and ``weights`` have different lengths.
+
 ### `def wrap_int_range(value: 'int', low: 'int', high: 'int') -> 'int'`
 
 Wrap integer ``value`` modularly into the inclusive interval ``[low, high]``.
@@ -2948,6 +2979,10 @@ Return ``True`` if ``path`` includes an explicit parent directory component.
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` is an existing directory containing no entries.
+
+### `def is_empty_file(path: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``path`` exists as a regular file with 0 bytes.
 
 ### `def is_existing_dir(path: 'str | Path') -> 'bool'`
 
@@ -3216,6 +3251,13 @@ Example:
     >>> common_suffix(["test_alpha.py", "run_alpha.py"])
     '_alpha.py'
 
+### `def count_char(text: 'str', char: 'str') -> 'int'`
+
+Count occurrences of single character ``char`` in ``text``.
+
+Raises:
+    ValueError: If ``len(char) != 1``.
+
 ### `def count_consonants(text: 'str') -> 'int'`
 
 Count ASCII alphabetic consonants in ``text``.
@@ -3421,6 +3463,13 @@ Raises:
 ### `def pad_left(text: 'str', width: 'int', *, fillchar: 'str' = ' ') -> 'str'`
 
 Right-align ``text`` within ``width`` characters using ``fillchar``.
+
+Raises:
+    ValueError: If ``len(fillchar) != 1``.
+
+### `def pad_right(text: 'str', width: 'int', *, fillchar: 'str' = ' ') -> 'str'`
+
+Left-align ``text`` within ``width`` characters using ``fillchar``.
 
 Raises:
     ValueError: If ``len(fillchar) != 1``.
@@ -3893,6 +3942,10 @@ Return ``True`` if ``url`` contains a non-empty ``#fragment``.
 
 Return ``True`` if ``url`` has both a scheme and network location.
 
+### `def is_data_url(url: 'str') -> 'bool'`
+
+Return ``True`` if ``url`` uses the ``data:`` URI scheme.
+
 ### `def is_ftp_url(url: 'str') -> 'bool'`
 
 Return ``True`` if ``url`` uses ``ftp`` or ``ftps`` and has a host.
@@ -4284,6 +4337,10 @@ Return ``True`` if ``1 <= start <= end <= 65535``.
 ### `def is_valid_port_str(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``.
+
+### `def is_valid_uuid_v4(value: 'str') -> 'bool'`
+
+Return ``True`` if ``value`` is a valid version-4 UUID string.
 
 ### `def require(value: 'T | None', message: 'str' = 'Value must not be None') -> 'T'`
 
