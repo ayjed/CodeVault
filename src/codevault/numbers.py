@@ -828,3 +828,9 @@ def is_finite_number(value: object) -> bool:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
     return math.isfinite(value)
+
+
+def clamp_non_negative(value: TNum) -> TNum:
+    """Return ``value`` if ``>= 0``, otherwise zero of the same numeric type."""
+    zero: TNum = type(value)(0)
+    return value if value >= zero else zero

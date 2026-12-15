@@ -9,6 +9,7 @@ from codevault.numbers import (
     chebyshev_distance,
     clamp,
     clamp_angle_360,
+    clamp_non_negative,
     clamp_unit,
     combinations_count,
     cube_root,
@@ -432,3 +433,10 @@ def test_is_finite_number() -> None:
     assert not is_finite_number(float("nan"))
     assert not is_finite_number(float("inf"))
     assert not is_finite_number("42")
+
+
+def test_clamp_non_negative() -> None:
+    assert clamp_non_negative(-5) == 0
+    assert clamp_non_negative(5) == 5
+    assert clamp_non_negative(-2.5) == 0.0
+    assert clamp_non_negative(Decimal("-1.2")) == Decimal("0")
