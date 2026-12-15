@@ -591,3 +591,24 @@ def extract_numbers(text: str) -> list[float]:
         [-2.5, 80.0]
     """
     return [float(tok) for tok in _NUM_EXTRACT_RE.findall(text)]
+
+
+def strip_comments(text: str, *, prefix: str = "#", drop_blank: bool = True) -> str:
+    """Remove comments starting with ``prefix`` from each line of ``text``.
+
+    Raises:
+        ValueError: If ``prefix`` is empty.
+
+    Example:
+        >>> strip_comments("host=localhost # local\\n# full comment\\nport=8080")
+        'host=localhost\\nport=8080'
+    """
+    if not prefix:
+        raise ValueError("prefix must not be empty")
+    lines: list[str] = []
+    for line in text.splitlines():
+        cleaned = line.split(prefix, 1)[0].rstrip()
+        if drop_blank and not cleaned:
+            continue
+        lines.append(cleaned)
+    return "\n".join(lines)

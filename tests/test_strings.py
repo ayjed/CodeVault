@@ -26,6 +26,7 @@ from codevault.strings import (
     split_nonempty_lines,
     strip_accents,
     strip_ansi,
+    strip_comments,
     strip_html_tags,
     template_render,
     to_camel_case,
@@ -255,3 +256,11 @@ def test_extract_integers_and_numbers() -> None:
     assert extract_integers("none") == []
     assert extract_numbers("x=-1.25 y=42") == [-1.25, 42.0]
     assert extract_numbers("none") == []
+
+
+def test_strip_comments() -> None:
+    raw = "# header\nkey=val # inline\n\nother=1"
+    assert strip_comments(raw) == "key=val\nother=1"
+    assert strip_comments("a // b\n// c", prefix="//", drop_blank=False) == "a\n"
+    with pytest.raises(ValueError, match="empty"):
+        strip_comments("abc", prefix="")
