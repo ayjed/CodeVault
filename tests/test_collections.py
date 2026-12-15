@@ -18,6 +18,7 @@ from codevault.collections import (
     drop_while_inclusive,
     find_duplicates,
     find_last_index,
+    first_or_default,
     flatten,
     frequencies_percent,
     frequency_map,
@@ -344,3 +345,8 @@ def test_pad_list() -> None:
     assert pad_list([1, 2, 3], 2, fillvalue=0) == [1, 2, 3]
     with pytest.raises(ValueError, match="non-negative"):
         pad_list([1], -1)
+
+
+def test_first_or_default() -> None:
+    assert first_or_default([10, 20]) == 10
+    assert first_or_default([], default=-1) == -1

@@ -712,3 +712,8 @@ def pad_list(
     if len(out) < length:
         out.extend([fillvalue] * (length - len(out)))
     return out
+
+
+def first_or_default(items: Iterable[T], default: V | None = None) -> T | V | None:
+    """Return the first element of ``items``, or ``default`` if ``items`` is empty."""
+    return next(iter(items), default)
