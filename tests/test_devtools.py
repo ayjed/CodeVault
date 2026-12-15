@@ -29,6 +29,7 @@ from codevault.devtools import (
     is_ci_env,
     is_debug_env,
     is_env_set,
+    is_macos_os,
     is_posix_os,
     is_windows_os,
     memory_size_bytes,
@@ -386,3 +387,7 @@ def test_is_debug_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DEBUG", raising=False)
     monkeypatch.setenv("ENV", "development")
     assert is_debug_env()
+
+
+def test_is_macos_os() -> None:
+    assert isinstance(is_macos_os(), bool)

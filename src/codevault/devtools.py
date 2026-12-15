@@ -562,3 +562,8 @@ def is_debug_env() -> bool:
     if env_flag("DEBUG", default=False):
         return True
     return os.environ.get("ENV", "").strip().lower() in {"dev", "development", "debug"}
+
+
+def is_macos_os() -> bool:
+    """Return ``True`` if running on macOS (``sys.platform == 'darwin'``)."""
+    return sys.platform == "darwin"
