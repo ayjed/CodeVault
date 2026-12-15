@@ -29,6 +29,7 @@ from codevault.paths import (
     is_existing_file,
     is_hidden_path,
     is_relative_path,
+    is_relative_subpath,
     is_same_path,
     is_subpath,
     is_symlink_path,
@@ -338,3 +339,8 @@ def test_change_extension() -> None:
 
 def test_parent_path() -> None:
     assert parent_path("a/b/c.txt") == Path("a/b")
+
+
+def test_is_relative_subpath() -> None:
+    assert is_relative_subpath("a/b/c.txt", "a/b") is True
+    assert is_relative_subpath("a/c.txt", "a/b") is False

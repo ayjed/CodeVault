@@ -476,3 +476,8 @@ def change_extension(path: str | Path, new_extension: str) -> Path:
 def parent_path(path: str | Path) -> Path:
     """Return the parent directory ``Path`` of ``path``."""
     return Path(path).parent
+
+
+def is_relative_subpath(path: str | Path, base: str | Path) -> bool:
+    """Return True if *path* is located inside *base*."""
+    return Path(path).is_relative_to(Path(base))
