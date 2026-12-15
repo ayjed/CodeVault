@@ -9,6 +9,7 @@ from codevault.numbers import (
     clamp,
     clamp_unit,
     combinations_count,
+    cube_root,
     degrees_to_radians,
     delta_series,
     digital_root,
@@ -348,3 +349,9 @@ def test_rms() -> None:
     assert rms([-2.0, 2.0]) == 2.0
     with pytest.raises(ValueError, match="non-empty"):
         rms([])
+
+
+def test_cube_root() -> None:
+    assert cube_root(27.0) == pytest.approx(3.0)
+    assert cube_root(-8.0) == pytest.approx(-2.0)
+    assert cube_root(0.0) == 0.0

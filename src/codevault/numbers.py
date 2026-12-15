@@ -730,3 +730,8 @@ def rms(values: Iterable[float]) -> float:
     if not items:
         raise ValueError("rms requires a non-empty sequence of numbers")
     return math.sqrt(sum(v * v for v in items) / len(items))
+
+
+def cube_root(value: float) -> float:
+    """Return the real cube root of ``value``, preserving negative signs."""
+    return math.copysign(abs(value) ** (1.0 / 3.0), value)
