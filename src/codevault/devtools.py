@@ -469,3 +469,18 @@ def python_version_tuple() -> tuple[int, int, int]:
 def is_env_set(name: str) -> bool:
     """Return ``True`` if environment variable ``name`` is set and non-empty."""
     return bool(os.environ.get(name))
+
+
+def env_int(name: str, *, default: int | None = None) -> int:
+    """Parse integer environment variable ``name``, or return ``default`` if unset.
+
+    Raises:
+        RuntimeError: If ``name`` is unset and ``default is None``.
+        ValueError: If the environment value is not a valid base-10 integer.
+    """
+    raw = os.environ.get(name)
+    if raw is None:
+        if default is not None:
+            return default
+        raise RuntimeError(f"Required environment variable {name!r} is missing")
+    return int(raw.strip(), 10)

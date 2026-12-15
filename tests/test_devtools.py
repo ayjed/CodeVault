@@ -18,6 +18,7 @@ from codevault.devtools import (
     capture_output,
     deprecated,
     env_flag,
+    env_int,
     format_exception_short,
     get_env,
     get_env_prefix,
@@ -298,3 +299,15 @@ def test_is_env_set(monkeypatch: pytest.MonkeyPatch) -> None:
     assert not is_env_set("CV_SET")
     monkeypatch.delenv("CV_SET", raising=False)
     assert not is_env_set("CV_SET")
+
+
+def test_env_int(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CV_PORT", raising=False)
+    assert env_int("CV_PORT", default=8080) == 8080
+    with pytest.raises(RuntimeError, match="missing"):
+        env_int("CV_PORT")
+    monkeypatch.setenv("CV_PORT", " 9000 ")
+    assert env_int("CV_PORT") == 9000
+    monkeypatch.setenv("CV_PORT", "abc")
+    with pytest.raises(ValueError):
+        env_int("CV_PORT")
