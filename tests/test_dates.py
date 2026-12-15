@@ -36,6 +36,7 @@ from codevault.dates import (
     is_same_day,
     is_same_month,
     is_same_quarter,
+    is_same_week,
     is_same_year,
     is_start_of_quarter,
     is_valid_date_parts,
@@ -437,3 +438,8 @@ def test_is_start_of_quarter() -> None:
 def test_is_leap_year_date() -> None:
     assert is_leap_year_date(date(2024, 5, 1))
     assert not is_leap_year_date(date(2026, 5, 1))
+
+
+def test_is_same_week() -> None:
+    assert is_same_week(date(2026, 12, 14), date(2026, 12, 20))
+    assert not is_same_week(date(2026, 12, 14), date(2026, 12, 21))

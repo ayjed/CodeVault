@@ -674,3 +674,10 @@ def is_start_of_quarter(day: date | datetime) -> bool:
 def is_leap_year_date(day: date | datetime) -> bool:
     """Return ``True`` if ``day`` falls in a Gregorian leap year."""
     return is_leap_year(_to_date(day).year)
+
+
+def is_same_week(a: date | datetime, b: date | datetime) -> bool:
+    """Return ``True`` if ``a`` and ``b`` fall in the same ISO-8601 week."""
+    iso_a = _to_date(a).isocalendar()
+    iso_b = _to_date(b).isocalendar()
+    return iso_a.year == iso_b.year and iso_a.week == iso_b.week
