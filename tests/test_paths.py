@@ -14,6 +14,8 @@ from codevault.paths import (
     ensure_parent_dir,
     file_sha256,
     find_files,
+    is_subpath,
+    list_subdirs,
     read_text_lines,
     remove_empty_dirs,
     safe_join,
@@ -158,3 +160,17 @@ def test_copy_file_atomic_and_touch_file(tmp_path: Path) -> None:
     touch_file(touched, exist_ok=True)
     with pytest.raises(FileExistsError):
         touch_file(touched, exist_ok=False)
+
+
+def test_list_subdirs_and_is_subpath(tmp_path: Path) -> None:
+    sub_a = ensure_dir(tmp_path / "b" / "nested")
+    sub_b = ensure_dir(tmp_path / "a")
+    touch_file(tmp_path / "file.txt")
+
+    assert list_subdirs(tmp_path) == [sub_b, tmp_path / "b"]
+    assert list_subdirs(tmp_path, recursive=True) == [sub_b, tmp_path / "b", sub_a]
+    assert list_subdirs(tmp_path / "missing") == []
+
+    assert is_subpath(sub_a, tmp_path)
+    assert is_subpath(tmp_path, tmp_path)
+    assert not is_subpath(tmp_path / ".." / "outside", tmp_path)

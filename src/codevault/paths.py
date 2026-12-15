@@ -298,3 +298,22 @@ def touch_file(path: str | Path, *, exist_ok: bool = True) -> Path:
     target = ensure_parent_dir(path)
     target.touch(exist_ok=exist_ok)
     return target
+
+
+def list_subdirs(root: str | Path, *, recursive: bool = False) -> list[Path]:
+    """Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir)."""
+    base = Path(root)
+    if not base.is_dir():
+        return []
+    iterator = base.rglob("*") if recursive else base.iterdir()
+    return sorted(p for p in iterator if p.is_dir())
+
+
+def is_subpath(child: str | Path, parent: str | Path) -> bool:
+    """Return ``True`` if ``child`` resolves to ``parent`` or a descendant path inside it.
+
+    Example:
+        >>> is_subpath("/var/log/app/out.log", "/var/log")
+        True
+    """
+    return Path(child).resolve().is_relative_to(Path(parent).resolve())

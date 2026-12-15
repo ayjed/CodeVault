@@ -1853,6 +1853,18 @@ Args:
     extensions: Optional case-insensitive extensions (with or without leading dot).
     recursive: Whether to search subdirectories recursively.
 
+### `def is_subpath(child: 'str | Path', parent: 'str | Path') -> 'bool'`
+
+Return ``True`` if ``child`` resolves to ``parent`` or a descendant path inside it.
+
+Example:
+    >>> is_subpath("/var/log/app/out.log", "/var/log")
+    True
+
+### `def list_subdirs(root: 'str | Path', *, recursive: 'bool' = False) -> 'list[Path]'`
+
+Return sorted subdirectory paths under ``root`` (or ``[]`` if ``root`` is not a dir).
+
 ### `def read_text_lines(path: 'str | Path', *, strip_empty: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[str]'`
 
 Read lines from ``path`` without trailing newlines, optionally dropping blank lines.
