@@ -12,6 +12,7 @@ from codevault.dicts import (
     deep_merge,
     deep_set,
     dict_difference,
+    dict_intersection,
     dict_subset,
     ensure_defaults,
     filter_dict,
@@ -290,3 +291,7 @@ def test_values_sorted_by_key() -> None:
 
 def test_dict_difference() -> None:
     assert dict_difference({"a": 1, "b": 2}, {"b": 9, "c": 3}) == {"a": 1}
+
+
+def test_dict_intersection() -> None:
+    assert dict_intersection({"a": 1, "b": 2}, {"b": 9, "c": 3}) == {"b": 2}
