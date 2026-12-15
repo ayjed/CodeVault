@@ -24,6 +24,7 @@ from codevault.encoding import (
     rot47,
     sha1_hash,
     sha256_hash,
+    sha384_hash,
     sha512_hash,
     url_decode,
     url_encode,
@@ -144,3 +145,9 @@ def test_rot47() -> None:
 def test_sha1_hash() -> None:
     assert sha1_hash("") == "da39a3ee5e6b4b0d3255bfef95601890afd80709"
     assert sha1_hash(b"") == "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+
+
+def test_sha384_hash() -> None:
+    digest = sha384_hash("codevault")
+    assert len(digest) == 96
+    assert digest == sha384_hash(b"codevault")

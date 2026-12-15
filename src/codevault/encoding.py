@@ -222,3 +222,9 @@ def sha1_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
     """Return the lowercase hexadecimal SHA-1 digest of ``data`` (non-cryptographic)."""
     raw = data.encode(encoding) if isinstance(data, str) else data
     return hashlib.sha1(raw, usedforsecurity=False).hexdigest()
+
+
+def sha384_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
+    """Return the lowercase hexadecimal SHA-384 digest of ``data``."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return hashlib.sha384(raw).hexdigest()
