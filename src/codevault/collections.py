@@ -745,3 +745,13 @@ def last_index_of(items: Sequence[T], target: T) -> int:
 def count_unique(items: Iterable[K]) -> int:
     """Return the number of distinct hashable elements in ``items``."""
     return len(set(items))
+
+
+def all_truthy(items: Iterable[Any]) -> bool:
+    """Return ``True`` if every item in ``items`` is truthy (or ``items`` is empty)."""
+    return all(items)
+
+
+def any_truthy(items: Iterable[Any]) -> bool:
+    """Return ``True`` if at least one item in ``items`` is truthy."""
+    return any(items)

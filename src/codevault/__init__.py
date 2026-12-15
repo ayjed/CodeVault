@@ -33,7 +33,9 @@ from codevault.algorithms import (
 )
 from codevault.collections import (
     all_equal,
+    all_truthy,
     all_unique,
+    any_truthy,
     argmax,
     argmin,
     chunk,
@@ -616,8 +618,10 @@ __all__ = [
     "age_in_years",
     "align_columns",
     "all_equal",
+    "all_truthy",
     "all_unique",
     "always",
+    "any_truthy",
     "apply_if",
     "approx_equal",
     "argmax",

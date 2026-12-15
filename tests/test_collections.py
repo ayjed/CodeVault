@@ -4,7 +4,9 @@ import pytest
 
 from codevault.collections import (
     all_equal,
+    all_truthy,
     all_unique,
+    any_truthy,
     argmax,
     argmin,
     chunk,
@@ -380,3 +382,10 @@ def test_last_index_of() -> None:
 def test_count_unique() -> None:
     assert count_unique([1, 2, 2, 3, 1]) == 3
     assert count_unique([]) == 0
+
+
+def test_all_and_any_truthy() -> None:
+    assert all_truthy([1, "ok", True])
+    assert not all_truthy([1, 0])
+    assert any_truthy([0, "", 1])
+    assert not any_truthy([0, ""])
