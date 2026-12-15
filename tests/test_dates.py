@@ -36,6 +36,7 @@ from codevault.dates import (
     is_same_month,
     is_same_quarter,
     is_same_year,
+    is_start_of_quarter,
     is_valid_date_parts,
     is_valid_iso_date_str,
     is_weekday,
@@ -425,3 +426,8 @@ def test_iter_weekdays() -> None:
 def test_is_end_of_quarter() -> None:
     assert is_end_of_quarter(date(2026, 3, 31))
     assert not is_end_of_quarter(date(2026, 3, 30))
+
+
+def test_is_start_of_quarter() -> None:
+    assert is_start_of_quarter(date(2026, 4, 1))
+    assert not is_start_of_quarter(date(2026, 4, 2))
