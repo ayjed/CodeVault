@@ -369,3 +369,23 @@ def deep_freeze(value: Any) -> Any:
     if isinstance(value, (set, frozenset)):
         return frozenset(deep_freeze(item) for item in value)
     return value
+
+
+def merge_dicts_with(
+    mappings: Iterable[Mapping[K, V]],
+    resolver: Callable[[V, V], V],
+) -> dict[K, V]:
+    """Merge ``mappings`` left-to-right, combining colliding values with ``resolver``.
+
+    Example:
+        >>> merge_dicts_with([{"a": 1, "b": 2}, {"b": 3, "c": 4}], lambda x, y: x + y)
+        {'a': 1, 'b': 5, 'c': 4}
+    """
+    result: dict[K, V] = {}
+    for mapping in mappings:
+        for key, value in mapping.items():
+            if key in result:
+                result[key] = resolver(result[key], value)
+            else:
+                result[key] = value
+    return result

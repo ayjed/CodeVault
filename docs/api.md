@@ -924,6 +924,14 @@ Example:
     >>> map_keys({"a": 1, "b": 2}, str.upper)
     {'A': 1, 'B': 2}
 
+### `def merge_dicts_with(mappings: 'Iterable[Mapping[K, V]]', resolver: 'Callable[[V, V], V]') -> 'dict[K, V]'`
+
+Merge ``mappings`` left-to-right, combining colliding values with ``resolver``.
+
+Example:
+    >>> merge_dicts_with([{"a": 1, "b": 2}, {"b": 3, "c": 4}], lambda x, y: x + y)
+    {'a': 1, 'b': 5, 'c': 4}
+
 ### `def omit(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
 
 Return a new dict excluding the specified ``keys``.

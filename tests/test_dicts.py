@@ -15,6 +15,7 @@ from codevault.dicts import (
     has_path,
     invert_dict,
     map_keys,
+    merge_dicts_with,
     omit,
     pick,
     strip_none_values,
@@ -144,3 +145,12 @@ def test_deep_freeze() -> None:
         frozen["label"] = "mutated"
     with pytest.raises(TypeError):
         frozen["items"][1]["x"] = 99
+
+
+def test_merge_dicts_with() -> None:
+    merged = merge_dicts_with(
+        [{"a": [1], "b": [2]}, {"b": [3], "c": [4]}, {"b": [5]}],
+        lambda x, y: [*x, *y],
+    )
+    assert merged == {"a": [1], "b": [2, 3, 5], "c": [4]}
+    assert merge_dicts_with([], lambda x, y: x) == {}
