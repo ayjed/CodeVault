@@ -25,6 +25,16 @@ Auto-generated from `codevault` v0.1.0 docstrings and type annotations.
 
 Classic searching, ordering, and graph algorithms.
 
+### `def bfs_shortest_path(graph: 'Mapping[K, Iterable[K]]', start: 'K', goal: 'K') -> 'list[K] | None'`
+
+Find a shortest unweighted path from ``start`` to ``goal`` using BFS.
+
+Returns ``None`` if ``goal`` is not reachable from ``start`` (or missing).
+
+Example:
+    >>> bfs_shortest_path({"A": ["B", "C"], "B": ["D"], "C": ["D"]}, "A", "D")
+    ['A', 'B', 'D']
+
 ### `def binary_search(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
 Search sorted ``items`` for ``target`` and return its index, or ``-1`` if absent.
@@ -34,6 +44,17 @@ Example:
     2
     >>> binary_search([1, 3, 5, 7, 9], 4)
     -1
+
+### `def connected_components(graph: 'Mapping[K, Iterable[K]]') -> 'list[set[K]]'`
+
+Return undirected connected components for an adjacency mapping.
+
+Treats every edge ``u -> v`` as bidirectional so disconnected or asymmetric
+input mappings still yield accurate components.
+
+Example:
+    >>> sorted(len(c) for c in connected_components({"a": ["b"], "b": [], "c": []}))
+    [1, 2]
 
 ### `def lower_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 

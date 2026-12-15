@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from codevault.algorithms import binary_search, lower_bound, topological_sort
+from codevault.algorithms import (
+    bfs_shortest_path,
+    binary_search,
+    connected_components,
+    lower_bound,
+    topological_sort,
+)
 
 
 def test_lower_bound() -> None:
@@ -39,3 +45,18 @@ def test_topological_sort() -> None:
 
     with pytest.raises(ValueError, match="cycle"):
         topological_sort({"a": ["b"], "b": ["a"]})
+
+
+def test_bfs_shortest_path() -> None:
+    graph = {"A": ["B", "C"], "B": ["D"], "C": ["D", "E"], "D": ["F"], "E": ["F"]}
+    assert bfs_shortest_path(graph, "A", "F") == ["A", "B", "D", "F"]
+    assert bfs_shortest_path(graph, "A", "A") == ["A"]
+    assert bfs_shortest_path(graph, "F", "A") is None
+    assert bfs_shortest_path({}, "A", "A") is None
+
+
+def test_connected_components() -> None:
+    graph = {"a": ["b"], "b": ["c"], "c": [], "x": ["y"], "z": []}
+    comps = connected_components(graph)
+    assert sorted(sorted(c) for c in comps) == [["a", "b", "c"], ["x", "y"], ["z"]]
+    assert connected_components({}) == []

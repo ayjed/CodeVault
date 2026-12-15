@@ -105,3 +105,78 @@ def topological_sort(dependencies: Mapping[K, Iterable[K]]) -> list[K]:
     if len(ordered) != len(in_degree):
         raise ValueError("Dependency graph contains a cycle")
     return ordered
+
+
+def bfs_shortest_path(
+    graph: Mapping[K, Iterable[K]],
+    start: K,
+    goal: K,
+) -> list[K] | None:
+    """Find a shortest unweighted path from ``start`` to ``goal`` using BFS.
+
+    Returns ``None`` if ``goal`` is not reachable from ``start`` (or missing).
+
+    Example:
+        >>> bfs_shortest_path({"A": ["B", "C"], "B": ["D"], "C": ["D"]}, "A", "D")
+        ['A', 'B', 'D']
+    """
+    if start == goal:
+        return [start] if start in graph else None
+
+    visited: set[K] = {start}
+    parent: dict[K, K] = {}
+    queue: deque[K] = deque([start])
+
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph.get(node, ()):
+            if neighbor in visited:
+                continue
+            visited.add(neighbor)
+            parent[neighbor] = node
+            if neighbor == goal:
+                path = [goal]
+                curr = goal
+                while curr in parent:
+                    curr = parent[curr]
+                    path.append(curr)
+                path.reverse()
+                return path
+            queue.append(neighbor)
+    return None
+
+
+def connected_components(graph: Mapping[K, Iterable[K]]) -> list[set[K]]:
+    """Return undirected connected components for an adjacency mapping.
+
+    Treats every edge ``u -> v`` as bidirectional so disconnected or asymmetric
+    input mappings still yield accurate components.
+
+    Example:
+        >>> sorted(len(c) for c in connected_components({"a": ["b"], "b": [], "c": []}))
+        [1, 2]
+    """
+    undirected: dict[K, set[K]] = {}
+    for node, neighbors in graph.items():
+        undirected.setdefault(node, set())
+        for neighbor in neighbors:
+            undirected.setdefault(neighbor, set()).add(node)
+            undirected[node].add(neighbor)
+
+    visited: set[K] = set()
+    components: list[set[K]] = []
+    for node in undirected:
+        if node in visited:
+            continue
+        component: set[K] = set()
+        queue: deque[K] = deque([node])
+        visited.add(node)
+        while queue:
+            curr = queue.popleft()
+            component.add(curr)
+            for neighbor in undirected[curr]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+        components.append(component)
+    return components

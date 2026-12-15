@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
-from codevault.algorithms import binary_search, lower_bound, topological_sort
+from codevault.algorithms import (
+    bfs_shortest_path,
+    binary_search,
+    connected_components,
+    lower_bound,
+    topological_sort,
+)
 from codevault.collections import (
     chunk,
     flatten,
@@ -168,12 +174,14 @@ __all__ = [
     "b64_decode",
     "b64_encode",
     "batched",
+    "bfs_shortest_path",
     "binary_search",
     "build_url",
     "chunk",
     "clamp",
     "coerce_bool",
     "compose",
+    "connected_components",
     "constant_time_compare",
     "consume",
     "csv_to_dicts",
