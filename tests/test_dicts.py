@@ -31,6 +31,7 @@ from codevault.dicts import (
     has_any_key,
     has_path,
     invert_dict,
+    invert_dict_sets,
     invert_multi_dict,
     keys_sorted_by_value,
     map_keys,
@@ -327,3 +328,7 @@ def test_deep_has_any() -> None:
     cfg = {"db": {"host": "localhost"}}
     assert deep_has_any(cfg, ["db.user", "db.host"])
     assert not deep_has_any(cfg, ["db.user", "db.port"])
+
+
+def test_invert_dict_sets() -> None:
+    assert invert_dict_sets({"a": 1, "b": 2, "c": 1}) == {1: {"a", "c"}, 2: {"b"}}

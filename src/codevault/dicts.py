@@ -648,3 +648,11 @@ def deep_has_any(
 ) -> bool:
     """Return ``True`` if at least one dotted path in ``paths`` exists in ``mapping``."""
     return any(has_path(mapping, path, sep=sep) for path in paths)
+
+
+def invert_dict_sets(mapping: Mapping[K, VHash]) -> dict[VHash, set[K]]:
+    """Invert ``mapping`` into ``{value: {keys...}}``."""
+    inverted: dict[VHash, set[K]] = {}
+    for key, value in mapping.items():
+        inverted.setdefault(value, set()).add(key)
+    return inverted
