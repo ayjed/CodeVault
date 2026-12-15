@@ -77,6 +77,9 @@ def test_sanitize_filename() -> None:
     assert len(sanitize_filename("a" * 50 + ".log", max_length=10)) == 10
     assert sanitize_filename("a" * 50 + ".log", max_length=10).endswith(".log")
     assert len(sanitize_filename("a" * 50, max_length=10)) == 10
+    assert sanitize_filename("hi   world", max_length=5) == "hi"
+    assert sanitize_filename("a   .txt", max_length=6) == "a.txt"
+    assert sanitize_filename("    .txt", max_length=4) == "txt"
     with pytest.raises(ValueError, match="positive"):
         sanitize_filename("abc", max_length=0)
 

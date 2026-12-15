@@ -134,9 +134,9 @@ def sanitize_filename(
     if len(cleaned) > max_length:
         if dot and len(ext) < max_length - 1:
             keep = max_length - len(ext) - 1
-            cleaned = f"{stem[:keep]}.{ext}"
+            cleaned = f"{stem[:keep].rstrip(' .')}.{ext}"
         else:
-            cleaned = cleaned[:max_length]
+            cleaned = cleaned[:max_length].rstrip(" .")
     return cleaned
 
 
