@@ -1002,3 +1002,20 @@ def is_bipartite(adj: Mapping[T, Iterable[T]]) -> bool:
                 elif color[nb] == color[node]:
                     return False
     return True
+
+
+def has_cycle_directed(adj: Mapping[T, Iterable[T]]) -> bool:
+    """Return True if directed graph *adj* contains a cycle."""
+    state: dict[T, int] = {}  # 0=visiting, 1=visited
+
+    def _dfs(node: T) -> bool:
+        state[node] = 0
+        for nb in adj.get(node, ()):
+            if state.get(nb) == 0:
+                return True
+            if nb not in state and _dfs(nb):
+                return True
+        state[node] = 1
+        return False
+
+    return any(_dfs(node) for node in adj if node not in state)

@@ -20,6 +20,7 @@ from codevault.algorithms import (
     equal_range,
     graph_degrees,
     hamming_distance,
+    has_cycle_directed,
     is_bipartite,
     jaccard_similarity,
     kmp_search,
@@ -343,3 +344,8 @@ def test_graph_degrees() -> None:
 def test_is_bipartite() -> None:
     assert is_bipartite({1: [2], 2: [1, 3], 3: [2]}) is True
     assert is_bipartite({1: [2, 3], 2: [1, 3], 3: [1, 2]}) is False
+
+
+def test_has_cycle_directed() -> None:
+    assert has_cycle_directed({1: [2], 2: [3], 3: [1]}) is True
+    assert has_cycle_directed({1: [2], 2: [3], 3: []}) is False
