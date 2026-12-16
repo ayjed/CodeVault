@@ -23,6 +23,7 @@ from codevault.numbers import (
     combinations_count,
     compound_interest,
     covariance_population,
+    cross_product_3d,
     cube_root,
     deg_to_rad,
     degrees_to_radians,
@@ -901,3 +902,9 @@ def test_softmax() -> None:
     assert sum(probs) == pytest.approx(1.0)
     assert probs[2] > probs[1] > probs[0]
     assert softmax([]) == []
+
+
+def test_cross_product_3d() -> None:
+    assert cross_product_3d([1.0, 0.0, 0.0], [0.0, 1.0, 0.0]) == (0.0, 0.0, 1.0)
+    with pytest.raises(ValueError):
+        cross_product_3d([1.0, 0.0], [0.0, 1.0, 0.0])

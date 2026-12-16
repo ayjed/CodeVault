@@ -1348,3 +1348,14 @@ def softmax(values: Sequence[float]) -> list[float]:
     exps = [math.exp(v - peak) for v in values]
     total = sum(exps)
     return [e / total for e in exps]
+
+
+def cross_product_3d(a: Sequence[float], b: Sequence[float]) -> tuple[float, float, float]:
+    """Return the 3D cross product of 3-element vectors *a* and *b*."""
+    if len(a) != 3 or len(b) != 3:
+        raise ValueError("both vectors must have length 3")
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
