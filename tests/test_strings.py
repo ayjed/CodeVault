@@ -33,6 +33,7 @@ from codevault.strings import (
     extract_urls,
     filter_lines,
     has_mixed_case,
+    has_whitespace,
     indent_nonempty,
     is_ascii_alnum,
     is_ascii_alpha,
@@ -582,3 +583,9 @@ def test_has_mixed_case() -> None:
 def test_strip_ansi_codes() -> None:
     assert strip_ansi_codes("\x1b[31merror\x1b[0m") == "error"
     assert strip_ansi_codes("plain") == "plain"
+
+
+def test_has_whitespace() -> None:
+    assert has_whitespace("a b") is True
+    assert has_whitespace("ab\n") is True
+    assert has_whitespace("abc") is False

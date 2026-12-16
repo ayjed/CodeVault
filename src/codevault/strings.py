@@ -1019,3 +1019,8 @@ def has_mixed_case(text: str) -> bool:
 def strip_ansi_codes(text: str) -> str:
     """Remove ANSI escape sequences from *text*."""
     return re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", text)
+
+
+def has_whitespace(text: str) -> bool:
+    """Return True if *text* contains any whitespace character."""
+    return any(ch.isspace() for ch in text)
