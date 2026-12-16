@@ -369,3 +369,9 @@ def test_is_dotfile() -> None:
 def test_is_absolute_path() -> None:
     assert is_absolute_path("relative/path.txt") is False
     assert is_absolute_path(Path.cwd()) is True
+
+
+def test_paths_subpath_and_dotfile_edge_cases() -> None:
+    assert is_relative_subpath("a/b", "a/b") is True
+    assert is_dotfile(".") is False
+    assert is_dotfile("..") is False
