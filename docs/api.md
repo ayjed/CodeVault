@@ -2403,6 +2403,10 @@ Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
 
 Return the arithmetic mean of ``values``, or ``0.0`` if ``values`` is empty.
 
+### `def cagr(start_value: 'float', end_value: 'float', periods: 'int') -> 'float'`
+
+Return the compound annual growth rate over *periods*.
+
 ### `def chebyshev_distance(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
 
 Compute the L-infinity (Chebyshev) distance between two equal-length sequences.
@@ -2466,6 +2470,10 @@ Raises:
 Example:
     >>> combinations_count(5, 2)
     10
+
+### `def compound_interest(principal: 'float', rate: 'float', periods: 'int') -> 'float'`
+
+Return final amount after *periods* compounding intervals at *rate*.
 
 ### `def cube_root(value: 'float') -> 'float'`
 
@@ -2745,6 +2753,14 @@ Compute the L1 (Manhattan) distance between two equal-length numeric sequences.
 Raises:
     ValueError: If ``a`` and ``b`` have different lengths.
 
+### `def matrix_trace(matrix: 'Sequence[Sequence[float]]') -> 'float'`
+
+Return the sum of the main diagonal of a square 2D *matrix*.
+
+### `def matrix_transpose(matrix: 'Sequence[Sequence[float]]') -> 'list[list[float]]'`
+
+Return the transpose of a rectangular 2D *matrix*.
+
 ### `def mean(values: 'Sequence[float]') -> 'float'`
 
 Return the arithmetic mean of ``values``.
@@ -2972,6 +2988,10 @@ Example:
     >>> sign_changes([1, -2, 0, -3, 4])
     2
 
+### `def simple_interest(principal: 'float', rate: 'float', periods: 'int') -> 'float'`
+
+Return simple interest earned over *periods* at *rate*.
+
 ### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
 Return the sample (or population when ``sample=False``) standard deviation.
@@ -3001,6 +3021,10 @@ Raises:
 ### `def variance(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
 Return sample (or population when ``sample=False``) variance of ``values``.
+
+### `def variance_population(values: 'Sequence[float]') -> 'float'`
+
+Return the population variance of *values*.
 
 ### `def weighted_average(values: 'Sequence[float]', weights: 'Sequence[float]') -> 'float'`
 
@@ -3567,6 +3591,10 @@ Return True if *text* is non-empty and contains only ASCII letters.
 
 Return True if *text* contains any whitespace character.
 
+### `def hex_to_rgb(hex_color: 'str') -> 'tuple[int, int, int]'`
+
+Convert a ``#RRGGBB`` (or ``RRGGBB``) hex color string to an ``(r, g, b)`` tuple.
+
 ### `def indent_nonempty(text: 'str', spaces: 'int' = 4) -> 'str'`
 
 Indent non-blank lines in ``text`` by ``spaces`` spaces, leaving blank lines empty.
@@ -3694,6 +3722,10 @@ Raises:
 ### `def reverse_words(text: 'str') -> 'str'`
 
 Reverse the order of whitespace-separated words in ``text``.
+
+### `def rgb_to_hex(r: 'int', g: 'int', b: 'int') -> 'str'`
+
+Convert 8-bit RGB channels (0..255) to an uppercase ``#RRGGBB`` hex string.
 
 ### `def similarity_ratio(source: 'str', target: 'str') -> 'float'`
 
