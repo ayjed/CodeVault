@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Expanded CI coverage and package classifiers through Python 3.15, including the stable Python 3.14 and 3.15 release lines.
 - Made eager and lazy CSV parsing consistent: missing cells become empty strings, whitespace stripping is available in the iterator, and rows with excess cells raise `csv.Error`.
 - Improved `flatten` to use an iterative stack rather than recursion, avoiding `RecursionError` on deeply nested structures.
 - Improved `truncate(..., preserve_words=True)` to respect tabs and newlines in addition to spaces.
@@ -38,4 +39,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive pytest unit test suite with doctests and >=90% branch coverage enforcement.
 - Ruff linting, strict Mypy type checking, and Hatchling sdist/wheel packaging.
 - Automated API reference generator (`scripts/generate_docs.py`) producing `docs/api.md`.
-- GitHub Actions CI workflow testing Python 3.10–3.13 across Ubuntu and Windows.
+- GitHub Actions CI workflow testing Python 3.10–3.15 across Ubuntu and Windows.
