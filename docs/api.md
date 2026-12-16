@@ -198,6 +198,10 @@ Example:
     >>> equal_range([10, 20, 20, 30], 20)
     (1, 3)
 
+### `def graph_degrees(adj: 'Mapping[T, Iterable[T]]') -> 'dict[T, int]'`
+
+Return the out-degree (or degree) of each node in adjacency mapping *adj*.
+
 ### `def hamming_distance(a: 'Sequence[Any]', b: 'Sequence[Any]') -> 'int'`
 
 Return the Hamming distance between two equal-length sequences.
@@ -208,6 +212,10 @@ Raises:
 Example:
     >>> hamming_distance("karolin", "kathrin")
     3
+
+### `def is_bipartite(adj: 'Mapping[T, Iterable[T]]') -> 'bool'`
+
+Return True if undirected graph *adj* is 2-colorable (bipartite).
 
 ### `def jaccard_similarity(a: 'Iterable[K]', b: 'Iterable[K]') -> 'float'`
 
@@ -2418,6 +2426,14 @@ Compute the L-infinity (Chebyshev) distance between two equal-length sequences.
 Raises:
     ValueError: If ``a`` and ``b`` have different lengths.
 
+### `def circle_area(radius: 'float') -> 'float'`
+
+Return the area of a circle with non-negative *radius*.
+
+### `def circle_circumference(radius: 'float') -> 'float'`
+
+Return the circumference of a circle with non-negative *radius*.
+
 ### `def clamp(value: 'TNum', min_value: 'TNum', max_value: 'TNum') -> 'TNum'`
 
 Clamp ``value`` to the inclusive interval ``[min_value, max_value]``.
@@ -2486,6 +2502,10 @@ Return the population covariance of equal-length sequences *xs* and *ys*.
 ### `def cube_root(value: 'float') -> 'float'`
 
 Return the real cube root of ``value``, preserving negative signs.
+
+### `def deg_to_rad(degrees: 'float') -> 'float'`
+
+Convert *degrees* to radians.
 
 ### `def degrees_to_radians(degrees: 'float') -> 'float'`
 
@@ -2777,9 +2797,17 @@ Return the element-wise sum of two same-shaped 2D matrices.
 
 Return the determinant of a 2x2 *matrix*.
 
+### `def matrix_frobenius_norm(matrix: 'Sequence[Sequence[float]]') -> 'float'`
+
+Return the Frobenius norm of a 2D *matrix*.
+
 ### `def matrix_identity(size: 'int') -> 'list[list[float]]'`
 
 Return a *size* x *size* identity matrix.
+
+### `def matrix_is_symmetric(matrix: 'Sequence[Sequence[float]]') -> 'bool'`
+
+Return True if square 2D *matrix* equals its transpose.
 
 ### `def matrix_multiply(a: 'Sequence[Sequence[float]]', b: 'Sequence[Sequence[float]]') -> 'list[list[float]]'`
 
@@ -2952,6 +2980,10 @@ Example:
 
 Return the product of all numbers in ``values`` (``1.0`` for empty).
 
+### `def rad_to_deg(radians: 'float') -> 'float'`
+
+Convert *radians* to degrees.
+
 ### `def radians_to_degrees(radians: 'float') -> 'float'`
 
 Convert an angle from radians to degrees.
@@ -3003,6 +3035,10 @@ Round ``value`` to the nearest multiple of positive ``step``.
 Raises:
     ValueError: If ``step <= 0``.
 
+### `def rule_of_72(annual_rate_pct: 'float') -> 'float'`
+
+Estimate years to double an investment at *annual_rate_pct* (e.g. 8 for 8%).
+
 ### `def running_total(values: 'Iterable[float]') -> 'list[float]'`
 
 Return cumulative prefix sums for ``values`` as floats.
@@ -3018,6 +3054,10 @@ Divide ``numerator`` by ``denominator``, returning ``default`` if denominator is
 Example:
     >>> safe_divide(10, 0, default=-1.0)
     -1.0
+
+### `def shannon_entropy(probabilities: 'Sequence[float]') -> 'float'`
+
+Return Shannon entropy (base 2) of a discrete probability distribution.
 
 ### `def sign(value: 'float') -> 'int'`
 
@@ -3044,6 +3084,10 @@ Example:
 
 Return simple interest earned over *periods* at *rate*.
 
+### `def softmax(values: 'Sequence[float]') -> 'list[float]'`
+
+Return numerically stable softmax probabilities for *values*.
+
 ### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
 Return the sample (or population when ``sample=False``) standard deviation.
@@ -3066,6 +3110,10 @@ Return the sum of squares of all numbers in ``values``.
 ### `def sum_positives(values: 'Iterable[float]') -> 'float'`
 
 Return the sum of all strictly positive numbers in ``values``.
+
+### `def triangle_area_heron(a: 'float', b: 'float', c: 'float') -> 'float'`
+
+Return the area of a triangle with side lengths *a*, *b*, *c* using Heron's formula.
 
 ### `def triangular_number(n: 'int') -> 'int'`
 
@@ -3627,6 +3675,10 @@ Example:
     >>> extract_integers("port 8080, delta -5")
     [8080, -5]
 
+### `def extract_ipv4_plain(text: 'str') -> 'list[str]'`
+
+Extract IPv4-like dotted-quad substrings from *text*.
+
 ### `def extract_mentions(text: 'str') -> 'list[str]'`
 
 Extract ``@mention`` usernames (without leading ``@``) from *text*.
@@ -3638,6 +3690,10 @@ Extract all signed integer or decimal numbers from ``text`` as floats.
 Example:
     >>> extract_numbers("temp: -2.5C, humidity: 80%")
     [-2.5, 80.0]
+
+### `def extract_numbers_plain(text: 'str') -> 'list[str]'`
+
+Extract integer and decimal number substrings from *text*.
 
 ### `def extract_quoted_strings(text: 'str') -> 'list[str]'`
 
@@ -3678,6 +3734,10 @@ Convert ``#RRGGBB`` and *alpha* to a CSS ``rgba(...)`` string.
 ### `def hex_to_rgb(hex_color: 'str') -> 'tuple[int, int, int]'`
 
 Convert a ``#RRGGBB`` (or ``RRGGBB``) hex color string to an ``(r, g, b)`` tuple.
+
+### `def hsl_to_rgb(h_deg: 'float', s_pct: 'float', l_pct: 'float') -> 'tuple[int, int, int]'`
+
+Convert HSL (*h_deg* in 0..360, *s_pct* and *l_pct* in 0..100) to 8-bit RGB.
 
 ### `def indent_nonempty(text: 'str', spaces: 'int' = 4) -> 'str'`
 
@@ -3814,6 +3874,10 @@ Reverse the order of whitespace-separated words in ``text``.
 ### `def rgb_to_css(r: 'int', g: 'int', b: 'int', alpha: 'float | None' = None) -> 'str'`
 
 Format 8-bit RGB(A) channels as a CSS ``rgb(...)`` or ``rgba(...)`` string.
+
+### `def rgb_to_grayscale(r: 'int', g: 'int', b: 'int') -> 'int'`
+
+Convert 8-bit RGB to perceived luminance (0..255) using Rec. 601 weights.
 
 ### `def rgb_to_hex(r: 'int', g: 'int', b: 'int') -> 'str'`
 
