@@ -1348,6 +1348,10 @@ Return True if a Python trace function (debugger) is currently active.
 
 Return ``True`` if environment variable ``name`` is set and non-empty.
 
+### `def is_frozen_binary() -> 'bool'`
+
+Return True if running inside a frozen executable (e.g. PyInstaller).
+
 ### `def is_interactive_tty() -> 'bool'`
 
 Return ``True`` if both ``sys.stdin`` and ``sys.stdout`` are attached to a TTY.
@@ -2614,6 +2618,10 @@ Return ``True`` if ``value`` is an ``int`` (non-bool) or finite whole ``float``.
 
 Return True if *value* is divisible by any non-zero divisor in *divisors*.
 
+### `def is_non_negative(value: 'float') -> 'bool'`
+
+Return True if *value* >= 0.
+
 ### `def is_non_positive(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a finite ``int`` or ``float`` <= 0 (excluding ``bool``).
@@ -3074,6 +3082,10 @@ Args:
     extensions: Optional case-insensitive extensions (with or without leading dot).
     recursive: Whether to search subdirectories recursively.
 
+### `def has_any_suffix(path: 'str | Path') -> 'bool'`
+
+Return True if *path* has a non-empty file suffix.
+
 ### `def has_extension(path: 'str | Path', *extensions: 'str') -> 'bool'`
 
 Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive).
@@ -3502,6 +3514,10 @@ Filter lines of ``text`` by substring containment and/or non-emptiness.
 ### `def has_mixed_case(text: 'str') -> 'bool'`
 
 Return True if *text* contains both uppercase and lowercase letters.
+
+### `def has_whitespace(text: 'str') -> 'bool'`
+
+Return True if *text* contains any whitespace character.
 
 ### `def indent_nonempty(text: 'str', spaces: 'int' = 4) -> 'str'`
 
@@ -4467,6 +4483,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_crc32(value: 'str') -> 'bool'`
+
+Return True if *value* is an 8-character hexadecimal CRC32 checksum.
 
 ### `def is_valid_email_list(values: 'Iterable[str]') -> 'bool'`
 
