@@ -697,3 +697,8 @@ def is_same_month_and_day(a: date | datetime, b: date | datetime) -> bool:
 def is_first_day_of_year(d: date) -> bool:
     """Return True if *d* is January 1st."""
     return d.month == 1 and d.day == 1
+
+
+def is_last_day_of_year(d: date) -> bool:
+    """Return True if *d* is December 31st."""
+    return d.month == 12 and d.day == 31

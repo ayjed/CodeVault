@@ -29,6 +29,7 @@ from codevault.dates import (
     is_first_day_of_year,
     is_future_date,
     is_last_day_of_month,
+    is_last_day_of_year,
     is_leap_day,
     is_leap_year,
     is_leap_year_date,
@@ -461,3 +462,8 @@ def test_is_same_month_and_day() -> None:
 def test_is_first_day_of_year() -> None:
     assert is_first_day_of_year(date(2024, 1, 1)) is True
     assert is_first_day_of_year(date(2024, 1, 2)) is False
+
+
+def test_is_last_day_of_year() -> None:
+    assert is_last_day_of_year(date(2024, 12, 31)) is True
+    assert is_last_day_of_year(date(2024, 12, 30)) is False
