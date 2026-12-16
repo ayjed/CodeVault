@@ -1326,3 +1326,8 @@ def rule_of_72(annual_rate_pct: float) -> float:
 def deg_to_rad(degrees: float) -> float:
     """Convert *degrees* to radians."""
     return math.radians(degrees)
+
+
+def rad_to_deg(radians: float) -> float:
+    """Convert *radians* to degrees."""
+    return math.degrees(radians)

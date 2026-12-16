@@ -98,6 +98,7 @@ from codevault.numbers import (
     permutations_count,
     prime_factors,
     product,
+    rad_to_deg,
     radians_to_degrees,
     reciprocal,
     remap_range,
@@ -880,3 +881,7 @@ def test_rule_of_72() -> None:
 
 def test_deg_to_rad() -> None:
     assert deg_to_rad(180.0) == pytest.approx(3.141592653589793)
+
+
+def test_rad_to_deg() -> None:
+    assert rad_to_deg(3.141592653589793) == pytest.approx(180.0)
