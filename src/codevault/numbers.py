@@ -1284,3 +1284,11 @@ def moving_sum(values: Sequence[float], window: int) -> list[float]:
 def matrix_frobenius_norm(matrix: Sequence[Sequence[float]]) -> float:
     """Return the Frobenius norm of a 2D *matrix*."""
     return float(sum(val * val for row in matrix for val in row) ** 0.5)
+
+
+def matrix_is_symmetric(matrix: Sequence[Sequence[float]]) -> bool:
+    """Return True if square 2D *matrix* equals its transpose."""
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        return False
+    return all(matrix[i][j] == matrix[j][i] for i in range(n) for j in range(i + 1, n))

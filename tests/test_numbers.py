@@ -71,6 +71,7 @@ from codevault.numbers import (
     matrix_determinant_2x2,
     matrix_frobenius_norm,
     matrix_identity,
+    matrix_is_symmetric,
     matrix_multiply,
     matrix_scale,
     matrix_trace,
@@ -840,3 +841,9 @@ def test_moving_sum() -> None:
 def test_matrix_frobenius_norm() -> None:
     assert matrix_frobenius_norm([[1.0, 2.0], [2.0, 4.0]]) == 5.0
     assert matrix_frobenius_norm([]) == 0.0
+
+
+def test_matrix_is_symmetric() -> None:
+    assert matrix_is_symmetric([[1, 2], [2, 3]]) is True
+    assert matrix_is_symmetric([[1, 2], [0, 3]]) is False
+    assert matrix_is_symmetric([[1, 2, 3]]) is False
