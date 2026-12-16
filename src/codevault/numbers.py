@@ -1373,3 +1373,11 @@ def sphere_surface_area(radius: float) -> float:
     if radius < 0:
         raise ValueError("radius must be non-negative")
     return 4.0 * math.pi * (radius ** 2)
+
+
+def vector_normalize(values: Sequence[float]) -> list[float]:
+    """Return the unit vector in the direction of *values*."""
+    norm = vector_norm(values)
+    if norm == 0:
+        raise ValueError("cannot normalize zero vector")
+    return [v / norm for v in values]

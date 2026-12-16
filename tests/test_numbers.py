@@ -126,6 +126,7 @@ from codevault.numbers import (
     variance,
     variance_population,
     vector_norm,
+    vector_normalize,
     weighted_average,
     weighted_sum,
     wrap_int_range,
@@ -922,3 +923,9 @@ def test_sphere_surface_area() -> None:
     assert sphere_surface_area(2.0) == pytest.approx(50.26548245743669)
     with pytest.raises(ValueError):
         sphere_surface_area(-1.0)
+
+
+def test_vector_normalize() -> None:
+    assert vector_normalize([3.0, 4.0]) == pytest.approx([0.6, 0.8])
+    with pytest.raises(ValueError):
+        vector_normalize([0.0, 0.0])
