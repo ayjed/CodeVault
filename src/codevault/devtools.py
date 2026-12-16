@@ -602,3 +602,8 @@ def is_debugger_attached() -> bool:
 def is_frozen_binary() -> bool:
     """Return True if running inside a frozen executable (e.g. PyInstaller)."""
     return bool(getattr(sys, "frozen", False))
+
+
+def is_windows_platform() -> bool:
+    """Return True if the current OS platform is Windows."""
+    return sys.platform.startswith("win")

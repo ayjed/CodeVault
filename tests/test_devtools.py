@@ -38,6 +38,7 @@ from codevault.devtools import (
     is_macos_os,
     is_posix_os,
     is_windows_os,
+    is_windows_platform,
     memory_size_bytes,
     python_major_minor,
     python_version_tuple,
@@ -429,3 +430,7 @@ def test_is_debugger_attached() -> None:
 
 def test_is_frozen_binary() -> None:
     assert isinstance(is_frozen_binary(), bool)
+
+
+def test_is_windows_platform() -> None:
+    assert isinstance(is_windows_platform(), bool)
