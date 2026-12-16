@@ -115,6 +115,7 @@ from codevault.numbers import (
     sign_changes,
     simple_interest,
     softmax,
+    sphere_surface_area,
     sphere_volume,
     stddev,
     stddev_population,
@@ -915,3 +916,9 @@ def test_sphere_volume() -> None:
     assert sphere_volume(3.0) == pytest.approx(113.09733552923255)
     with pytest.raises(ValueError):
         sphere_volume(-1.0)
+
+
+def test_sphere_surface_area() -> None:
+    assert sphere_surface_area(2.0) == pytest.approx(50.26548245743669)
+    with pytest.raises(ValueError):
+        sphere_surface_area(-1.0)

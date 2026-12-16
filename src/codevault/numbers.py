@@ -1366,3 +1366,10 @@ def sphere_volume(radius: float) -> float:
     if radius < 0:
         raise ValueError("radius must be non-negative")
     return (4.0 / 3.0) * math.pi * (radius ** 3)
+
+
+def sphere_surface_area(radius: float) -> float:
+    """Return the surface area of a sphere with non-negative *radius*."""
+    if radius < 0:
+        raise ValueError("radius must be non-negative")
+    return 4.0 * math.pi * (radius ** 2)
