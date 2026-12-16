@@ -954,3 +954,10 @@ def test_angle_between_vectors() -> None:
 def test_angle_between_vectors_zero_vector_error() -> None:
     with pytest.raises(ValueError):
         angle_between_vectors([0.0, 0.0], [1.0, 0.0])
+
+
+def test_geometry_3d_zero_dimensions() -> None:
+    assert sphere_volume(0.0) == 0.0
+    assert sphere_surface_area(0.0) == 0.0
+    assert cylinder_volume(2.0, 0.0) == 0.0
+    assert cone_volume(0.0, 5.0) == 0.0
