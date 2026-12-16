@@ -11,6 +11,7 @@ from codevault.numbers import (
     cagr,
     chebyshev_distance,
     circle_area,
+    circle_circumference,
     clamp,
     clamp_angle_360,
     clamp_max,
@@ -861,3 +862,9 @@ def test_circle_area() -> None:
     assert circle_area(2.0) == pytest.approx(12.566370614359172)
     with pytest.raises(ValueError):
         circle_area(-1.0)
+
+
+def test_circle_circumference() -> None:
+    assert circle_circumference(2.0) == pytest.approx(12.566370614359172)
+    with pytest.raises(ValueError):
+        circle_circumference(-1.0)
