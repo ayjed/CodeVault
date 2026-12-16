@@ -104,6 +104,7 @@ from codevault.numbers import (
     roi,
     round_half_up,
     round_to_nearest,
+    rule_of_72,
     running_total,
     safe_divide,
     sign,
@@ -868,3 +869,9 @@ def test_circle_circumference() -> None:
     assert circle_circumference(2.0) == pytest.approx(12.566370614359172)
     with pytest.raises(ValueError):
         circle_circumference(-1.0)
+
+
+def test_rule_of_72() -> None:
+    assert rule_of_72(8.0) == 9.0
+    with pytest.raises(ValueError):
+        rule_of_72(0.0)

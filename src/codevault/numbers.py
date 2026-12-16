@@ -1314,3 +1314,10 @@ def circle_circumference(radius: float) -> float:
     if radius < 0:
         raise ValueError("radius must be non-negative")
     return 2.0 * math.pi * radius
+
+
+def rule_of_72(annual_rate_pct: float) -> float:
+    """Estimate years to double an investment at *annual_rate_pct* (e.g. 8 for 8%)."""
+    if annual_rate_pct <= 0:
+        raise ValueError("annual_rate_pct must be positive")
+    return 72.0 / annual_rate_pct
