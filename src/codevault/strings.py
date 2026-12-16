@@ -1089,3 +1089,9 @@ def extract_mentions(text: str) -> list[str]:
 def strip_markdown_links(text: str) -> str:
     """Replace Markdown ``[label](url)`` links in *text* with ``label``."""
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+
+
+def hex_to_css_rgba(hex_color: str, alpha: float = 1.0) -> str:
+    """Convert ``#RRGGBB`` and *alpha* to a CSS ``rgba(...)`` string."""
+    r, g, b = hex_to_rgb(hex_color)
+    return rgb_to_css(r, g, b, alpha)

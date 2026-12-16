@@ -38,6 +38,7 @@ from codevault.strings import (
     has_only_digits,
     has_only_letters,
     has_whitespace,
+    hex_to_css_rgba,
     hex_to_rgb,
     indent_nonempty,
     is_ascii_alnum,
@@ -655,3 +656,7 @@ def test_extract_mentions() -> None:
 
 def test_strip_markdown_links() -> None:
     assert strip_markdown_links("See [docs](https://example.com) now.") == "See docs now."
+
+
+def test_hex_to_css_rgba() -> None:
+    assert hex_to_css_rgba("#FF8000", 0.5) == "rgba(255, 128, 0, 0.5)"
