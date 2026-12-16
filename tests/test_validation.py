@@ -59,6 +59,7 @@ from codevault.validation import (
     is_valid_port_str,
     is_valid_sha1,
     is_valid_sha256,
+    is_valid_sha384,
     is_valid_sha512,
     is_valid_uuid_v4,
     require,
@@ -439,3 +440,8 @@ def test_is_valid_crc32() -> None:
 def test_is_valid_blake2b_hex() -> None:
     assert is_valid_blake2b_hex("f" * 128) is True
     assert is_valid_blake2b_hex("f" * 64) is False
+
+
+def test_is_valid_sha384() -> None:
+    assert is_valid_sha384("a" * 96) is True
+    assert is_valid_sha384("a" * 64) is False
