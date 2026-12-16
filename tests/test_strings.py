@@ -712,3 +712,10 @@ def test_hsl_color_conversion_all_sectors() -> None:
     assert rgb_to_hsl(0, 0, 255) == (240.0, 100.0, 50.0)
     assert hsl_to_rgb(120.0, 100.0, 50.0) == (0, 255, 0)
     assert hsl_to_rgb(240.0, 100.0, 25.0) == (0, 0, 128)
+
+
+def test_rgb_to_css_invalid_channel_error() -> None:
+    with pytest.raises(ValueError):
+        rgb_to_css(256, 0, 0)
+    with pytest.raises(ValueError):
+        rgb_to_css(0, -1, 0)
