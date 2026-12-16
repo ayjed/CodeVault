@@ -1292,3 +1292,11 @@ def matrix_is_symmetric(matrix: Sequence[Sequence[float]]) -> bool:
     if any(len(row) != n for row in matrix):
         return False
     return all(matrix[i][j] == matrix[j][i] for i in range(n) for j in range(i + 1, n))
+
+
+def triangle_area_heron(a: float, b: float, c: float) -> float:
+    """Return the area of a triangle with side lengths *a*, *b*, *c* using Heron's formula."""
+    if a <= 0 or b <= 0 or c <= 0 or a + b <= c or a + c <= b or b + c <= a:
+        raise ValueError("invalid triangle side lengths")
+    s = (a + b + c) / 2.0
+    return float((s * (s - a) * (s - b) * (s - c)) ** 0.5)

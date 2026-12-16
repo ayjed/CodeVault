@@ -111,6 +111,7 @@ from codevault.numbers import (
     stddev_population,
     sum_of_squares,
     sum_positives,
+    triangle_area_heron,
     triangular_number,
     variance,
     variance_population,
@@ -847,3 +848,9 @@ def test_matrix_is_symmetric() -> None:
     assert matrix_is_symmetric([[1, 2], [2, 3]]) is True
     assert matrix_is_symmetric([[1, 2], [0, 3]]) is False
     assert matrix_is_symmetric([[1, 2, 3]]) is False
+
+
+def test_triangle_area_heron() -> None:
+    assert triangle_area_heron(3.0, 4.0, 5.0) == 6.0
+    with pytest.raises(ValueError):
+        triangle_area_heron(1.0, 2.0, 10.0)
