@@ -313,6 +313,10 @@ Example:
     >>> rle_encode("aaabbc")
     [('a', 3), ('b', 2), ('c', 1)]
 
+### `def shortest_path_unweighted(adj: 'Mapping[T, Iterable[T]]', start: 'T', goal: 'T') -> 'list[T] | None'`
+
+Return a shortest path from *start* to *goal* in unweighted graph *adj*, or None.
+
 ### `def top_k(items: 'Iterable[T]', k: 'int', *, key: 'Callable[[T], C] | None' = None) -> 'list[T]'`
 
 Return the ``k`` largest elements from ``items`` in descending order.
@@ -337,6 +341,10 @@ Raises:
 Example:
     >>> topological_sort({"deploy": ["build", "test"], "test": ["build"], "build": []})
     ['build', 'test', 'deploy']
+
+### `def topological_sort_kahn(adj: 'Mapping[T, Iterable[T]]') -> 'list[T]'`
+
+Return a topological ordering of DAG *adj* using Kahn's algorithm.
 
 ### `def upper_bound(items: 'Sequence[T]', target: 'C', *, key: 'Callable[[T], C] | None' = None) -> 'int'`
 
@@ -2407,6 +2415,10 @@ Zip ``iterables`` until the longest is exhausted, padding shorter ones with ``fi
 
 Numeric and mathematical helper utilities.
 
+### `def angle_between_vectors(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
+
+Return the angle in radians between non-zero vectors *a* and *b*.
+
 ### `def approx_equal(a: 'float', b: 'float', *, rel_tol: 'float' = 1e-09, abs_tol: 'float' = 0.0) -> 'bool'`
 
 Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
@@ -2499,6 +2511,10 @@ Example:
 
 Return final amount after *periods* compounding intervals at *rate*.
 
+### `def cone_volume(radius: 'float', height: 'float') -> 'float'`
+
+Return the volume of a right circular cone.
+
 ### `def covariance_population(xs: 'Sequence[float]', ys: 'Sequence[float]') -> 'float'`
 
 Return the population covariance of equal-length sequences *xs* and *ys*.
@@ -2510,6 +2526,10 @@ Return the 3D cross product of 3-element vectors *a* and *b*.
 ### `def cube_root(value: 'float') -> 'float'`
 
 Return the real cube root of ``value``, preserving negative signs.
+
+### `def cylinder_volume(radius: 'float', height: 'float') -> 'float'`
+
+Return the volume of a right circular cylinder.
 
 ### `def deg_to_rad(degrees: 'float') -> 'float'`
 
