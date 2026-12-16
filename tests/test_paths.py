@@ -24,6 +24,7 @@ from codevault.paths import (
     has_any_suffix,
     has_extension,
     has_parent_dir,
+    is_dotfile,
     is_empty_dir,
     is_empty_file,
     is_existing_dir,
@@ -356,3 +357,9 @@ def test_stem_name() -> None:
 def test_has_any_suffix() -> None:
     assert has_any_suffix("file.txt") is True
     assert has_any_suffix("README") is False
+
+
+def test_is_dotfile() -> None:
+    assert is_dotfile(".env") is True
+    assert is_dotfile("dir/.gitignore") is True
+    assert is_dotfile("dir/file.txt") is False

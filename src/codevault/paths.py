@@ -491,3 +491,9 @@ def stem_name(path: str | Path) -> str:
 def has_any_suffix(path: str | Path) -> bool:
     """Return True if *path* has a non-empty file suffix."""
     return bool(Path(path).suffix)
+
+
+def is_dotfile(path: str | Path) -> bool:
+    """Return True if *path* has a filename starting with a dot (excluding ``.`` and ``..``)."""
+    name = Path(path).name
+    return name.startswith(".") and name not in {".", ".."}
