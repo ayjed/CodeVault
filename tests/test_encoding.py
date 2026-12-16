@@ -45,6 +45,8 @@ def test_b64_roundtrip() -> None:
 
     with pytest.raises((binascii.Error, ValueError)):
         b64_decode("not!valid!b64!")
+    with pytest.raises((binascii.Error, ValueError)):
+        b64_decode("aGVsbG8$=", urlsafe=True)
 
 
 def test_hex_roundtrip() -> None:
