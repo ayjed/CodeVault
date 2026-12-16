@@ -108,6 +108,7 @@ from codevault.numbers import (
     triangular_number,
     variance,
     variance_population,
+    vector_norm,
     weighted_average,
     weighted_sum,
     wrap_int_range,
@@ -799,3 +800,8 @@ def test_pearson_correlation() -> None:
     assert pearson_correlation([1.0, 2.0, 3.0], [2.0, 4.0, 6.0]) == pytest.approx(1.0)
     with pytest.raises(ValueError):
         pearson_correlation([1.0, 1.0], [2.0, 3.0])
+
+
+def test_vector_norm() -> None:
+    assert vector_norm([3.0, 4.0]) == 5.0
+    assert vector_norm([]) == 0.0

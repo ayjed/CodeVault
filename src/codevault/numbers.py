@@ -1236,3 +1236,8 @@ def pearson_correlation(xs: Sequence[float], ys: Sequence[float]) -> float:
     if sx == 0 or sy == 0:
         raise ValueError("standard deviation must be non-zero")
     return cov / (sx * sy)
+
+
+def vector_norm(values: Sequence[float]) -> float:
+    """Return the Euclidean L2 norm of *values*."""
+    return float(sum(v * v for v in values) ** 0.5)
