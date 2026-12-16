@@ -17,6 +17,7 @@ from codevault.numbers import (
     clamp_unit,
     clamp_unit_signed,
     combinations_count,
+    compound_interest,
     cube_root,
     degrees_to_radians,
     delta_series,
@@ -679,3 +680,9 @@ def test_numbers_boundary_regressions() -> None:
     assert is_within_inclusive(-11, -10, 0) is False
     assert is_divisible_by(0, 5) is True
     assert is_divisible_by(0, 0) is False
+
+
+def test_compound_interest() -> None:
+    assert round(compound_interest(1000.0, 0.05, 2), 2) == 1102.50
+    with pytest.raises(ValueError):
+        compound_interest(1000.0, 0.05, -1)

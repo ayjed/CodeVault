@@ -1094,3 +1094,10 @@ def is_divisible_by(value: int, divisor: int) -> bool:
 def is_within_inclusive(value: float, low: float, high: float) -> bool:
     """Return True if *low* <= *value* <= *high*."""
     return low <= value <= high
+
+
+def compound_interest(principal: float, rate: float, periods: int) -> float:
+    """Return final amount after *periods* compounding intervals at *rate*."""
+    if periods < 0:
+        raise ValueError("periods must be non-negative")
+    return principal * ((1.0 + rate) ** periods)
