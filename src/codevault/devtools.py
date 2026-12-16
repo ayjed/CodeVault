@@ -597,3 +597,8 @@ def is_interactive_tty() -> bool:
 def is_debugger_attached() -> bool:
     """Return True if a Python trace function (debugger) is currently active."""
     return sys.gettrace() is not None
+
+
+def is_frozen_binary() -> bool:
+    """Return True if running inside a frozen executable (e.g. PyInstaller)."""
+    return bool(getattr(sys, "frozen", False))

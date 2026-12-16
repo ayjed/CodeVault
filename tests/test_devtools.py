@@ -32,6 +32,7 @@ from codevault.devtools import (
     is_debug_env,
     is_debugger_attached,
     is_env_set,
+    is_frozen_binary,
     is_interactive_tty,
     is_linux_os,
     is_macos_os,
@@ -424,3 +425,7 @@ def test_is_interactive_tty() -> None:
 
 def test_is_debugger_attached() -> None:
     assert isinstance(is_debugger_attached(), bool)
+
+
+def test_is_frozen_binary() -> None:
+    assert isinstance(is_frozen_binary(), bool)
