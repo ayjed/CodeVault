@@ -1050,3 +1050,15 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     if len(cleaned) != 6:
         raise ValueError("hex_color must be 6 hex digits")
     return (int(cleaned[0:2], 16), int(cleaned[2:4], 16), int(cleaned[4:6], 16))
+
+
+def parse_key_value_lines(text: str, *, sep: str = "=") -> dict[str, str]:
+    """Parse non-empty ``key=value`` lines (ignoring ``#`` comments) into a dict."""
+    result: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or sep not in line:
+            continue
+        key, val = line.split(sep, 1)
+        result[key.strip()] = val.strip()
+    return result

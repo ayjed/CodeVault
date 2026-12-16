@@ -54,6 +54,7 @@ from codevault.strings import (
     pad_center,
     pad_left,
     pad_right,
+    parse_key_value_lines,
     remove_affixes,
     remove_digits,
     repeat_str,
@@ -624,3 +625,8 @@ def test_hex_to_rgb() -> None:
     assert hex_to_rgb("00ff10") == (0, 255, 16)
     with pytest.raises(ValueError):
         hex_to_rgb("#FFF")
+
+
+def test_parse_key_value_lines() -> None:
+    raw = "# comment\nHOST = localhost\nPORT=8080\n\nINVALID"
+    assert parse_key_value_lines(raw) == {"HOST": "localhost", "PORT": "8080"}
