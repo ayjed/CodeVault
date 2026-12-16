@@ -2475,6 +2475,10 @@ Example:
 
 Return final amount after *periods* compounding intervals at *rate*.
 
+### `def covariance_population(xs: 'Sequence[float]', ys: 'Sequence[float]') -> 'float'`
+
+Return the population covariance of equal-length sequences *xs* and *ys*.
+
 ### `def cube_root(value: 'float') -> 'float'`
 
 Return the real cube root of ``value``, preserving negative signs.
@@ -2761,9 +2765,17 @@ Raises:
 
 Return the element-wise sum of two same-shaped 2D matrices.
 
+### `def matrix_determinant_2x2(matrix: 'Sequence[Sequence[float]]') -> 'float'`
+
+Return the determinant of a 2x2 *matrix*.
+
 ### `def matrix_identity(size: 'int') -> 'list[list[float]]'`
 
 Return a *size* x *size* identity matrix.
+
+### `def matrix_multiply(a: 'Sequence[Sequence[float]]', b: 'Sequence[Sequence[float]]') -> 'list[list[float]]'`
+
+Return the matrix product of 2D matrices *a* and *b*.
 
 ### `def matrix_scale(matrix: 'Sequence[Sequence[float]]', scalar: 'float') -> 'list[list[float]]'`
 
@@ -2830,6 +2842,10 @@ Return sliding-window medians of size ``window`` over ``values``.
 
 Raises:
     ValueError: If ``window < 1`` or ``window > len(values)``.
+
+### `def net_present_value(rate: 'float', cashflows: 'Sequence[float]') -> 'float'`
+
+Return the Net Present Value (NPV) of *cashflows* at discount *rate*.
 
 ### `def next_power_of_two(n: 'int') -> 'int'`
 
@@ -3070,6 +3086,10 @@ Wrap integer ``value`` modularly into the inclusive interval ``[low, high]``.
 
 Raises:
     ValueError: If ``low > high``.
+
+### `def z_score(value: 'float', mean: 'float', stddev: 'float') -> 'float'`
+
+Return the standard z-score of *value* given *mean* and *stddev*.
 
 ## `codevault.paths`
 
@@ -3579,6 +3599,10 @@ Example:
     >>> extract_integers("port 8080, delta -5")
     [8080, -5]
 
+### `def extract_mentions(text: 'str') -> 'list[str]'`
+
+Extract ``@mention`` usernames (without leading ``@``) from *text*.
+
 ### `def extract_numbers(text: 'str') -> 'list[float]'`
 
 Extract all signed integer or decimal numbers from ``text`` as floats.
@@ -3751,6 +3775,10 @@ Raises:
 
 Reverse the order of whitespace-separated words in ``text``.
 
+### `def rgb_to_css(r: 'int', g: 'int', b: 'int', alpha: 'float | None' = None) -> 'str'`
+
+Format 8-bit RGB(A) channels as a CSS ``rgb(...)`` or ``rgba(...)`` string.
+
 ### `def rgb_to_hex(r: 'int', g: 'int', b: 'int') -> 'str'`
 
 Convert 8-bit RGB channels (0..255) to an uppercase ``#RRGGBB`` hex string.
@@ -3867,6 +3895,10 @@ Example:
 ### `def strip_leading_zeros(text: 'str') -> 'str'`
 
 Strip leading ``'0'`` characters, preserving a single ``'0'`` if all zeros.
+
+### `def strip_markdown_links(text: 'str') -> 'str'`
+
+Replace Markdown ``[label](url)`` links in *text* with ``label``.
 
 ### `def strip_non_ascii(text: 'str') -> 'str'`
 
