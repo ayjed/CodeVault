@@ -1159,3 +1159,11 @@ def hsl_to_rgb(h_deg: float, s_pct: float, l_pct: float) -> tuple[int, int, int]
 def extract_ipv4_plain(text: str) -> list[str]:
     """Extract IPv4-like dotted-quad substrings from *text*."""
     return re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text)
+
+
+def rgb_to_grayscale(r: int, g: int, b: int) -> int:
+    """Convert 8-bit RGB to perceived luminance (0..255) using Rec. 601 weights."""
+    for ch in (r, g, b):
+        if not (0 <= ch <= 255):
+            raise ValueError("RGB channels must be in 0..255")
+    return round(0.299 * r + 0.587 * g + 0.114 * b)

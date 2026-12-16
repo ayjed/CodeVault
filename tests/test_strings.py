@@ -67,6 +67,7 @@ from codevault.strings import (
     repeat_str,
     reverse_words,
     rgb_to_css,
+    rgb_to_grayscale,
     rgb_to_hex,
     rgb_to_hsl,
     similarity_ratio,
@@ -692,3 +693,10 @@ def test_hsl_to_rgb() -> None:
 
 def test_extract_ipv4_plain() -> None:
     assert extract_ipv4_plain("Server 192.168.1.1 -> 10.0.0.2") == ["192.168.1.1", "10.0.0.2"]
+
+
+def test_rgb_to_grayscale() -> None:
+    assert rgb_to_grayscale(255, 255, 255) == 255
+    assert rgb_to_grayscale(0, 0, 0) == 0
+    with pytest.raises(ValueError):
+        rgb_to_grayscale(300, 0, 0)
