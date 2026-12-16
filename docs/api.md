@@ -1372,6 +1372,10 @@ Return True if the current OS platform is Linux.
 
 Return ``True`` if running on macOS (``sys.platform == 'darwin'``).
 
+### `def is_macos_platform() -> 'bool'`
+
+Return True if the current OS platform is macOS (Darwin).
+
 ### `def is_posix_os() -> 'bool'`
 
 Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``).
@@ -3121,6 +3125,10 @@ Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive).
 ### `def has_parent_dir(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` includes an explicit parent directory component.
+
+### `def is_absolute_path(path: 'str | Path') -> 'bool'`
+
+Return True if *path* is an absolute filesystem path.
 
 ### `def is_dotfile(path: 'str | Path') -> 'bool'`
 
