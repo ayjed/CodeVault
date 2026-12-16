@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Made eager and lazy CSV parsing consistent: missing cells become empty strings, whitespace stripping is available in the iterator, and rows with excess cells raise `csv.Error`.
 - Improved `flatten` to use an iterative stack rather than recursion, avoiding `RecursionError` on deeply nested structures.
 - Improved `truncate(..., preserve_words=True)` to respect tabs and newlines in addition to spaces.
 - Expanded `parse_iso_datetime` for Python 3.10 compatibility and fixed sub-millisecond rollover in `format_duration`.

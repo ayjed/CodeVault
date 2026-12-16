@@ -3446,6 +3446,9 @@ JSON and CSV serialization helpers.
 
 Parse CSV text with a header row into a list of dictionaries.
 
+Missing cells are returned as empty strings. Rows with more cells than the
+header raise ``csv.Error`` rather than returning an invalid dictionary.
+
 Example:
     >>> csv_to_dicts("name,age\nAda,36\n")
     [{'name': 'Ada', 'age': '36'}]
@@ -3464,9 +3467,13 @@ Serialize a key-value mapping into ``.env`` format.
 
 Serialize ``{section: {key: value}}`` into INI configuration text.
 
-### `def iter_csv_dicts(path: 'str | Path', *, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Iterator[dict[str, str]]'`
+### `def iter_csv_dicts(path: 'str | Path', *, delimiter: 'str' = ',', encoding: 'str' = 'utf-8', strip_whitespace: 'bool' = False) -> 'Iterator[dict[str, str]]'`
 
-Lazily yield rows from a CSV file as dictionaries using the header row.
+Lazily yield CSV rows as dictionaries using the header row.
+
+Missing cells become empty strings. Extra cells raise ``csv.Error``. When
+``strip_whitespace`` is true, surrounding whitespace is removed from keys
+and values, matching :func:`csv_to_dicts`.
 
 ### `def iter_ndjson(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Iterator[Any]'`
 

@@ -93,6 +93,9 @@ def csv_to_dicts(
 ) -> list[dict[str, str]]:
     """Parse CSV text with a header row into a list of dictionaries.
 
+    Missing cells are returned as empty strings. Rows with more cells than the
+    header raise ``csv.Error`` rather than returning an invalid dictionary.
+
     Example:
         >>> csv_to_dicts("name,age\\nAda,36\\n")
         [{'name': 'Ada', 'age': '36'}]
@@ -100,18 +103,29 @@ def csv_to_dicts(
     if not text.strip():
         return []
     reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
-    rows: list[dict[str, str]] = []
-    for row in reader:
+    return [
+        _normalize_csv_row(row, strip_whitespace=strip_whitespace)
+        for row in reader
+    ]
+
+
+def _normalize_csv_row(
+    row: dict[str | None, str | list[str] | None],
+    *,
+    strip_whitespace: bool,
+) -> dict[str, str]:
+    """Normalize a ``DictReader`` row and reject cells without a header."""
+    if None in row:
+        raise csv.Error("CSV row has more fields than the header")
+    normalized: dict[str, str] = {}
+    for key, value in row.items():
+        normalized_key = key or ""
+        normalized_value = value if isinstance(value, str) else ""
         if strip_whitespace:
-            rows.append(
-                {
-                    (k.strip() if k is not None else ""): (v.strip() if v is not None else "")
-                    for k, v in row.items()
-                }
-            )
-        else:
-            rows.append({(k or ""): (v or "") for k, v in row.items()})
-    return rows
+            normalized_key = normalized_key.strip()
+            normalized_value = normalized_value.strip()
+        normalized[normalized_key] = normalized_value
+    return normalized
 
 
 def dicts_to_csv(
@@ -298,12 +312,18 @@ def iter_csv_dicts(
     *,
     delimiter: str = ",",
     encoding: str = "utf-8",
+    strip_whitespace: bool = False,
 ) -> Iterator[dict[str, str]]:
-    """Lazily yield rows from a CSV file as dictionaries using the header row."""
+    """Lazily yield CSV rows as dictionaries using the header row.
+
+    Missing cells become empty strings. Extra cells raise ``csv.Error``. When
+    ``strip_whitespace`` is true, surrounding whitespace is removed from keys
+    and values, matching :func:`csv_to_dicts`.
+    """
     with Path(path).open("r", encoding=encoding, newline="") as handle:
         reader = csv.DictReader(handle, delimiter=delimiter)
         for row in reader:
-            yield dict(row)
+            yield _normalize_csv_row(row, strip_whitespace=strip_whitespace)
 
 
 def read_dotenv(path: str | Path, *, encoding: str = "utf-8") -> dict[str, str]:

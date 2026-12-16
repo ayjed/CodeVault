@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -136,6 +137,26 @@ def test_iter_ndjson_and_iter_csv_dicts(tmp_path: Path) -> None:
         {"name": "Ada", "role": "admin"},
         {"name": "Grace", "role": "eng"},
     ]
+
+
+def test_csv_parsers_normalize_short_rows_and_reject_extra_cells(tmp_path: Path) -> None:
+    raw = "name, role\nAda\nGrace, engineer \n"
+    expected = [
+        {"name": "Ada", "role": ""},
+        {"name": "Grace", "role": "engineer"},
+    ]
+    assert csv_to_dicts(raw, strip_whitespace=True) == expected
+
+    path = tmp_path / "ragged.csv"
+    path.write_text(raw, encoding="utf-8")
+    assert list(iter_csv_dicts(path, strip_whitespace=True)) == expected
+
+    malformed = "name\nAda,unexpected\n"
+    path.write_text(malformed, encoding="utf-8")
+    with pytest.raises(csv.Error, match="more fields than the header"):
+        csv_to_dicts(malformed)
+    with pytest.raises(csv.Error, match="more fields than the header"):
+        list(iter_csv_dicts(path))
 
 
 def test_read_and_write_dotenv(tmp_path: Path) -> None:
