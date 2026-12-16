@@ -109,6 +109,7 @@ from codevault.numbers import (
     weighted_average,
     weighted_sum,
     wrap_int_range,
+    z_score,
 )
 
 
@@ -778,3 +779,9 @@ def test_net_present_value() -> None:
     assert round(net_present_value(0.1, [-100.0, 60.0, 60.0]), 2) == 4.13
     with pytest.raises(ValueError):
         net_present_value(-1.0, [100.0])
+
+
+def test_z_score() -> None:
+    assert z_score(12.0, 10.0, 2.0) == 1.0
+    with pytest.raises(ValueError):
+        z_score(10.0, 10.0, 0.0)

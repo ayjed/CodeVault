@@ -1210,3 +1210,10 @@ def net_present_value(rate: float, cashflows: Sequence[float]) -> float:
     if rate <= -1.0:
         raise ValueError("rate must be > -1.0")
     return float(sum(cf / ((1.0 + rate) ** t) for t, cf in enumerate(cashflows)))
+
+
+def z_score(value: float, mean: float, stddev: float) -> float:
+    """Return the standard z-score of *value* given *mean* and *stddev*."""
+    if stddev <= 0:
+        raise ValueError("stddev must be > 0")
+    return (value - mean) / stddev

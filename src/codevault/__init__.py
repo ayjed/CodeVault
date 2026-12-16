@@ -476,6 +476,7 @@ from codevault.numbers import (
     weighted_average,
     weighted_sum,
     wrap_int_range,
+    z_score,
 )
 from codevault.paths import (
     atomic_write_bytes,
@@ -1502,6 +1503,7 @@ __all__ = [
     "write_text_lines",
     "xor_bytes",
     "year_bounds",
+    "z_score",
     "zip_dict",
     "zip_longest_fill",
     "zip_strict",
