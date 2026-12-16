@@ -66,6 +66,7 @@ from codevault.numbers import (
     manhattan_distance,
     matrix_add,
     matrix_identity,
+    matrix_multiply,
     matrix_scale,
     matrix_trace,
     matrix_transpose,
@@ -756,3 +757,10 @@ def test_stddev_population() -> None:
     assert stddev_population([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]) == 2.0
     with pytest.raises(ValueError):
         stddev_population([])
+
+
+def test_matrix_multiply() -> None:
+    assert matrix_multiply([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [[19, 22], [43, 50]]
+    assert matrix_multiply([], []) == []
+    with pytest.raises(ValueError):
+        matrix_multiply([[1, 2]], [[1, 2]])

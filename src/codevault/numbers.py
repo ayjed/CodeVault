@@ -1179,3 +1179,20 @@ def matrix_scale(matrix: Sequence[Sequence[float]], scalar: float) -> list[list[
 def stddev_population(values: Sequence[float]) -> float:
     """Return the population standard deviation of *values*."""
     return float(variance_population(values) ** 0.5)
+
+
+def matrix_multiply(
+    a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]
+) -> list[list[float]]:
+    """Return the matrix product of 2D matrices *a* and *b*."""
+    if not a or not b:
+        return []
+    cols_a = len(a[0])
+    rows_b = len(b)
+    if cols_a != rows_b:
+        raise ValueError("incompatible matrix dimensions for multiplication")
+    cols_b = len(b[0])
+    return [
+        [sum(a[i][k] * b[k][j] for k in range(cols_a)) for j in range(cols_b)]
+        for i in range(len(a))
+    ]
