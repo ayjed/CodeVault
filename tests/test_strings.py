@@ -603,3 +603,9 @@ def test_has_only_letters() -> None:
     assert has_only_letters("HelloWorld") is True
     assert has_only_letters("") is False
     assert has_only_letters("abc1") is False
+
+
+def test_strings_ascii_boundary_regressions() -> None:
+    assert has_only_letters("é") is False
+    assert has_only_digits("²") is False
+    assert has_only_digits("0") is True
