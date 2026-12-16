@@ -497,3 +497,8 @@ def is_dotfile(path: str | Path) -> bool:
     """Return True if *path* has a filename starting with a dot (excluding ``.`` and ``..``)."""
     name = Path(path).name
     return name.startswith(".") and name not in {".", ".."}
+
+
+def is_absolute_path(path: str | Path) -> bool:
+    """Return True if *path* is an absolute filesystem path."""
+    return Path(path).is_absolute()

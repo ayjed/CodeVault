@@ -24,6 +24,7 @@ from codevault.paths import (
     has_any_suffix,
     has_extension,
     has_parent_dir,
+    is_absolute_path,
     is_dotfile,
     is_empty_dir,
     is_empty_file,
@@ -363,3 +364,8 @@ def test_is_dotfile() -> None:
     assert is_dotfile(".env") is True
     assert is_dotfile("dir/.gitignore") is True
     assert is_dotfile("dir/file.txt") is False
+
+
+def test_is_absolute_path() -> None:
+    assert is_absolute_path("relative/path.txt") is False
+    assert is_absolute_path(Path.cwd()) is True
