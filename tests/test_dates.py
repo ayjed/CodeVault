@@ -467,3 +467,9 @@ def test_is_first_day_of_year() -> None:
 def test_is_last_day_of_year() -> None:
     assert is_last_day_of_year(date(2024, 12, 31)) is True
     assert is_last_day_of_year(date(2024, 12, 30)) is False
+
+
+def test_dates_year_and_month_boundary_edge_cases() -> None:
+    assert is_first_day_of_month(date(2024, 2, 1)) is True
+    assert is_last_day_of_year(date(2023, 12, 31)) is True
+    assert is_last_day_of_year(date(2024, 1, 1)) is False
