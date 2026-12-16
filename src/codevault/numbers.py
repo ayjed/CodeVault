@@ -1123,3 +1123,13 @@ def matrix_trace(matrix: Sequence[Sequence[float]]) -> float:
     if any(len(row) != n for row in matrix):
         raise ValueError("matrix must be square")
     return sum(matrix[i][i] for i in range(n))
+
+
+def matrix_transpose(matrix: Sequence[Sequence[float]]) -> list[list[float]]:
+    """Return the transpose of a rectangular 2D *matrix*."""
+    if not matrix:
+        return []
+    cols = len(matrix[0])
+    if any(len(row) != cols for row in matrix):
+        raise ValueError("all rows must have equal length")
+    return [[matrix[r][c] for r in range(len(matrix))] for c in range(cols)]

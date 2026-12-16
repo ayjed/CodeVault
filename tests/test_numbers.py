@@ -64,6 +64,7 @@ from codevault.numbers import (
     linear_interpolate_series,
     manhattan_distance,
     matrix_trace,
+    matrix_transpose,
     mean,
     mean_absolute_deviation,
     median,
@@ -707,3 +708,10 @@ def test_matrix_trace() -> None:
     assert matrix_trace([[1, 2], [3, 4]]) == 5
     with pytest.raises(ValueError):
         matrix_trace([[1, 2, 3], [4, 5, 6]])
+
+
+def test_matrix_transpose() -> None:
+    assert matrix_transpose([[1, 2, 3], [4, 5, 6]]) == [[1, 4], [2, 5], [3, 6]]
+    assert matrix_transpose([]) == []
+    with pytest.raises(ValueError):
+        matrix_transpose([[1, 2], [3]])
