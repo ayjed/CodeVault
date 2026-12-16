@@ -1381,3 +1381,10 @@ def vector_normalize(values: Sequence[float]) -> list[float]:
     if norm == 0:
         raise ValueError("cannot normalize zero vector")
     return [v / norm for v in values]
+
+
+def cylinder_volume(radius: float, height: float) -> float:
+    """Return the volume of a right circular cylinder."""
+    if radius < 0 or height < 0:
+        raise ValueError("radius and height must be non-negative")
+    return math.pi * (radius ** 2) * height

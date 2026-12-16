@@ -25,6 +25,7 @@ from codevault.numbers import (
     covariance_population,
     cross_product_3d,
     cube_root,
+    cylinder_volume,
     deg_to_rad,
     degrees_to_radians,
     delta_series,
@@ -929,3 +930,9 @@ def test_vector_normalize() -> None:
     assert vector_normalize([3.0, 4.0]) == pytest.approx([0.6, 0.8])
     with pytest.raises(ValueError):
         vector_normalize([0.0, 0.0])
+
+
+def test_cylinder_volume() -> None:
+    assert cylinder_volume(2.0, 5.0) == pytest.approx(62.83185307179586)
+    with pytest.raises(ValueError):
+        cylinder_volume(-1.0, 5.0)
