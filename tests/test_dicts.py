@@ -377,3 +377,9 @@ def test_filter_by_keys() -> None:
 
 def test_filter_by_values() -> None:
     assert filter_by_values({"a": 1, "b": 4, "c": 2}, lambda v: v >= 2) == {"b": 4, "c": 2}
+
+
+def test_dicts_filter_empty_and_disjoint_regressions() -> None:
+    assert filter_by_keys({}, lambda k: True) == {}
+    assert filter_by_values({}, lambda v: True) == {}
+    assert filter_by_keys({"a": 1}, lambda k: k == "z") == {}
