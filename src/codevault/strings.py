@@ -1121,3 +1121,8 @@ def rgb_to_hsl(r: int, g: int, b: int) -> tuple[float, float, float]:
     else:
         h_val = (rf - gf) / d + 4.0
     return (round(h_val * 60.0, 1), round(s_val * 100.0, 1), round(l_val * 100.0, 1))
+
+
+def extract_emails_plain(text: str) -> list[str]:
+    """Extract email-like ``local@domain.tld`` substrings from *text*."""
+    return re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text)

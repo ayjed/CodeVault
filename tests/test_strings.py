@@ -27,6 +27,7 @@ from codevault.strings import (
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
+    extract_emails_plain,
     extract_hashtags,
     extract_integers,
     extract_mentions,
@@ -676,3 +677,7 @@ def test_rgb_to_hsl() -> None:
     assert rgb_to_hsl(0, 0, 0) == (0.0, 0.0, 0.0)
     with pytest.raises(ValueError):
         rgb_to_hsl(-1, 0, 0)
+
+
+def test_extract_emails_plain() -> None:
+    assert extract_emails_plain("Contact a@b.com or c.d@sub.org.") == ["a@b.com", "c.d@sub.org"]
