@@ -705,3 +705,10 @@ def test_rgb_to_grayscale() -> None:
 
 def test_extract_numbers_plain() -> None:
     assert extract_numbers_plain("a -3.5 b 42 c") == ["-3.5", "42"]
+
+
+def test_hsl_color_conversion_all_sectors() -> None:
+    assert rgb_to_hsl(0, 255, 0) == (120.0, 100.0, 50.0)
+    assert rgb_to_hsl(0, 0, 255) == (240.0, 100.0, 50.0)
+    assert hsl_to_rgb(120.0, 100.0, 50.0) == (0, 255, 0)
+    assert hsl_to_rgb(240.0, 100.0, 25.0) == (0, 0, 128)
