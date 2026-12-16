@@ -2403,6 +2403,10 @@ Return ``True`` if ``a`` and ``b`` are close using ``math.isclose``.
 
 Return the arithmetic mean of ``values``, or ``0.0`` if ``values`` is empty.
 
+### `def break_even_units(fixed_cost: 'float', price_per_unit: 'float', variable_cost_per_unit: 'float') -> 'float'`
+
+Return the break-even sales volume in units.
+
 ### `def cagr(start_value: 'float', end_value: 'float', periods: 'int') -> 'float'`
 
 Return the compound annual growth rate over *periods*.
@@ -2574,6 +2578,10 @@ Return the sum of the first ``terms`` of a geometric series.
 
 Raises:
     ValueError: If ``terms < 0``.
+
+### `def gross_margin(revenue: 'float', cost: 'float') -> 'float'`
+
+Return the gross margin ratio ``(revenue - cost) / revenue``.
 
 ### `def harmonic_mean(values: 'Iterable[float]') -> 'float'`
 
@@ -2842,6 +2850,10 @@ Return sliding-window medians of size ``window`` over ``values``.
 
 Raises:
     ValueError: If ``window < 1`` or ``window > len(values)``.
+
+### `def moving_sum(values: 'Sequence[float]', window: 'int') -> 'list[float]'`
+
+Return sliding-window sums of *values* with window size *window*.
 
 ### `def net_present_value(rate: 'float', cashflows: 'Sequence[float]') -> 'float'`
 
@@ -3599,6 +3611,10 @@ Escape Markdown formatting characters in ``text`` with backslashes.
 
 Extract email-like tokens from ``text``, preserving first-seen order.
 
+### `def extract_emails_plain(text: 'str') -> 'list[str]'`
+
+Extract email-like ``local@domain.tld`` substrings from *text*.
+
 ### `def extract_hashtags(text: 'str') -> 'list[str]'`
 
 Extract ``#hashtag`` tokens (without leading ``#``) from *text*.
@@ -3802,6 +3818,10 @@ Format 8-bit RGB(A) channels as a CSS ``rgb(...)`` or ``rgba(...)`` string.
 ### `def rgb_to_hex(r: 'int', g: 'int', b: 'int') -> 'str'`
 
 Convert 8-bit RGB channels (0..255) to an uppercase ``#RRGGBB`` hex string.
+
+### `def rgb_to_hsl(r: 'int', g: 'int', b: 'int') -> 'tuple[float, float, float]'`
+
+Convert 8-bit RGB (0..255) to ``(h_deg, s_pct, l_pct)`` rounded to 1 decimal.
 
 ### `def similarity_ratio(source: 'str', target: 'str') -> 'float'`
 
