@@ -1019,3 +1019,28 @@ def has_cycle_directed(adj: Mapping[T, Iterable[T]]) -> bool:
         return False
 
     return any(_dfs(node) for node in adj if node not in state)
+
+
+def shortest_path_unweighted(adj: Mapping[T, Iterable[T]], start: T, goal: T) -> list[T] | None:
+    """Return a shortest path from *start* to *goal* in unweighted graph *adj*, or None."""
+    if start == goal:
+        return [start] if start in adj else None
+    parent: dict[T, T] = {}
+    visited: set[T] = {start}
+    queue: deque[T] = deque([start])
+    while queue:
+        node = queue.popleft()
+        for nb in adj.get(node, ()):
+            if nb not in visited:
+                visited.add(nb)
+                parent[nb] = node
+                if nb == goal:
+                    path = [goal]
+                    cur = goal
+                    while cur != start:
+                        cur = parent[cur]
+                        path.append(cur)
+                    path.reverse()
+                    return path
+                queue.append(nb)
+    return None

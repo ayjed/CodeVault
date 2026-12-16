@@ -32,6 +32,7 @@ from codevault.algorithms import (
     reservoir_sample,
     rle_decode,
     rle_encode,
+    shortest_path_unweighted,
     top_k,
     topological_sort,
     upper_bound,
@@ -349,3 +350,10 @@ def test_is_bipartite() -> None:
 def test_has_cycle_directed() -> None:
     assert has_cycle_directed({1: [2], 2: [3], 3: [1]}) is True
     assert has_cycle_directed({1: [2], 2: [3], 3: []}) is False
+
+
+def test_shortest_path_unweighted() -> None:
+    g = {1: [2, 3], 2: [4], 3: [4], 4: []}
+    assert shortest_path_unweighted(g, 1, 4) in ([1, 2, 4], [1, 3, 4])
+    assert shortest_path_unweighted(g, 4, 1) is None
+    assert shortest_path_unweighted(g, 1, 1) == [1]
