@@ -54,6 +54,7 @@ from codevault.numbers import (
     is_prime,
     is_strictly_between,
     is_strictly_positive,
+    is_within_inclusive,
     is_within_percent,
     is_within_tolerance,
     lcm,
@@ -665,3 +666,9 @@ def test_is_divisible_by() -> None:
     assert is_divisible_by(12, 4) is True
     assert is_divisible_by(12, 5) is False
     assert is_divisible_by(12, 0) is False
+
+
+def test_is_within_inclusive() -> None:
+    assert is_within_inclusive(1, 1, 10) is True
+    assert is_within_inclusive(10, 1, 10) is True
+    assert is_within_inclusive(11, 1, 10) is False
