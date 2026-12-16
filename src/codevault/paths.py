@@ -481,3 +481,8 @@ def parent_path(path: str | Path) -> Path:
 def is_relative_subpath(path: str | Path, base: str | Path) -> bool:
     """Return True if *path* is located inside *base*."""
     return Path(path).is_relative_to(Path(base))
+
+
+def stem_name(path: str | Path) -> str:
+    """Return the final path component without its last suffix."""
+    return Path(path).stem

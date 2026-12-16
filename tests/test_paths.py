@@ -45,6 +45,7 @@ from codevault.paths import (
     safe_join,
     sanitize_filename,
     split_all_extensions,
+    stem_name,
     temp_directory,
     touch_file,
     write_text_lines,
@@ -344,3 +345,8 @@ def test_parent_path() -> None:
 def test_is_relative_subpath() -> None:
     assert is_relative_subpath("a/b/c.txt", "a/b") is True
     assert is_relative_subpath("a/c.txt", "a/b") is False
+
+
+def test_stem_name() -> None:
+    assert stem_name("dir/archive.tar.gz") == "archive.tar"
+    assert stem_name("report.pdf") == "report"
