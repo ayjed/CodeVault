@@ -83,6 +83,7 @@ from codevault.numbers import (
     normalize_l2,
     normalize_range,
     parse_human_number,
+    pearson_correlation,
     percent_change,
     percentage,
     percentile,
@@ -792,3 +793,9 @@ def test_covariance_population() -> None:
     assert covariance_population([1.0, 2.0, 3.0], [2.0, 4.0, 6.0]) == pytest.approx(4.0 / 3.0)
     with pytest.raises(ValueError):
         covariance_population([1.0], [1.0, 2.0])
+
+
+def test_pearson_correlation() -> None:
+    assert pearson_correlation([1.0, 2.0, 3.0], [2.0, 4.0, 6.0]) == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        pearson_correlation([1.0, 1.0], [2.0, 3.0])

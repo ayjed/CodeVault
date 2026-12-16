@@ -1226,3 +1226,13 @@ def covariance_population(xs: Sequence[float], ys: Sequence[float]) -> float:
     mean_x = sum(xs) / len(xs)
     mean_y = sum(ys) / len(ys)
     return sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True)) / len(xs)
+
+
+def pearson_correlation(xs: Sequence[float], ys: Sequence[float]) -> float:
+    """Return the Pearson correlation coefficient of *xs* and *ys*."""
+    cov = covariance_population(xs, ys)
+    sx = stddev_population(xs)
+    sy = stddev_population(ys)
+    if sx == 0 or sy == 0:
+        raise ValueError("standard deviation must be non-zero")
+    return cov / (sx * sy)
