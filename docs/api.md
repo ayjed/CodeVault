@@ -2498,6 +2498,10 @@ Return the single-digit digital root of non-negative integer ``n``.
 Raises:
     ValueError: If ``n < 0``.
 
+### `def discount_present_value(future_value: 'float', rate: 'float', periods: 'int') -> 'float'`
+
+Return the present value of *future_value* discounted over *periods* at *rate*.
+
 ### `def dot_product(a: 'Sequence[float]', b: 'Sequence[float]') -> 'float'`
 
 Compute the dot product of two equal-length numeric sequences.
@@ -2753,6 +2757,18 @@ Compute the L1 (Manhattan) distance between two equal-length numeric sequences.
 Raises:
     ValueError: If ``a`` and ``b`` have different lengths.
 
+### `def matrix_add(a: 'Sequence[Sequence[float]]', b: 'Sequence[Sequence[float]]') -> 'list[list[float]]'`
+
+Return the element-wise sum of two same-shaped 2D matrices.
+
+### `def matrix_identity(size: 'int') -> 'list[list[float]]'`
+
+Return a *size* x *size* identity matrix.
+
+### `def matrix_scale(matrix: 'Sequence[Sequence[float]]', scalar: 'float') -> 'list[list[float]]'`
+
+Return *matrix* multiplied element-wise by *scalar*.
+
 ### `def matrix_trace(matrix: 'Sequence[Sequence[float]]') -> 'float'`
 
 Return the sum of the main diagonal of a square 2D *matrix*.
@@ -3002,6 +3018,10 @@ Raises:
 Example:
     >>> round(stddev([2, 4, 4, 4, 5, 5, 7, 9], sample=False), 2)
     2.0
+
+### `def stddev_population(values: 'Sequence[float]') -> 'float'`
+
+Return the population standard deviation of *values*.
 
 ### `def sum_of_squares(values: 'Iterable[float]') -> 'float'`
 
@@ -3547,6 +3567,10 @@ Escape Markdown formatting characters in ``text`` with backslashes.
 
 Extract email-like tokens from ``text``, preserving first-seen order.
 
+### `def extract_hashtags(text: 'str') -> 'list[str]'`
+
+Extract ``#hashtag`` tokens (without leading ``#``) from *text*.
+
 ### `def extract_integers(text: 'str') -> 'list[int]'`
 
 Extract all signed integers from ``text`` in order of appearance.
@@ -3699,6 +3723,10 @@ Left-align ``text`` within ``width`` characters using ``fillchar``.
 
 Raises:
     ValueError: If ``len(fillchar) != 1``.
+
+### `def parse_key_value_lines(text: 'str', *, sep: 'str' = '=') -> 'dict[str, str]'`
+
+Parse non-empty ``key=value`` lines (ignoring ``#`` comments) into a dict.
 
 ### `def remove_affixes(text: 'str', *, prefix: 'str | None' = None, suffix: 'str | None' = None) -> 'str'`
 
