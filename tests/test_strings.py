@@ -30,6 +30,7 @@ from codevault.strings import (
     extract_emails_plain,
     extract_hashtags,
     extract_integers,
+    extract_ipv4_plain,
     extract_mentions,
     extract_numbers,
     extract_quoted_strings,
@@ -687,3 +688,7 @@ def test_extract_emails_plain() -> None:
 def test_hsl_to_rgb() -> None:
     assert hsl_to_rgb(0.0, 100.0, 50.0) == (255, 0, 0)
     assert hsl_to_rgb(0.0, 0.0, 0.0) == (0, 0, 0)
+
+
+def test_extract_ipv4_plain() -> None:
+    assert extract_ipv4_plain("Server 192.168.1.1 -> 10.0.0.2") == ["192.168.1.1", "10.0.0.2"]

@@ -1154,3 +1154,8 @@ def hsl_to_rgb(h_deg: float, s_pct: float, l_pct: float) -> tuple[int, int, int]
         round(_hue_to_rgb(h) * 255),
         round(_hue_to_rgb(h - 1.0 / 3.0) * 255),
     )
+
+
+def extract_ipv4_plain(text: str) -> list[str]:
+    """Extract IPv4-like dotted-quad substrings from *text*."""
+    return re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text)
