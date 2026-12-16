@@ -365,3 +365,8 @@ def test_topological_sort_kahn() -> None:
     assert order.index("a") < order.index("b") < order.index("d")
     with pytest.raises(ValueError):
         topological_sort_kahn({1: [2], 2: [1]})
+
+
+def test_graph_missing_and_disconnected_cases() -> None:
+    assert shortest_path_unweighted({1: [2], 2: []}, 99, 99) is None
+    assert topological_sort_kahn({1: [], 2: []}) == [1, 2]
