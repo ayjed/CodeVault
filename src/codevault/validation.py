@@ -596,3 +596,8 @@ def is_valid_sha512(value: str) -> bool:
 def is_valid_crc32(value: str) -> bool:
     """Return True if *value* is an 8-character hexadecimal CRC32 checksum."""
     return len(value) == 8 and all(ch in "0123456789abcdefABCDEF" for ch in value)
+
+
+def is_valid_blake2b_hex(value: str) -> bool:
+    """Return True if *value* is a 128-character hexadecimal BLAKE2b digest."""
+    return len(value) == 128 and all(ch in "0123456789abcdefABCDEF" for ch in value)
