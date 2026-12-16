@@ -640,6 +640,10 @@ Example:
     >>> move_item(["a", "b", "c", "d"], 0, 2)
     ['b', 'c', 'a', 'd']
 
+### `def none_match(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
+
+Return True if no item in *items* satisfies *predicate*.
+
 ### `def none_matching(items: 'Iterable[T]', predicate: 'Callable[[T], bool]') -> 'bool'`
 
 Return ``True`` if no element in ``items`` satisfies ``predicate``.
@@ -1360,6 +1364,10 @@ Return ``True`` if both ``sys.stdin`` and ``sys.stdout`` are attached to a TTY.
 
 Return ``True`` if running on Linux (``sys.platform.startswith('linux')``).
 
+### `def is_linux_platform() -> 'bool'`
+
+Return True if the current OS platform is Linux.
+
 ### `def is_macos_os() -> 'bool'`
 
 Return ``True`` if running on macOS (``sys.platform == 'darwin'``).
@@ -1528,6 +1536,10 @@ Return a new dict containing ``mapping`` with missing keys populated from ``defa
 ### `def filter_by_keys(mapping: 'Mapping[K, V]', predicate: 'Callable[[K], bool]') -> 'dict[K, V]'`
 
 Return a new dict containing entries whose keys satisfy *predicate*.
+
+### `def filter_by_values(mapping: 'Mapping[K, V]', predicate: 'Callable[[V], bool]') -> 'dict[K, V]'`
+
+Return a new dict containing entries whose values satisfy *predicate*.
 
 ### `def filter_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'dict[K, V]'`
 
@@ -2678,6 +2690,10 @@ Return True if *low* < *value* < *high*.
 
 Return ``True`` if ``value`` is a finite ``int`` or ``float`` > 0 (excluding ``bool``).
 
+### `def is_within_inclusive(value: 'float', low: 'float', high: 'float') -> 'bool'`
+
+Return True if *low* <= *value* <= *high*.
+
 ### `def is_within_percent(actual: 'float', expected: 'float', percent: 'float') -> 'bool'`
 
 Return ``True`` if ``actual`` is within ``percent``% of ``expected``.
@@ -3534,6 +3550,10 @@ Return True if *text* contains both uppercase and lowercase letters.
 ### `def has_only_digits(text: 'str') -> 'bool'`
 
 Return True if *text* is non-empty and contains only ASCII digits.
+
+### `def has_only_letters(text: 'str') -> 'bool'`
+
+Return True if *text* is non-empty and contains only ASCII letters.
 
 ### `def has_whitespace(text: 'str') -> 'bool'`
 
@@ -4547,6 +4567,10 @@ Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest.
 ### `def is_valid_sha256(value: 'str') -> 'bool'`
 
 Return True if *value* is a 64-character hexadecimal SHA-256 digest.
+
+### `def is_valid_sha384(value: 'str') -> 'bool'`
+
+Return True if *value* is a 96-character hexadecimal SHA-384 digest.
 
 ### `def is_valid_sha512(value: 'str') -> 'bool'`
 
