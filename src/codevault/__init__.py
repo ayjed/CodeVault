@@ -33,6 +33,7 @@ from codevault.algorithms import (
     shortest_path_unweighted,
     top_k,
     topological_sort,
+    topological_sort_kahn,
     upper_bound,
 )
 from codevault.collections import (
@@ -1531,6 +1532,7 @@ __all__ = [
     "to_unix_timestamp",
     "top_k",
     "topological_sort",
+    "topological_sort_kahn",
     "touch_file",
     "transpose_matrix",
     "triangle_area_heron",

@@ -35,6 +35,7 @@ from codevault.algorithms import (
     shortest_path_unweighted,
     top_k,
     topological_sort,
+    topological_sort_kahn,
     upper_bound,
 )
 
@@ -357,3 +358,10 @@ def test_shortest_path_unweighted() -> None:
     assert shortest_path_unweighted(g, 1, 4) in ([1, 2, 4], [1, 3, 4])
     assert shortest_path_unweighted(g, 4, 1) is None
     assert shortest_path_unweighted(g, 1, 1) == [1]
+
+
+def test_topological_sort_kahn() -> None:
+    order = topological_sort_kahn({"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": []})
+    assert order.index("a") < order.index("b") < order.index("d")
+    with pytest.raises(ValueError):
+        topological_sort_kahn({1: [2], 2: [1]})

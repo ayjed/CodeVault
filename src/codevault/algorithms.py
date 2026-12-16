@@ -1044,3 +1044,23 @@ def shortest_path_unweighted(adj: Mapping[T, Iterable[T]], start: T, goal: T) ->
                     return path
                 queue.append(nb)
     return None
+
+
+def topological_sort_kahn(adj: Mapping[T, Iterable[T]]) -> list[T]:
+    """Return a topological ordering of DAG *adj* using Kahn's algorithm."""
+    indeg: dict[T, int] = {node: 0 for node in adj}
+    for node in adj:
+        for nb in adj[node]:
+            indeg[nb] = indeg.get(nb, 0) + 1
+    queue: deque[T] = deque(n for n, d in indeg.items() if d == 0)
+    order: list[T] = []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for nb in adj.get(node, ()):
+            indeg[nb] -= 1
+            if indeg[nb] == 0:
+                queue.append(nb)
+    if len(order) != len(indeg):
+        raise ValueError("graph contains a cycle")
+    return order
