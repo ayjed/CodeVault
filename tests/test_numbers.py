@@ -949,3 +949,8 @@ def test_cone_volume() -> None:
 def test_angle_between_vectors() -> None:
     assert angle_between_vectors([1.0, 0.0], [0.0, 1.0]) == pytest.approx(1.5707963267948966)
     assert angle_between_vectors([1.0, 0.0], [2.0, 0.0]) == pytest.approx(0.0)
+
+
+def test_angle_between_vectors_zero_vector_error() -> None:
+    with pytest.raises(ValueError):
+        angle_between_vectors([0.0, 0.0], [1.0, 0.0])
