@@ -34,6 +34,7 @@ from codevault.strings import (
     filter_lines,
     has_mixed_case,
     has_only_digits,
+    has_only_letters,
     has_whitespace,
     indent_nonempty,
     is_ascii_alnum,
@@ -596,3 +597,9 @@ def test_has_only_digits() -> None:
     assert has_only_digits("12345") is True
     assert has_only_digits("") is False
     assert has_only_digits("12a") is False
+
+
+def test_has_only_letters() -> None:
+    assert has_only_letters("HelloWorld") is True
+    assert has_only_letters("") is False
+    assert has_only_letters("abc1") is False
