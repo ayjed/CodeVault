@@ -57,6 +57,7 @@ from codevault.strings import (
     remove_digits,
     repeat_str,
     reverse_words,
+    rgb_to_hex,
     similarity_ratio,
     slugify,
     soundex,
@@ -609,3 +610,9 @@ def test_strings_ascii_boundary_regressions() -> None:
     assert has_only_letters("é") is False
     assert has_only_digits("²") is False
     assert has_only_digits("0") is True
+
+
+def test_rgb_to_hex() -> None:
+    assert rgb_to_hex(255, 128, 0) == "#FF8000"
+    with pytest.raises(ValueError):
+        rgb_to_hex(256, 0, 0)

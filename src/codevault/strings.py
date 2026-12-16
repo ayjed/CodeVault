@@ -1034,3 +1034,11 @@ def has_only_digits(text: str) -> bool:
 def has_only_letters(text: str) -> bool:
     """Return True if *text* is non-empty and contains only ASCII letters."""
     return bool(text) and all(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in text)
+
+
+def rgb_to_hex(r: int, g: int, b: int) -> str:
+    """Convert 8-bit RGB channels (0..255) to an uppercase ``#RRGGBB`` hex string."""
+    for ch in (r, g, b):
+        if not (0 <= ch <= 255):
+            raise ValueError("RGB channels must be in 0..255")
+    return f"#{r:02X}{g:02X}{b:02X}"
