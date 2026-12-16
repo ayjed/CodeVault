@@ -1300,3 +1300,10 @@ def triangle_area_heron(a: float, b: float, c: float) -> float:
         raise ValueError("invalid triangle side lengths")
     s = (a + b + c) / 2.0
     return float((s * (s - a) * (s - b) * (s - c)) ** 0.5)
+
+
+def circle_area(radius: float) -> float:
+    """Return the area of a circle with non-negative *radius*."""
+    if radius < 0:
+        raise ValueError("radius must be non-negative")
+    return math.pi * radius * radius

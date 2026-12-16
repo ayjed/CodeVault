@@ -10,6 +10,7 @@ from codevault.numbers import (
     break_even_units,
     cagr,
     chebyshev_distance,
+    circle_area,
     clamp,
     clamp_angle_360,
     clamp_max,
@@ -854,3 +855,9 @@ def test_triangle_area_heron() -> None:
     assert triangle_area_heron(3.0, 4.0, 5.0) == 6.0
     with pytest.raises(ValueError):
         triangle_area_heron(1.0, 2.0, 10.0)
+
+
+def test_circle_area() -> None:
+    assert circle_area(2.0) == pytest.approx(12.566370614359172)
+    with pytest.raises(ValueError):
+        circle_area(-1.0)
