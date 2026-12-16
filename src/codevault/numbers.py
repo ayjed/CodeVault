@@ -1133,3 +1133,11 @@ def matrix_transpose(matrix: Sequence[Sequence[float]]) -> list[list[float]]:
     if any(len(row) != cols for row in matrix):
         raise ValueError("all rows must have equal length")
     return [[matrix[r][c] for r in range(len(matrix))] for c in range(cols)]
+
+
+def variance_population(values: Sequence[float]) -> float:
+    """Return the population variance of *values*."""
+    if not values:
+        raise ValueError("values must not be empty")
+    mean = sum(values) / len(values)
+    return sum((x - mean) ** 2 for x in values) / len(values)

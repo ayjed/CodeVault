@@ -97,6 +97,7 @@ from codevault.numbers import (
     sum_positives,
     triangular_number,
     variance,
+    variance_population,
     weighted_average,
     weighted_sum,
     wrap_int_range,
@@ -715,3 +716,9 @@ def test_matrix_transpose() -> None:
     assert matrix_transpose([]) == []
     with pytest.raises(ValueError):
         matrix_transpose([[1, 2], [3]])
+
+
+def test_variance_population() -> None:
+    assert variance_population([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]) == 4.0
+    with pytest.raises(ValueError):
+        variance_population([])
