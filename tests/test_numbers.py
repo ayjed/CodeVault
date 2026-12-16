@@ -113,6 +113,7 @@ from codevault.numbers import (
     sign,
     sign_changes,
     simple_interest,
+    softmax,
     stddev,
     stddev_population,
     sum_of_squares,
@@ -893,3 +894,10 @@ def test_shannon_entropy() -> None:
     assert shannon_entropy([1.0, 0.0]) == 0.0
     with pytest.raises(ValueError):
         shannon_entropy([-0.1, 1.1])
+
+
+def test_softmax() -> None:
+    probs = softmax([1.0, 2.0, 3.0])
+    assert sum(probs) == pytest.approx(1.0)
+    assert probs[2] > probs[1] > probs[0]
+    assert softmax([]) == []

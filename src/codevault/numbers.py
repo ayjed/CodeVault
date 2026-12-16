@@ -1338,3 +1338,13 @@ def shannon_entropy(probabilities: Sequence[float]) -> float:
     if any(p < 0 for p in probabilities):
         raise ValueError("probabilities must be non-negative")
     return float(-sum(p * math.log2(p) for p in probabilities if p > 0))
+
+
+def softmax(values: Sequence[float]) -> list[float]:
+    """Return numerically stable softmax probabilities for *values*."""
+    if not values:
+        return []
+    peak = max(values)
+    exps = [math.exp(v - peak) for v in values]
+    total = sum(exps)
+    return [e / total for e in exps]
