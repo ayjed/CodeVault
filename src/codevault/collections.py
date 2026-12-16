@@ -922,3 +922,8 @@ def last_index_where(items: Sequence[T], predicate: Callable[[T], bool]) -> int 
         if predicate(items[idx]):
             return idx
     return None
+
+
+def none_match(items: Iterable[T], predicate: Callable[[T], bool]) -> bool:
+    """Return True if no item in *items* satisfies *predicate*."""
+    return not any(predicate(item) for item in items)

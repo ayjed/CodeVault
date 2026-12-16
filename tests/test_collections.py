@@ -55,6 +55,7 @@ from codevault.collections import (
     min_max_by,
     most_common,
     move_item,
+    none_match,
     none_matching,
     pad_list,
     partition,
@@ -524,3 +525,8 @@ def test_all_indices_where() -> None:
 def test_last_index_where() -> None:
     assert last_index_where([1, 4, 6, 2], lambda x: x > 3) == 2
     assert last_index_where([1, 2], lambda x: x > 5) is None
+
+
+def test_none_match() -> None:
+    assert none_match([1, 2, 3], lambda x: x > 5) is True
+    assert none_match([1, 6, 3], lambda x: x > 5) is False
