@@ -48,6 +48,7 @@ from codevault.validation import (
     is_strictly_increasing,
     is_url,
     is_uuid,
+    is_valid_crc32,
     is_valid_email_list,
     is_valid_ipv4_cidr,
     is_valid_ipv6_cidr,
@@ -426,3 +427,9 @@ def test_is_valid_sha512() -> None:
     assert is_valid_sha512("a" * 128) is True
     assert is_valid_sha512("a" * 127) is False
     assert is_valid_sha512("z" * 128) is False
+
+
+def test_is_valid_crc32() -> None:
+    assert is_valid_crc32("deadbeef") is True
+    assert is_valid_crc32("deadbee") is False
+    assert is_valid_crc32("deadbeeg") is False
