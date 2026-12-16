@@ -1241,3 +1241,10 @@ def pearson_correlation(xs: Sequence[float], ys: Sequence[float]) -> float:
 def vector_norm(values: Sequence[float]) -> float:
     """Return the Euclidean L2 norm of *values*."""
     return float(sum(v * v for v in values) ** 0.5)
+
+
+def roi(gain: float, cost: float) -> float:
+    """Return Return on Investment ``(gain - cost) / cost``."""
+    if cost == 0:
+        raise ValueError("cost must be non-zero")
+    return (gain - cost) / cost

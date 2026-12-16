@@ -94,6 +94,7 @@ from codevault.numbers import (
     reciprocal,
     remap_range,
     rms,
+    roi,
     round_half_up,
     round_to_nearest,
     running_total,
@@ -805,3 +806,9 @@ def test_pearson_correlation() -> None:
 def test_vector_norm() -> None:
     assert vector_norm([3.0, 4.0]) == 5.0
     assert vector_norm([]) == 0.0
+
+
+def test_roi() -> None:
+    assert roi(150.0, 100.0) == 0.5
+    with pytest.raises(ValueError):
+        roi(100.0, 0.0)
