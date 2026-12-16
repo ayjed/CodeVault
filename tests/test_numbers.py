@@ -97,6 +97,7 @@ from codevault.numbers import (
     sign_changes,
     simple_interest,
     stddev,
+    stddev_population,
     sum_of_squares,
     sum_positives,
     triangular_number,
@@ -749,3 +750,9 @@ def test_matrix_add() -> None:
 
 def test_matrix_scale() -> None:
     assert matrix_scale([[1, -2], [3, 0]], 2.0) == [[2.0, -4.0], [6.0, 0.0]]
+
+
+def test_stddev_population() -> None:
+    assert stddev_population([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]) == 2.0
+    with pytest.raises(ValueError):
+        stddev_population([])

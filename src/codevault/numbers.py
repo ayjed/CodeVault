@@ -1174,3 +1174,8 @@ def matrix_add(
 def matrix_scale(matrix: Sequence[Sequence[float]], scalar: float) -> list[list[float]]:
     """Return *matrix* multiplied element-wise by *scalar*."""
     return [[val * scalar for val in row] for row in matrix]
+
+
+def stddev_population(values: Sequence[float]) -> float:
+    """Return the population standard deviation of *values*."""
+    return float(variance_population(values) ** 0.5)
