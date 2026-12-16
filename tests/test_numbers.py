@@ -23,6 +23,7 @@ from codevault.numbers import (
     degrees_to_radians,
     delta_series,
     digital_root,
+    discount_present_value,
     dot_product,
     euclidean_distance,
     factorial,
@@ -722,3 +723,9 @@ def test_variance_population() -> None:
     assert variance_population([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]) == 4.0
     with pytest.raises(ValueError):
         variance_population([])
+
+
+def test_discount_present_value() -> None:
+    assert round(discount_present_value(1102.5, 0.05, 2), 2) == 1000.0
+    with pytest.raises(ValueError):
+        discount_present_value(100.0, 0.05, -1)

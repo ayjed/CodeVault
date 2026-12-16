@@ -1141,3 +1141,10 @@ def variance_population(values: Sequence[float]) -> float:
         raise ValueError("values must not be empty")
     mean = sum(values) / len(values)
     return sum((x - mean) ** 2 for x in values) / len(values)
+
+
+def discount_present_value(future_value: float, rate: float, periods: int) -> float:
+    """Return the present value of *future_value* discounted over *periods* at *rate*."""
+    if periods < 0 or rate <= -1.0:
+        raise ValueError("periods >= 0 and rate > -1.0 required")
+    return float(future_value / ((1.0 + rate) ** periods))
