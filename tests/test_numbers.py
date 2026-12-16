@@ -22,6 +22,7 @@ from codevault.numbers import (
     clamp_unit_signed,
     combinations_count,
     compound_interest,
+    cone_volume,
     covariance_population,
     cross_product_3d,
     cube_root,
@@ -936,3 +937,9 @@ def test_cylinder_volume() -> None:
     assert cylinder_volume(2.0, 5.0) == pytest.approx(62.83185307179586)
     with pytest.raises(ValueError):
         cylinder_volume(-1.0, 5.0)
+
+
+def test_cone_volume() -> None:
+    assert cone_volume(3.0, 4.0) == pytest.approx(37.69911184307752)
+    with pytest.raises(ValueError):
+        cone_volume(3.0, -1.0)

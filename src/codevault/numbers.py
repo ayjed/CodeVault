@@ -1388,3 +1388,10 @@ def cylinder_volume(radius: float, height: float) -> float:
     if radius < 0 or height < 0:
         raise ValueError("radius and height must be non-negative")
     return math.pi * (radius ** 2) * height
+
+
+def cone_volume(radius: float, height: float) -> float:
+    """Return the volume of a right circular cone."""
+    if radius < 0 or height < 0:
+        raise ValueError("radius and height must be non-negative")
+    return (1.0 / 3.0) * math.pi * (radius ** 2) * height
