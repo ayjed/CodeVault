@@ -42,6 +42,7 @@ from codevault.numbers import (
     is_finite_number,
     is_integer_value,
     is_multiple_of_any,
+    is_non_negative,
     is_non_positive,
     is_odd,
     is_odd_or_negative,
@@ -651,3 +652,9 @@ def test_is_strictly_between() -> None:
     assert is_strictly_between(5, 1, 10) is True
     assert is_strictly_between(1, 1, 10) is False
     assert is_strictly_between(10, 1, 10) is False
+
+
+def test_is_non_negative() -> None:
+    assert is_non_negative(0) is True
+    assert is_non_negative(3.5) is True
+    assert is_non_negative(-0.1) is False

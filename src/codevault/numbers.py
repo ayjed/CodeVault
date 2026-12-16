@@ -1079,3 +1079,8 @@ def is_multiple_of_any(value: int, divisors: Iterable[int]) -> bool:
 def is_strictly_between(value: float, low: float, high: float) -> bool:
     """Return True if *low* < *value* < *high*."""
     return low < value < high
+
+
+def is_non_negative(value: float) -> bool:
+    """Return True if *value* >= 0."""
+    return value >= 0
