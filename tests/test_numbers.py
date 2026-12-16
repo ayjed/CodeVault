@@ -109,6 +109,7 @@ from codevault.numbers import (
     rule_of_72,
     running_total,
     safe_divide,
+    shannon_entropy,
     sign,
     sign_changes,
     simple_interest,
@@ -885,3 +886,10 @@ def test_deg_to_rad() -> None:
 
 def test_rad_to_deg() -> None:
     assert rad_to_deg(3.141592653589793) == pytest.approx(180.0)
+
+
+def test_shannon_entropy() -> None:
+    assert shannon_entropy([0.5, 0.5]) == pytest.approx(1.0)
+    assert shannon_entropy([1.0, 0.0]) == 0.0
+    with pytest.raises(ValueError):
+        shannon_entropy([-0.1, 1.1])

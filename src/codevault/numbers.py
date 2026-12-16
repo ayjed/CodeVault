@@ -1331,3 +1331,10 @@ def deg_to_rad(degrees: float) -> float:
 def rad_to_deg(radians: float) -> float:
     """Convert *radians* to degrees."""
     return math.degrees(radians)
+
+
+def shannon_entropy(probabilities: Sequence[float]) -> float:
+    """Return Shannon entropy (base 2) of a discrete probability distribution."""
+    if any(p < 0 for p in probabilities):
+        raise ValueError("probabilities must be non-negative")
+    return float(-sum(p * math.log2(p) for p in probabilities if p > 0))
