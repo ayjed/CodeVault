@@ -1084,3 +1084,8 @@ def is_strictly_between(value: float, low: float, high: float) -> bool:
 def is_non_negative(value: float) -> bool:
     """Return True if *value* >= 0."""
     return value >= 0
+
+
+def is_divisible_by(value: int, divisor: int) -> bool:
+    """Return True if *divisor* is non-zero and *value* is divisible by *divisor*."""
+    return divisor != 0 and value % divisor == 0

@@ -36,6 +36,7 @@ from codevault.numbers import (
     is_close_zero,
     is_coprime,
     is_divisible,
+    is_divisible_by,
     is_divisible_by_all,
     is_even,
     is_even_int,
@@ -658,3 +659,9 @@ def test_is_non_negative() -> None:
     assert is_non_negative(0) is True
     assert is_non_negative(3.5) is True
     assert is_non_negative(-0.1) is False
+
+
+def test_is_divisible_by() -> None:
+    assert is_divisible_by(12, 4) is True
+    assert is_divisible_by(12, 5) is False
+    assert is_divisible_by(12, 0) is False
