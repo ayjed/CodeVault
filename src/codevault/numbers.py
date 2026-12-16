@@ -1279,3 +1279,8 @@ def moving_sum(values: Sequence[float], window: int) -> list[float]:
         curr += values[i] - values[i - window]
         result.append(curr)
     return result
+
+
+def matrix_frobenius_norm(matrix: Sequence[Sequence[float]]) -> float:
+    """Return the Frobenius norm of a 2D *matrix*."""
+    return float(sum(val * val for row in matrix for val in row) ** 0.5)

@@ -69,6 +69,7 @@ from codevault.numbers import (
     manhattan_distance,
     matrix_add,
     matrix_determinant_2x2,
+    matrix_frobenius_norm,
     matrix_identity,
     matrix_multiply,
     matrix_scale,
@@ -834,3 +835,8 @@ def test_moving_sum() -> None:
     assert moving_sum([1.0], 3) == []
     with pytest.raises(ValueError):
         moving_sum([1.0], 0)
+
+
+def test_matrix_frobenius_norm() -> None:
+    assert matrix_frobenius_norm([[1.0, 2.0], [2.0, 4.0]]) == 5.0
+    assert matrix_frobenius_norm([]) == 0.0
