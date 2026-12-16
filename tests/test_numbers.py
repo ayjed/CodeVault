@@ -50,6 +50,7 @@ from codevault.numbers import (
     is_power_of_ten,
     is_power_of_two,
     is_prime,
+    is_strictly_between,
     is_strictly_positive,
     is_within_percent,
     is_within_tolerance,
@@ -644,3 +645,9 @@ def test_is_divisible_by_all() -> None:
 def test_is_multiple_of_any() -> None:
     assert is_multiple_of_any(15, [2, 3, 4]) is True
     assert is_multiple_of_any(7, [2, 3, 0]) is False
+
+
+def test_is_strictly_between() -> None:
+    assert is_strictly_between(5, 1, 10) is True
+    assert is_strictly_between(1, 1, 10) is False
+    assert is_strictly_between(10, 1, 10) is False
