@@ -33,6 +33,7 @@ from codevault.strings import (
     extract_urls,
     filter_lines,
     has_mixed_case,
+    has_only_digits,
     has_whitespace,
     indent_nonempty,
     is_ascii_alnum,
@@ -589,3 +590,9 @@ def test_has_whitespace() -> None:
     assert has_whitespace("a b") is True
     assert has_whitespace("ab\n") is True
     assert has_whitespace("abc") is False
+
+
+def test_has_only_digits() -> None:
+    assert has_only_digits("12345") is True
+    assert has_only_digits("") is False
+    assert has_only_digits("12a") is False

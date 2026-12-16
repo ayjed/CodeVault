@@ -1024,3 +1024,8 @@ def strip_ansi_codes(text: str) -> str:
 def has_whitespace(text: str) -> bool:
     """Return True if *text* contains any whitespace character."""
     return any(ch.isspace() for ch in text)
+
+
+def has_only_digits(text: str) -> bool:
+    """Return True if *text* is non-empty and contains only ASCII digits."""
+    return bool(text) and all("0" <= ch <= "9" for ch in text)
