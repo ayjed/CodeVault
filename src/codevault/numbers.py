@@ -1196,3 +1196,10 @@ def matrix_multiply(
         [sum(a[i][k] * b[k][j] for k in range(cols_a)) for j in range(cols_b)]
         for i in range(len(a))
     ]
+
+
+def matrix_determinant_2x2(matrix: Sequence[Sequence[float]]) -> float:
+    """Return the determinant of a 2x2 *matrix*."""
+    if len(matrix) != 2 or any(len(row) != 2 for row in matrix):
+        raise ValueError("matrix must be 2x2")
+    return float(matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0])

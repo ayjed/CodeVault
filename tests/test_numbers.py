@@ -65,6 +65,7 @@ from codevault.numbers import (
     linear_interpolate_series,
     manhattan_distance,
     matrix_add,
+    matrix_determinant_2x2,
     matrix_identity,
     matrix_multiply,
     matrix_scale,
@@ -764,3 +765,9 @@ def test_matrix_multiply() -> None:
     assert matrix_multiply([], []) == []
     with pytest.raises(ValueError):
         matrix_multiply([[1, 2]], [[1, 2]])
+
+
+def test_matrix_determinant_2x2() -> None:
+    assert matrix_determinant_2x2([[1, 2], [3, 4]]) == -2.0
+    with pytest.raises(ValueError):
+        matrix_determinant_2x2([[1]])
