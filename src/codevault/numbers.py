@@ -1203,3 +1203,10 @@ def matrix_determinant_2x2(matrix: Sequence[Sequence[float]]) -> float:
     if len(matrix) != 2 or any(len(row) != 2 for row in matrix):
         raise ValueError("matrix must be 2x2")
     return float(matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0])
+
+
+def net_present_value(rate: float, cashflows: Sequence[float]) -> float:
+    """Return the Net Present Value (NPV) of *cashflows* at discount *rate*."""
+    if rate <= -1.0:
+        raise ValueError("rate must be > -1.0")
+    return float(sum(cf / ((1.0 + rate) ** t) for t, cf in enumerate(cashflows)))

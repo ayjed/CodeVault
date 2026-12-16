@@ -77,6 +77,7 @@ from codevault.numbers import (
     midrange,
     moving_average,
     moving_median,
+    net_present_value,
     next_power_of_two,
     normalize_l2,
     normalize_range,
@@ -771,3 +772,9 @@ def test_matrix_determinant_2x2() -> None:
     assert matrix_determinant_2x2([[1, 2], [3, 4]]) == -2.0
     with pytest.raises(ValueError):
         matrix_determinant_2x2([[1]])
+
+
+def test_net_present_value() -> None:
+    assert round(net_present_value(0.1, [-100.0, 60.0, 60.0]), 2) == 4.13
+    with pytest.raises(ValueError):
+        net_present_value(-1.0, [100.0])
