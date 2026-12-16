@@ -1217,3 +1217,12 @@ def z_score(value: float, mean: float, stddev: float) -> float:
     if stddev <= 0:
         raise ValueError("stddev must be > 0")
     return (value - mean) / stddev
+
+
+def covariance_population(xs: Sequence[float], ys: Sequence[float]) -> float:
+    """Return the population covariance of equal-length sequences *xs* and *ys*."""
+    if not xs or len(xs) != len(ys):
+        raise ValueError("xs and ys must be non-empty and equal length")
+    mean_x = sum(xs) / len(xs)
+    mean_y = sum(ys) / len(ys)
+    return sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True)) / len(xs)

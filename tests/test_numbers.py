@@ -19,6 +19,7 @@ from codevault.numbers import (
     clamp_unit_signed,
     combinations_count,
     compound_interest,
+    covariance_population,
     cube_root,
     degrees_to_radians,
     delta_series,
@@ -785,3 +786,9 @@ def test_z_score() -> None:
     assert z_score(12.0, 10.0, 2.0) == 1.0
     with pytest.raises(ValueError):
         z_score(10.0, 10.0, 0.0)
+
+
+def test_covariance_population() -> None:
+    assert covariance_population([1.0, 2.0, 3.0], [2.0, 4.0, 6.0]) == pytest.approx(4.0 / 3.0)
+    with pytest.raises(ValueError):
+        covariance_population([1.0], [1.0, 2.0])
