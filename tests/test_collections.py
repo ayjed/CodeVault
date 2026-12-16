@@ -530,3 +530,9 @@ def test_last_index_where() -> None:
 def test_none_match() -> None:
     assert none_match([1, 2, 3], lambda x: x > 5) is True
     assert none_match([1, 6, 3], lambda x: x > 5) is False
+
+
+def test_collections_empty_and_single_element_edge_cases() -> None:
+    assert none_match([], lambda x: True) is True
+    assert all_indices_where([], lambda x: True) == []
+    assert all_indices_where([42], lambda x: x == 42) == [0]
