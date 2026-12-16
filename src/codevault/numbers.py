@@ -1114,7 +1114,7 @@ def cagr(start_value: float, end_value: float, periods: int) -> float:
     """Return the compound annual growth rate over *periods*."""
     if start_value <= 0 or end_value < 0 or periods <= 0:
         raise ValueError("start_value > 0, end_value >= 0, and periods > 0 required")
-    return (end_value / start_value) ** (1.0 / periods) - 1.0
+    return float((end_value / start_value) ** (1.0 / periods) - 1.0)
 
 
 def matrix_trace(matrix: Sequence[Sequence[float]]) -> float:
