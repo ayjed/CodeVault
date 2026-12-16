@@ -672,3 +672,10 @@ def test_is_within_inclusive() -> None:
     assert is_within_inclusive(1, 1, 10) is True
     assert is_within_inclusive(10, 1, 10) is True
     assert is_within_inclusive(11, 1, 10) is False
+
+
+def test_numbers_boundary_regressions() -> None:
+    assert is_within_inclusive(-5, -10, 0) is True
+    assert is_within_inclusive(-11, -10, 0) is False
+    assert is_divisible_by(0, 5) is True
+    assert is_divisible_by(0, 0) is False
