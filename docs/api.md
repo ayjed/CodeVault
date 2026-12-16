@@ -947,6 +947,10 @@ Return ``True`` if ``day`` is strictly after ``reference`` (default today UTC).
 
 Return ``True`` if ``day`` falls on the final day of its month.
 
+### `def is_last_day_of_year(d: 'date') -> 'bool'`
+
+Return True if *d* is December 31st.
+
 ### `def is_leap_day(day: 'date | datetime') -> 'bool'`
 
 Return ``True`` if ``day`` is February 29.
@@ -1589,6 +1593,10 @@ Invert ``mapping`` into ``{value: [keys...]}``, preserving insertion order.
 Example:
     >>> invert_multi_dict({"a": 1, "b": 2, "c": 1})
     {1: ['a', 'c'], 2: ['b']}
+
+### `def invert_unique(mapping: 'Mapping[K, V]') -> 'dict[V, K]'`
+
+Invert *mapping*, raising ValueError if duplicate values exist.
 
 ### `def keys_sorted_by_value(mapping: 'Mapping[K, Any]', *, reverse: 'bool' = False) -> 'list[K]'`
 
@@ -2642,6 +2650,10 @@ Example:
     >>> is_prime(17)
     True
 
+### `def is_strictly_between(value: 'float', low: 'float', high: 'float') -> 'bool'`
+
+Return True if *low* < *value* < *high*.
+
 ### `def is_strictly_positive(value: 'object') -> 'bool'`
 
 Return ``True`` if ``value`` is a finite ``int`` or ``float`` > 0 (excluding ``bool``).
@@ -3181,6 +3193,10 @@ Split filename stem and full compound extension (e.g. ``'a.tar.gz' -> ('a', '.ta
 Example:
     >>> split_all_extensions("backup/archive.tar.gz")
     ('archive', '.tar.gz')
+
+### `def stem_name(path: 'str | Path') -> 'str'`
+
+Return the final path component without its last suffix.
 
 ### `def temp_directory(*, prefix: 'str' = 'codevault-') -> 'Iterator[Path]'`
 
@@ -4487,6 +4503,10 @@ Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest.
 ### `def is_valid_sha256(value: 'str') -> 'bool'`
 
 Return True if *value* is a 64-character hexadecimal SHA-256 digest.
+
+### `def is_valid_sha512(value: 'str') -> 'bool'`
+
+Return True if *value* is a 128-character hexadecimal SHA-512 digest.
 
 ### `def is_valid_uuid_v4(value: 'str') -> 'bool'`
 
