@@ -607,3 +607,8 @@ def is_frozen_binary() -> bool:
 def is_windows_platform() -> bool:
     """Return True if the current OS platform is Windows."""
     return sys.platform.startswith("win")
+
+
+def is_linux_platform() -> bool:
+    """Return True if the current OS platform is Linux."""
+    return sys.platform.startswith("linux")

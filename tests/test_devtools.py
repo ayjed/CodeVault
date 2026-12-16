@@ -35,6 +35,7 @@ from codevault.devtools import (
     is_frozen_binary,
     is_interactive_tty,
     is_linux_os,
+    is_linux_platform,
     is_macos_os,
     is_posix_os,
     is_windows_os,
@@ -434,3 +435,7 @@ def test_is_frozen_binary() -> None:
 
 def test_is_windows_platform() -> None:
     assert isinstance(is_windows_platform(), bool)
+
+
+def test_is_linux_platform() -> None:
+    assert isinstance(is_linux_platform(), bool)
