@@ -33,6 +33,7 @@ from codevault.numbers import (
     gcd,
     geometric_mean,
     geometric_series_sum,
+    gross_margin,
     harmonic_mean,
     harmonic_series,
     human_int,
@@ -819,3 +820,9 @@ def test_break_even_units() -> None:
     assert break_even_units(1000.0, 50.0, 30.0) == 50.0
     with pytest.raises(ValueError):
         break_even_units(1000.0, 20.0, 30.0)
+
+
+def test_gross_margin() -> None:
+    assert gross_margin(200.0, 50.0) == 0.75
+    with pytest.raises(ValueError):
+        gross_margin(0.0, 50.0)

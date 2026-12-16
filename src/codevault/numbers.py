@@ -1258,3 +1258,10 @@ def break_even_units(
     if margin <= 0:
         raise ValueError("price_per_unit must exceed variable_cost_per_unit")
     return fixed_cost / margin
+
+
+def gross_margin(revenue: float, cost: float) -> float:
+    """Return the gross margin ratio ``(revenue - cost) / revenue``."""
+    if revenue == 0:
+        raise ValueError("revenue must be non-zero")
+    return (revenue - cost) / revenue
