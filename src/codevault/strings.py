@@ -1062,3 +1062,8 @@ def parse_key_value_lines(text: str, *, sep: str = "=") -> dict[str, str]:
         key, val = line.split(sep, 1)
         result[key.strip()] = val.strip()
     return result
+
+
+def extract_hashtags(text: str) -> list[str]:
+    """Extract ``#hashtag`` tokens (without leading ``#``) from *text*."""
+    return re.findall(r"(?<!\w)#([A-Za-z0-9_]+)", text)

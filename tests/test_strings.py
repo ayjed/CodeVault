@@ -27,6 +27,7 @@ from codevault.strings import (
     ensure_trailing_newline,
     escape_markdown,
     extract_emails,
+    extract_hashtags,
     extract_integers,
     extract_numbers,
     extract_quoted_strings,
@@ -630,3 +631,8 @@ def test_hex_to_rgb() -> None:
 def test_parse_key_value_lines() -> None:
     raw = "# comment\nHOST = localhost\nPORT=8080\n\nINVALID"
     assert parse_key_value_lines(raw) == {"HOST": "localhost", "PORT": "8080"}
+
+
+def test_extract_hashtags() -> None:
+    assert extract_hashtags("Hello #Python and #code_vault!") == ["Python", "code_vault"]
+    assert extract_hashtags("no tags here") == []
