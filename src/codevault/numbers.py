@@ -1108,3 +1108,10 @@ def simple_interest(principal: float, rate: float, periods: int) -> float:
     if periods < 0:
         raise ValueError("periods must be non-negative")
     return principal * rate * periods
+
+
+def cagr(start_value: float, end_value: float, periods: int) -> float:
+    """Return the compound annual growth rate over *periods*."""
+    if start_value <= 0 or end_value < 0 or periods <= 0:
+        raise ValueError("start_value > 0, end_value >= 0, and periods > 0 required")
+    return (end_value / start_value) ** (1.0 / periods) - 1.0

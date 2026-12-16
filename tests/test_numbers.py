@@ -7,6 +7,7 @@ import pytest
 from codevault.numbers import (
     approx_equal,
     average_or_zero,
+    cagr,
     chebyshev_distance,
     clamp,
     clamp_angle_360,
@@ -693,3 +694,9 @@ def test_simple_interest() -> None:
     assert simple_interest(1000.0, 0.05, 3) == 150.0
     with pytest.raises(ValueError):
         simple_interest(1000.0, 0.05, -1)
+
+
+def test_cagr() -> None:
+    assert round(cagr(100.0, 121.0, 2), 4) == 0.1
+    with pytest.raises(ValueError):
+        cagr(0.0, 100.0, 2)

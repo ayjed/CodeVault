@@ -374,6 +374,7 @@ from codevault.iterators import (
 from codevault.numbers import (
     approx_equal,
     average_or_zero,
+    cagr,
     chebyshev_distance,
     clamp,
     clamp_angle_360,
@@ -806,6 +807,7 @@ __all__ = [
     "build_url",
     "bullet_list",
     "business_days_between",
+    "cagr",
     "call_with",
     "canonicalize_query",
     "capture_output",
