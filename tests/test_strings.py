@@ -33,6 +33,7 @@ from codevault.strings import (
     extract_numbers,
     extract_quoted_strings,
     extract_urls,
+    extract_urls_plain,
     filter_lines,
     has_mixed_case,
     has_only_digits,
@@ -660,3 +661,10 @@ def test_strip_markdown_links() -> None:
 
 def test_hex_to_css_rgba() -> None:
     assert hex_to_css_rgba("#FF8000", 0.5) == "rgba(255, 128, 0, 0.5)"
+
+
+def test_extract_urls_plain() -> None:
+    assert extract_urls_plain("Visit https://example.com/a and http://test.org.") == [
+        "https://example.com/a",
+        "http://test.org.",
+    ]

@@ -1095,3 +1095,8 @@ def hex_to_css_rgba(hex_color: str, alpha: float = 1.0) -> str:
     """Convert ``#RRGGBB`` and *alpha* to a CSS ``rgba(...)`` string."""
     r, g, b = hex_to_rgb(hex_color)
     return rgb_to_css(r, g, b, alpha)
+
+
+def extract_urls_plain(text: str) -> list[str]:
+    """Extract ``http://`` and ``https://`` URLs from plain *text*."""
+    return re.findall(r"https?://[^\s<>'\)]+", text)
