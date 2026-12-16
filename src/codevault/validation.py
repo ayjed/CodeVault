@@ -586,3 +586,8 @@ def is_valid_sha1(value: str) -> bool:
 def is_valid_sha256(value: str) -> bool:
     """Return True if *value* is a 64-character hexadecimal SHA-256 digest."""
     return len(value) == 64 and all(ch in "0123456789abcdefABCDEF" for ch in value)
+
+
+def is_valid_sha512(value: str) -> bool:
+    """Return True if *value* is a 128-character hexadecimal SHA-512 digest."""
+    return len(value) == 128 and all(ch in "0123456789abcdefABCDEF" for ch in value)

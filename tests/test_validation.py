@@ -57,6 +57,7 @@ from codevault.validation import (
     is_valid_port_str,
     is_valid_sha1,
     is_valid_sha256,
+    is_valid_sha512,
     is_valid_uuid_v4,
     require,
     validate_keys,
@@ -419,3 +420,9 @@ def test_is_valid_sha256() -> None:
     assert is_valid_sha256("a" * 64) is True
     assert is_valid_sha256("a" * 63) is False
     assert is_valid_sha256("g" * 64) is False
+
+
+def test_is_valid_sha512() -> None:
+    assert is_valid_sha512("a" * 128) is True
+    assert is_valid_sha512("a" * 127) is False
+    assert is_valid_sha512("z" * 128) is False
