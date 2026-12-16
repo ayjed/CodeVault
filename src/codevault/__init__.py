@@ -377,6 +377,7 @@ from codevault.iterators import (
     zip_longest_fill,
 )
 from codevault.numbers import (
+    angle_between_vectors,
     approx_equal,
     average_or_zero,
     break_even_units,
@@ -838,6 +839,7 @@ __all__ = [
     "all_truthy",
     "all_unique",
     "always",
+    "angle_between_vectors",
     "any_matching",
     "any_truthy",
     "apply_if",

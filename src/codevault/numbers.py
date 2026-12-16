@@ -1395,3 +1395,13 @@ def cone_volume(radius: float, height: float) -> float:
     if radius < 0 or height < 0:
         raise ValueError("radius and height must be non-negative")
     return (1.0 / 3.0) * math.pi * (radius ** 2) * height
+
+
+def angle_between_vectors(a: Sequence[float], b: Sequence[float]) -> float:
+    """Return the angle in radians between non-zero vectors *a* and *b*."""
+    na = vector_norm(a)
+    nb = vector_norm(b)
+    if na == 0 or nb == 0:
+        raise ValueError("vectors must have non-zero norm")
+    cos_theta = max(-1.0, min(1.0, dot_product(a, b) / (na * nb)))
+    return math.acos(cos_theta)
