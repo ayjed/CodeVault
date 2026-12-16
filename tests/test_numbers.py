@@ -88,6 +88,7 @@ from codevault.numbers import (
     safe_divide,
     sign,
     sign_changes,
+    simple_interest,
     stddev,
     sum_of_squares,
     sum_positives,
@@ -686,3 +687,9 @@ def test_compound_interest() -> None:
     assert round(compound_interest(1000.0, 0.05, 2), 2) == 1102.50
     with pytest.raises(ValueError):
         compound_interest(1000.0, 0.05, -1)
+
+
+def test_simple_interest() -> None:
+    assert simple_interest(1000.0, 0.05, 3) == 150.0
+    with pytest.raises(ValueError):
+        simple_interest(1000.0, 0.05, -1)

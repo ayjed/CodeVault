@@ -1101,3 +1101,10 @@ def compound_interest(principal: float, rate: float, periods: int) -> float:
     if periods < 0:
         raise ValueError("periods must be non-negative")
     return principal * ((1.0 + rate) ** periods)
+
+
+def simple_interest(principal: float, rate: float, periods: int) -> float:
+    """Return simple interest earned over *periods* at *rate*."""
+    if periods < 0:
+        raise ValueError("periods must be non-negative")
+    return principal * rate * periods
