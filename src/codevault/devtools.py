@@ -612,3 +612,8 @@ def is_windows_platform() -> bool:
 def is_linux_platform() -> bool:
     """Return True if the current OS platform is Linux."""
     return sys.platform.startswith("linux")
+
+
+def is_macos_platform() -> bool:
+    """Return True if the current OS platform is macOS (Darwin)."""
+    return sys.platform == "darwin"

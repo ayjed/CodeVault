@@ -37,6 +37,7 @@ from codevault.devtools import (
     is_linux_os,
     is_linux_platform,
     is_macos_os,
+    is_macos_platform,
     is_posix_os,
     is_windows_os,
     is_windows_platform,
@@ -439,3 +440,7 @@ def test_is_windows_platform() -> None:
 
 def test_is_linux_platform() -> None:
     assert isinstance(is_linux_platform(), bool)
+
+
+def test_is_macos_platform() -> None:
+    assert isinstance(is_macos_platform(), bool)
