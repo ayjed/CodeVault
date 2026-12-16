@@ -1359,3 +1359,10 @@ def cross_product_3d(a: Sequence[float], b: Sequence[float]) -> tuple[float, flo
         a[2] * b[0] - a[0] * b[2],
         a[0] * b[1] - a[1] * b[0],
     )
+
+
+def sphere_volume(radius: float) -> float:
+    """Return the volume of a sphere with non-negative *radius*."""
+    if radius < 0:
+        raise ValueError("radius must be non-negative")
+    return (4.0 / 3.0) * math.pi * (radius ** 3)

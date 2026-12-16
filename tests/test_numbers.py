@@ -115,6 +115,7 @@ from codevault.numbers import (
     sign_changes,
     simple_interest,
     softmax,
+    sphere_volume,
     stddev,
     stddev_population,
     sum_of_squares,
@@ -908,3 +909,9 @@ def test_cross_product_3d() -> None:
     assert cross_product_3d([1.0, 0.0, 0.0], [0.0, 1.0, 0.0]) == (0.0, 0.0, 1.0)
     with pytest.raises(ValueError):
         cross_product_3d([1.0, 0.0], [0.0, 1.0, 0.0])
+
+
+def test_sphere_volume() -> None:
+    assert sphere_volume(3.0) == pytest.approx(113.09733552923255)
+    with pytest.raises(ValueError):
+        sphere_volume(-1.0)
