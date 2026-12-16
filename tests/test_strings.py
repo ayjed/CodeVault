@@ -60,6 +60,7 @@ from codevault.strings import (
     remove_digits,
     repeat_str,
     reverse_words,
+    rgb_to_css,
     rgb_to_hex,
     similarity_ratio,
     slugify,
@@ -636,3 +637,10 @@ def test_parse_key_value_lines() -> None:
 def test_extract_hashtags() -> None:
     assert extract_hashtags("Hello #Python and #code_vault!") == ["Python", "code_vault"]
     assert extract_hashtags("no tags here") == []
+
+
+def test_rgb_to_css() -> None:
+    assert rgb_to_css(10, 20, 30) == "rgb(10, 20, 30)"
+    assert rgb_to_css(10, 20, 30, 0.5) == "rgba(10, 20, 30, 0.5)"
+    with pytest.raises(ValueError):
+        rgb_to_css(10, 20, 30, 1.5)

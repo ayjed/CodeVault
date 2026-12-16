@@ -1067,3 +1067,15 @@ def parse_key_value_lines(text: str, *, sep: str = "=") -> dict[str, str]:
 def extract_hashtags(text: str) -> list[str]:
     """Extract ``#hashtag`` tokens (without leading ``#``) from *text*."""
     return re.findall(r"(?<!\w)#([A-Za-z0-9_]+)", text)
+
+
+def rgb_to_css(r: int, g: int, b: int, alpha: float | None = None) -> str:
+    """Format 8-bit RGB(A) channels as a CSS ``rgb(...)`` or ``rgba(...)`` string."""
+    for ch in (r, g, b):
+        if not (0 <= ch <= 255):
+            raise ValueError("RGB channels must be in 0..255")
+    if alpha is None:
+        return f"rgb({r}, {g}, {b})"
+    if not (0.0 <= alpha <= 1.0):
+        raise ValueError("alpha must be in 0.0..1.0")
+    return f"rgba({r}, {g}, {b}, {alpha:g})"
