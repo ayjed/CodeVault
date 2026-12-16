@@ -64,6 +64,7 @@ from codevault.numbers import (
     lerp,
     linear_interpolate_series,
     manhattan_distance,
+    matrix_identity,
     matrix_trace,
     matrix_transpose,
     mean,
@@ -729,3 +730,10 @@ def test_discount_present_value() -> None:
     assert round(discount_present_value(1102.5, 0.05, 2), 2) == 1000.0
     with pytest.raises(ValueError):
         discount_present_value(100.0, 0.05, -1)
+
+
+def test_matrix_identity() -> None:
+    assert matrix_identity(2) == [[1.0, 0.0], [0.0, 1.0]]
+    assert matrix_identity(0) == []
+    with pytest.raises(ValueError):
+        matrix_identity(-1)

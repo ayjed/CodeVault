@@ -1148,3 +1148,10 @@ def discount_present_value(future_value: float, rate: float, periods: int) -> fl
     if periods < 0 or rate <= -1.0:
         raise ValueError("periods >= 0 and rate > -1.0 required")
     return float(future_value / ((1.0 + rate) ** periods))
+
+
+def matrix_identity(size: int) -> list[list[float]]:
+    """Return a *size* x *size* identity matrix."""
+    if size < 0:
+        raise ValueError("size must be non-negative")
+    return [[1.0 if r == c else 0.0 for c in range(size)] for r in range(size)]
