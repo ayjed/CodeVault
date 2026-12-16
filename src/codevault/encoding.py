@@ -37,11 +37,7 @@ def b64_decode(
         'hello'
     """
     raw = token.encode("ascii") if isinstance(token, str) else token
-    decoded = (
-        base64.urlsafe_b64decode(raw)
-        if urlsafe
-        else base64.b64decode(raw, validate=True)
-    )
+    decoded = base64.b64decode(raw, altchars=b"-_" if urlsafe else None, validate=True)
     return decoded if as_bytes else decoded.decode(encoding)
 
 
