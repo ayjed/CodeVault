@@ -18,6 +18,7 @@ from codevault.algorithms import (
     cosine_similarity,
     dijkstra_shortest_path,
     equal_range,
+    graph_degrees,
     hamming_distance,
     jaccard_similarity,
     kmp_search,
@@ -332,3 +333,7 @@ def test_quickselect() -> None:
         quickselect(data, -1)
     with pytest.raises(IndexError):
         quickselect(data, 6)
+
+
+def test_graph_degrees() -> None:
+    assert graph_degrees({"a": ["b", "c"], "b": ["a"], "c": []}) == {"a": 2, "b": 1, "c": 0}

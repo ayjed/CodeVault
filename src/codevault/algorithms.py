@@ -978,3 +978,8 @@ def quickselect(items: Sequence[C], k: int) -> C:
         else:
             return arr[k]
     raise AssertionError("unreachable")  # pragma: no cover
+
+
+def graph_degrees(adj: Mapping[T, Iterable[T]]) -> dict[T, int]:
+    """Return the out-degree (or degree) of each node in adjacency mapping *adj*."""
+    return {node: len(list(neighbors)) for node, neighbors in adj.items()}
