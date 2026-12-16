@@ -1042,3 +1042,11 @@ def rgb_to_hex(r: int, g: int, b: int) -> str:
         if not (0 <= ch <= 255):
             raise ValueError("RGB channels must be in 0..255")
     return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    """Convert a ``#RRGGBB`` (or ``RRGGBB``) hex color string to an ``(r, g, b)`` tuple."""
+    cleaned = hex_color.lstrip("#")
+    if len(cleaned) != 6:
+        raise ValueError("hex_color must be 6 hex digits")
+    return (int(cleaned[0:2], 16), int(cleaned[2:4], 16), int(cleaned[4:6], 16))

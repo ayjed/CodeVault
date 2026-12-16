@@ -36,6 +36,7 @@ from codevault.strings import (
     has_only_digits,
     has_only_letters,
     has_whitespace,
+    hex_to_rgb,
     indent_nonempty,
     is_ascii_alnum,
     is_ascii_alpha,
@@ -616,3 +617,10 @@ def test_rgb_to_hex() -> None:
     assert rgb_to_hex(255, 128, 0) == "#FF8000"
     with pytest.raises(ValueError):
         rgb_to_hex(256, 0, 0)
+
+
+def test_hex_to_rgb() -> None:
+    assert hex_to_rgb("#FF8000") == (255, 128, 0)
+    assert hex_to_rgb("00ff10") == (0, 255, 16)
+    with pytest.raises(ValueError):
+        hex_to_rgb("#FFF")
