@@ -213,6 +213,10 @@ Example:
     >>> hamming_distance("karolin", "kathrin")
     3
 
+### `def has_cycle_directed(adj: 'Mapping[T, Iterable[T]]') -> 'bool'`
+
+Return True if directed graph *adj* contains a cycle.
+
 ### `def is_bipartite(adj: 'Mapping[T, Iterable[T]]') -> 'bool'`
 
 Return True if undirected graph *adj* is 2-colorable (bipartite).
@@ -2499,6 +2503,10 @@ Return final amount after *periods* compounding intervals at *rate*.
 
 Return the population covariance of equal-length sequences *xs* and *ys*.
 
+### `def cross_product_3d(a: 'Sequence[float]', b: 'Sequence[float]') -> 'tuple[float, float, float]'`
+
+Return the 3D cross product of 3-element vectors *a* and *b*.
+
 ### `def cube_root(value: 'float') -> 'float'`
 
 Return the real cube root of ``value``, preserving negative signs.
@@ -3088,6 +3096,14 @@ Return simple interest earned over *periods* at *rate*.
 
 Return numerically stable softmax probabilities for *values*.
 
+### `def sphere_surface_area(radius: 'float') -> 'float'`
+
+Return the surface area of a sphere with non-negative *radius*.
+
+### `def sphere_volume(radius: 'float') -> 'float'`
+
+Return the volume of a sphere with non-negative *radius*.
+
 ### `def stddev(values: 'Sequence[float]', *, sample: 'bool' = True) -> 'float'`
 
 Return the sample (or population when ``sample=False``) standard deviation.
@@ -3133,6 +3149,10 @@ Return the population variance of *values*.
 ### `def vector_norm(values: 'Sequence[float]') -> 'float'`
 
 Return the Euclidean L2 norm of *values*.
+
+### `def vector_normalize(values: 'Sequence[float]') -> 'list[float]'`
+
+Return the unit vector in the direction of *values*.
 
 ### `def weighted_average(values: 'Sequence[float]', weights: 'Sequence[float]') -> 'float'`
 
