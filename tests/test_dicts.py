@@ -23,6 +23,7 @@ from codevault.dicts import (
     dict_subset,
     ensure_defaults,
     filter_by_keys,
+    filter_by_values,
     filter_dict,
     filter_keys,
     filter_values,
@@ -372,3 +373,7 @@ def test_invert_unique() -> None:
 
 def test_filter_by_keys() -> None:
     assert filter_by_keys({"a": 1, "ab": 2, "c": 3}, lambda k: len(k) == 1) == {"a": 1, "c": 3}
+
+
+def test_filter_by_values() -> None:
+    assert filter_by_values({"a": 1, "b": 4, "c": 2}, lambda v: v >= 2) == {"b": 4, "c": 2}

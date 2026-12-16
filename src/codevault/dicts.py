@@ -709,3 +709,8 @@ def invert_unique(mapping: Mapping[K, V]) -> dict[V, K]:
 def filter_by_keys(mapping: Mapping[K, V], predicate: Callable[[K], bool]) -> dict[K, V]:
     """Return a new dict containing entries whose keys satisfy *predicate*."""
     return {k: v for k, v in mapping.items() if predicate(k)}
+
+
+def filter_by_values(mapping: Mapping[K, V], predicate: Callable[[V], bool]) -> dict[K, V]:
+    """Return a new dict containing entries whose values satisfy *predicate*."""
+    return {k: v for k, v in mapping.items() if predicate(v)}
