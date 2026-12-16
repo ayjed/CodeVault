@@ -29,6 +29,7 @@ from codevault.strings import (
     extract_emails,
     extract_hashtags,
     extract_integers,
+    extract_mentions,
     extract_numbers,
     extract_quoted_strings,
     extract_urls,
@@ -644,3 +645,8 @@ def test_rgb_to_css() -> None:
     assert rgb_to_css(10, 20, 30, 0.5) == "rgba(10, 20, 30, 0.5)"
     with pytest.raises(ValueError):
         rgb_to_css(10, 20, 30, 1.5)
+
+
+def test_extract_mentions() -> None:
+    assert extract_mentions("Hi @alice and @bob_1!") == ["alice", "bob_1"]
+    assert extract_mentions("email@example.com") == []
