@@ -63,6 +63,7 @@ from codevault.numbers import (
     lerp,
     linear_interpolate_series,
     manhattan_distance,
+    matrix_trace,
     mean,
     mean_absolute_deviation,
     median,
@@ -700,3 +701,9 @@ def test_cagr() -> None:
     assert round(cagr(100.0, 121.0, 2), 4) == 0.1
     with pytest.raises(ValueError):
         cagr(0.0, 100.0, 2)
+
+
+def test_matrix_trace() -> None:
+    assert matrix_trace([[1, 2], [3, 4]]) == 5
+    with pytest.raises(ValueError):
+        matrix_trace([[1, 2, 3], [4, 5, 6]])

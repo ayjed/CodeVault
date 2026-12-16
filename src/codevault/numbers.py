@@ -1115,3 +1115,11 @@ def cagr(start_value: float, end_value: float, periods: int) -> float:
     if start_value <= 0 or end_value < 0 or periods <= 0:
         raise ValueError("start_value > 0, end_value >= 0, and periods > 0 required")
     return (end_value / start_value) ** (1.0 / periods) - 1.0
+
+
+def matrix_trace(matrix: Sequence[Sequence[float]]) -> float:
+    """Return the sum of the main diagonal of a square 2D *matrix*."""
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError("matrix must be square")
+    return sum(matrix[i][i] for i in range(n))
