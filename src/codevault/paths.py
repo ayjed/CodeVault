@@ -486,3 +486,8 @@ def is_relative_subpath(path: str | Path, base: str | Path) -> bool:
 def stem_name(path: str | Path) -> str:
     """Return the final path component without its last suffix."""
     return Path(path).stem
+
+
+def has_any_suffix(path: str | Path) -> bool:
+    """Return True if *path* has a non-empty file suffix."""
+    return bool(Path(path).suffix)

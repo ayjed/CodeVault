@@ -21,6 +21,7 @@ from codevault.paths import (
     file_size_bytes,
     file_stem,
     find_files,
+    has_any_suffix,
     has_extension,
     has_parent_dir,
     is_empty_dir,
@@ -350,3 +351,8 @@ def test_is_relative_subpath() -> None:
 def test_stem_name() -> None:
     assert stem_name("dir/archive.tar.gz") == "archive.tar"
     assert stem_name("report.pdf") == "report"
+
+
+def test_has_any_suffix() -> None:
+    assert has_any_suffix("file.txt") is True
+    assert has_any_suffix("README") is False
