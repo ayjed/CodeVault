@@ -704,3 +704,8 @@ def invert_unique(mapping: Mapping[K, V]) -> dict[V, K]:
             raise ValueError(f"Duplicate value: {val!r}")
         result[val] = key
     return result
+
+
+def filter_by_keys(mapping: Mapping[K, V], predicate: Callable[[K], bool]) -> dict[K, V]:
+    """Return a new dict containing entries whose keys satisfy *predicate*."""
+    return {k: v for k, v in mapping.items() if predicate(k)}

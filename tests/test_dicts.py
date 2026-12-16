@@ -22,6 +22,7 @@ from codevault.dicts import (
     dict_intersection,
     dict_subset,
     ensure_defaults,
+    filter_by_keys,
     filter_dict,
     filter_keys,
     filter_values,
@@ -367,3 +368,7 @@ def test_invert_unique() -> None:
     assert invert_unique({"a": 1, "b": 2}) == {1: "a", 2: "b"}
     with pytest.raises(ValueError):
         invert_unique({"a": 1, "b": 1})
+
+
+def test_filter_by_keys() -> None:
+    assert filter_by_keys({"a": 1, "ab": 2, "c": 3}, lambda k: len(k) == 1) == {"a": 1, "c": 3}
