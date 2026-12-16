@@ -2882,6 +2882,10 @@ Example:
     >>> parse_human_number("2.5M")
     2500000.0
 
+### `def pearson_correlation(xs: 'Sequence[float]', ys: 'Sequence[float]') -> 'float'`
+
+Return the Pearson correlation coefficient of *xs* and *ys*.
+
 ### `def percent_change(old: 'float', new: 'float') -> 'float'`
 
 Return percentage change ``((new - old) / abs(old)) * 100``.
@@ -2963,6 +2967,10 @@ Return the root mean square of ``values``.
 
 Raises:
     ValueError: If ``values`` is empty.
+
+### `def roi(gain: 'float', cost: 'float') -> 'float'`
+
+Return Return on Investment ``(gain - cost) / cost``.
 
 ### `def round_half_up(value: 'int | float | Decimal', decimals: 'int' = 0) -> 'Decimal'`
 
@@ -3061,6 +3069,10 @@ Return sample (or population when ``sample=False``) variance of ``values``.
 ### `def variance_population(values: 'Sequence[float]') -> 'float'`
 
 Return the population variance of *values*.
+
+### `def vector_norm(values: 'Sequence[float]') -> 'float'`
+
+Return the Euclidean L2 norm of *values*.
 
 ### `def weighted_average(values: 'Sequence[float]', weights: 'Sequence[float]') -> 'float'`
 
@@ -3619,6 +3631,10 @@ Extract substrings enclosed in matching double or single quotes.
 
 Extract HTTP/HTTPS URLs from ``text``, stripping trailing sentence punctuation.
 
+### `def extract_urls_plain(text: 'str') -> 'list[str]'`
+
+Extract ``http://`` and ``https://`` URLs from plain *text*.
+
 ### `def filter_lines(text: 'str', *, contains: 'str | None' = None, exclude_empty: 'bool' = False) -> 'str'`
 
 Filter lines of ``text`` by substring containment and/or non-emptiness.
@@ -3638,6 +3654,10 @@ Return True if *text* is non-empty and contains only ASCII letters.
 ### `def has_whitespace(text: 'str') -> 'bool'`
 
 Return True if *text* contains any whitespace character.
+
+### `def hex_to_css_rgba(hex_color: 'str', alpha: 'float' = 1.0) -> 'str'`
+
+Convert ``#RRGGBB`` and *alpha* to a CSS ``rgba(...)`` string.
 
 ### `def hex_to_rgb(hex_color: 'str') -> 'tuple[int, int, int]'`
 
