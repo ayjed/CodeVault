@@ -1372,6 +1372,10 @@ Return ``True`` if running on a POSIX operating system (``os.name == 'posix'``).
 
 Return ``True`` if running on Windows (``sys.platform == 'win32'``).
 
+### `def is_windows_platform() -> 'bool'`
+
+Return True if the current OS platform is Windows.
+
 ### `def memory_size_bytes(obj: 'object') -> 'int'`
 
 Recursively estimate the in-memory footprint in bytes for containers and objects.
@@ -1520,6 +1524,10 @@ Return ``True`` if every key-value pair in ``subset`` matches ``superset``.
 ### `def ensure_defaults(mapping: 'Mapping[str, Any]', defaults: 'Mapping[str, Any]') -> 'dict[str, Any]'`
 
 Return a new dict containing ``mapping`` with missing keys populated from ``defaults``.
+
+### `def filter_by_keys(mapping: 'Mapping[K, V]', predicate: 'Callable[[K], bool]') -> 'dict[K, V]'`
+
+Return a new dict containing entries whose keys satisfy *predicate*.
 
 ### `def filter_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'dict[K, V]'`
 
@@ -2594,6 +2602,10 @@ Return ``True`` if integers ``a`` and ``b`` are coprime (``gcd(|a|, |b|) == 1``)
 
 Return ``True`` if ``n`` is evenly divisible by ``divisor`` (false for ``0``).
 
+### `def is_divisible_by(value: 'int', divisor: 'int') -> 'bool'`
+
+Return True if *divisor* is non-zero and *value* is divisible by *divisor*.
+
 ### `def is_divisible_by_all(value: 'int', divisors: 'Iterable[int]') -> 'bool'`
 
 Return True if *value* is divisible by every divisor in *divisors*.
@@ -3094,6 +3106,10 @@ Return ``True`` if ``path`` ends with any of ``extensions`` (case-insensitive).
 
 Return ``True`` if ``path`` includes an explicit parent directory component.
 
+### `def is_dotfile(path: 'str | Path') -> 'bool'`
+
+Return True if *path* has a filename starting with a dot (excluding ``.`` and ``..``).
+
 ### `def is_empty_dir(path: 'str | Path') -> 'bool'`
 
 Return ``True`` if ``path`` is an existing directory containing no entries.
@@ -3514,6 +3530,10 @@ Filter lines of ``text`` by substring containment and/or non-emptiness.
 ### `def has_mixed_case(text: 'str') -> 'bool'`
 
 Return True if *text* contains both uppercase and lowercase letters.
+
+### `def has_only_digits(text: 'str') -> 'bool'`
+
+Return True if *text* is non-empty and contains only ASCII digits.
 
 ### `def has_whitespace(text: 'str') -> 'bool'`
 
@@ -4483,6 +4503,10 @@ Validate whether ``value`` is a valid UUID string, optionally checking version.
 Example:
     >>> is_uuid("550e8400-e29b-41d4-a716-446655440000", version=4)
     True
+
+### `def is_valid_blake2b_hex(value: 'str') -> 'bool'`
+
+Return True if *value* is a 128-character hexadecimal BLAKE2b digest.
 
 ### `def is_valid_crc32(value: 'str') -> 'bool'`
 
