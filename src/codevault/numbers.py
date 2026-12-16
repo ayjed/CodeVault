@@ -1265,3 +1265,17 @@ def gross_margin(revenue: float, cost: float) -> float:
     if revenue == 0:
         raise ValueError("revenue must be non-zero")
     return (revenue - cost) / revenue
+
+
+def moving_sum(values: Sequence[float], window: int) -> list[float]:
+    """Return sliding-window sums of *values* with window size *window*."""
+    if window <= 0:
+        raise ValueError("window must be positive")
+    if window > len(values):
+        return []
+    curr = float(sum(values[:window]))
+    result = [curr]
+    for i in range(window, len(values)):
+        curr += values[i] - values[i - window]
+        result.append(curr)
+    return result

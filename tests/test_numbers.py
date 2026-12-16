@@ -80,6 +80,7 @@ from codevault.numbers import (
     midrange,
     moving_average,
     moving_median,
+    moving_sum,
     net_present_value,
     next_power_of_two,
     normalize_l2,
@@ -826,3 +827,10 @@ def test_gross_margin() -> None:
     assert gross_margin(200.0, 50.0) == 0.75
     with pytest.raises(ValueError):
         gross_margin(0.0, 50.0)
+
+
+def test_moving_sum() -> None:
+    assert moving_sum([1.0, 2.0, 3.0, 4.0], 2) == [3.0, 5.0, 7.0]
+    assert moving_sum([1.0], 3) == []
+    with pytest.raises(ValueError):
+        moving_sum([1.0], 0)
