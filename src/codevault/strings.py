@@ -1084,3 +1084,8 @@ def rgb_to_css(r: int, g: int, b: int, alpha: float | None = None) -> str:
 def extract_mentions(text: str) -> list[str]:
     """Extract ``@mention`` usernames (without leading ``@``) from *text*."""
     return re.findall(r"(?<!\w)@([A-Za-z0-9_]+)", text)
+
+
+def strip_markdown_links(text: str) -> str:
+    """Replace Markdown ``[label](url)`` links in *text* with ``label``."""
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)

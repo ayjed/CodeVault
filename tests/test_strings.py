@@ -78,6 +78,7 @@ from codevault.strings import (
     strip_empty_lines,
     strip_html_tags,
     strip_leading_zeros,
+    strip_markdown_links,
     strip_non_ascii,
     strip_prefix_ci,
     strip_prefixes,
@@ -650,3 +651,7 @@ def test_rgb_to_css() -> None:
 def test_extract_mentions() -> None:
     assert extract_mentions("Hi @alice and @bob_1!") == ["alice", "bob_1"]
     assert extract_mentions("email@example.com") == []
+
+
+def test_strip_markdown_links() -> None:
+    assert strip_markdown_links("See [docs](https://example.com) now.") == "See docs now."
