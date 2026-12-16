@@ -20,6 +20,7 @@ from codevault.algorithms import (
     equal_range,
     graph_degrees,
     hamming_distance,
+    is_bipartite,
     jaccard_similarity,
     kmp_search,
     longest_common_subsequence,
@@ -337,3 +338,8 @@ def test_quickselect() -> None:
 
 def test_graph_degrees() -> None:
     assert graph_degrees({"a": ["b", "c"], "b": ["a"], "c": []}) == {"a": 2, "b": 1, "c": 0}
+
+
+def test_is_bipartite() -> None:
+    assert is_bipartite({1: [2], 2: [1, 3], 3: [2]}) is True
+    assert is_bipartite({1: [2, 3], 2: [1, 3], 3: [1, 2]}) is False

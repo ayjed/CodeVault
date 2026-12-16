@@ -983,3 +983,22 @@ def quickselect(items: Sequence[C], k: int) -> C:
 def graph_degrees(adj: Mapping[T, Iterable[T]]) -> dict[T, int]:
     """Return the out-degree (or degree) of each node in adjacency mapping *adj*."""
     return {node: len(list(neighbors)) for node, neighbors in adj.items()}
+
+
+def is_bipartite(adj: Mapping[T, Iterable[T]]) -> bool:
+    """Return True if undirected graph *adj* is 2-colorable (bipartite)."""
+    color: dict[T, int] = {}
+    for start in adj:
+        if start in color:
+            continue
+        color[start] = 0
+        queue: deque[T] = deque([start])
+        while queue:
+            node = queue.popleft()
+            for nb in adj.get(node, ()):
+                if nb not in color:
+                    color[nb] = 1 - color[node]
+                    queue.append(nb)
+                elif color[nb] == color[node]:
+                    return False
+    return True
