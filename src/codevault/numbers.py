@@ -1155,3 +1155,17 @@ def matrix_identity(size: int) -> list[list[float]]:
     if size < 0:
         raise ValueError("size must be non-negative")
     return [[1.0 if r == c else 0.0 for c in range(size)] for r in range(size)]
+
+
+def matrix_add(
+    a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]
+) -> list[list[float]]:
+    """Return the element-wise sum of two same-shaped 2D matrices."""
+    if len(a) != len(b):
+        raise ValueError("matrices must have the same number of rows")
+    result: list[list[float]] = []
+    for row_a, row_b in zip(a, b, strict=True):
+        if len(row_a) != len(row_b):
+            raise ValueError("matrices must have the same number of columns")
+        result.append([x + y for x, y in zip(row_a, row_b, strict=True)])
+    return result

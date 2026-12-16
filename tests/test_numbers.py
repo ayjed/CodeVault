@@ -64,6 +64,7 @@ from codevault.numbers import (
     lerp,
     linear_interpolate_series,
     manhattan_distance,
+    matrix_add,
     matrix_identity,
     matrix_trace,
     matrix_transpose,
@@ -737,3 +738,9 @@ def test_matrix_identity() -> None:
     assert matrix_identity(0) == []
     with pytest.raises(ValueError):
         matrix_identity(-1)
+
+
+def test_matrix_add() -> None:
+    assert matrix_add([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [[6, 8], [10, 12]]
+    with pytest.raises(ValueError):
+        matrix_add([[1, 2]], [[1], [2]])
