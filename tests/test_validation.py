@@ -445,3 +445,10 @@ def test_is_valid_blake2b_hex() -> None:
 def test_is_valid_sha384() -> None:
     assert is_valid_sha384("a" * 96) is True
     assert is_valid_sha384("a" * 64) is False
+
+
+def test_cron_and_iso_datetime_boundary_cases() -> None:
+    assert is_cron_expr("1-a * * * *") is False
+    assert is_cron_expr("a-5 * * * *") is False
+    assert is_iso_datetime("   ") is False
+    assert is_iso_datetime("") is False
