@@ -694,3 +694,13 @@ def pop_many(mapping: dict[K, V], keys: Iterable[K]) -> dict[K, V]:
         if key in mapping:
             removed[key] = mapping.pop(key)
     return removed
+
+
+def invert_unique(mapping: Mapping[K, V]) -> dict[V, K]:
+    """Invert *mapping*, raising ValueError if duplicate values exist."""
+    result: dict[V, K] = {}
+    for key, val in mapping.items():
+        if val in result:
+            raise ValueError(f"Duplicate value: {val!r}")
+        result[val] = key
+    return result

@@ -35,6 +35,7 @@ from codevault.dicts import (
     invert_dict,
     invert_dict_sets,
     invert_multi_dict,
+    invert_unique,
     keys_sorted_by_value,
     map_keys,
     merge_all_shallow,
@@ -360,3 +361,9 @@ def test_pop_many() -> None:
     data = {"a": 1, "b": 2, "c": 3}
     assert pop_many(data, ["a", "c", "z"]) == {"a": 1, "c": 3}
     assert data == {"b": 2}
+
+
+def test_invert_unique() -> None:
+    assert invert_unique({"a": 1, "b": 2}) == {1: "a", 2: "b"}
+    with pytest.raises(ValueError):
+        invert_unique({"a": 1, "b": 1})
