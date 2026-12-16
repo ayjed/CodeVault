@@ -1169,3 +1169,8 @@ def matrix_add(
             raise ValueError("matrices must have the same number of columns")
         result.append([x + y for x, y in zip(row_a, row_b, strict=True)])
     return result
+
+
+def matrix_scale(matrix: Sequence[Sequence[float]], scalar: float) -> list[list[float]]:
+    """Return *matrix* multiplied element-wise by *scalar*."""
+    return [[val * scalar for val in row] for row in matrix]

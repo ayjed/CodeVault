@@ -66,6 +66,7 @@ from codevault.numbers import (
     manhattan_distance,
     matrix_add,
     matrix_identity,
+    matrix_scale,
     matrix_trace,
     matrix_transpose,
     mean,
@@ -744,3 +745,7 @@ def test_matrix_add() -> None:
     assert matrix_add([[1, 2], [3, 4]], [[5, 6], [7, 8]]) == [[6, 8], [10, 12]]
     with pytest.raises(ValueError):
         matrix_add([[1, 2]], [[1], [2]])
+
+
+def test_matrix_scale() -> None:
+    assert matrix_scale([[1, -2], [3, 0]], 2.0) == [[2.0, -4.0], [6.0, 0.0]]
