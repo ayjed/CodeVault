@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Reject mixed standard alphabet characters when decoding URL-safe Base64, with strict alphabet and padding regression tests.
+
 - `codevault.algorithms` module with `lower_bound`, `upper_bound`, `equal_range`, `binary_search`, `topological_sort`, `bfs_shortest_path`, `dijkstra_shortest_path`, `connected_components`, `merge_intervals`, `PrefixTrie`, `LRUCache`, `TTLCache`, `rle_encode`, `rle_decode`, and `reservoir_sample`.
 - String utilities: `levenshtein_distance`, `strip_accents`, `remove_affixes`, `template_render`, `word_count`, `line_count`, `extract_emails`, `extract_urls`, `normalize_newlines`, `ensure_trailing_newline`, `similarity_ratio`, `escape_markdown`, `strip_html_tags`, `common_prefix`, and `common_suffix`.
 - Math and statistics helpers: `gcd`, `lcm`, `prime_factors`, `mean`, `median`, `stddev`, `variance`, `weighted_average`, `normalize_range`, `human_int`, `parse_human_number`, `fibonacci`, `is_power_of_two`, `next_power_of_two`, `running_total`, and `delta_series`.

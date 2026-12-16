@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import base64
+import binascii
 import codecs
 import hashlib
 import hmac
 import html
+import re
 import zlib
 from urllib.parse import quote, quote_plus, unquote, unquote_plus
 
@@ -30,13 +32,18 @@ def b64_decode(
     as_bytes: bool = False,
     encoding: str = "utf-8",
 ) -> str | bytes:
-    """Decode Base64 data into a UTF-8 string or raw ``bytes``.
+    """Decode standard or URL-safe Base64 into a UTF-8 string or raw ``bytes``.
+
+    When ``urlsafe=True``, only the URL-safe ``-`` and ``_`` alphabet is accepted;
+    standard ``+`` and ``/`` characters are rejected instead of being mixed in.
 
     Example:
         >>> b64_decode("aGVsbG8=")
         'hello'
     """
     raw = token.encode("ascii") if isinstance(token, str) else token
+    if urlsafe and re.fullmatch(rb"[A-Za-z0-9_-]*={0,2}", raw) is None:
+        raise binascii.Error("invalid URL-safe Base64 alphabet or padding")
     decoded = base64.b64decode(raw, altchars=b"-_" if urlsafe else None, validate=True)
     return decoded if as_bytes else decoded.decode(encoding)
 
