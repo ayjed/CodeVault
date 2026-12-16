@@ -1167,3 +1167,8 @@ def rgb_to_grayscale(r: int, g: int, b: int) -> int:
         if not (0 <= ch <= 255):
             raise ValueError("RGB channels must be in 0..255")
     return round(0.299 * r + 0.587 * g + 0.114 * b)
+
+
+def extract_numbers_plain(text: str) -> list[str]:
+    """Extract integer and decimal number substrings from *text*."""
+    return re.findall(r"-?\d+(?:\.\d+)?", text)

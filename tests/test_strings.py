@@ -33,6 +33,7 @@ from codevault.strings import (
     extract_ipv4_plain,
     extract_mentions,
     extract_numbers,
+    extract_numbers_plain,
     extract_quoted_strings,
     extract_urls,
     extract_urls_plain,
@@ -700,3 +701,7 @@ def test_rgb_to_grayscale() -> None:
     assert rgb_to_grayscale(0, 0, 0) == 0
     with pytest.raises(ValueError):
         rgb_to_grayscale(300, 0, 0)
+
+
+def test_extract_numbers_plain() -> None:
+    assert extract_numbers_plain("a -3.5 b 42 c") == ["-3.5", "42"]
