@@ -1321,3 +1321,8 @@ def rule_of_72(annual_rate_pct: float) -> float:
     if annual_rate_pct <= 0:
         raise ValueError("annual_rate_pct must be positive")
     return 72.0 / annual_rate_pct
+
+
+def deg_to_rad(degrees: float) -> float:
+    """Convert *degrees* to radians."""
+    return math.radians(degrees)

@@ -24,6 +24,7 @@ from codevault.numbers import (
     compound_interest,
     covariance_population,
     cube_root,
+    deg_to_rad,
     degrees_to_radians,
     delta_series,
     digital_root,
@@ -875,3 +876,7 @@ def test_rule_of_72() -> None:
     assert rule_of_72(8.0) == 9.0
     with pytest.raises(ValueError):
         rule_of_72(0.0)
+
+
+def test_deg_to_rad() -> None:
+    assert deg_to_rad(180.0) == pytest.approx(3.141592653589793)
