@@ -1100,3 +1100,24 @@ def hex_to_css_rgba(hex_color: str, alpha: float = 1.0) -> str:
 def extract_urls_plain(text: str) -> list[str]:
     """Extract ``http://`` and ``https://`` URLs from plain *text*."""
     return re.findall(r"https?://[^\s<>'\)]+", text)
+
+
+def rgb_to_hsl(r: int, g: int, b: int) -> tuple[float, float, float]:
+    """Convert 8-bit RGB (0..255) to ``(h_deg, s_pct, l_pct)`` rounded to 1 decimal."""
+    for ch in (r, g, b):
+        if not (0 <= ch <= 255):
+            raise ValueError("RGB channels must be in 0..255")
+    rf, gf, bf = r / 255.0, g / 255.0, b / 255.0
+    hi, lo = max(rf, gf, bf), min(rf, gf, bf)
+    l_val = (hi + lo) / 2.0
+    if hi == lo:
+        return (0.0, 0.0, round(l_val * 100.0, 1))
+    d = hi - lo
+    s_val = d / (2.0 - hi - lo) if l_val > 0.5 else d / (hi + lo)
+    if hi == rf:
+        h_val = (gf - bf) / d + (6.0 if gf < bf else 0.0)
+    elif hi == gf:
+        h_val = (bf - rf) / d + 2.0
+    else:
+        h_val = (rf - gf) / d + 4.0
+    return (round(h_val * 60.0, 1), round(s_val * 100.0, 1), round(l_val * 100.0, 1))

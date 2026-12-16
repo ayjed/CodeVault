@@ -65,6 +65,7 @@ from codevault.strings import (
     reverse_words,
     rgb_to_css,
     rgb_to_hex,
+    rgb_to_hsl,
     similarity_ratio,
     slugify,
     soundex,
@@ -668,3 +669,10 @@ def test_extract_urls_plain() -> None:
         "https://example.com/a",
         "http://test.org.",
     ]
+
+
+def test_rgb_to_hsl() -> None:
+    assert rgb_to_hsl(255, 0, 0) == (0.0, 100.0, 50.0)
+    assert rgb_to_hsl(0, 0, 0) == (0.0, 0.0, 0.0)
+    with pytest.raises(ValueError):
+        rgb_to_hsl(-1, 0, 0)
