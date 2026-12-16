@@ -7,6 +7,7 @@ import pytest
 from codevault.numbers import (
     approx_equal,
     average_or_zero,
+    break_even_units,
     cagr,
     chebyshev_distance,
     clamp,
@@ -812,3 +813,9 @@ def test_roi() -> None:
     assert roi(150.0, 100.0) == 0.5
     with pytest.raises(ValueError):
         roi(100.0, 0.0)
+
+
+def test_break_even_units() -> None:
+    assert break_even_units(1000.0, 50.0, 30.0) == 50.0
+    with pytest.raises(ValueError):
+        break_even_units(1000.0, 20.0, 30.0)

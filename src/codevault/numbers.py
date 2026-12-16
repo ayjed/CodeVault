@@ -1248,3 +1248,13 @@ def roi(gain: float, cost: float) -> float:
     if cost == 0:
         raise ValueError("cost must be non-zero")
     return (gain - cost) / cost
+
+
+def break_even_units(
+    fixed_cost: float, price_per_unit: float, variable_cost_per_unit: float
+) -> float:
+    """Return the break-even sales volume in units."""
+    margin = price_per_unit - variable_cost_per_unit
+    if margin <= 0:
+        raise ValueError("price_per_unit must exceed variable_cost_per_unit")
+    return fixed_cost / margin

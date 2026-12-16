@@ -374,6 +374,7 @@ from codevault.iterators import (
 from codevault.numbers import (
     approx_equal,
     average_or_zero,
+    break_even_units,
     cagr,
     chebyshev_distance,
     clamp,
@@ -829,6 +830,7 @@ __all__ = [
     "binary_search",
     "blake2b_hash",
     "bottom_k",
+    "break_even_units",
     "build_url",
     "bullet_list",
     "business_days_between",
