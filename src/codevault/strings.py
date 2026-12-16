@@ -1126,3 +1126,31 @@ def rgb_to_hsl(r: int, g: int, b: int) -> tuple[float, float, float]:
 def extract_emails_plain(text: str) -> list[str]:
     """Extract email-like ``local@domain.tld`` substrings from *text*."""
     return re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text)
+
+
+def hsl_to_rgb(h_deg: float, s_pct: float, l_pct: float) -> tuple[int, int, int]:
+    """Convert HSL (*h_deg* in 0..360, *s_pct* and *l_pct* in 0..100) to 8-bit RGB."""
+    h = (h_deg % 360.0) / 360.0
+    s = max(0.0, min(100.0, s_pct)) / 100.0
+    l_val = max(0.0, min(100.0, l_pct)) / 100.0
+    if s == 0.0:
+        v = round(l_val * 255)
+        return (v, v, v)
+    q = l_val * (1.0 + s) if l_val < 0.5 else l_val + s - l_val * s
+    p = 2.0 * l_val - q
+
+    def _hue_to_rgb(t: float) -> float:
+        t = t % 1.0
+        if t < 1.0 / 6.0:
+            return p + (q - p) * 6.0 * t
+        if t < 0.5:
+            return q
+        if t < 2.0 / 3.0:
+            return p + (q - p) * (2.0 / 3.0 - t) * 6.0
+        return p
+
+    return (
+        round(_hue_to_rgb(h + 1.0 / 3.0) * 255),
+        round(_hue_to_rgb(h) * 255),
+        round(_hue_to_rgb(h - 1.0 / 3.0) * 255),
+    )

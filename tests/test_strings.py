@@ -42,6 +42,7 @@ from codevault.strings import (
     has_whitespace,
     hex_to_css_rgba,
     hex_to_rgb,
+    hsl_to_rgb,
     indent_nonempty,
     is_ascii_alnum,
     is_ascii_alpha,
@@ -681,3 +682,8 @@ def test_rgb_to_hsl() -> None:
 
 def test_extract_emails_plain() -> None:
     assert extract_emails_plain("Contact a@b.com or c.d@sub.org.") == ["a@b.com", "c.d@sub.org"]
+
+
+def test_hsl_to_rgb() -> None:
+    assert hsl_to_rgb(0.0, 100.0, 50.0) == (255, 0, 0)
+    assert hsl_to_rgb(0.0, 0.0, 0.0) == (0, 0, 0)
