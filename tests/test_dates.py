@@ -48,6 +48,7 @@ from codevault.dates import (
     is_weekday,
     is_weekend,
     is_weekend_or_holiday,
+    iso_week_bounds,
     iter_months,
     iter_weekdays,
     month_bounds,
@@ -473,3 +474,12 @@ def test_dates_year_and_month_boundary_edge_cases() -> None:
     assert is_first_day_of_month(date(2024, 2, 1)) is True
     assert is_last_day_of_year(date(2023, 12, 31)) is True
     assert is_last_day_of_year(date(2024, 1, 1)) is False
+
+
+def test_iso_week_bounds() -> None:
+    mon, sun = iso_week_bounds(2026, 1)
+    assert mon.weekday() == 0
+    assert sun.weekday() == 6
+    assert (sun - mon).days == 6
+    with pytest.raises(ValueError):
+        iso_week_bounds(2026, 54)
