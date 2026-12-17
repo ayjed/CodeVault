@@ -1172,3 +1172,15 @@ def rgb_to_grayscale(r: int, g: int, b: int) -> int:
 def extract_numbers_plain(text: str) -> list[str]:
     """Extract integer and decimal number substrings from *text*."""
     return re.findall(r"-?\d+(?:\.\d+)?", text)
+
+
+def collapse_whitespace(text: str) -> str:
+    """Collapse runs of whitespace to single spaces and strip leading/trailing space."""
+    return " ".join(text.split())
+
+
+def split_camel_case(text: str) -> list[str]:
+    """Split a camelCase or PascalCase identifier into its constituent words."""
+    if not text:
+        return []
+    return re.findall(r"[A-Z]+(?=[A-Z][a-z]|\b)|[A-Z]?[a-z]+|[0-9]+", text)

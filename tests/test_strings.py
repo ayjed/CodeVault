@@ -6,6 +6,7 @@ from codevault.strings import (
     abbreviate_words,
     collapse_blank_lines,
     collapse_char,
+    collapse_whitespace,
     common_lines,
     common_prefix,
     common_suffix,
@@ -74,6 +75,7 @@ from codevault.strings import (
     similarity_ratio,
     slugify,
     soundex,
+    split_camel_case,
     split_first_word,
     split_last_word,
     split_nonempty_lines,
@@ -719,3 +721,10 @@ def test_rgb_to_css_invalid_channel_error() -> None:
         rgb_to_css(256, 0, 0)
     with pytest.raises(ValueError):
         rgb_to_css(0, -1, 0)
+
+
+def test_collapse_whitespace_and_split_camel_case() -> None:
+    assert collapse_whitespace("  hello \t  world \n ") == "hello world"
+    assert collapse_whitespace("   ") == ""
+    assert split_camel_case("parseHTTPResponse2") == ["parse", "HTTP", "Response", "2"]
+    assert split_camel_case("") == []
