@@ -702,3 +702,10 @@ def is_first_day_of_year(d: date) -> bool:
 def is_last_day_of_year(d: date) -> bool:
     """Return True if *d* is December 31st."""
     return d.month == 12 and d.day == 31
+
+
+def iso_week_bounds(year: int, week: int) -> tuple[date, date]:
+    """Return inclusive ``(Monday, Sunday)`` dates for ISO-8601 ``(year, week)``."""
+    monday = date.fromisocalendar(year, week, 1)
+    sunday = date.fromisocalendar(year, week, 7)
+    return (monday, sunday)
