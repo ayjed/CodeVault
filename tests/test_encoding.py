@@ -54,6 +54,13 @@ def test_b64_roundtrip() -> None:
         b64_decode("-_4=")
     with pytest.raises((binascii.Error, ValueError)):
         b64_decode("abc===", urlsafe=True)
+    assert b64_encode("") == ""
+    assert b64_decode("", urlsafe=True) == ""
+    assert b64_decode(b"aGVsbG8=", as_bytes=True) == b"hello"
+    with pytest.raises((binascii.Error, ValueError)):
+        b64_decode("aGVs bG8=", urlsafe=True)
+    with pytest.raises(UnicodeEncodeError):
+        b64_decode("café", urlsafe=True)
 
 
 def test_hex_roundtrip() -> None:
