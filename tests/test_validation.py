@@ -57,10 +57,12 @@ from codevault.validation import (
     is_valid_port_or_zero,
     is_valid_port_range,
     is_valid_port_str,
+    is_valid_semver,
     is_valid_sha1,
     is_valid_sha256,
     is_valid_sha384,
     is_valid_sha512,
+    is_valid_slug,
     is_valid_uuid_v4,
     require,
     validate_keys,
@@ -452,3 +454,15 @@ def test_cron_and_iso_datetime_boundary_cases() -> None:
     assert is_cron_expr("a-5 * * * *") is False
     assert is_iso_datetime("   ") is False
     assert is_iso_datetime("") is False
+
+
+def test_is_valid_semver_and_slug() -> None:
+    assert is_valid_semver("1.2.3") is True
+    assert is_valid_semver("1.0.0-alpha.1+build.42") is True
+    assert is_valid_semver("01.2.3") is False
+    assert is_valid_semver("1.2") is False
+
+    assert is_valid_slug("hello-world-2") is True
+    assert is_valid_slug("Hello-World") is False
+    assert is_valid_slug("-leading") is False
+    assert is_valid_slug("double--dash") is False
