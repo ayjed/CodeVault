@@ -44,6 +44,7 @@ from codevault.paths import (
     path_name,
     read_bytes_range,
     read_text_lines,
+    relative_to_safe,
     remove_empty_dirs,
     safe_join,
     sanitize_filename,
@@ -375,3 +376,9 @@ def test_paths_subpath_and_dotfile_edge_cases() -> None:
     assert is_relative_subpath("a/b", "a/b") is True
     assert is_dotfile(".") is False
     assert is_dotfile("..") is False
+
+
+def test_relative_to_safe(tmp_path: Path) -> None:
+    sub = tmp_path / "a" / "b.txt"
+    assert relative_to_safe(sub, tmp_path) == Path("a") / "b.txt"
+    assert relative_to_safe(tmp_path.parent, tmp_path) is None

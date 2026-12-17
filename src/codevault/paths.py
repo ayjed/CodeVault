@@ -502,3 +502,11 @@ def is_dotfile(path: str | Path) -> bool:
 def is_absolute_path(path: str | Path) -> bool:
     """Return True if *path* is an absolute filesystem path."""
     return Path(path).is_absolute()
+
+
+def relative_to_safe(path: str | Path, base: str | Path) -> Path | None:
+    """Return ``path`` relative to ``base``, or ``None`` if ``path`` is outside ``base``."""
+    try:
+        return Path(path).resolve().relative_to(Path(base).resolve())
+    except ValueError:
+        return None
