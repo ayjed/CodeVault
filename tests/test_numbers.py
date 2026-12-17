@@ -110,12 +110,14 @@ from codevault.numbers import (
     roi,
     round_half_up,
     round_to_nearest,
+    round_to_step,
     rule_of_72,
     running_total,
     safe_divide,
     shannon_entropy,
     sign,
     sign_changes,
+    sign_value,
     simple_interest,
     softmax,
     sphere_surface_area,
@@ -961,3 +963,13 @@ def test_geometry_3d_zero_dimensions() -> None:
     assert sphere_surface_area(0.0) == 0.0
     assert cylinder_volume(2.0, 0.0) == 0.0
     assert cone_volume(0.0, 5.0) == 0.0
+
+
+def test_round_to_step_and_sign_value() -> None:
+    assert round_to_step(1.37, 0.25) == pytest.approx(1.25)
+    assert round_to_step(1.38, 0.25) == pytest.approx(1.50)
+    with pytest.raises(ValueError):
+        round_to_step(1.0, 0.0)
+    assert sign_value(-5.0) == -1
+    assert sign_value(0.0) == 0
+    assert sign_value(3.2) == 1

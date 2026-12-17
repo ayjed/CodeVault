@@ -1405,3 +1405,21 @@ def angle_between_vectors(a: Sequence[float], b: Sequence[float]) -> float:
         raise ValueError("vectors must have non-zero norm")
     cos_theta = max(-1.0, min(1.0, dot_product(a, b) / (na * nb)))
     return math.acos(cos_theta)
+
+
+def round_to_step(value: float, step: float) -> float:
+    """Snap ``value`` to the nearest multiple of positive ``step``."""
+    if step <= 0 or not math.isfinite(step):
+        raise ValueError("step must be positive and finite")
+    if not math.isfinite(value):
+        raise ValueError("value must be finite")
+    return round(value / step) * step
+
+
+def sign_value(value: float) -> int:
+    """Return ``-1`` if ``value < 0``, ``1`` if ``value > 0``, else ``0``."""
+    if value > 0:
+        return 1
+    if value < 0:
+        return -1
+    return 0
