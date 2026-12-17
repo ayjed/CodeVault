@@ -540,3 +540,30 @@ def is_tel_url(url: str) -> bool:
 def is_ssh_url(url: str) -> bool:
     """Return True if *url* uses the ``ssh`` scheme."""
     return url.lower().startswith("ssh://")
+
+
+def strip_tracking_params(
+    url: str,
+    *,
+    extra_params: Iterable[str] = (),
+) -> str:
+    """Remove common tracking query parameters (``utm_*``, ``fbclid``, ``gclid``) from ``url``."""
+    parsed = urlparse(url)
+    if not parsed.query:
+        return url
+    blocked = {"fbclid", "gclid", "mc_cid", "mc_eid"} | {p.lower() for p in extra_params}
+    kept = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in blocked
+    ]
+    return urlunparse(
+        (
+            parsed.scheme,
+            parsed.netloc,
+            parsed.path,
+            parsed.params,
+            urlencode(kept, doseq=True),
+            parsed.fragment,
+        )
+    )
