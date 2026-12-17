@@ -5,6 +5,8 @@ import binascii
 import pytest
 
 from codevault.encoding import (
+    ascii85_decode,
+    ascii85_encode,
     b64_decode,
     b64_encode,
     base32_decode,
@@ -27,8 +29,6 @@ from codevault.encoding import (
     sha256_hash,
     sha384_hash,
     sha512_hash,
-    ascii85_decode,
-    ascii85_encode,
     url_decode,
     url_encode,
     verify_hmac_signature,
