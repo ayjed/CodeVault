@@ -714,3 +714,15 @@ def filter_by_keys(mapping: Mapping[K, V], predicate: Callable[[K], bool]) -> di
 def filter_by_values(mapping: Mapping[K, V], predicate: Callable[[V], bool]) -> dict[K, V]:
     """Return a new dict containing entries whose values satisfy *predicate*."""
     return {k: v for k, v in mapping.items() if predicate(v)}
+
+
+def pick_keys(mapping: Mapping[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Return a new dict containing only the entries whose keys appear in ``keys``."""
+    allowed = set(keys)
+    return {k: v for k, v in mapping.items() if k in allowed}
+
+
+def omit_keys(mapping: Mapping[K, V], keys: Iterable[K]) -> dict[K, V]:
+    """Return a new dict excluding any entries whose keys appear in ``keys``."""
+    blocked = set(keys)
+    return {k: v for k, v in mapping.items() if k not in blocked}
