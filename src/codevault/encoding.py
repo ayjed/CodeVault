@@ -237,3 +237,22 @@ def sha224_hash(data: str | bytes, *, encoding: str = "utf-8") -> str:
     """Return the lowercase hexadecimal SHA-224 digest of ``data``."""
     raw = data.encode(encoding) if isinstance(data, str) else data
     return hashlib.sha224(raw).hexdigest()
+
+
+def ascii85_encode(data: str | bytes, *, encoding: str = "utf-8", adobe: bool = False) -> str:
+    """Encode ``data`` as an Ascii85 string."""
+    raw = data.encode(encoding) if isinstance(data, str) else data
+    return base64.a85encode(raw, adobe=adobe).decode("ascii")
+
+
+def ascii85_decode(
+    token: str | bytes,
+    *,
+    as_bytes: bool = False,
+    encoding: str = "utf-8",
+    adobe: bool = False,
+) -> str | bytes:
+    """Decode an Ascii85 string or bytes into a UTF-8 string or raw ``bytes``."""
+    raw = token.encode("ascii") if isinstance(token, str) else token
+    decoded = base64.a85decode(raw, adobe=adobe)
+    return decoded if as_bytes else decoded.decode(encoding)

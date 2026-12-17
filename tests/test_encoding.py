@@ -27,6 +27,8 @@ from codevault.encoding import (
     sha256_hash,
     sha384_hash,
     sha512_hash,
+    ascii85_decode,
+    ascii85_encode,
     url_decode,
     url_encode,
     verify_hmac_signature,
@@ -174,3 +176,12 @@ def test_sha224_hash() -> None:
     digest = sha224_hash("codevault")
     assert len(digest) == 56
     assert digest == sha224_hash(b"codevault")
+
+
+def test_ascii85_roundtrip() -> None:
+    tok = ascii85_encode("hello world")
+    assert ascii85_decode(tok) == "hello world"
+    assert ascii85_decode(tok, as_bytes=True) == b"hello world"
+    adobe_tok = ascii85_encode(b"abc", adobe=True)
+    assert adobe_tok.startswith("<~") and adobe_tok.endswith("~>")
+    assert ascii85_decode(adobe_tok, as_bytes=True, adobe=True) == b"abc"
