@@ -37,6 +37,7 @@ from codevault.urls import (
     replace_url_path,
     resolve_url_join,
     split_host_port,
+    strip_tracking_params,
     strip_url_fragment,
     strip_url_params,
     strip_url_port,
@@ -290,3 +291,12 @@ def test_is_tel_url() -> None:
 def test_is_ssh_url() -> None:
     assert is_ssh_url("ssh://git@github.com/org/repo.git") is True
     assert is_ssh_url("https://github.com/org/repo.git") is False
+
+
+def test_strip_tracking_params() -> None:
+    cleaned = strip_tracking_params(
+        "https://example.com/page?id=42&utm_source=x&fbclid=abc#sec",
+        extra_params=("ref",),
+    )
+    assert cleaned == "https://example.com/page?id=42#sec"
+    assert strip_tracking_params("https://example.com/plain") == "https://example.com/plain"
