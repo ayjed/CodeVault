@@ -1051,6 +1051,10 @@ Example:
 
 Return ``True`` if ``day`` is a weekend or appears in ``holidays``.
 
+### `def iso_week_bounds(year: 'int', week: 'int') -> 'tuple[date, date]'`
+
+Return inclusive ``(Monday, Sunday)`` dates for ISO-8601 ``(year, week)``.
+
 ### `def iter_months(start: 'date', end: 'date') -> 'Iterator[tuple[int, int]]'`
 
 Yield inclusive ``(year, month)`` pairs from ``start``'s month through ``end``'s month.
@@ -1685,6 +1689,10 @@ Example:
     >>> omit({"a": 1, "b": 2, "c": 3}, ["b"])
     {'a': 1, 'c': 3}
 
+### `def omit_keys(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Return a new dict excluding any entries whose keys appear in ``keys``.
+
 ### `def partition_dict(mapping: 'Mapping[K, V]', predicate: 'Callable[[K, V], bool]') -> 'tuple[dict[K, V], dict[K, V]]'`
 
 Split ``mapping`` into ``(matching, non_matching)`` dicts using ``predicate(key, value)``.
@@ -1700,6 +1708,10 @@ Return a new dict containing only the specified ``keys`` present in ``mapping``.
 Example:
     >>> pick({"a": 1, "b": 2, "c": 3}, ["a", "c"])
     {'a': 1, 'c': 3}
+
+### `def pick_keys(mapping: 'Mapping[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
+
+Return a new dict containing only the entries whose keys appear in ``keys``.
 
 ### `def pop_keys(mapping: 'dict[K, V]', keys: 'Iterable[K]') -> 'dict[K, V]'`
 
@@ -1771,6 +1783,14 @@ Return values from ``mapping`` ordered by their keys.
 ## `codevault.encoding`
 
 Encoding, decoding, hashing, and escaping utilities.
+
+### `def ascii85_decode(token: 'str | bytes', *, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8', adobe: 'bool' = False) -> 'str | bytes'`
+
+Decode an Ascii85 string or bytes into a UTF-8 string or raw ``bytes``.
+
+### `def ascii85_encode(data: 'str | bytes', *, encoding: 'str' = 'utf-8', adobe: 'bool' = False) -> 'str'`
+
+Encode ``data`` as an Ascii85 string.
 
 ### `def b64_decode(token: 'str | bytes', *, urlsafe: 'bool' = False, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
 
@@ -3066,6 +3086,10 @@ Round ``value`` to the nearest multiple of positive ``step``.
 Raises:
     ValueError: If ``step <= 0``.
 
+### `def round_to_step(value: 'float', step: 'float') -> 'float'`
+
+Snap ``value`` to the nearest multiple of positive ``step``.
+
 ### `def rule_of_72(annual_rate_pct: 'float') -> 'float'`
 
 Estimate years to double an investment at *annual_rate_pct* (e.g. 8 for 8%).
@@ -3110,6 +3134,10 @@ Zeros are ignored when tracking sign transitions.
 Example:
     >>> sign_changes([1, -2, 0, -3, 4])
     2
+
+### `def sign_value(value: 'float') -> 'int'`
+
+Return ``-1`` if ``value < 0``, ``1`` if ``value > 0``, else ``0``.
 
 ### `def simple_interest(principal: 'float', rate: 'float', periods: 'int') -> 'float'`
 
@@ -3395,6 +3423,10 @@ Raises:
 
 Read lines from ``path`` without trailing newlines, optionally dropping blank lines.
 
+### `def relative_to_safe(path: 'str | Path', base: 'str | Path') -> 'Path | None'`
+
+Return ``path`` relative to ``base``, or ``None`` if ``path`` is outside ``base``.
+
 ### `def remove_empty_dirs(root: 'str | Path', *, remove_root: 'bool' = False) -> 'int'`
 
 Recursively remove empty subdirectories under ``root`` bottom-up, returning count.
@@ -3586,6 +3618,10 @@ Collapse consecutive runs of single character ``char`` in ``text`` into one.
 
 Raises:
     ValueError: If ``len(char) != 1``.
+
+### `def collapse_whitespace(text: 'str') -> 'str'`
+
+Collapse runs of whitespace to single spaces and strip leading/trailing space.
 
 ### `def common_lines(a: 'str', b: 'str') -> 'list[str]'`
 
@@ -3978,6 +4014,10 @@ Returns an empty string if ``text`` contains no ASCII letters.
 Example:
     >>> soundex("Robert"), soundex("Rupert")
     ('R163', 'R163')
+
+### `def split_camel_case(text: 'str') -> 'list[str]'`
+
+Split a camelCase or PascalCase identifier into its constituent words.
 
 ### `def split_first_word(text: 'str') -> 'tuple[str, str]'`
 
@@ -4509,6 +4549,10 @@ Example:
     >>> split_host_port("[::1]:8080")
     ('::1', 8080)
 
+### `def strip_tracking_params(url: 'str', *, extra_params: 'Iterable[str]' = ()) -> 'str'`
+
+Remove common tracking query parameters (``utm_*``, ``fbclid``, ``gclid``) from ``url``.
+
 ### `def strip_url_fragment(url: 'str') -> 'str'`
 
 Return ``url`` without its ``#fragment`` component.
@@ -4814,6 +4858,10 @@ Return ``True`` if ``1 <= start <= end <= 65535``.
 
 Return ``True`` if ``value`` is an ASCII integer string in ``1..65535``.
 
+### `def is_valid_semver(value: 'str') -> 'bool'`
+
+Return True if *value* is a valid Semantic Versioning 2.0.0 string.
+
 ### `def is_valid_sha1(value: 'str') -> 'bool'`
 
 Return ``True`` if ``value`` is a 40-character hexadecimal SHA-1 digest.
@@ -4829,6 +4877,10 @@ Return True if *value* is a 96-character hexadecimal SHA-384 digest.
 ### `def is_valid_sha512(value: 'str') -> 'bool'`
 
 Return True if *value* is a 128-character hexadecimal SHA-512 digest.
+
+### `def is_valid_slug(value: 'str') -> 'bool'`
+
+Return True if *value* is a lowercase hyphen-separated ASCII slug.
 
 ### `def is_valid_uuid_v4(value: 'str') -> 'bool'`
 
