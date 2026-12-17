@@ -205,6 +205,8 @@ def normalize_url(
     parsed = urlparse(url)
     scheme = parsed.scheme.lower()
     host = (parsed.hostname or "").lower()
+    if ":" in host:
+        host = f"[{host}]"
     port = parsed.port
     if port is not None and _DEFAULT_PORTS.get(scheme) == port:
         port = None

@@ -113,6 +113,8 @@ def test_is_same_origin_and_normalize_url() -> None:
     assert normalize_url("http://example.com:8080/", strip_trailing_slash=True) == (
         "http://example.com:8080/"
     )
+    assert normalize_url("https://[2001:DB8::1]:443/a") == "https://[2001:db8::1]/a"
+    assert normalize_url("http://u:p@[::1]:8080/a") == "http://u:p@[::1]:8080/a"
 
 
 def test_ensure_url_scheme_and_mask_credentials() -> None:
