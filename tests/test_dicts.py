@@ -44,8 +44,10 @@ from codevault.dicts import (
     merge_dicts_with,
     merge_prefer_left,
     omit,
+    omit_keys,
     partition_dict,
     pick,
+    pick_keys,
     pop_keys,
     pop_many,
     rename_dict_keys,
@@ -383,3 +385,9 @@ def test_dicts_filter_empty_and_disjoint_regressions() -> None:
     assert filter_by_keys({}, lambda k: True) == {}
     assert filter_by_values({}, lambda v: True) == {}
     assert filter_by_keys({"a": 1}, lambda k: k == "z") == {}
+
+
+def test_pick_keys_and_omit_keys() -> None:
+    data = {"a": 1, "b": 2, "c": 3}
+    assert pick_keys(data, ["a", "c", "z"]) == {"a": 1, "c": 3}
+    assert omit_keys(data, ["b", "z"]) == {"a": 1, "c": 3}
