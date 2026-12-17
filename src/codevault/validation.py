@@ -606,3 +606,22 @@ def is_valid_blake2b_hex(value: str) -> bool:
 def is_valid_sha384(value: str) -> bool:
     """Return True if *value* is a 96-character hexadecimal SHA-384 digest."""
     return len(value) == 96 and all(ch in "0123456789abcdefABCDEF" for ch in value)
+
+
+_SEMVER_RE = re.compile(
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)"
+    r"(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
+    r"(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$"
+)
+_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def is_valid_semver(value: str) -> bool:
+    """Return True if *value* is a valid Semantic Versioning 2.0.0 string."""
+    return bool(_SEMVER_RE.fullmatch(value))
+
+
+def is_valid_slug(value: str) -> bool:
+    """Return True if *value* is a lowercase hyphen-separated ASCII slug."""
+    return bool(_SLUG_RE.fullmatch(value))
