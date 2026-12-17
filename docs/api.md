@@ -1774,7 +1774,10 @@ Encoding, decoding, hashing, and escaping utilities.
 
 ### `def b64_decode(token: 'str | bytes', *, urlsafe: 'bool' = False, as_bytes: 'bool' = False, encoding: 'str' = 'utf-8') -> 'str | bytes'`
 
-Decode Base64 data into a UTF-8 string or raw ``bytes``.
+Decode standard or URL-safe Base64 into a UTF-8 string or raw ``bytes``.
+
+When ``urlsafe=True``, only the URL-safe ``-`` and ``_`` alphabet is accepted;
+standard ``+`` and ``/`` characters are rejected instead of being mixed in.
 
 Example:
     >>> b64_decode("aGVsbG8=")
