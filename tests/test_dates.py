@@ -191,6 +191,8 @@ def test_parse_duration() -> None:
         parse_duration("abc")
     with pytest.raises(ValueError, match="Invalid"):
         parse_duration("10m extra")
+    with pytest.raises(ValueError, match="timedelta range"):
+        parse_duration("999999999999999999999999999999999999999999999s")
 
 
 def test_business_days_between() -> None:

@@ -254,7 +254,8 @@ def parse_duration(text: str) -> timedelta:
     Supports units ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms``.
 
     Raises:
-        ValueError: If ``text`` is empty or contains invalid tokens.
+        ValueError: If ``text`` is empty, contains invalid tokens, or exceeds the
+            range supported by :class:`datetime.timedelta`.
 
     Example:
         >>> parse_duration("1h 30m").total_seconds()
@@ -277,7 +278,10 @@ def parse_duration(text: str) -> timedelta:
     trailing = stripped[pos:]
     if trailing.strip() or pos == 0:
         raise ValueError(f"Invalid duration format: {text!r}")
-    return timedelta(seconds=total_seconds)
+    try:
+        return timedelta(seconds=total_seconds)
+    except OverflowError as exc:
+        raise ValueError("Duration exceeds the supported timedelta range") from exc
 
 
 def business_days_between(start: date, end: date, *, inclusive: bool = False) -> int:
