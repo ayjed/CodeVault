@@ -1103,7 +1103,8 @@ Parse a compact duration string (e.g. ``'1h 30m 500ms'``) into a ``timedelta``.
 Supports units ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms``.
 
 Raises:
-    ValueError: If ``text`` is empty or contains invalid tokens.
+    ValueError: If ``text`` is empty, contains invalid tokens, or exceeds the
+        range supported by :class:`datetime.timedelta`.
 
 Example:
     >>> parse_duration("1h 30m").total_seconds()
