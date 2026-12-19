@@ -185,12 +185,18 @@ def test_parse_duration() -> None:
     assert parse_duration("2w 1d 500ms") == timedelta(weeks=2, days=1, milliseconds=500)
     assert parse_duration("1.5m") == timedelta(seconds=90)
     assert parse_duration("45s") == timedelta(seconds=45)
+    assert parse_duration("999999999d") == timedelta(days=999_999_999)
+    assert parse_duration("999999999d 23h 59m 59.999999s") == timedelta.max
     with pytest.raises(ValueError, match="empty"):
         parse_duration("   ")
     with pytest.raises(ValueError, match="Invalid"):
         parse_duration("abc")
     with pytest.raises(ValueError, match="Invalid"):
         parse_duration("10m extra")
+    with pytest.raises(ValueError, match="timedelta range"):
+        parse_duration("999999999999999999999999999999999999999999999s")
+    with pytest.raises(ValueError, match="timedelta range"):
+        parse_duration("1000000000d")
 
 
 def test_business_days_between() -> None:

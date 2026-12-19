@@ -7,17 +7,18 @@ import math
 import re
 from collections.abc import Iterable, Iterator
 from datetime import date, datetime, time, timedelta, timezone
+from decimal import ROUND_HALF_EVEN, Decimal, localcontext
 
 _DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ISO_FRAC_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2})\.(\d+)(.*)$")
 _DURATION_TOKEN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w)", re.IGNORECASE)
 _DURATION_UNITS = {
-    "ms": 0.001,
-    "s": 1.0,
-    "m": 60.0,
-    "h": 3_600.0,
-    "d": 86_400.0,
-    "w": 604_800.0,
+    "ms": 1_000,
+    "s": 1_000_000,
+    "m": 60_000_000,
+    "h": 3_600_000_000,
+    "d": 86_400_000_000,
+    "w": 604_800_000_000,
 }
 
 
@@ -254,7 +255,8 @@ def parse_duration(text: str) -> timedelta:
     Supports units ``w``, ``d``, ``h``, ``m``, ``s``, and ``ms``.
 
     Raises:
-        ValueError: If ``text`` is empty or contains invalid tokens.
+        ValueError: If ``text`` is empty, contains invalid tokens, or exceeds the
+            range supported by :class:`datetime.timedelta`.
 
     Example:
         >>> parse_duration("1h 30m").total_seconds()
@@ -265,19 +267,26 @@ def parse_duration(text: str) -> timedelta:
         raise ValueError("Duration string must not be empty")
 
     pos = 0
-    total_seconds = 0.0
-    for match in _DURATION_TOKEN_RE.finditer(stripped):
-        gap = stripped[pos : match.start()]
-        if gap.strip():
-            raise ValueError(f"Invalid duration segment {gap!r} in {text!r}")
-        amount_str, unit = match.groups()
-        total_seconds += float(amount_str) * _DURATION_UNITS[unit.lower()]
-        pos = match.end()
+    with localcontext() as context:
+        context.prec = len(stripped) + 20
+        total_microseconds = Decimal(0)
+        for match in _DURATION_TOKEN_RE.finditer(stripped):
+            gap = stripped[pos : match.start()]
+            if gap.strip():
+                raise ValueError(f"Invalid duration segment {gap!r} in {text!r}")
+            amount_str, unit = match.groups()
+            total_microseconds += Decimal(amount_str) * _DURATION_UNITS[unit.lower()]
+            pos = match.end()
 
-    trailing = stripped[pos:]
-    if trailing.strip() or pos == 0:
-        raise ValueError(f"Invalid duration format: {text!r}")
-    return timedelta(seconds=total_seconds)
+        trailing = stripped[pos:]
+        if trailing.strip() or pos == 0:
+            raise ValueError(f"Invalid duration format: {text!r}")
+        rounded_microseconds = total_microseconds.quantize(Decimal("1"), rounding=ROUND_HALF_EVEN)
+
+    try:
+        return timedelta(microseconds=int(rounded_microseconds))
+    except OverflowError as exc:
+        raise ValueError("Duration exceeds the supported timedelta range") from exc
 
 
 def business_days_between(start: date, end: date, *, inclusive: bool = False) -> int:
