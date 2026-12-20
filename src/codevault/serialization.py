@@ -113,7 +113,7 @@ def csv_to_dicts(
 
 
 def _validate_csv_headers(
-    fieldnames: list[str] | None,
+    fieldnames: Sequence[str] | None,
     *,
     strip_whitespace: bool,
 ) -> None:
