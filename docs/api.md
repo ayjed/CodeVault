@@ -3368,7 +3368,7 @@ Return ``True`` if ``path`` is a relative filesystem path.
 
 ### `def is_relative_subpath(path: 'str | Path', base: 'str | Path') -> 'bool'`
 
-Return True if *path* is located inside *base*.
+Return True if the resolved *path* is located inside resolved *base*.
 
 ### `def is_same_path(a: 'str | Path', b: 'str | Path') -> 'bool'`
 
