@@ -3483,7 +3483,9 @@ JSON and CSV serialization helpers.
 Parse CSV text with a header row into a list of dictionaries.
 
 Missing cells are returned as empty strings. Rows with more cells than the
-header raise ``csv.Error`` rather than returning an invalid dictionary.
+header or duplicate header names raise ``csv.Error`` rather than returning
+an invalid dictionary. When ``strip_whitespace`` is true, duplicate names
+are checked after trimming.
 
 Example:
     >>> csv_to_dicts("name,age\nAda,36\n")
@@ -3507,9 +3509,9 @@ Serialize ``{section: {key: value}}`` into INI configuration text.
 
 Lazily yield CSV rows as dictionaries using the header row.
 
-Missing cells become empty strings. Extra cells raise ``csv.Error``. When
-``strip_whitespace`` is true, surrounding whitespace is removed from keys
-and values, matching :func:`csv_to_dicts`.
+Missing cells become empty strings. Extra cells or duplicate header names
+raise ``csv.Error``. When ``strip_whitespace`` is true, surrounding
+whitespace is removed from keys and values, matching :func:`csv_to_dicts`.
 
 ### `def iter_ndjson(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Iterator[Any]'`
 
