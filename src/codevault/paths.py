@@ -479,8 +479,8 @@ def parent_path(path: str | Path) -> Path:
 
 
 def is_relative_subpath(path: str | Path, base: str | Path) -> bool:
-    """Return True if *path* is located inside *base*."""
-    return Path(path).is_relative_to(Path(base))
+    """Return True if the resolved *path* is located inside resolved *base*."""
+    return Path(path).resolve().is_relative_to(Path(base).resolve())
 
 
 def stem_name(path: str | Path) -> str:

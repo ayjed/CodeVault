@@ -349,6 +349,7 @@ def test_parent_path() -> None:
 def test_is_relative_subpath() -> None:
     assert is_relative_subpath("a/b/c.txt", "a/b") is True
     assert is_relative_subpath("a/c.txt", "a/b") is False
+    assert is_relative_subpath("a/../outside.txt", "a") is False
 
 
 def test_stem_name() -> None:
