@@ -158,6 +158,16 @@ def test_csv_parsers_normalize_short_rows_and_reject_extra_cells(tmp_path: Path)
     with pytest.raises(csv.Error, match="more fields than the header"):
         list(iter_csv_dicts(path))
 
+    for duplicate_headers, strip_whitespace in (
+        ("name,name\nAda,Grace\n", False),
+        ("name, name\nAda,Grace\n", True),
+    ):
+        path.write_text(duplicate_headers, encoding="utf-8")
+        with pytest.raises(csv.Error, match="duplicate field names"):
+            csv_to_dicts(duplicate_headers, strip_whitespace=strip_whitespace)
+        with pytest.raises(csv.Error, match="duplicate field names"):
+            list(iter_csv_dicts(path, strip_whitespace=strip_whitespace))
+
 
 def test_read_and_write_dotenv(tmp_path: Path) -> None:
     env_path = tmp_path / ".env"

@@ -94,7 +94,9 @@ def csv_to_dicts(
     """Parse CSV text with a header row into a list of dictionaries.
 
     Missing cells are returned as empty strings. Rows with more cells than the
-    header raise ``csv.Error`` rather than returning an invalid dictionary.
+    header or duplicate header names raise ``csv.Error`` rather than returning
+    an invalid dictionary. When ``strip_whitespace`` is true, duplicate names
+    are checked after trimming.
 
     Example:
         >>> csv_to_dicts("name,age\\nAda,36\\n")
@@ -103,10 +105,24 @@ def csv_to_dicts(
     if not text.strip():
         return []
     reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    _validate_csv_headers(reader.fieldnames, strip_whitespace=strip_whitespace)
     return [
         _normalize_csv_row(row, strip_whitespace=strip_whitespace)
         for row in reader
     ]
+
+
+def _validate_csv_headers(
+    fieldnames: Sequence[str] | None,
+    *,
+    strip_whitespace: bool,
+) -> None:
+    """Reject duplicate CSV headers that dictionaries cannot represent safely."""
+    if fieldnames is None:
+        return
+    names = [name.strip() if strip_whitespace else name for name in fieldnames]
+    if len(set(names)) != len(names):
+        raise csv.Error("CSV header contains duplicate field names")
 
 
 def _normalize_csv_row(
@@ -316,12 +332,13 @@ def iter_csv_dicts(
 ) -> Iterator[dict[str, str]]:
     """Lazily yield CSV rows as dictionaries using the header row.
 
-    Missing cells become empty strings. Extra cells raise ``csv.Error``. When
-    ``strip_whitespace`` is true, surrounding whitespace is removed from keys
-    and values, matching :func:`csv_to_dicts`.
+    Missing cells become empty strings. Extra cells or duplicate header names
+    raise ``csv.Error``. When ``strip_whitespace`` is true, surrounding
+    whitespace is removed from keys and values, matching :func:`csv_to_dicts`.
     """
     with Path(path).open("r", encoding=encoding, newline="") as handle:
         reader = csv.DictReader(handle, delimiter=delimiter)
+        _validate_csv_headers(reader.fieldnames, strip_whitespace=strip_whitespace)
         for row in reader:
             yield _normalize_csv_row(row, strip_whitespace=strip_whitespace)
 
