@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Fixed `ensure_extension` to leave paths unchanged when given an empty extension.
 - Expanded CI coverage and package classifiers through Python 3.15, including the stable Python 3.14 and 3.15 release lines.
 - Made eager and lazy CSV parsing consistent: missing cells become empty strings, whitespace stripping is available in the iterator, and rows with excess cells raise `csv.Error`.
 - Improved `flatten` to use an iterative stack rather than recursion, avoiding `RecursionError` on deeply nested structures.
