@@ -445,6 +445,8 @@ def is_relative_path(path: str | Path) -> bool:
 
 def ensure_extension(path: str | Path, extension: str) -> Path:
     """Return ``Path(path)`` with ``extension`` appended if its suffix differs."""
+    if not extension:
+        return Path(path)
     ext = extension if extension.startswith(".") else f".{extension}"
     target = Path(path)
     if target.suffix.lower() == ext.lower():

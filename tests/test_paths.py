@@ -319,6 +319,8 @@ def test_is_relative_path(tmp_path: Path) -> None:
 
 
 def test_ensure_extension() -> None:
+    assert ensure_extension("README", "") == Path("README")
+    assert ensure_extension("report.txt", "") == Path("report.txt")
     assert ensure_extension("report", "pdf") == Path("report.pdf")
     assert ensure_extension("report.PDF", ".pdf") == Path("report.PDF")
 
