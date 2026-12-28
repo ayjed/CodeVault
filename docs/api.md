@@ -4573,7 +4573,13 @@ Example:
 
 ### `def strip_url_params(url: 'str', keys: 'Iterable[str] | None' = None, *, strip_fragment: 'bool' = False) -> 'str'`
 
-Remove specified query parameters (or all query parameters if ``keys is None``).
+Remove query fields by name, or the entire query if ``keys is None``.
+
+Compare names case-sensitively after one form decoding pass (``+`` means
+space). Malformed percent escapes stay literal and invalid UTF-8 is decoded
+with replacement. Kept fields retain their order, duplicates, bare names,
+empty segments and original encoding. A missing match leaves the URL intact.
+Set ``strip_fragment=True`` to remove the fragment independently.
 
 ### `def strip_url_port(url: 'str') -> 'str'`
 
