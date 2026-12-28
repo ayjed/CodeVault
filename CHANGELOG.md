@@ -25,10 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Reject duplicate CSV headers on input (including collisions after optional trimming) and duplicate explicit fields on output. Preserve quoted line endings when reading files.
-
 - Expanded CI coverage and package classifiers through Python 3.15, including the stable Python 3.14 and 3.15 release lines.
-- Made eager and lazy CSV parsing consistent: missing cells become empty strings, whitespace stripping is available in the iterator, and rows with excess cells raise `csv.Error`.
+- Made eager and lazy CSV parsing consistent. Missing cells become empty strings, quoted line endings are preserved, and both readers support optional trimming. Extra cells and duplicate headers (including collisions after trimming) raise `csv.Error`.
+- Reject duplicate explicit CSV fields before writing, leaving any existing destination unchanged.
 - Improved `flatten` to use an iterative stack rather than recursion, avoiding `RecursionError` on deeply nested structures.
 - Improved `truncate(..., preserve_words=True)` to respect tabs and newlines in addition to spaces.
 - Expanded `parse_iso_datetime` for Python 3.10 compatibility and fixed sub-millisecond rollover in `format_duration`.
