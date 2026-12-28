@@ -102,9 +102,10 @@ def csv_to_dicts(
         >>> csv_to_dicts("name,age\\nAda,36\\n")
         [{'name': 'Ada', 'age': '36'}]
     """
-    if not text.strip():
+    # A whitespace delimiter can itself form a header with repeated empty names.
+    if not text or (text.isspace() and delimiter not in text):
         return []
-    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
     _validate_csv_headers(reader.fieldnames, strip_whitespace=strip_whitespace)
     return [
         _normalize_csv_row(row, strip_whitespace=strip_whitespace)
@@ -120,8 +121,8 @@ def _validate_csv_headers(
     """Reject duplicate CSV headers that dictionaries cannot represent safely."""
     if fieldnames is None:
         return
-    names = [name.strip() if strip_whitespace else name for name in fieldnames]
-    if len(set(names)) != len(names):
+    names = {name.strip() if strip_whitespace else name for name in fieldnames}
+    if len(names) != len(fieldnames):
         raise csv.Error("CSV header contains duplicate field names")
 
 
@@ -154,6 +155,8 @@ def dicts_to_csv(
     """Serialize a sequence of mappings into a CSV string.
 
     If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
+    Explicit field names select columns in order and must be unique. Repeated
+    names raise ``csv.Error`` even when there are no rows.
     """
     if not rows and not fieldnames:
         return ""
@@ -161,6 +164,7 @@ def dicts_to_csv(
     resolved_fields: list[str]
     if fieldnames is not None:
         resolved_fields = list(fieldnames)
+        _validate_csv_headers(resolved_fields, strip_whitespace=False)
     else:
         seen: dict[str, None] = {}
         for row in rows:
@@ -189,12 +193,15 @@ def read_csv(
     strip_whitespace: bool = False,
     encoding: str = "utf-8",
 ) -> list[dict[str, str]]:
-    """Read a CSV file from ``path`` into a list of dictionaries."""
-    return csv_to_dicts(
-        Path(path).read_text(encoding=encoding),
-        delimiter=delimiter,
-        strip_whitespace=strip_whitespace,
-    )
+    """Read CSV dictionaries, preserving line endings inside quoted fields.
+
+    Duplicate header names raise ``csv.Error``, including collisions after
+    trimming when ``strip_whitespace`` is enabled.
+    """
+    with Path(path).open(encoding=encoding, newline="") as handle:
+        return csv_to_dicts(
+            handle.read(), delimiter=delimiter, strip_whitespace=strip_whitespace
+        )
 
 
 def write_csv(
@@ -205,7 +212,10 @@ def write_csv(
     delimiter: str = ",",
     encoding: str = "utf-8",
 ) -> Path:
-    """Atomically write ``rows`` to ``path`` as a CSV file."""
+    """Atomically write ``rows`` to ``path`` as a CSV file.
+
+    Duplicate field names raise ``csv.Error`` before the destination is changed.
+    """
     content = dicts_to_csv(rows, fieldnames=fieldnames, delimiter=delimiter)
     return atomic_write_text(path, content, encoding=encoding)
 

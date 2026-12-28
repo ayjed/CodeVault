@@ -158,15 +158,53 @@ def test_csv_parsers_normalize_short_rows_and_reject_extra_cells(tmp_path: Path)
     with pytest.raises(csv.Error, match="more fields than the header"):
         list(iter_csv_dicts(path))
 
-    for duplicate_headers, strip_whitespace in (
-        ("name,name\nAda,Grace\n", False),
-        ("name, name\nAda,Grace\n", True),
-    ):
-        path.write_text(duplicate_headers, encoding="utf-8")
-        with pytest.raises(csv.Error, match="duplicate field names"):
-            csv_to_dicts(duplicate_headers, strip_whitespace=strip_whitespace)
-        with pytest.raises(csv.Error, match="duplicate field names"):
-            list(iter_csv_dicts(path, strip_whitespace=strip_whitespace))
+
+@pytest.mark.parametrize(
+    ("raw", "delimiter", "strip"),
+    [
+        ("name,name\nAda,Grace\n", ",", False),
+        ("name, name\nAda,Grace\n", ",", True),
+        ('"a;b";other;"a;b"\r\n', ";", False),
+        ("name,\u00a0name \n", ",", True),
+        (",,\n", ",", False),
+        ("\t\t\n", "\t", False),
+    ],
+)
+def test_duplicate_headers_fail_before_yielding(
+    tmp_path: Path, raw: str, delimiter: str, strip: bool
+) -> None:
+    path = tmp_path / "duplicate.csv"
+    path.write_bytes(raw.encode())
+    with pytest.raises(csv.Error, match="duplicate field names"):
+        csv_to_dicts(raw, delimiter=delimiter, strip_whitespace=strip)
+    with pytest.raises(csv.Error, match="duplicate field names"):
+        read_csv(path, delimiter=delimiter, strip_whitespace=strip)
+    with pytest.raises(csv.Error, match="duplicate field names"):
+        next(iter_csv_dicts(path, delimiter=delimiter, strip_whitespace=strip))
+
+
+def test_csv_preserves_distinct_quoted_headers_and_line_endings(tmp_path: Path) -> None:
+    raw = '"a\r\nb","a\nb",name, name,Name\r"1\r\n2",3,Ada,Grace,Lin\r'
+    expected = [{"a\r\nb": "1\r\n2", "a\nb": "3", "name": "Ada", " name": "Grace", "Name": "Lin"}]
+    path = tmp_path / "distinct.csv"
+    path.write_bytes(raw.encode())
+    assert csv_to_dicts(raw) == expected
+    assert read_csv(path) == expected
+    assert list(iter_csv_dicts(path)) == expected
+
+
+def test_duplicate_output_fields_do_not_replace_existing_file(tmp_path: Path) -> None:
+    path = tmp_path / "existing.csv"
+    original = b"id,value\r\n1,keep\r\n"
+    path.write_bytes(original)
+    with pytest.raises(csv.Error, match="duplicate field names"):
+        dicts_to_csv([], fieldnames=("id", "id"))
+    with pytest.raises(csv.Error, match="duplicate field names"):
+        write_csv(path, [{"id": 2, "value": "new"}], fieldnames=["id", "id"])
+    assert path.read_bytes() == original
+
+    # Explicit projection and ordering remain supported.
+    assert dicts_to_csv([{"a": 1, "b": 2, "c": 3}], fieldnames=("c", "a")) == "c,a\n3,1\n"
 
 
 def test_read_and_write_dotenv(tmp_path: Path) -> None:

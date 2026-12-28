@@ -3496,6 +3496,8 @@ Example:
 Serialize a sequence of mappings into a CSV string.
 
 If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
+Explicit field names select columns in order and must be unique. Repeated
+names raise ``csv.Error`` even when there are no rows.
 
 ### `def dump_dotenv(values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True) -> 'str'`
 
@@ -3553,7 +3555,10 @@ Example:
 
 ### `def read_csv(path: 'str | Path', *, delimiter: 'str' = ',', strip_whitespace: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[dict[str, str]]'`
 
-Read a CSV file from ``path`` into a list of dictionaries.
+Read CSV dictionaries, preserving line endings inside quoted fields.
+
+Duplicate header names raise ``csv.Error``, including collisions after
+trimming when ``strip_whitespace`` is enabled.
 
 ### `def read_dotenv(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'dict[str, str]'`
 
@@ -3580,6 +3585,8 @@ Example:
 ### `def write_csv(path: 'str | Path', rows: 'Sequence[Mapping[str, Any]]', *, fieldnames: 'Sequence[str] | None' = None, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Path'`
 
 Atomically write ``rows`` to ``path`` as a CSV file.
+
+Duplicate field names raise ``csv.Error`` before the destination is changed.
 
 ### `def write_dotenv(path: 'str | Path', values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
 
