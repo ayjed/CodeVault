@@ -90,6 +90,56 @@ def test_strip_url_params() -> None:
     assert strip_url_params(url, strip_fragment=True) == "https://example.com/page"
 
 
+@pytest.mark.parametrize(
+    ("url", "keys", "expected"),
+    [
+        ("HTTPS://EX.test/a;v?a=1&flag&b=x%20y&a=2&drop=1&hex=%2f#p",
+         ["drop"], "HTTPS://EX.test/a;v?a=1&flag&b=x%20y&a=2&hex=%2f#p"),
+        ("/?one&drop&one=&drop=2&two=a=b#x?y", ["drop"], "/?one&one=&two=a=b#x?y"),
+        ("?%64rop=1&keep=%26%3D&drop&keep=%2f+", ["drop"], "?keep=%26%3D&keep=%2f+"),
+        ("?x+y=1&x%2By=2&x%20y=3", ["x y"], "?x%2By=2"),
+        ("?x%2By=2&x+y=1", ["x+y"], "?x+y=1"),
+        ("?a%3Db=1&%26=3&b=2", ["a=b", "&"], "?b=2"),
+        ("/é?%E2%9C%93=1&naïve=☀#ü", ["✓"], "/é?naïve=☀#ü"),
+        ("/a?x%GG=1&tail=%&x%=4", ["x%GG"], "/a?tail=%&x%=4"),
+        ("?%ff=bad&%2520=keep&%20=drop", ["\ufffd", " "], "?%2520=keep"),
+        ("#frag?drop=1", ["drop"], "#frag?drop=1"),
+        ("/p?drop=1#x#y", ["drop"], "/p#x#y"),
+        ("/p?drop=1#", ["drop"], "/p#"),
+        ("?a=&=blank&b&", [""], "?a=&b&"),
+        ("?&x&&drop&&", ["drop"], "?&x&&&"),
+        ("?drop&", ["drop"], "?"),
+        ("/a?drop&drop=2", ["drop"], "/a"),
+        ("//host/a?Drop=1&drop=2&y=;%01", ["drop"], "//host/a?Drop=1&y=;%01"),
+    ],
+)
+def test_strip_url_params_preserves_raw_segments(url: str, keys: list[str], expected: str) -> None:
+    assert strip_url_params(url, iter(keys)) == expected
+
+
+@pytest.mark.parametrize("url", [
+    "HTTPS://EXAMPLE.test/p?x=%2f&x=a%20b&flag&blank=#",
+    "/a?", "/a?#", "?#f", "/x#frag?not=a&query", "?x&=1&&x&", "?%=x&bad=%FE",
+])
+def test_strip_url_params_no_match_is_lossless(url: str) -> None:
+    assert strip_url_params(url, ["missing"]) == url
+    assert strip_url_params(url, []) == url
+    assert strip_url_params(url, [], strip_fragment=True) == url.partition("#")[0]
+
+
+def test_strip_url_params_all_and_fragment_are_independent() -> None:
+    assert strip_url_params("HTTPS://Host/x?a=1#") == "HTTPS://Host/x#"
+    assert strip_url_params("?x=1&drop=2##", ["drop"], strip_fragment=True) == "?x=1"
+    assert strip_url_params("p?drop&x=1#frag", None, strip_fragment=True) == "p"
+
+
+def test_strip_url_params_many_interleaved_fields() -> None:
+    query = "&".join(f"item={i}&drop&bare" for i in range(5000))
+    assert strip_url_params("?" + query, ["drop"]) == "?" + "&".join(
+        f"item={i}&bare" for i in range(5000)
+    )
+
+
 def test_extract_domain() -> None:
     assert extract_domain("https://WWW.GitHub.com/ayjed/CodeVault") == "www.github.com"
     assert extract_domain("https://www.github.com/ayjed", strip_www=True) == "github.com"

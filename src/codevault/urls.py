@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
-from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qs, parse_qsl, unquote_plus, urlencode, urljoin, urlparse, urlunparse
 
 
 def join_url_paths(*segments: str) -> str:
@@ -134,19 +134,30 @@ def strip_url_params(
     *,
     strip_fragment: bool = False,
 ) -> str:
-    """Remove specified query parameters (or all query parameters if ``keys is None``)."""
-    parsed = urlparse(url)
+    """Remove query fields by name, or the entire query if ``keys is None``.
+
+    Compare names case-sensitively after one form decoding pass (``+`` means
+    space). Malformed percent escapes stay literal and invalid UTF-8 is decoded
+    with replacement. Kept fields retain their order, duplicates, bare names,
+    empty segments and original encoding. A missing match leaves the URL intact.
+    Set ``strip_fragment=True`` to remove the fragment independently.
+    """
+    before_fragment, marker, fragment = url.partition("#")
+    base, separator, query = before_fragment.partition("?")
+    suffix = "" if strip_fragment else marker + fragment
     if keys is None:
-        new_query = ""
-    else:
-        to_remove = set(keys)
-        current = parse_qs(parsed.query, keep_blank_values=True)
-        filtered = {k: v for k, v in current.items() if k not in to_remove}
-        new_query = urlencode(filtered, doseq=True)
-    new_fragment = "" if strip_fragment else parsed.fragment
-    return urlunparse(
-        (parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, new_fragment)
-    )
+        return base + suffix
+    if not separator:
+        return before_fragment + suffix
+
+    # Decode only names for matching. Re-encoding the query would change unrelated fields.
+    to_remove = set(keys)
+    kept = [
+        field
+        for field in query.split("&")
+        if not field or unquote_plus(field.partition("=")[0]) not in to_remove
+    ]
+    return base + ("?" + "&".join(kept) if kept else "") + suffix
 
 
 def extract_domain(url: str, *, strip_www: bool = False) -> str:

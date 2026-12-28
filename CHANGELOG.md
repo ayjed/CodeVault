@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `strip_url_params` now preserves untouched query fields, repeated keys, literal
+  flags, encoding and fragments when removing selected parameters.
+
 ### Added
 
 - Reject mixed standard alphabet characters when decoding URL-safe Base64, with strict alphabet and padding regression tests.
