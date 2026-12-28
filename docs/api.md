@@ -3483,7 +3483,9 @@ JSON and CSV serialization helpers.
 Parse CSV text with a header row into a list of dictionaries.
 
 Missing cells are returned as empty strings. Rows with more cells than the
-header raise ``csv.Error`` rather than returning an invalid dictionary.
+header or duplicate header names raise ``csv.Error`` rather than returning
+an invalid dictionary. When ``strip_whitespace`` is true, duplicate names
+are checked after trimming.
 
 Example:
     >>> csv_to_dicts("name,age\nAda,36\n")
@@ -3494,6 +3496,8 @@ Example:
 Serialize a sequence of mappings into a CSV string.
 
 If ``fieldnames`` is omitted, keys are discovered in order of first appearance.
+Explicit field names select columns in order and must be unique. Repeated
+names raise ``csv.Error`` even when there are no rows.
 
 ### `def dump_dotenv(values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True) -> 'str'`
 
@@ -3507,9 +3511,9 @@ Serialize ``{section: {key: value}}`` into INI configuration text.
 
 Lazily yield CSV rows as dictionaries using the header row.
 
-Missing cells become empty strings. Extra cells raise ``csv.Error``. When
-``strip_whitespace`` is true, surrounding whitespace is removed from keys
-and values, matching :func:`csv_to_dicts`.
+Missing cells become empty strings. Extra cells or duplicate header names
+raise ``csv.Error``. When ``strip_whitespace`` is true, surrounding
+whitespace is removed from keys and values, matching :func:`csv_to_dicts`.
 
 ### `def iter_ndjson(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'Iterator[Any]'`
 
@@ -3551,7 +3555,10 @@ Example:
 
 ### `def read_csv(path: 'str | Path', *, delimiter: 'str' = ',', strip_whitespace: 'bool' = False, encoding: 'str' = 'utf-8') -> 'list[dict[str, str]]'`
 
-Read a CSV file from ``path`` into a list of dictionaries.
+Read CSV dictionaries, preserving line endings inside quoted fields.
+
+Duplicate header names raise ``csv.Error``, including collisions after
+trimming when ``strip_whitespace`` is enabled.
 
 ### `def read_dotenv(path: 'str | Path', *, encoding: 'str' = 'utf-8') -> 'dict[str, str]'`
 
@@ -3578,6 +3585,8 @@ Example:
 ### `def write_csv(path: 'str | Path', rows: 'Sequence[Mapping[str, Any]]', *, fieldnames: 'Sequence[str] | None' = None, delimiter: 'str' = ',', encoding: 'str' = 'utf-8') -> 'Path'`
 
 Atomically write ``rows`` to ``path`` as a CSV file.
+
+Duplicate field names raise ``csv.Error`` before the destination is changed.
 
 ### `def write_dotenv(path: 'str | Path', values: 'Mapping[str, Any]', *, sort_keys: 'bool' = True, encoding: 'str' = 'utf-8') -> 'Path'`
 
