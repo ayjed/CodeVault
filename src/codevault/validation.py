@@ -324,8 +324,10 @@ def is_base64(value: str, *, urlsafe: bool = False) -> bool:
     try:
         raw = value.encode("ascii")
         if urlsafe:
-            base64.urlsafe_b64decode(raw)
-            return base64.urlsafe_b64encode(base64.urlsafe_b64decode(raw)).decode("ascii") == value
+            if re.fullmatch(rb"[A-Za-z0-9_-]+={0,2}", raw) is None:
+                return False
+            decoded = base64.urlsafe_b64decode(raw)
+            return base64.urlsafe_b64encode(decoded) == raw
         base64.b64decode(raw, validate=True)
         return True
     except (UnicodeEncodeError, binascii.Error, ValueError):
