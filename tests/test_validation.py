@@ -209,6 +209,29 @@ def test_validate_keys() -> None:
         validate_keys({"host": "x", "extra": 1}, required=["host"], allowed=["port"])
 
 
+@pytest.mark.filterwarnings("error::FutureWarning")
+@pytest.mark.parametrize("value", ["+w==", "/w==", "+/8=", "a+b/", "a-b/", "_+8="])
+def test_urlsafe_base64_rejects_standard_or_mixed_alphabet(value: str) -> None:
+    assert not is_base64(value, urlsafe=True)
+
+
+@pytest.mark.parametrize("value", ["-w==", "_w==", "-_8=", "YWJj", "YQ=="])
+def test_urlsafe_base64_accepts_canonical_values(value: str) -> None:
+    assert is_base64(value, urlsafe=True)
+
+
+@pytest.mark.parametrize(
+    "value", ["", "YQ", "YQ=", "YQ===", "Y=Q=", "YR==", "YQ==!", "Y Q==", "é==="]
+)
+def test_urlsafe_base64_rejects_noncanonical_values(value: str) -> None:
+    assert not is_base64(value, urlsafe=True)
+
+
+def test_standard_base64_preserves_its_own_alphabet() -> None:
+    assert is_base64("+/8=")
+    assert not is_base64("-_8=")
+
+
 def test_is_base64_and_identifier() -> None:
     assert is_base64("aGVsbG8=")
     assert not is_base64("")
